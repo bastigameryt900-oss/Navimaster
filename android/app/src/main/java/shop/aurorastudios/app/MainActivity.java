@@ -1,5 +1,6 @@
 package shop.aurorastudios.app;
 
+import android.content.res.Configuration;
 import android.os.Bundle;
 import android.view.View;
 import android.view.ViewParent;
@@ -7,6 +8,9 @@ import android.webkit.RenderProcessGoneDetail;
 import android.webkit.WebSettings;
 import android.webkit.WebView;
 import androidx.activity.EdgeToEdge;
+import androidx.core.view.WindowCompat;
+import androidx.core.view.WindowInsetsCompat;
+import androidx.core.view.WindowInsetsControllerCompat;
 import com.getcapacitor.BridgeActivity;
 import com.getcapacitor.WebViewListener;
 
@@ -21,6 +25,8 @@ public class MainActivity extends BridgeActivity {
         EdgeToEdge.enable(this);
         if (getBridge() == null) return; // Sin WebView, Capacitor muestra su propio aviso.
         llegarALosBordes();
+        // Después de que Capacitor coloque las barras a su manera.
+        getWindow().getDecorView().post(() -> esconderLaHora(getResources().getConfiguration()));
         WebSettings ajustes = getBridge().getWebView().getSettings();
         ajustes.setTextZoom(Math.min(ajustes.getTextZoom(), LETRA_MAXIMA));
         getBridge().addWebViewListener(
@@ -34,6 +40,21 @@ public class MainActivity extends BridgeActivity {
                 }
             }
         );
+    }
+
+    @Override
+    public void onConfigurationChanged(Configuration nueva) {
+        super.onConfigurationChanged(nueva);
+        esconderLaHora(nueva);
+    }
+
+    /** Con el teléfono acostado queda poco alto: la hora se esconde, como en el iPhone, y vuelve al deslizar desde arriba. */
+    private void esconderLaHora(Configuration pantalla) {
+        WindowInsetsControllerCompat barras = WindowCompat.getInsetsController(getWindow(), getWindow().getDecorView());
+        barras.setSystemBarsBehavior(WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
+        boolean acostado = pantalla.orientation == Configuration.ORIENTATION_LANDSCAPE && pantalla.screenHeightDp < 480;
+        if (acostado) barras.hide(WindowInsetsCompat.Type.statusBars());
+        else barras.show(WindowInsetsCompat.Type.statusBars());
     }
 
     /** La página ya deja sitio a la hora y a los botones; al recrearse la app, Android lo dejaría otra vez y quedaría doble. */

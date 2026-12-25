@@ -53,17 +53,25 @@ function Ficha({ servicio }: { servicio: Datos }) {
   // Mientras la escena está bajo la hora del teléfono, manda su color; al bajar, el de la página.
   useEffect(() => {
     const escena = caja.current!.querySelector<HTMLElement>(".ficha-escena")!;
+    let asoma = false;
+    // Con el teléfono acostado y en tabletas la escena ocupa media pantalla: la hora queda sobre la página.
+    const pintar = () => {
+      const cubre = asoma && escena.offsetWidth >= innerWidth;
+      ponerEscenaArriba(cubre ? { color: getComputedStyle(escena).backgroundColor, luz: mundo(servicio) === "tinta" ? "noche" : "dia" } : undefined);
+    };
     const o = new IntersectionObserver(
       ([e]) => {
-        setPegada(!e.isIntersecting);
-        const cubre = e.isIntersecting && e.boundingClientRect.width >= innerWidth;
-        ponerEscenaArriba(cubre ? { color: getComputedStyle(escena).backgroundColor, luz: mundo(servicio) === "tinta" ? "noche" : "dia" } : undefined);
+        asoma = e.isIntersecting;
+        setPegada(!asoma);
+        pintar();
       },
       { root: document, rootMargin: "-7% 0px 0px" },
     );
     o.observe(escena);
+    addEventListener("resize", pintar);
     return () => {
       o.disconnect();
+      removeEventListener("resize", pintar);
       ponerEscenaArriba();
     };
   }, [servicio]);

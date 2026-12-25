@@ -1253,6 +1253,7 @@ input:checked ~ .ventanita i {
 }
 
 .ficha-escena {
+  padding-top: calc(var(--arriba) + 18px);
   background: var(--mundo);
   overflow: hidden;
 }
@@ -1263,10 +1264,6 @@ input:checked ~ .ventanita i {
 
 .ficha-escena .escena::after {
   background: linear-gradient(var(--mundo), transparent 10%, transparent 88%, var(--mundo));
-}
-
-.ficha:not([data-ancha]) .ficha-escena {
-  padding-top: calc(var(--arriba) + 18px);
 }
 
 .ficha-barra {
@@ -2163,17 +2160,20 @@ input:checked ~ .ventanita i {
     display: grid;
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     min-height: min(100svh, 860px);
+    /* En una tableta, la hora y la batería quedan sobre la página, no a medias sobre la escena. */
+    padding-top: var(--arriba);
   }
   .ficha-escena {
     display: grid;
     align-items: center;
+    padding-top: 18px;
   }
   .ficha-escena .escena {
     max-height: none;
   }
   .ficha-barra {
     position: absolute;
-    inset: calc(var(--alto-cabecera) + 8px) calc(50% + 28px) auto var(--lado);
+    inset: calc(var(--arriba) + var(--alto-cabecera) + 8px) calc(50% + 28px) auto var(--lado);
   }
   .ficha-barra::before {
     display: none;
@@ -2289,15 +2289,15 @@ input:checked ~ .ventanita i {
     font-size: 1.5rem;
   }
   /* La escena se queda a la vista mientras se recorren los datos. */
-  .ficha:not([data-ancha]) .ficha-escena {
+  .ficha-escena {
     align-items: start;
     padding-top: 0;
     overflow: clip;
   }
   .ficha-escena .escena {
     position: sticky;
-    top: 0;
-    height: 100svh;
+    top: var(--arriba);
+    height: calc(100svh - var(--arriba));
     aspect-ratio: auto;
   }
   .ficha-datos {
