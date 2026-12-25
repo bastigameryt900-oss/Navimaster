@@ -62,6 +62,7 @@ export function Puerta({ activa, hueco }: { activa: boolean; hueco: RefObject<HT
       zona.style.setProperty("--x", `${d.x}px`);
       zona.style.setProperty("--y", `${d.y}px`);
       zona.style.setProperty("--w", `${d.w}px`);
+      zona.style.setProperty("--corte", `${zona.clientHeight - d.y}px`);
       poner(alturaDelSol());
       repintar.current();
     };
@@ -183,10 +184,10 @@ export function Puerta({ activa, hueco }: { activa: boolean; hueco: RefObject<HT
   return (
     <div ref={caja} className="puerta" data-modo={modo}>
       {modo === "fijo" && (
-        <>
+        <span className="puerta-fija">
+          <img src={recurso("/media/puerta-dia.webp")} alt="" />
           <img src={recurso("/media/puerta-noche.webp")} alt="" />
-          <img src={recurso("/media/puerta-dia.webp")} alt="" className="puerta-dia" />
-        </>
+        </span>
       )}
       <canvas ref={lienzo} aria-hidden="true" />
       <button

@@ -85,7 +85,8 @@ void main(){
 
   // La escena se funde con la página: arriba, abajo y, si el lienzo es más ancho que ella, a los lados.
   float funde = 1. - smoothstep(.76, .99, uv.y);
-  funde *= smoothstep(0., .24 * uCaja.w, uLienzo.y - px.y);
+  // Abajo, nunca por encima de los pies de la A (al 70 % de la escena).
+  funde *= smoothstep(0., min(.24, (uLienzo.y - uCaja.y) / uCaja.w - .7) * uCaja.w, uLienzo.y - px.y);
   funde *= mix(1., smoothstep(0., .2, uv.x) * smoothstep(0., .2, 1. - uv.x), uLados);
   c = mix(fondo, c, funde * smoothstep(0., .06, uv.y));
 

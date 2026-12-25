@@ -1,6 +1,6 @@
 /**
  * Fotografía la portada 3D de la app para lo que no puede dibujarla en vivo:
- *   public/media/puerta-{dia,noche}.webp   teléfonos sin WebGL 2
+ *   public/media/puerta-{dia,noche}.webp   teléfonos sin WebGL 2 o demasiado lentos
  *   app/opengraph-image.png                lo que se ve al compartir el enlace
  *
  *   node scripts/generar-laminas.mjs       (necesita Playwright con Chromium)
@@ -8,6 +8,7 @@
 import { createRequire } from "node:module";
 import { join } from "node:path";
 import sharp from "sharp";
+import { marca } from "../lib/marca.ts";
 import { RAIZ, servir } from "./video/servidor.mjs";
 
 const { chromium } = createRequire(import.meta.url)("playwright");
@@ -39,7 +40,9 @@ async function lamina({ ancho, alto, escala = 1, caja, z, dia, encima = "" }) {
 
 const caja = { x: 0, y: 0, w: 720, h: 800, lados: 1 };
 const media = (n) => join(RAIZ, "public/media", n);
-await (await lamina({ ancho: 720, alto: 800, caja, z: 0.7, dia: 1 })).webp({ quality: 88 }).toFile(media("puerta-dia.webp"));
+// La de día se multiplica por el color de la página (.puerta-fija): su fondo tiene que ser blanco y no crema.
+const aBlanco = marca.crema.match(/[0-9a-f]{2}/gi).map((c) => 255 / parseInt(c, 16));
+await (await lamina({ ancho: 720, alto: 800, caja, z: 0.7, dia: 1 })).removeAlpha().linear(aBlanco, [0, 0, 0]).webp({ quality: 88 }).toFile(media("puerta-dia.webp"));
 await (await lamina({ ancho: 720, alto: 800, caja, z: 0, dia: 0 })).webp({ quality: 88 }).toFile(media("puerta-noche.webp"));
 
 // Para compartir: de noche, con la A grande a la derecha y el titular de la web.
