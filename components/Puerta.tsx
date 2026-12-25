@@ -81,9 +81,11 @@ export function Puerta({ activa, hueco }: { activa: boolean; hueco: RefObject<HT
     let par = false;
     let sol = alturaDelSol();
     let aLaVista = true;
+    let estrenado = false;
     let pintar: ReturnType<typeof prepararLienzo>;
 
     const rendirse = () => {
+      pintar = undefined;
       if (cancelado) return;
       setModo("fijo");
       amanecer();
@@ -101,7 +103,13 @@ export function Puerta({ activa, hueco }: { activa: boolean; hueco: RefObject<HT
       par = !par;
       if (!reposo || latido.current || quieto || par) {
         const onda = quieto || !reposo ? 0 : Math.sin(ahora / 1300);
-        pintar(Math.min(ALTURA.tope, sol + (deDia ? onda * 0.018 : 0)), claridad(sol), latido.current + (deDia ? 0 : onda * 0.09), encaje.current);
+        if (!pintar(Math.min(ALTURA.tope, sol + (deDia ? onda * 0.018 : 0)), claridad(sol), latido.current + (deDia ? 0 : onda * 0.09), encaje.current))
+          return rendirse();
+        if (!estrenado) {
+          estrenado = true;
+          setModo("vivo");
+          amanecer();
+        }
       }
       if (!quieto) cuadro = requestAnimationFrame(paso);
     };
@@ -120,11 +128,6 @@ export function Puerta({ activa, hueco }: { activa: boolean; hueco: RefObject<HT
         pintar = prepararLienzo(el, lamina);
         if (!pintar) return rendirse();
         pedir();
-        requestAnimationFrame(() => {
-          if (cancelado) return;
-          setModo("vivo");
-          amanecer();
-        });
       })
       .catch(rendirse);
 
@@ -137,11 +140,7 @@ export function Puerta({ activa, hueco }: { activa: boolean; hueco: RefObject<HT
       if (aLaVista) pedir();
     });
     vista.observe(el);
-    const perdido = () => {
-      pintar = undefined;
-      rendirse();
-    };
-    el.addEventListener("webglcontextlost", perdido);
+    el.addEventListener("webglcontextlost", rendirse);
     document.addEventListener("visibilitychange", pedir);
     return () => {
       cancelado = true;
@@ -150,7 +149,7 @@ export function Puerta({ activa, hueco }: { activa: boolean; hueco: RefObject<HT
       repintar.current = () => {};
       dejar();
       vista.disconnect();
-      el.removeEventListener("webglcontextlost", perdido);
+      el.removeEventListener("webglcontextlost", rendirse);
       document.removeEventListener("visibilitychange", pedir);
     };
   }, [activa]);

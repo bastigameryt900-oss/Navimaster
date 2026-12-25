@@ -1,10 +1,13 @@
 import { marca } from "@/lib/marca";
-import { FRAGMENTOS, VERTICES, lineal } from "./sombreador";
+import { FRAGMENTOS, VERTICES, entreLuces, lineal } from "./sombreador";
 
 /** Dónde cae la escena dentro del lienzo, en píxeles CSS. Con `lados` a 1 se funde también a izquierda y derecha. */
 export type Encaje = { x: number; y: number; w: number; h: number; lados: number };
 
-/** Prepara el programa que mezcla las luces. Devuelve cómo pintar un instante, o nada si no hay WebGL 2. */
+/**
+ * Prepara el programa que mezcla las luces. Devuelve cómo pintar un instante, o nada si no hay WebGL 2.
+ * Pintar devuelve `false` si el lienzo quedó negro: hay tarjetas gráficas que fallan sin avisar.
+ */
 export function prepararLienzo(lienzo: HTMLCanvasElement, lamina: HTMLImageElement) {
   const gl = lienzo.getContext("webgl2", { alpha: false, antialias: false, depth: false, powerPreference: "low-power" });
   if (!gl) return;
@@ -36,12 +39,13 @@ export function prepararLienzo(lienzo: HTMLCanvasElement, lamina: HTMLImageEleme
   for (const borde of [gl.TEXTURE_WRAP_S, gl.TEXTURE_WRAP_T]) gl.texParameteri(gl.TEXTURE_2D, borde, gl.CLAMP_TO_EDGE);
 
   const u = (nombre: string) => gl.getUniformLocation(programa, nombre);
-  const [uZ, uDia, uLatido, uCaja, uLienzo, uLados] = ["uZ", "uDia", "uLatido", "uCaja", "uLienzo", "uLados"].map(u);
+  const [uZ, uLuz, uEntre, uDia, uLatido, uCaja, uLienzo, uLados] = ["uZ", "uLuz", "uEntre", "uDia", "uLatido", "uCaja", "uLienzo", "uLados"].map(u);
   gl.uniform3fv(u("uTinta"), lineal("#141319"));
   gl.uniform3fv(u("uCrema"), lineal(marca.crema));
   gl.uniform3fv(u("uAlba"), lineal("#ffb347"));
   gl.uniform3fv(u("uSol"), lineal(marca.sol));
 
+  let comprobado = false;
   return (z: number, dia: number, latido: number, d: Encaje) => {
     const escala = Math.min(devicePixelRatio || 1, 2);
     const w = Math.round(lienzo.clientWidth * escala);
@@ -54,9 +58,18 @@ export function prepararLienzo(lienzo: HTMLCanvasElement, lamina: HTMLImageEleme
     }
     gl.uniform4f(uCaja, d.x * escala, d.y * escala, d.w * escala, d.h * escala);
     gl.uniform1f(uLados, d.lados);
+    const { i, t } = entreLuces(z);
     gl.uniform1f(uZ, z);
+    gl.uniform1i(uLuz, i);
+    gl.uniform1f(uEntre, t);
     gl.uniform1f(uDia, dia);
     gl.uniform1f(uLatido, latido);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
+    if (comprobado) return true;
+    comprobado = true;
+    // En la esquina solo está el color de la página, que ni de noche es negro del todo.
+    const esquina = new Uint8Array(4);
+    gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, esquina);
+    return esquina[0] + esquina[1] + esquina[2] > 12;
   };
 }

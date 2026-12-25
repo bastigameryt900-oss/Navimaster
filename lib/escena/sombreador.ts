@@ -6,7 +6,6 @@ import puerta from "./puerta.json";
  * día, la silueta de la A y su profundidad. El sol en sí se dibuja aquí, con la misma
  * cámara, para que quede justo donde está su luz.
  */
-const n = puerta.alturas.length;
 const f = (x: number) => (Number.isInteger(x) ? `${x}.` : String(x));
 const vec = (x: number[]) => `vec3(${x.map(f).join(",")})`;
 
@@ -20,10 +19,11 @@ uniform sampler2D uLamina;
 uniform vec4 uCaja;      // Dónde cae la escena dentro del lienzo: x, y (desde arriba), ancho, alto.
 uniform vec2 uLienzo;
 uniform float uZ, uDia, uLatido, uLados;
+uniform int uLuz;        // La casilla de luz más cercana por debajo del sol…
+uniform float uEntre;    // …y cuánto pesa la siguiente.
 uniform vec3 uTinta, uCrema, uAlba, uSol;
 out vec4 color;
 
-const float ALTURAS[${n}] = float[${n}](${puerta.alturas.map(f).join(",")});
 const vec3 OJO = ${vec(puerta.ojo)}, FRENTE = ${vec(puerta.frente)}, DERECHA = ${vec(puerta.derecha)}, ARRIBA = ${vec(puerta.arriba)};
 const float MEDIO = ${f(puerta.medioAncho)}, ASPECTO = ${f(puerta.alto / puerta.ancho)}, RADIO = ${f(puerta.radio)}, Y_SOL = ${f(puerta.ySol)}, HONDO = ${f(puerta.hondo)};
 
@@ -53,11 +53,8 @@ void main(){
   float noche = casilla(12, uv) * 1.25, dia = casilla(13, uv) * 1.25;
 
   // Luz del sol a esta altura, entre las dos casillas más cercanas.
-  int i = 0;
-  for (int k = 0; k < ${n - 1}; k++) if (uZ >= ALTURAS[k]) i = k;
-  float t = clamp((uZ - ALTURAS[i]) / (ALTURAS[i + 1] - ALTURAS[i]), 0., 1.);
-  float a = casilla(i, uv), b = casilla(i + 1, uv);
-  float q = mix(a * a, b * b, t);
+  float a = casilla(uLuz, uv), b = casilla(uLuz + 1, uv);
+  float q = mix(a * a, b * b, uEntre);
   float luz = 1. - pow(1. - min(q, .996), mix(2.5, .72, uDia) * (1. + .35 * uLatido));
 
   float ambiente = mix(1., mix(noche, dia, uDia), suelo);
@@ -82,7 +79,7 @@ void main(){
     float yArco = (casilla(15, uv) - .5) * HONDO;
     cubre *= 1. - silueta * smoothstep(-.02, .02, p.y - yArco);
     float arriba = clamp(nor.z * .5 + .5, 0., 1.);
-    vec3 s = uSol * mix(.84, 1.03, arriba) + vec3(.0, .05, .09) * pow(arriba, 3.) * smoothstep(.9, .2, length(nor.xz - vec2(-.18, .42)));
+    vec3 s = uSol * mix(.84, 1.03, arriba) + vec3(.0, .05, .09) * pow(arriba, 3.) * (1. - smoothstep(.2, .9, length(nor.xz - vec2(-.18, .42))));
     c = mix(c, s, cubre);
   }
 
@@ -94,6 +91,17 @@ void main(){
 
   color = vec4(aPantalla(c) + (ruido(gl_FragCoord.xy) - .5) / 255., 1.);
 }`;
+
+/**
+ * Entre qué dos casillas de luz cae el sol a la altura `z`, y cuánto pesa la segunda.
+ * Se resuelve aquí porque hay teléfonos cuyo WebGL falla con listas constantes en el sombreador.
+ */
+export function entreLuces(z: number) {
+  const { alturas } = puerta;
+  let i = 0;
+  while (i < alturas.length - 2 && z >= alturas[i + 1]) i++;
+  return { i, t: Math.min(1, Math.max(0, (z - alturas[i]) / (alturas[i + 1] - alturas[i]))) };
+}
 
 /** #rrggbb a RGB lineal. */
 export function lineal(hex: string): [number, number, number] {
