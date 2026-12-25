@@ -1,9 +1,10 @@
 "use client";
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { avisar } from "@/lib/avisos";
 import { mundo, pesos, porUnidad, proyectos, servicioPorId, servicios, type Servicio as Datos } from "@/lib/catalogo";
 import { agregar, useCotizacion } from "@/lib/cotizacion";
+import { ponerEscenaArriba } from "@/lib/luz";
 import { marca } from "@/lib/marca";
 import { volarACotizar } from "@/lib/movimiento";
 import { compartir } from "@/lib/nativo";
@@ -43,10 +44,29 @@ function Ficha({ servicio }: { servicio: Datos }) {
   const [elegida, setElegida] = useState(opciones[0]?.id ?? servicio.id);
   const [cantidad, setCantidad] = useState(1);
   const [volando, setVolando] = useState(false);
+  const [pegada, setPegada] = useState(false);
   const caja = useRef<HTMLDivElement>(null);
   const opcion = opciones.find((o) => o.id === elegida);
   const dentro = lineas.some((l) => l.id === elegida);
   const cambia = !porUnidad(servicio) && lineas.some((l) => l.servicio.id === servicio.id);
+
+  // Mientras la escena está bajo la hora del teléfono, manda su color; al bajar, el de la página.
+  useEffect(() => {
+    const escena = caja.current!.querySelector<HTMLElement>(".ficha-escena")!;
+    const o = new IntersectionObserver(
+      ([e]) => {
+        setPegada(!e.isIntersecting);
+        const cubre = e.isIntersecting && e.boundingClientRect.width >= innerWidth;
+        ponerEscenaArriba(cubre ? { color: getComputedStyle(escena).backgroundColor, luz: mundo(servicio) === "tinta" ? "noche" : "dia" } : undefined);
+      },
+      { root: document, rootMargin: "-7% 0px 0px" },
+    );
+    o.observe(escena);
+    return () => {
+      o.disconnect();
+      ponerEscenaArriba();
+    };
+  }, [servicio]);
 
   async function sumar() {
     if (volando) return;
@@ -71,7 +91,7 @@ function Ficha({ servicio }: { servicio: Datos }) {
         <div className="ficha-escena">
           <Escena servicio={servicio} prioridad />
         </div>
-        <div className="ficha-barra">
+        <div className="ficha-barra" data-pegada={pegada}>
           <BotonIcono nombre="Volver" onClick={volver}>
             <Atras />
           </BotonIcono>

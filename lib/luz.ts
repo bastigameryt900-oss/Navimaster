@@ -29,6 +29,10 @@ let enMano = false;
 let cuadro = 0;
 let antes = 0;
 let diaPuesto = -1;
+/** Lo que queda bajo la hora del teléfono cuando no es la página: la escena de una ficha. */
+let escenaArriba: { color: string; luz: Luz } | undefined;
+/** ¿Está el sol de Contacto bajo los botones del teléfono? */
+let solAbajo = false;
 
 const alMover = new Set<(z: number) => void>();
 const alCambiar = new Set<() => void>();
@@ -70,12 +74,30 @@ function seguir() {
   if (!cuadro) cuadro = requestAnimationFrame(paso);
 }
 
+function pintarBordes() {
+  const color = escenaArriba?.color ?? (luz === "dia" ? "#fdfcf9" : "#141319");
+  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", color);
+  pintarBarras(escenaArriba?.luz ?? luz, solAbajo ? "dia" : luz);
+}
+
+/** Para que la hora y la batería se lean sobre una escena. Sin ella, vuelven a leerse sobre la página. */
+export function ponerEscenaArriba(escena?: typeof escenaArriba) {
+  escenaArriba = escena;
+  pintarBordes();
+}
+
+/** Lo mismo con los botones de abajo: sobre el sol son oscuros también de noche. */
+export function ponerSolAbajo(si: boolean) {
+  if (si === solAbajo) return;
+  solAbajo = si;
+  pintarBordes();
+}
+
 function fijarLuz(l: Luz, recordar: boolean) {
   luz = l;
   meta = ALTURA[l];
   document.documentElement.dataset.luz = l;
-  document.querySelector('meta[name="theme-color"]')?.setAttribute("content", l === "dia" ? "#fdfcf9" : "#141319");
-  pintarBarras(l);
+  pintarBordes();
   if (recordar)
     try {
       localStorage.setItem(CLAVE, l);

@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   description: marca.descripcion,
   applicationName: marca.nombre,
   openGraph: { siteName: marca.nombre, locale: "es_CL", type: "website" },
-  appleWebApp: { capable: true, title: marca.nombre, statusBarStyle: "black-translucent" },
+  appleWebApp: { capable: true, title: marca.nombre, statusBarStyle: "default" },
   formatDetection: { telephone: false },
 };
 

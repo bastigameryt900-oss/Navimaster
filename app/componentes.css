@@ -8,6 +8,17 @@ main:has(> div:not([hidden]) .contacto) {
   padding-bottom: 0;
 }
 
+/* Lo que pasa por detrás de las pestañas se pierde en la página: no compite con los botones del teléfono. */
+main::after {
+  content: "";
+  position: fixed;
+  z-index: 15;
+  inset: auto 0 0;
+  height: calc(var(--sobre-pestanas) + 14px);
+  background: linear-gradient(transparent, var(--fondo) calc(100% - var(--abajo) - 10px));
+  pointer-events: none;
+}
+
 .contenido {
   width: 100%;
   max-width: 1280px;
@@ -980,10 +991,12 @@ main:has(> div:not([hidden]) .contacto) {
 /* ---------- Contacto: el horizonte de un sol enorme ---------- */
 .contacto {
   position: relative;
+  z-index: 16;
   isolation: isolate;
   overflow: hidden;
+  overflow: clip;
   margin-top: clamp(64px, 11vw, 120px);
-  padding-block: clamp(110px, 22vw, 200px) calc(var(--sobre-pestanas) + 34px);
+  padding-top: clamp(110px, 22vw, 200px);
   color: var(--tinta);
   --texto: var(--tinta);
   --fondo: var(--sol);
@@ -1000,6 +1013,17 @@ main:has(> div:not([hidden]) .contacto) {
   translate: -50% 0;
   border-radius: 50% 50% 0 0;
   background: var(--sol);
+}
+
+/* El sitio de las pestañas al final; mientras se baja, tapa con sol lo que pasa por detrás. */
+.contacto::after {
+  content: "";
+  display: block;
+  position: sticky;
+  bottom: 0;
+  height: calc(var(--sobre-pestanas) + 34px);
+  background: linear-gradient(transparent 20px, var(--sol) calc(100% - var(--abajo) - 10px));
+  pointer-events: none;
 }
 
 .contacto h2 {
@@ -1212,6 +1236,21 @@ input:checked ~ .ventanita i {
 
 .ficha-barra > * {
   pointer-events: auto;
+}
+
+/* Al bajar, el texto se pierde antes de llegar a la hora y a los botones, como en la cabecera. */
+.ficha-barra::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: calc((var(--arriba) + 8px) * -1) calc(var(--margen) * -1) -18px;
+  background: linear-gradient(var(--fondo) 64%, transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.ficha-barra[data-pegada="true"]::before {
+  opacity: 1;
 }
 
 .ficha-datos {
@@ -2078,6 +2117,9 @@ input:checked ~ .ventanita i {
     position: absolute;
     inset: calc(var(--alto-cabecera) + 8px) calc(50% + 28px) auto var(--lado);
   }
+  .ficha-barra::before {
+    display: none;
+  }
   .ficha-datos {
     align-content: center;
     margin: 0;
@@ -2104,6 +2146,13 @@ input:checked ~ .ventanita i {
   }
   .contacto {
     padding-bottom: 60px;
+  }
+  .contacto::after {
+    display: none;
+  }
+  main::after {
+    height: var(--abajo);
+    background: var(--fondo);
   }
   .avisos {
     bottom: 28px;

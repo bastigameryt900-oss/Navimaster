@@ -1,6 +1,6 @@
 "use client";
 
-import { Capacitor, SystemBars, SystemBarsStyle } from "@capacitor/core";
+import { Capacitor, SystemBarType, SystemBars, SystemBarsStyle } from "@capacitor/core";
 
 /** Puente con el teléfono. En la web cada función hace lo que el navegador permita. */
 export const esNativa = () => Capacitor.isNativePlatform();
@@ -18,10 +18,14 @@ export function vibrar(toque: Toque) {
     .catch(() => {}); // Teléfonos sin motor de vibración.
 }
 
-/** Los iconos de la barra de estado, claros de noche y oscuros de día. */
-export function pintarBarras(luz: "dia" | "noche") {
+/** La hora y los botones del teléfono: oscuros sobre lo claro y claros sobre lo oscuro. */
+export function pintarBarras(arriba: "dia" | "noche", abajo: "dia" | "noche") {
   if (!esNativa()) return;
-  SystemBars.setStyle({ style: luz === "dia" ? SystemBarsStyle.Light : SystemBarsStyle.Dark }).catch(() => {});
+  const pintar = (bar: SystemBarType, luz: "dia" | "noche") =>
+    SystemBars.setStyle({ bar, style: luz === "dia" ? SystemBarsStyle.Light : SystemBarsStyle.Dark }).catch(() => {});
+  pintar(SystemBarType.StatusBar, arriba);
+  // En el iPhone la de abajo se adapta sola, y pedirlo cambiaría la de arriba.
+  if (Capacitor.getPlatform() === "android") pintar(SystemBarType.NavigationBar, abajo);
 }
 
 type Clic = { preventDefault(): void };
