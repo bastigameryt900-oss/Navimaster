@@ -111,6 +111,7 @@ export function Puerta({ activa, hueco }: { activa: boolean; hueco: RefObject<HT
     repintar.current = pedir;
 
     const lamina = new Image();
+    lamina.crossOrigin = "anonymous"; // WebGL no acepta imágenes de otro origen sin este permiso.
     lamina.src = recurso("/media/puerta.webp");
     lamina
       .decode()

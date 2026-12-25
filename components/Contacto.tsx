@@ -2,7 +2,7 @@
 
 import { estudio, servicios } from "@/lib/catalogo";
 import { marca } from "@/lib/marca";
-import { abrirApp } from "@/lib/nativo";
+import { haciaApp } from "@/lib/nativo";
 import { enlaceWhatsApp } from "@/lib/whatsapp";
 import { Instalar } from "./Instalar";
 import { useNavegacion } from "./Navegacion";
@@ -12,9 +12,8 @@ import { Instagram, WhatsApp } from "./ui/Iconos";
 
 /** WhatsApp con un saludo ya escrito. Es un enlace de verdad: se puede copiar o abrir aparte. */
 export function BotonWhatsApp({ mensaje, children, className }: { mensaje?: string; children: string; className?: string }) {
-  const url = enlaceWhatsApp(mensaje);
   return (
-    <BotonEnlace aspecto="whatsapp" className={className} href={url} target="_blank" rel="noopener" antes={<WhatsApp />} onClick={(e) => (e.preventDefault(), abrirApp(url))}>
+    <BotonEnlace aspecto="whatsapp" className={className} antes={<WhatsApp />} {...haciaApp(enlaceWhatsApp(mensaje))}>
       {children}
     </BotonEnlace>
   );
@@ -38,7 +37,7 @@ export function Contacto() {
           <div>
             <dt>WhatsApp</dt>
             <dd>
-              <a href={enlaceWhatsApp()} onClick={(e) => (e.preventDefault(), abrirApp(enlaceWhatsApp()))}>
+              <a {...haciaApp(enlaceWhatsApp())}>
                 {estudio.whatsappVisible}
               </a>
             </dd>
@@ -46,7 +45,7 @@ export function Contacto() {
           <div>
             <dt>Instagram</dt>
             <dd>
-              <a href={estudio.instagram} onClick={(e) => (e.preventDefault(), abrirApp(estudio.instagram))}>
+              <a {...haciaApp(estudio.instagram)}>
                 <Instagram /> @{usuario}
               </a>
             </dd>

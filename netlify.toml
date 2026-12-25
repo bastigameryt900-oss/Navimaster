@@ -1,0 +1,13 @@
+# Para publicar la web en Netlify, donde ya está aurorastudios.shop: conecta este repositorio y listo.
+[build]
+  command = "npm run build"
+  publish = "out"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Estos archivos llevan una huella en el nombre: si cambian, cambia su dirección.
+[[headers]]
+  for = "/_next/static/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"

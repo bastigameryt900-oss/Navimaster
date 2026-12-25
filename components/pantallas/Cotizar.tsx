@@ -5,7 +5,7 @@ import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "rea
 import { estudio, mundo, pesos, porUnidad, servicios, type Servicio } from "@/lib/catalogo";
 import { agregar, cambiarCantidad, quitar, useCotizacion, vaciar, type Linea } from "@/lib/cotizacion";
 import { chispas } from "@/lib/movimiento";
-import { abrirApp, vibrar } from "@/lib/nativo";
+import { abrirApp, haciaApp, vibrar } from "@/lib/nativo";
 import { recurso } from "@/lib/recursos";
 import { enlaceWhatsApp, mensajeCotizacion } from "@/lib/whatsapp";
 import { EnlaceWeb } from "../Proyecto";
@@ -306,7 +306,7 @@ function Enviada({ url, alRepetir }: { url: string; alRepetir: () => void }) {
         Tu solicitud está lista en WhatsApp
       </h1>
       <p>Abrimos WhatsApp con tu mensaje. Envíalo desde allí para que nos llegue; te responderemos lo antes posible.</p>
-      <BotonEnlace aspecto="whatsapp" href={url} target="_blank" rel="noopener" antes={<WhatsApp />} onClick={(e) => (e.preventDefault(), abrirApp(url))}>
+      <BotonEnlace aspecto="whatsapp" antes={<WhatsApp />} {...haciaApp(url)}>
         Abrir WhatsApp
       </BotonEnlace>
       <Boton aspecto="linea" onClick={alRepetir}>

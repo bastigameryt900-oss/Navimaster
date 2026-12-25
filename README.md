@@ -31,12 +31,15 @@ se ve sin publicar una versión nueva. Un servicio nuevo sí necesita estos paso
 
 ## Publicar la web
 
-Sube la carpeta `out/` a cualquier hosting estático, en la raíz de un dominio o subdominio
-(por ejemplo `app.aurorastudios.shop`). Indica la dirección al compilar, para que la imagen que aparece al
-compartir el enlace funcione:
+**En Netlify**, donde ya está aurorastudios.shop: *Add new site → Import an existing project*, elige este
+repositorio y publica. `netlify.toml` trae todo configurado. Después puedes ponerle un subdominio, por ejemplo
+`app.aurorastudios.shop`, en *Domain management*.
+
+**En cualquier otro hosting**, sube la carpeta `out/` a la raíz de un dominio o subdominio. Indica la dirección al
+compilar, para que funcione la imagen que aparece al compartir el enlace:
 
 ```bash
-NEXT_PUBLIC_SITIO=https://app.aurorastudios.shop npm run build
+SITIO=https://app.aurorastudios.shop npm run build
 ```
 
 En iPhone y Android se puede instalar desde el navegador y abre sin conexión.

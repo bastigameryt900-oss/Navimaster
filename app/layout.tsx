@@ -12,9 +12,11 @@ const archivo = localFont({
 });
 const geist = localFont({ src: "./fonts/geist.woff2", variable: "--font-geist", weight: "100 900", display: "swap" });
 
+/** Dónde se publica esta web: de ahí sale la imagen que se ve al compartir el enlace. Netlify lo dice solo. */
+const DIRECCION = process.env.SITIO || (process.env.NETLIFY && process.env.URL) || marca.web;
+
 export const metadata: Metadata = {
-  // La dirección donde se publique esta web: de ella sale la imagen que se ve al compartir el enlace.
-  metadataBase: new URL(process.env.NEXT_PUBLIC_SITIO ?? marca.web),
+  metadataBase: new URL(DIRECCION),
   title: { default: marca.nombre, template: `%s · ${marca.nombre}` },
   description: marca.descripcion,
   applicationName: marca.nombre,

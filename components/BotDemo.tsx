@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { desde, estudio, pesos, servicios } from "@/lib/catalogo";
-import { abrirApp, vibrar } from "@/lib/nativo";
+import { haciaApp, vibrar } from "@/lib/nativo";
 import { enlaceWhatsApp } from "@/lib/whatsapp";
 import { Enlace } from "./Navegacion";
 import { Marca } from "./ui/Iconos";
@@ -44,12 +44,12 @@ function Respuesta({ orden }: { orden?: Orden }) {
         Escríbenos y te respondemos con una cotización clara:
         <ul>
           <li>
-            <a href={enlaceWhatsApp()} onClick={(e) => (e.preventDefault(), abrirApp(enlaceWhatsApp()))}>
+            <a {...haciaApp(enlaceWhatsApp())}>
               WhatsApp {estudio.whatsappVisible}
             </a>
           </li>
           <li>
-            <a href={estudio.instagram} onClick={(e) => (e.preventDefault(), abrirApp(estudio.instagram))}>
+            <a {...haciaApp(estudio.instagram)}>
               Instagram @{new URL(estudio.instagram).pathname.slice(1)}
             </a>
           </li>

@@ -5,7 +5,7 @@ import { mundo, servicioPorId } from "@/lib/catalogo";
 import { useCotizacion } from "@/lib/cotizacion";
 import { cambiarLuz, useLuz } from "@/lib/luz";
 import { marca } from "@/lib/marca";
-import { abrirApp } from "@/lib/nativo";
+import { haciaApp } from "@/lib/nativo";
 import { PESTANAS, type Pantalla } from "@/lib/rutas";
 import { enlaceWhatsApp } from "@/lib/whatsapp";
 import { Enlace, useNavegacion } from "./Navegacion";
@@ -135,13 +135,10 @@ export function Cabecera() {
           </nav>
           <BotonLuz />
           <a
-            href={enlaceWhatsApp()}
-            target="_blank"
-            rel="noopener"
+            {...haciaApp(enlaceWhatsApp())}
             aria-label="Escríbenos por WhatsApp"
             title="Escríbenos por WhatsApp"
             className="boton-icono amanece"
-            onClick={(e) => (e.preventDefault(), abrirApp(enlaceWhatsApp()))}
           >
             <WhatsApp />
           </a>

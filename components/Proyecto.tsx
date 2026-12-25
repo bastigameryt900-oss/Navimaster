@@ -2,7 +2,7 @@
 "use client";
 
 import type { Proyecto as Datos } from "@/lib/catalogo";
-import { abrirWeb } from "@/lib/nativo";
+import { haciaWeb } from "@/lib/nativo";
 import { recurso } from "@/lib/recursos";
 import { Estrella } from "./ui/Iconos";
 
@@ -36,19 +36,9 @@ export function Resena({ resena: { texto, autor, estrellas } }: Pick<Datos, "res
 }
 
 /** Enlace que en la app se abre sin salir de ella. */
-export function EnlaceWeb({ url, children, ...p }: { url: string; children: React.ReactNode } & Omit<React.ComponentProps<"a">, "href">) {
+export function EnlaceWeb({ url, children, ...p }: { url: string; children: React.ReactNode } & Omit<React.ComponentProps<"a">, "href" | "onClick">) {
   return (
-    <a
-      href={url}
-      target="_blank"
-      rel="noopener"
-      {...p}
-      onClick={(e) => {
-        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-        e.preventDefault();
-        void abrirWeb(url);
-      }}
-    >
+    <a {...p} {...haciaWeb(url)}>
       {children}
     </a>
   );

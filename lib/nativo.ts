@@ -24,25 +24,34 @@ export function pintarBarras(luz: "dia" | "noche") {
   SystemBars.setStyle({ style: luz === "dia" ? SystemBarsStyle.Light : SystemBarsStyle.Dark }).catch(() => {});
 }
 
-function abrirPestana(url: string) {
-  const enlace = Object.assign(document.createElement("a"), { href: url, target: "_blank", rel: "noopener" });
-  document.body.append(enlace);
-  enlace.click();
-  enlace.remove();
-}
+type Clic = { preventDefault(): void };
+const enlace = (url: string, enTelefono: () => void) => ({
+  href: url,
+  target: "_blank",
+  rel: "noopener",
+  // En la web lo abre el navegador, como cualquier enlace.
+  onClick(e: Clic) {
+    if (!esNativa()) return;
+    e.preventDefault();
+    enTelefono();
+  },
+});
 
-/** Una página web: se ve dentro de la app en el teléfono, en otra pestaña en el navegador. */
-export async function abrirWeb(url: string) {
-  if (!esNativa()) return abrirPestana(url);
-  const { Browser } = await import("@capacitor/browser");
-  await Browser.open({ url, toolbarColor: "#15141b", presentationStyle: "popover" });
-}
+/** Enlace a una página web: en el teléfono se ve dentro de la app. */
+export const haciaWeb = (url: string) =>
+  enlace(url, async () => {
+    const { Browser } = await import("@capacitor/browser");
+    await Browser.open({ url, toolbarColor: "#15141b", presentationStyle: "popover" });
+  });
 
-/** WhatsApp o Instagram: el sistema abre su app si está instalada. */
+/** Enlace a WhatsApp o Instagram: en el teléfono se abre su app, si está instalada. */
+export const haciaApp = (url: string) => enlace(url, () => abrirApp(url));
+
+/** Lo mismo sin enlace de por medio, para cuando se envía el formulario. */
 export function abrirApp(url: string) {
   // Dentro de la app, salir hacia otro dominio lo recoge Capacitor y se lo pasa al sistema.
   if (esNativa()) location.href = url;
-  else abrirPestana(url);
+  else Object.assign(document.createElement("a"), { href: url, target: "_blank", rel: "noopener" }).click();
 }
 
 /** Devuelve "copiado" si hubo que recurrir al portapapeles. */

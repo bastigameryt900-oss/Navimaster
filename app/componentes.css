@@ -528,6 +528,15 @@ main:has(> div:not([hidden]) .contacto) {
   object-fit: cover;
 }
 
+/* El video no da exactamente el mismo amarillo que la página: arriba y abajo se funde con ella. */
+.escena::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(var(--mundo), transparent 10%, transparent 88%, var(--mundo));
+  pointer-events: none;
+}
+
 .escena video {
   opacity: 0;
 }

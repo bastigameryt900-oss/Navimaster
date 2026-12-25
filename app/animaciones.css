@@ -393,10 +393,6 @@ details[open] summary .i-mas {
       }
     }
 
-    /* La tarjeta que queda debajo de la pila se aleja. */
-    @media (max-width: 899px) {
-    }
-
     /* El celular se adelanta al computador. */
     .celular {
       animation: adelantar linear both;

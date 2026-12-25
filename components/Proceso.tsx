@@ -73,7 +73,8 @@ export function Proceso() {
             );
           })}
         </div>
-        <ol ref={pista} className="pasos">
+        {/* En el celular se desliza: con teclado también tiene que poder. */}
+        <ol ref={pista} className="pasos" tabIndex={0} aria-label="Pasos">
           {proceso.map((p, i) => (
             <li key={p.titulo} data-actual={i === paso}>
               <h3>{p.titulo}</h3>
