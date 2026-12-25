@@ -1,28 +1,94 @@
-This is a [Next.js](https://nextjs.org) project for Navimaster, a hair care product catalog website.
+# App de Aurora Studios
 
-## Getting Started
+La app de [aurorastudios.shop](https://aurorastudios.shop) para web, Android y iPhone: servicios y precios,
+proyectos, y un armador de cotizaciones que abre WhatsApp con el mensaje listo.
 
-First, run the development server:
+Las tres versiones salen del mismo código: Next.js genera una web estática (`out/`) y
+[Capacitor](https://capacitorjs.com) la empaqueta como app.
+
+## Empezar
 
 ```bash
-npm run dev
+npm install
+npm run dev        # http://localhost:3000
+npm run build      # deja la web lista en out/
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Las órdenes de Capacitor (`npx cap …`) piden Node 24 o superior.
 
-## Project Description
+## Actualizar servicios, precios y proyectos
 
-Navimaster is a website for selling professional hair care products, including creams, shampoos, conditioners, and other hair treatments. The site features a catalog of products with categories, prices, and quantities.
+Todo el contenido está en `data/catalogo.json`, copiado de la web. Cuando cambie algo en aurorastudios.shop:
 
-## Features
+```bash
+npm run importar   # vuelve a leer la web
+npm run promo      # rehace el video promocional con los precios nuevos (opcional)
+npm run build
+```
 
-- Home page with featured products and categories
-- Full catalog with filtering by category
-- Responsive design using Tailwind CSS
-- Product listings with images, names, prices, and quantities
+Las apps instaladas además consultan los precios de la web cada vez que se abren, así que un cambio de precio
+se ve sin publicar una versión nueva. Un servicio nuevo sí necesita estos pasos.
 
-## Deploy on Vercel
+## Publicar la web
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Sube la carpeta `out/` a cualquier hosting estático, en la raíz de un dominio o subdominio
+(por ejemplo `app.aurorastudios.shop`). Indica la dirección al compilar, para que la imagen que aparece al
+compartir el enlace funcione:
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+NEXT_PUBLIC_SITIO=https://app.aurorastudios.shop npm run build
+```
+
+En iPhone y Android se puede instalar desde el navegador y abre sin conexión.
+
+## Android
+
+Hace falta el SDK de Android y Java 21.
+
+```bash
+npm run build && npx cap sync android
+cd android && ./gradlew assembleRelease     # APK en app/build/outputs/apk/release/
+cd android && ./gradlew bundleRelease       # AAB para Google Play
+```
+
+La firma no está en el repositorio. Crea `android/firma.properties` con los datos de tu llave:
+
+```properties
+almacen=/ruta/a/aurora-studios.keystore
+alias=aurora
+clave=…
+```
+
+Guarda esa llave: sin ella no se pueden publicar actualizaciones de la misma app. En cada versión nueva, sube
+`versionCode` y `versionName` en `android/app/build.gradle`.
+
+## iPhone
+
+Se compila en un Mac con Xcode y una cuenta de Apple Developer.
+
+```bash
+npm run build && npx cap sync ios && npx cap open ios
+```
+
+En Xcode elige tu equipo en *Signing & Capabilities* y usa *Product → Archive* para subirla a App Store.
+
+## Imágenes y videos
+
+Todo está hecho con código, sin bancos de imágenes. Solo hace falta volver a generarlo si cambias el diseño.
+
+| Orden | Qué hace | Necesita |
+| --- | --- | --- |
+| `npm run iconos` | Iconos de la web y de iPhone. Los de Android son vectores en `android/app/src/main/res` | — |
+| `npm run laminas` | La portada fija y la imagen para compartir | Playwright |
+| `npm run promo` | El video promocional, con su música | Playwright, ffmpeg y Python con numpy |
+| `scripts/3d/servicios.sh` | Las animaciones 3D de los servicios | Blender como módulo (`bpy` 5.3, Python 3.13) y ffmpeg |
+| `scripts/3d/portada.py` | La luz de la portada, calculada para cada altura del sol | Blender como módulo |
+
+## Cómo está organizado
+
+- `app/`: páginas, colores y animaciones CSS.
+- `components/`: pantallas (`pantallas/`), piezas y botones (`ui/`).
+- `lib/luz.ts`: el sol de la portada. Su altura es la variable `--dia`, y de ella salen todos los colores.
+- `lib/movimiento.ts`: cómo se hunden y rebotan los botones.
+- `lib/escena/`: el dibujo de la portada en WebGL.
+- `public/licencias/`: licencias de las tipografías Archivo y Geist.

@@ -1,0 +1,169 @@
+@import "tailwindcss";
+@import "./componentes.css";
+@import "./animaciones.css";
+
+/*
+ * --dia es la altura del sol hecha número: 0 noche cerrada, 1 pleno día.
+ * lib/luz.ts la mueve cuadro a cuadro y todos los colores salen de ella.
+ * El sombreador de la portada (lib/escena/sombreador.ts) repite la mezcla de
+ * --fondo: si cambia aquí, cambia allá.
+ */
+@property --dia {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+:root {
+  /* La marca: no cambian con la luz */
+  --tinta: #15141b;
+  --crema: #fdfcf9;
+  --sol: #ffd43b;
+  --sol-claro: #fff2b0;
+  --whatsapp: #25d366;
+
+  /* Pleno día, para navegadores sin color-mix */
+  --fondo: #fdfcf9;
+  --superficie: #f5f2eb;
+  --superficie-2: #ebe7dd;
+  --texto: #15141b;
+  --suave: #4c4855;
+  --linea: #15141b24;
+  --linea-fuerte: #15141b8c;
+  --foco: #3651f2;
+  --error: #c02238;
+  --banda: #15141b;
+
+  --margen: max(20px, 5vw);
+  --arriba: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
+  --abajo: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
+  --alto-cabecera: 60px;
+  --alto-pestanas: 66px;
+  --sobre-pestanas: calc(var(--alto-pestanas) + var(--abajo) + 10px);
+
+  /* Muelles (los mismos que lib/movimiento.ts) */
+  --muelle: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --muelle-suave: cubic-bezier(0.22, 1.1, 0.36, 1);
+  --salida: cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+@supports (color: color-mix(in srgb-linear, red calc(1 * 50%), blue)) {
+  :root {
+    --d: calc(var(--dia) * 100%);
+    /* El texto se da vuelta más rápido que el fondo: así se lee durante casi todo el amanecer. */
+    --t: calc(clamp(0, (var(--dia) - 0.3) * 4, 1) * 100%);
+    --alba: calc(var(--dia) * (1 - var(--dia)) * 220%);
+    --fondo: color-mix(in srgb-linear, #ffb347 var(--alba), color-mix(in srgb-linear, #fdfcf9 var(--d), #141319));
+    --superficie: color-mix(in srgb-linear, #ffa62e var(--alba), color-mix(in srgb-linear, #f5f2eb var(--d), #211f28));
+    --superficie-2: color-mix(in srgb-linear, #ff9d1f var(--alba), color-mix(in srgb-linear, #ebe7dd var(--d), #2f2c38));
+    --texto: color-mix(in srgb-linear, #15141b var(--t), #f6f3ee);
+    --suave: color-mix(in srgb-linear, #4c4855 var(--t), #cbc5d3);
+    --linea: color-mix(in srgb-linear, #15141b24 var(--t), #f6f3ee29);
+    --linea-fuerte: color-mix(in srgb-linear, #15141b8c var(--t), #f6f3ee8c);
+    --foco: color-mix(in srgb-linear, #3651f2 var(--t), #a8b8ff);
+    --error: color-mix(in srgb-linear, #c02238 var(--t), #ff8c9b);
+    --banda: color-mix(in srgb-linear, #15141b var(--d), #211f28);
+  }
+}
+
+@media (min-width: 900px) {
+  :root {
+    --alto-cabecera: 78px;
+    --margen: max(40px, 4vw);
+    /* Del borde de la ventana al contenido. */
+    --lado: max(var(--margen), calc((100vw - 1280px) / 2 + var(--margen)));
+    --sobre-pestanas: 0px;
+  }
+}
+
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --muelle: linear(0, 0.147, 0.467, 0.805, 1.063, 1.203, 1.232, 1.187, 1.109, 1.032, 0.977, 0.95, 0.947, 0.959, 0.978, 0.995, 1.007, 1.012, 1.012, 1.009, 1.004, 1, 0.998, 0.997, 0.997, 0.998, 1);
+    --muelle-suave: linear(0, 0.051, 0.171, 0.322, 0.477, 0.62, 0.743, 0.841, 0.916, 0.969, 1.004, 1.025, 1.035, 1.038, 1.037, 1.032, 1.026, 1.02, 1.015, 1.01, 1.006, 1.003, 1.001, 1, 0.999, 0.999, 1);
+  }
+}
+
+@theme inline {
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+}
+
+html {
+  color-scheme: light;
+  background: var(--fondo);
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+  interpolate-size: allow-keywords;
+}
+
+html[data-luz="noche"] {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  color: var(--texto);
+  font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+  font-size: 1.0625rem;
+  line-height: 1.55;
+  overflow-x: clip;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 800;
+  line-height: 1.02;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+p {
+  text-wrap: pretty;
+}
+
+button,
+label {
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: default;
+}
+
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+img {
+  -webkit-user-drag: none;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+}
+
+/* La casilla de verdad está oculta: el foco lo muestra su etiqueta. */
+label:has(input:focus-visible) {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+}
+
+::selection {
+  background: var(--sol);
+  color: var(--tinta);
+}

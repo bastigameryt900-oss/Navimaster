@@ -1,0 +1,313 @@
+{
+  "actualizado": "2026-12-25",
+  "origen": "https://aurorastudios.shop",
+  "servicios": [
+    {
+      "id": "bots",
+      "nombre": "Bots de Discord",
+      "descripcion": "Desarrollo de bots personalizados para comunidades, servidores y empresas.",
+      "beneficio": "Tu servidor se modera y organiza solo, incluso cuando no estás.",
+      "incluye": [
+        "Comandos y funciones a medida",
+        "Moderación, roles y bienvenidas",
+        "Hosting opcional para que funcione 24/7"
+      ],
+      "opciones": [
+        {
+          "id": "bots-1",
+          "nombre": "Sin hosting",
+          "precio": 40000
+        },
+        {
+          "id": "bots-2",
+          "nombre": "Con hosting",
+          "precio": 50000
+        }
+      ]
+    },
+    {
+      "id": "web",
+      "nombre": "Páginas Web",
+      "descripcion": "Diseño y desarrollo de sitios web modernos, rápidos y adaptados a celulares.",
+      "beneficio": "Tus clientes te encuentran y te escriben directo desde el celular.",
+      "incluye": [
+        "Diseño adaptado a celulares",
+        "Contacto directo por WhatsApp",
+        "SEO técnico básico incluido"
+      ],
+      "opciones": [
+        {
+          "id": "web-1",
+          "nombre": "Sin dominio",
+          "precio": 70000
+        },
+        {
+          "id": "web-2",
+          "nombre": "Con dominio anual",
+          "precio": 85000
+        }
+      ]
+    },
+    {
+      "id": "reels",
+      "nombre": "Reels",
+      "descripcion": "Edición de tus Reels o creación del video corto completo, en formato vertical y listo para publicar.",
+      "beneficio": "Publicas videos cortos con ritmo y terminación profesional, sin pasar horas editando.",
+      "incluye": [
+        "Formato vertical para Reels",
+        "Edición del material que ya grabaste",
+        "Creación del video completo"
+      ],
+      "opciones": [
+        {
+          "id": "reels-1",
+          "nombre": "Edición",
+          "precio": 10000
+        },
+        {
+          "id": "reels-2",
+          "nombre": "Creación",
+          "precio": 15000
+        }
+      ]
+    },
+    {
+      "id": "video",
+      "nombre": "Videos para YouTube",
+      "descripcion": "Edición de videos largos para YouTube o creación del video completo, listo para publicar.",
+      "beneficio": "Tu canal publica videos con terminación profesional sin que tengas que editar tú.",
+      "incluye": [
+        "Videos largos para tu canal",
+        "Edición del material que ya grabaste",
+        "Creación del video completo"
+      ],
+      "opciones": [
+        {
+          "id": "video-1",
+          "nombre": "Edición",
+          "precio": 20000
+        },
+        {
+          "id": "video-2",
+          "nombre": "Creación",
+          "precio": 30000
+        }
+      ]
+    },
+    {
+      "id": "medida",
+      "nombre": "Proyecto a medida",
+      "gancho": "¿Tienes una idea distinta?",
+      "descripcion": "Integraciones, automatizaciones o algo que no está en la lista. Cuéntanos y lo cotizamos a medida.",
+      "precioTexto": "Según alcance",
+      "incluye": [],
+      "opciones": []
+    }
+  ],
+  "proyectos": [
+    {
+      "id": "kenpo",
+      "nombre": "Kenpo Karate Power Evolution",
+      "categoria": "Página web",
+      "cliente": "Yahir Salazar",
+      "descripcion": "Sitio para una academia de Kenpo Karate en Concón: historia y linaje, sistema de cinturones, galería del dojo, horarios y contacto por WhatsApp. Tiene un área privada para alumnos y el cliente edita sus contenidos desde un panel.",
+      "resena": {
+        "texto": "Estoy muy contento por la página, quedó como quería y lo mejor es que he podido modificar algunos contenidos. También fue muy rápida su creación y que la plataforma estuviera activa para los usuarios.",
+        "autor": "Yahir Salazar",
+        "estrellas": 5
+      },
+      "url": "https://kenpokaratepowerevolution.life",
+      "ancha": {
+        "src": "/proyectos/kenpo-portada-1440.webp",
+        "ancho": 1440,
+        "alto": 900,
+        "alt": "Portada del sitio de Kenpo Karate Power Evolution: alumnos en guardia de combate dentro del dojo"
+      },
+      "movil": {
+        "src": "/proyectos/kenpo-portada-movil-480.webp",
+        "ancho": 480,
+        "alto": 1039,
+        "alt": "El sitio de Kenpo Karate Power Evolution en un celular"
+      },
+      "detalles": [
+        {
+          "src": "/proyectos/kenpo-cinturones-880.webp",
+          "ancho": 880,
+          "alto": 550,
+          "alt": "",
+          "nombre": "Sistema de cinturones, grado por grado",
+          "url": "https://kenpokaratepowerevolution.life/#cinturones"
+        },
+        {
+          "src": "/proyectos/kenpo-filosofia-880.webp",
+          "ancho": 880,
+          "alto": 550,
+          "alt": "",
+          "nombre": "Filosofía y valores del dojo",
+          "url": "https://kenpokaratepowerevolution.life/#filosofia"
+        },
+        {
+          "src": "/proyectos/kenpo-contacto-880.webp",
+          "ancho": 880,
+          "alto": 550,
+          "alt": "",
+          "nombre": "Horarios y formulario que abre WhatsApp",
+          "url": "https://kenpokaratepowerevolution.life/#contacto"
+        }
+      ]
+    },
+    {
+      "id": "alpaso",
+      "nombre": "Al Paso Food Truck",
+      "categoria": "Página web",
+      "cliente": "Al Paso Food Truck",
+      "descripcion": "Sitio para un food truck: carta con precios y filtros, galería de fotos y un armador de pedidos que calcula el total y lo envía por WhatsApp para saltarse la fila.",
+      "resena": {
+        "texto": "Muy buena la página, me encantó.",
+        "autor": "Al Paso Food Truck",
+        "estrellas": 5
+      },
+      "url": "https://alpasofoodtruck.shop",
+      "ancha": {
+        "src": "/proyectos/alpaso-carta-1440.webp",
+        "ancho": 1440,
+        "alto": 900,
+        "alt": "Carta del sitio de Al Paso Food Truck con fotos y precios de cada sándwich"
+      },
+      "movil": {
+        "src": "/proyectos/alpaso-carta-movil-480.webp",
+        "ancho": 480,
+        "alto": 1039,
+        "alt": "La carta de Al Paso Food Truck en un celular"
+      },
+      "detalles": [
+        {
+          "src": "/proyectos/alpaso-pedido-880.webp",
+          "ancho": 880,
+          "alto": 550,
+          "alt": "",
+          "nombre": "Armador de pedidos con total estimado",
+          "url": "https://alpasofoodtruck.shop/#pedido"
+        },
+        {
+          "src": "/proyectos/alpaso-galeria-880.webp",
+          "ancho": 880,
+          "alto": 550,
+          "alt": "",
+          "nombre": "Galería con fotos reales del carro",
+          "url": "https://alpasofoodtruck.shop/#galeria"
+        },
+        {
+          "src": "/proyectos/alpaso-destacados-880.webp",
+          "ancho": 880,
+          "alto": 550,
+          "alt": "",
+          "nombre": "Sándwiches destacados con su precio",
+          "url": "https://alpasofoodtruck.shop/#destacados"
+        }
+      ]
+    }
+  ],
+  "portada": {
+    "ancha": {
+      "src": "/proyectos/alpaso-portada-1440.webp",
+      "ancho": 1440,
+      "alto": 900,
+      "alt": "Portada del sitio de Al Paso Food Truck en un computador: un sándwich junto al titular Sabor que te deja sin palabras"
+    },
+    "movil": {
+      "src": "/proyectos/alpaso-portada-movil-480.webp",
+      "ancho": 480,
+      "alto": 1039,
+      "alt": "El mismo sitio de Al Paso Food Truck en un celular"
+    }
+  },
+  "estudio": {
+    "titular": "Tecnología que impulsa tus ideas.",
+    "entrada": "Hacemos páginas web, bots de Discord y videos a medida desde la V Región de Valparaíso. Precios publicados y trato directo por WhatsApp.",
+    "presentacion": "Somos Aurora Studios AI Development, un estudio tecnológico de la V Región de Valparaíso, Chile. Desarrollamos bots de Discord, sitios web, Reels y videos para YouTube a medida, con atención directa durante todo el proyecto.",
+    "compromisos": [
+      {
+        "titulo": "Precio confirmado antes de empezar",
+        "texto": "Acordamos el precio contigo antes de iniciar el trabajo."
+      },
+      {
+        "titulo": "Sin cobros sorpresa",
+        "texto": "No cobramos nada adicional sin avisarte y sin que lo aceptes antes."
+      },
+      {
+        "titulo": "Todo definido desde el inicio",
+        "texto": "Funciones, plazos y revisiones quedan definidos antes de confirmar tu pedido."
+      },
+      {
+        "titulo": "Tu material sigue siendo tuyo",
+        "texto": "No reclamamos derechos sobre los logos, fotos y textos que ya son tuyos."
+      }
+    ],
+    "proceso": [
+      {
+        "titulo": "Conversamos sobre tu idea",
+        "texto": "Nos escribes por WhatsApp o con el formulario y nos cuentas qué necesitas y para qué."
+      },
+      {
+        "titulo": "Definimos la solución",
+        "texto": "Acordamos alcance, plazos y una cotización clara antes de empezar."
+      },
+      {
+        "titulo": "Diseñamos y desarrollamos",
+        "texto": "Construimos tu bot, tu sitio o tu video y ajustamos los detalles contigo."
+      },
+      {
+        "titulo": "Probamos y entregamos",
+        "texto": "Revisamos que todo funcione, lo publicamos o instalamos y te explicamos cómo usarlo."
+      }
+    ],
+    "preguntas": [
+      {
+        "pregunta": "¿Cómo contrato un servicio?",
+        "respuesta": [
+          "Escríbenos por WhatsApp o completa el formulario de cotización. Te respondemos con una propuesta clara y, si te acomoda, partimos con tu proyecto."
+        ]
+      },
+      {
+        "pregunta": "¿Cómo solicito una cotización?",
+        "respuesta": [
+          "Completa el formulario de la pestaña Cotizar. Al enviarlo se abre WhatsApp con tu solicitud lista para mandar.",
+          "También puedes escribirnos directo al +56 9 2099 9516."
+        ]
+      },
+      {
+        "pregunta": "¿Cómo se desarrolla un proyecto?",
+        "respuesta": [
+          "En cuatro pasos: conversamos sobre tu idea, definimos la solución con alcance, plazos y precio, diseñamos y desarrollamos, y finalmente probamos y entregamos."
+        ]
+      },
+      {
+        "pregunta": "¿Qué información tengo que entregar?",
+        "respuesta": [
+          "Qué necesitas y para qué, las funciones más importantes, referencias que te gusten y el plazo que tienes en mente.",
+          "Si ya tienes logo, textos o fotos, compártelos. Para un bot, cuéntanos cómo es tu servidor y qué comandos imaginas. Para un video, comparte el material grabado y ejemplos del estilo que buscas."
+        ]
+      },
+      {
+        "pregunta": "¿Cuánto cuesta?",
+        "respuesta": [
+          "Los bots de Discord parten en $40.000, las páginas web en $70.000, los Reels en $10.000 y los videos para YouTube en $20.000, en pesos chilenos. Los proyectos a medida se cotizan según alcance."
+        ]
+      }
+    ],
+    "bot": {
+      "saludo": "Hola, soy el bot de Aurora Studios. Elige un comando y te respondo al instante.",
+      "texto": "No es un proyecto de cliente: es un bot de muestra para que veas cómo responde uno hecho por nosotros. Elige un comando y contesta con los servicios, precios y contacto reales del estudio."
+    },
+    "whatsapp": "56920999516",
+    "whatsappVisible": "+56 9 2099 9516",
+    "instagram": "https://instagram.com/aurorastudioscl",
+    "ubicacion": "V Región de Valparaíso, Chile",
+    "legal": {
+      "terminos": "https://aurorastudios.shop/terminos/",
+      "cookies": "https://aurorastudios.shop/cookies/",
+      "privacidad": "https://aurorastudios.shop/privacidad/"
+    }
+  }
+}

@@ -39,3 +39,11 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# firma de Android: nunca en el repositorio
+*.keystore
+*.jks
+/android/firma.properties
+
+# python
+__pycache__/

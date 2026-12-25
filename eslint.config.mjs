@@ -12,6 +12,9 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // La copia de la web que Capacitor mete en cada app.
+    "android/**",
+    "ios/**",
   ]),
 ]);
 
