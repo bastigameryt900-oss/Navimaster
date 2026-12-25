@@ -4,6 +4,7 @@ import android.os.Bundle;
 import android.view.View;
 import android.view.ViewParent;
 import android.webkit.RenderProcessGoneDetail;
+import android.webkit.WebSettings;
 import android.webkit.WebView;
 import androidx.activity.EdgeToEdge;
 import com.getcapacitor.BridgeActivity;
@@ -11,12 +12,17 @@ import com.getcapacitor.WebViewListener;
 
 public class MainActivity extends BridgeActivity {
 
+    /** Hasta aquí crece la letra con el ajuste del teléfono: más allá, los títulos y las pestañas ya no caben. */
+    private static final int LETRA_MAXIMA = 130;
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         if (getBridge() == null) return; // Sin WebView, Capacitor muestra su propio aviso.
         llegarALosBordes();
+        WebSettings ajustes = getBridge().getWebView().getSettings();
+        ajustes.setTextZoom(Math.min(ajustes.getTextZoom(), LETRA_MAXIMA));
         getBridge().addWebViewListener(
             new WebViewListener() {
                 /** Con poca memoria, Android cierra la página de las apps que no se ven: se vuelve a abrir en vez de cerrar la app. */

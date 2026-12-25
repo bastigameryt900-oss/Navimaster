@@ -26,6 +26,10 @@ function encajar(zona: HTMLElement, hueco: HTMLElement): Encaje {
   };
 }
 
+/** Menos de 11 cuadros por segundo: así de lento, dibujar la escena le quita a la app el tiempo de responder. */
+const CUADRO_LENTO = 90;
+const TANDA = 20;
+
 /**
  * La puerta del logo con el sol dentro. El sol es un botón que se arrastra:
  * al bajarlo anochece en toda la app y al subirlo vuelve el día.
@@ -82,6 +86,7 @@ export function Puerta({ activa, hueco }: { activa: boolean; hueco: RefObject<HT
     let sol = alturaDelSol();
     let aLaVista = true;
     let estrenado = false;
+    const ritmo = { antes: 0, cuadros: 0, ms: 0, lentas: 0 };
     let pintar: ReturnType<typeof prepararLienzo>;
 
     const rendirse = () => {
@@ -93,9 +98,27 @@ export function Puerta({ activa, hueco }: { activa: boolean; hueco: RefObject<HT
     // Pase lo que pase con el dibujo, la app no se queda esperando a oscuras.
     const plazo = setTimeout(amanecer, 1600);
 
+    /** Un teléfono que no da para moverla dos tandas seguidas se queda con la imagen fija. */
+    const vaLento = (ahora: number) => {
+      // Una pausa suelta (un aviso del sistema, cargar algo) no cuenta como lentitud.
+      if (ritmo.antes) {
+        ritmo.ms += Math.min(400, ahora - ritmo.antes);
+        ritmo.cuadros++;
+      }
+      ritmo.antes = ahora;
+      if (ritmo.cuadros < TANDA) return false;
+      ritmo.lentas = ritmo.ms > TANDA * CUADRO_LENTO ? ritmo.lentas + 1 : 0;
+      ritmo.cuadros = ritmo.ms = 0;
+      return ritmo.lentas > 1;
+    };
+
     const paso = (ahora: number) => {
       cuadro = 0;
-      if (cancelado || !pintar || !encaje.current || !aLaVista || document.hidden) return;
+      if (cancelado || !pintar || !encaje.current || !aLaVista || document.hidden) {
+        ritmo.antes = 0;
+        return;
+      }
+      if (!quieto && vaLento(ahora)) return rendirse();
       const deDia = Math.abs(sol - ALTURA.dia) < 0.05;
       const reposo = deDia || Math.abs(sol - ALTURA.noche) < 0.05;
       latido.current = latido.current > 0.004 ? latido.current * 0.93 : 0;

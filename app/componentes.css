@@ -165,18 +165,21 @@ main::after {
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  max-width: 100%;
   min-height: 52px;
-  padding: 0 24px;
+  padding: 4px clamp(16px, 6.2vw, 24px);
   border-radius: 999px;
   font-weight: 600;
   line-height: 1.1;
-  white-space: nowrap;
+  text-align: center;
+  text-wrap: balance;
   transition: translate 0.5s var(--muelle-suave);
 }
 
 .boton.ancho {
   width: 100%;
   min-height: 58px;
+  padding-inline: 16px;
 }
 
 .boton-texto,
@@ -296,7 +299,7 @@ main::after {
   background: var(--sol);
   color: var(--tinta);
   pointer-events: none;
-  clip-path: circle(41px at calc((var(--n) + 0.5) * 25%) var(--sol-y));
+  clip-path: circle(min(41px, 12.5vw - 3px) at calc((var(--n) + 0.5) * 25%) var(--sol-y));
 }
 
 .pestanas-sol .contador {
@@ -310,8 +313,8 @@ main::after {
   display: flex;
   flex-direction: column;
   min-height: 540px;
-  height: 100svh;
-  max-height: 980px;
+  /* Llena la pantalla; con la letra grande crece, para que los botones no queden cortados. */
+  min-height: clamp(540px, 100svh, 980px);
   padding-top: calc(var(--arriba) + var(--alto-cabecera) + 10px);
   padding-bottom: calc(var(--sobre-pestanas) + 14px);
   overflow: hidden;
@@ -412,13 +415,32 @@ main::after {
 .portada-pie {
   position: relative;
   z-index: 3;
-  display: grid;
-  grid-template-columns: 1.25fr 1fr;
+  display: flex;
+  flex-wrap: wrap;
   gap: 10px;
 }
 
+/* Van juntos mientras caben; con la letra grande, uno sobre otro. */
 .portada-pie .boton {
+  flex: 1 1 0;
+  min-width: max-content;
   padding-inline: 12px;
+}
+.portada-pie .boton:first-child {
+  flex-grow: 1.25;
+}
+@media (max-width: 340px) {
+  .portada-pie {
+    gap: 8px;
+  }
+  .portada-pie .boton {
+    padding-inline: 8px;
+    font-size: 0.94rem;
+  }
+  .pestana {
+    font-size: 0.7rem;
+    letter-spacing: -0.02em;
+  }
 }
 
 /* ---------- Servicios ---------- */
@@ -591,6 +613,7 @@ main::after {
 /* ---------- Pila de Servicios ---------- */
 .pila {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 14px;
   margin-block: 26px 30px;
 }
@@ -1170,8 +1193,9 @@ input:checked ~ .ventanita i {
 
 .fila-precio {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 13px;
+  gap: 2px 13px;
   width: 100%;
   min-height: 60px;
   padding: 8px 18px 8px 16px;
@@ -1193,6 +1217,7 @@ input:checked ~ .ventanita i {
 }
 
 .fila-precio-cifra {
+  margin-left: auto;
   font-weight: 650;
   white-space: nowrap;
 }
@@ -1256,6 +1281,7 @@ input:checked ~ .ventanita i {
 .ficha-datos {
   position: relative;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   align-content: start;
   justify-items: start;
   gap: 18px;
@@ -1381,6 +1407,12 @@ input:checked ~ .ventanita i {
   text-align: center;
   font-variant-numeric: tabular-nums;
 }
+/* En líneas y no en «em»: así la altura también crece con la letra grande de Android. */
+@supports (height: 1lh) {
+  .rodillo-cifra {
+    height: 1lh;
+  }
+}
 
 .rodillo-cifra > span {
   display: block;
@@ -1389,7 +1421,6 @@ input:checked ~ .ventanita i {
 
 .rodillo-cifra > span > span {
   display: block;
-  height: 1.2em;
 }
 
 /* ---------- Bot de muestra: los colores de Discord ---------- */
@@ -1514,14 +1545,17 @@ input:checked ~ .ventanita i {
 }
 
 .chat-ordenes {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  display: flex;
+  flex-wrap: wrap;
   gap: 8px;
   padding: 10px 14px 14px;
 }
 
 .chat-boton {
+  flex: 1 1 0;
+  min-width: max-content;
   min-height: 46px;
+  padding-inline: 6px;
   border-radius: 14px;
   background: #4752c4;
   color: #fff;
@@ -1532,6 +1566,7 @@ input:checked ~ .ventanita i {
 /* ---------- Cotizar ---------- */
 .cotizar {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 34px;
 }
 
@@ -1542,6 +1577,7 @@ input:checked ~ .ventanita i {
 
 .grupos {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 10px;
 }
 
@@ -1589,6 +1625,8 @@ input:checked ~ .ventanita i {
 
 .grupo-texto .desde {
   color: var(--suave);
+  white-space: normal;
+  text-wrap: balance;
 }
 
 .grupo-abre {
@@ -1631,8 +1669,9 @@ input:checked ~ .ventanita i {
 }
 
 .total {
-  display: grid;
-  grid-template-columns: 1fr auto;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
   align-items: baseline;
   gap: 2px 12px;
   margin-top: 20px;
@@ -1644,10 +1683,11 @@ input:checked ~ .ventanita i {
   font-size: 1.9rem;
   font-weight: 800;
   letter-spacing: -0.03em;
+  white-space: nowrap;
 }
 
 .total p {
-  grid-column: 1 / -1;
+  flex-basis: 100%;
   font-weight: 400;
   color: var(--suave);
 }
@@ -1888,10 +1928,9 @@ input:checked ~ .ventanita i {
     grid-template-columns: repeat(3, auto);
     justify-content: start;
   }
-  .portada-pie {
-    display: flex;
-  }
-  .portada-pie .boton {
+  .portada-pie .boton,
+  .portada-pie .boton:first-child {
+    flex: none;
     padding-inline: 28px;
   }
   .enviada {
