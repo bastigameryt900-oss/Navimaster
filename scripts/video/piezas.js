@@ -184,6 +184,30 @@ export function publico(padre) {
   };
 }
 
+/**
+ * Papelitos que lanza el público: el aire los frena, así que suben de golpe y bajan planeando.
+ * Se colocan antes de `delante`, y se pintan para los cuadros que llevan en el aire.
+ */
+export function papelitos(padre, evita, delante = null) {
+  const colores = FILA.filter((c) => c !== evita);
+  const papeles = Array.from({ length: 96 }, (_, i) => {
+    const azar = (k) => (Math.sin((i + 1) * k) * 43758.5453) % 1;
+    const p = el("papel");
+    padre.insertBefore(p, delante);
+    const [w, h] = [40 + 22 * azar(3.1), 30 + 12 * azar(4.7)];
+    Object.assign(p.style, { width: `${w}px`, height: `${h}px`, background: COLORES[colores[i % colores.length]], clipPath: gajo(w, h, { r: 9, bi: 7, bd: 7 }) });
+    return { p, x: 540 + 560 * azar(12.9), vx: 7 * azar(7.7), sale: 5 + 5 * azar(2.3), sube: 50 + 15 * azar(5.3), gira: 16 * azar(9.1), vuelca: 0.2 + 0.09 * azar(6.1) };
+  });
+  return (lleva) => {
+    for (const { p, x, vx, sale, sube, gira, vuelca } of papeles) {
+      const t = lleva - sale;
+      p.style.visibility = t > 0 ? "inherit" : "hidden";
+      const y = 1840 - sube * 26 * (1 - Math.exp(-t / 15)) + 5.5 * Math.max(0, t - 16) + 9 * Math.sin(t * 0.16 + x);
+      p.style.transform = `translate(${x + vx * 14 * (1 - Math.exp(-t / 18)) + 16 * Math.sin(t * 0.13 + vx)}px, ${y}px) rotate(${gira * t}deg) scaleY(${Math.cos(t * vuelca + x)})`;
+    }
+  };
+}
+
 // ---------- El anillo 3D de la portada ----------
 /** Lienzo con el anillo. `pintar({giro, sube(i), nace(i), a, bola, altura, dia, x, y, ancho})`. */
 export function anillo(padre, { x = 0, y = 0, w = 1080, h = 1000 } = {}) {

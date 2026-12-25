@@ -1,0 +1,955 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8" />
+<title>Anuncio de Aurora Studios</title>
+<link rel="stylesheet" href="/scripts/video/estilo.css" />
+<style>
+  .espacio { position: absolute; inset: 0; perspective: 2300px; perspective-origin: 50% 46%; }
+  .tres { position: absolute; transform-style: preserve-3d; }
+  .linea { position: absolute; font: 900 200px/0.94 Anybody; letter-spacing: -0.02em; white-space: nowrap; transform-origin: 50% 92%; }
+  .linea i { display: inline-block; white-space: pre; transform-origin: 50% 88%; }
+  .lamina { position: absolute; left: 0; transform-origin: 50% 0; transform-style: preserve-3d; }
+  .cara, .dorso { position: absolute; inset: 0; overflow: hidden; backface-visibility: hidden; }
+  .dorso { transform: rotateX(180deg); }
+  .lamina > .cara::after { content: ""; position: absolute; inset: 0; background: #0b1046; opacity: var(--sombra, 0); }
+  .precio { display: flex; align-items: baseline; justify-content: center; gap: 20px; height: 100%; padding-top: 30px; white-space: nowrap; font: 600 48px/1 Rubik; letter-spacing: -0.02em; }
+  .precio strong { display: flex; font: 900 150px/1 Anybody; font-stretch: 80%; letter-spacing: -0.03em; }
+  .cifra { display: inline-block; height: 1em; overflow: hidden; }
+  .cifra span { display: block; height: 1em; }
+  .letrero { position: absolute; inset: 0; transform-origin: 50% 20%; }
+  .pegatina { position: absolute; font: 900 96px/1 Anybody; letter-spacing: -0.02em; white-space: nowrap; display: grid; place-content: center; transform-origin: 50% 0; }
+  .telefono { transform-style: preserve-3d; position: absolute; width: 824px; height: 1732px; margin: -866px 0 0 -412px; }
+  .telefono > * { position: absolute; }
+  .canto { inset: 0; border-radius: 118px; background: #1b2150; }
+  .marco { inset: 0; border-radius: 118px; background: #0b1046; box-shadow: inset 0 0 0 5px #39408a; }
+  .vidrio { left: 22px; top: 22px; width: 780px; height: 1688px; border-radius: 97px; overflow: hidden; background: #fff; }
+  .vidrio canvas { width: 780px; height: 1688px; }
+  .estado { position: absolute; left: 0; right: 0; top: 0; height: 84px; display: flex; justify-content: space-between; align-items: center; padding: 6px 54px 0; font: 700 31px Rubik; color: var(--tinta); }
+  .estado svg { height: 26px; }
+  .ojal { position: absolute; left: 50%; top: 27px; width: 34px; height: 34px; margin-left: -17px; border-radius: 50%; background: #0b1046; }
+  .brillo { inset: 0; border-radius: 118px; pointer-events: none; }
+  .dedo { box-shadow: 0 0 0 16px #fff, 0 34px 40px 8px rgb(11 16 70 / .38); }
+  .onda { width: 300px; height: 300px; margin: -150px 0 0 -150px; border-radius: 50%; border: 14px solid #ffc91f; opacity: 0; }
+  .ficha { position: absolute; left: 0; top: 0; width: 300px; height: 300px; margin: -150px 0 0 -150px; border-radius: 54px; overflow: hidden; }
+  .globo { position: absolute; display: grid; gap: 14px; padding: 40px 44px 30px; border-radius: 54px 54px 14px 54px; background: #dcf8c9; color: #0b1046; font: 500 41px/1.25 Rubik; letter-spacing: -0.015em; box-shadow: 0 26px 0 rgb(11 16 70 / .16); transform-origin: 50% 200px; }
+  .globo .servicio { white-space: nowrap; }
+  .globo b { font-weight: 700; margin-top: 8px; }
+  .globo em { font: 900 74px/1 Anybody; letter-spacing: -0.02em; margin-left: 10px; }
+  .globo small { display: flex; justify-content: flex-end; align-items: center; gap: 12px; font-size: 34px; color: #55675a; }
+  .globo small svg { width: 52px; }
+  .viajera { position: absolute; z-index: 43; font: 900 186px/1 Anybody; font-stretch: 76%; letter-spacing: -0.03em; color: #0b1046; white-space: nowrap; }
+  .etiqueta { width: 900px; height: 600px; transform-origin: 92px 300px; }
+  .etiqueta > svg, .etiqueta > p, .etiqueta > strong { position: absolute; left: 0; top: 0; color: #0b1046; }
+  .etiqueta > p { left: 170px; top: 78px; font: 600 50px/1 Rubik; letter-spacing: -0.015em; }
+  .etiqueta > strong { left: 162px; top: 142px; font: 900 186px/1 Anybody; font-stretch: 76%; letter-spacing: -0.03em; }
+  .sello { position: absolute; left: 176px; top: 372px; padding: 18px 34px 20px; font: 900 92px/1 Anybody; font-stretch: 86%; letter-spacing: -0.005em; color: #e8193a; border: 15px solid currentColor; border-radius: 34px; }
+  .direccion { position: absolute; left: 60px; top: 1136px; width: 960px; height: 156px; display: flex; align-items: center; justify-content: center; background: #fff; color: #0b1046; font: 900 100px/1 Anybody; font-stretch: 78%; letter-spacing: -0.02em; transform-origin: 50% 0; }
+  .direccion b { color: #2a46f0; }
+  .direccion i i, .direccion b i { display: inline-block; }
+  .direccion u { position: absolute; top: 34px; width: 12px; height: 88px; border-radius: 6px; background: #e8193a; }
+  .boton-wa { left: 90px; top: 1318px; width: 900px; height: 176px; display: flex; align-items: center; justify-content: center; gap: 26px; background: #25d366; color: #0b1046; font: 900 84px/1 Anybody; font-stretch: 88%; letter-spacing: -0.02em; white-space: nowrap; transform-origin: 50% 0; }
+  .boton-wa svg { width: 108px; height: 108px; }
+  .hace { position: absolute; left: 0; right: 0; top: 1528px; text-align: center; font: 500 41px/1 Rubik; letter-spacing: -0.01em; }
+  .encima { position: absolute; left: 0; top: 0; z-index: 42; }
+  .bola { width: 200px; height: 200px; margin: -100px 0 0 -100px; background: radial-gradient(circle at 36% 30%, #fff3b8 0, #ffd94a 24%, #ffc91f 52%, #f0a800 86%, #e39a00 100%); }
+</style>
+</head>
+<body>
+<script type="module">
+import catalogo from "/data/catalogo.json" with { type: "json" };
+import guion from "/tiempos.json" with { type: "json" };
+import filmado from "/app/toques.json" with { type: "json" };
+import { gajo as gajoSvg } from "/lib/logo.ts";
+import { SUBE, TAPA, TURNOS, anillo as anilloQueTapa } from "/lib/telon.ts";
+import {
+  BLANCO, COLORES, FILA, ICONOS, MUNDOS, NOCHE, acota, anillo, botes, bucle, el, gajo, lejos, letras, llega, mezcla, muelle, papelitos, publico, seccion, segundo, suave, titulo, tramo,
+} from "/scripts/video/piezas.js";
+
+/*
+ * El anuncio, a dos voces. La hora de cada palabra viene de voz.py, y lo que pasa en el teléfono es la app
+ * de verdad, filmada por app.mjs con un cuadro por cada cuadro del video. La bola es la idea: cae como el
+ * punto de una i, echa a andar la rueda, va abriendo los servicios, hace de dedo y termina dentro del logo.
+ * `pintar(n)` deja la página como va en el cuadro n: no hay relojes.
+ */
+await letras();
+const [W, H] = [1080, 1920];
+const TOTAL = guion.cuadros;
+const DE = Object.fromEntries(guion.escenas.map((e) => [e.escena, e.desde]));
+const FIN = Object.fromEntries(guion.escenas.map((e) => [e.escena, e.desde + e.dura]));
+/** El cuadro en que se dice la marca `i` de una escena (las marcas van entre [corchetes] en el guion). */
+const dicho = (id, i) => guion.escenas.find((e) => e.escena === id).marcas[i].en;
+const pesos = (n) => "$" + String(n).replace(/\B(?=(\d{3})+$)/g, ".");
+/** Lo que se oye: anuncio.mjs se lo pasa a la música. */
+const golpes = [];
+const suena = (n, que, lado = 0, cuanto = 1) => golpes.push({ n: Math.round(n), que, lado, cuanto });
+
+function lienzo(padre, w = W, h = H) {
+  const c = Object.assign(document.createElement("canvas"), { width: w, height: h });
+  padre.append(c);
+  return c.getContext("2d");
+}
+
+// ---------- Letras ----------
+/** Una línea que llena el ancho, con las letras sueltas. */
+function linea(padre, texto, { y, alto, ancho = 940, tope = 150, color }) {
+  const t = titulo(padre, [texto], { x: 0, y: 0, ancho, alto, tope });
+  const { fontStretch, fontSize } = t.lineas[0].style;
+  t.t.remove();
+  const e = el("linea", [...texto].map((c) => `<i>${c}</i>`).join(""), padre);
+  Object.assign(e.style, { fontStretch, fontSize: fontSize || `${alto}px`, top: `${y}px`, color: color ?? "" });
+  const w = e.offsetWidth;
+  e.style.left = `${(W - w) / 2}px`;
+  return { e, letras: [...e.children], x: (W - w) / 2, y, w, h: e.offsetHeight };
+}
+/** Las letras saltan a su sitio, una detrás de otra. */
+function saltan({ letras }, f, { cada = 1.2, desde = 1.1, gira = 16 } = {}) {
+  letras.forEach((l, i) => {
+    const t = f - i * cada;
+    const a = muelle(t, 2.7, 0.5);
+    l.style.opacity = tramo(t, 0, 1.5);
+    l.style.transform = `translateY(${(1 - a) * desde}em) rotate(${(1 - a) * gira * (i % 2 ? 1 : -1)}deg) scaleY(${mezcla(0.3, 1, a)})`;
+  });
+}
+/** Un gajo suelto, con las puntas redondas. */
+function pieza(c, d, color, redondo = 24) {
+  const p = new Path2D(d);
+  c.fillStyle = c.strokeStyle = color;
+  c.lineWidth = redondo;
+  c.lineJoin = "round";
+  c.fill(p);
+  c.stroke(p);
+}
+/** Lo que se hunde algo después de un golpe. */
+const hunde = (f, cuanto = 0.2) => (f < 0 ? 0 : cuanto * Math.exp(-f / 5.5) * Math.cos(f * 0.85));
+
+// ---------- El mundo de atrás ----------
+const LISTO = 10; // cuadros que tarda el anillo de gajos en taparlo todo, como en la app
+/** Un fondo con rayos que cambia de color: el anillo de gajos sale de un punto y deja el mundo nuevo. */
+function fondo(padre, primero, cambios) {
+  const c = lienzo(padre);
+  const rayos = (mundo, giro, cuanto, [x, y]) => {
+    if (cuanto <= 0) return;
+    c.globalAlpha = 0.34 * cuanto;
+    c.fillStyle = segundo[mundo];
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2 + giro;
+      c.beginPath();
+      c.moveTo(x, y);
+      c.lineTo(x + Math.cos(a) * 2300, y + Math.sin(a) * 2300);
+      c.lineTo(x + Math.cos(a + 0.262) * 2300, y + Math.sin(a + 0.262) * 2300);
+      c.fill();
+    }
+    c.globalAlpha = 1;
+  };
+  return (n, centro = [540, 960]) => {
+    let mundo = primero, desde = -99, viene;
+    for (const k of cambios) {
+      if (n >= k.n + LISTO) [mundo, desde] = [k.mundo, k.n + LISTO];
+      else if (n >= k.n) viene = k;
+    }
+    c.fillStyle = COLORES[mundo];
+    c.fillRect(0, 0, W, H);
+    rayos(mundo, n * 0.006, tramo(n, desde, desde + 16), centro);
+    if (viene) tapa(c, (n - viene.n) / LISTO, viene.desde(), viene.mundo);
+  };
+}
+/** El anillo que tapa, el mismo de la app, a la escala del video. */
+function tapa(c, p, [x, y], mundo) {
+  const k = 2.7;
+  c.save();
+  c.scale(k, k);
+  anilloQueTapa(c, acota(p) * TAPA, { x: x / k, y: y / k }, COLORES[mundo], W / k, H / k);
+  c.restore();
+}
+
+// ---------- La bola ----------
+const bola = el("bola", "", document.body);
+/**
+ * Va de punto en punto. `alto` es cuánto sube el arco entre el anterior y él; `golpe`, si al llegar se aplasta;
+ * `sigue(n)`, por dónde va desde ese punto cuando no es ella la que manda, y `dedo`, si está haciendo de dedo.
+ */
+const CAMINO = [];
+function pintarBola(n) {
+  const i = CAMINO.findLastIndex((p) => p.n <= n);
+  const [a, b] = [CAMINO[i], CAMINO[i + 1]];
+  if (!a || a.fuera) return void (bola.style.opacity = 0);
+  bola.classList.toggle("dedo", !!a.dedo);
+  if (a.sigue) {
+    const d = a.sigue(n);
+    bola.style.opacity = 1;
+    return void (bola.style.transform = `translate(${d.x}px, ${d.y}px) scale(${d.r / 100})`);
+  }
+  const u = b ? (n - a.n) / (b.n - a.n) : 0;
+  const sitio = (u) => {
+    if (!b) return [a.x, a.y];
+    const s = b.alto ? u : suave(acota(u));
+    return [mezcla(a.x, b.x, s), mezcla(a.y, b.y, s) - (b.alto ?? 0) * 4 * u * (1 - u)];
+  };
+  const [x, y] = sitio(u);
+  const [x2, y2] = sitio(u + 0.01);
+  const [vx, vy] = b ? [(x2 - x) / (b.n - a.n) * 100, (y2 - y) / (b.n - a.n) * 100] : [0, 0];
+  const v = Math.min(1, Math.hypot(vx, vy) / 190);
+  const r = b ? mezcla(a.r, b.r, suave(acota(u))) : a.r;
+  const g = a.golpe ? hunde(n - a.n, 0.3) : 0;
+  const giro = Math.atan2(vy, vx);
+  bola.style.opacity = 1;
+  bola.style.transform = `translate(${x}px, ${y + g * r}px) rotate(${giro}rad) scale(${1 + v * 0.35}, ${1 - v * 0.2}) rotate(${-giro}rad) scale(${(r / 100) * (1 + g * 0.8)}, ${(r / 100) * (1 - g)})`;
+}
+
+// ---------- 1. ¿Tienes una idea? ----------
+const escenas = [];
+const escena = (desde, hasta, mundo, hace) => {
+  const s = seccion(mundo);
+  escenas.push({ s, desde, hasta, pinta: hace(s, desde) });
+  return s;
+};
+
+const DADO = DE.idea + 31; // cuando la bola cae como el punto de la i
+let punto;
+escena(DE.idea, FIN.idea, "azul", (s) => {
+  const c = lienzo(s);
+  const l = [linea(s, "¿Tienes", { y: 330, alto: 250 }), linea(s, "una", { y: 575, alto: 330 }), linea(s, "ıdea?", { y: 905, alto: 330 })];
+  // Dónde va el punto: sobre el palo de la i, con el aire que le daría la letra.
+  const i = l[2].letras[0];
+  const cuerpo = parseFloat(getComputedStyle(l[2].e).fontSize);
+  punto = { x: l[2].x + i.offsetLeft + i.offsetWidth / 2, y: l[2].y + l[2].h * 0.5 - cuerpo * 0.445, r: cuerpo * 0.17 };
+  const grada = publico(s);
+  const horas = [0, 1, 2].map((k) => dicho("idea", k));
+  suena(horas[0], "salta", -0.4), suena(horas[1], "salta", 0.3), suena(horas[2], "salta", 0);
+  suena(DADO - 8, "cae"), suena(DADO, "idea");
+  return (f, n) => {
+    c.clearRect(0, 0, W, H);
+    // Al caer el punto, la idea prende: salen gajos hacia todos lados.
+    const t = n - DADO;
+    if (t > 0)
+      for (let k = 0; k < 16; k++) {
+        const p = llega(tramo(t, 0, 16));
+        const [dentro, fuera] = [120 + 760 * p + (k % 2) * 60, 120 + 760 * p + (k % 2) * 60 + 190 * (1 - tramo(t, 6, 20))];
+        if (fuera - dentro < 8) continue;
+        pieza(c, gajoSvg(k * 22.5 + 11, 6, dentro + 12, Math.max(dentro + 13, fuera - 12), 4, [punto.x, punto.y]), COLORES[FILA[(k * 5) % 16] === "azul" ? "celeste" : FILA[(k * 5) % 16]]);
+      }
+    l.forEach((x, k) => {
+      saltan(x, n - horas[k] + 3);
+      const g = hunde(t - k * 0.6, k === 2 ? 0.26 : 0.1);
+      x.e.style.transform = `scale(${1 + g * 0.35}, ${1 - g})`;
+    });
+    grada({ sube: 1, evita: "azul", salto: (i) => Math.max(...[...horas, DADO].map((h, k) => (k === 3 ? 1 : 0.45) * Math.max(0, Math.sin(Math.PI * tramo(n, h + i * 0.4, h + 12 + i * 0.4))))) });
+  };
+});
+CAMINO.push(
+  { n: DE.idea - 12, x: 540, y: -260, r: 96 },
+  { n: DE.idea + 3, x: 540, y: 205, r: 96 },
+  { n: DE.idea + 21, x: 540, y: 190, r: 96 },
+  { n: DADO, x: punto.x, y: punto.y, r: punto.r, alto: 60, golpe: true },
+);
+
+// ---------- 2. Nosotros la echamos a andar ----------
+const CUBO = { x: 540, y: 1215 };
+const RUEDA = { dentro: 215, fuera: 385 };
+const ANDA = dicho("andar", 2) - 2;
+/** Vueltas que lleva la rueda: parte de golpe y va cada vez más rápido. */
+const rodado = (n) => {
+  const t = Math.max(0, n - ANDA);
+  return t < 0 ? 0 : 3.1 * t + 0.34 * t * t;
+};
+escena(DE.andar, FIN.andar, "rojo", (s) => {
+  const c = lienzo(s);
+  const l = [linea(s, "Nosotros", { y: 220, alto: 170 }), linea(s, "la echamos", { y: 382, alto: 170 }), linea(s, "a andar", { y: 542, alto: 250 })];
+  const horas = [0, 1, 2].map((k) => dicho("andar", k));
+  const COLOR = ["azul", "amarillo", "verde", "celeste", "naranja", "azulHondo"];
+  for (let i = 0; i < 12; i++) suena(DE.andar + 3 + i * 2.1, "gajo", Math.sin(i / 2) * 0.6, i);
+  suena(ANDA, "arranca"), suena(horas[2], "salta");
+  return (f, n) => {
+    c.clearRect(0, 0, W, H);
+    const giro = rodado(n);
+    const corre = (giro * Math.PI * RUEDA.fuera) / 180;
+    const veloz = tramo(n, ANDA, ANDA + 16);
+    // Lo que pasa volando por detrás.
+    for (let i = 0; i < 9; i++) {
+      const largo = 160 + 520 * veloz;
+      const x = ((((i * 397 - corre * (1.2 + (i % 3) * 0.35)) % 1900) + 1900) % 1900) - 480;
+      c.globalAlpha = 0.5 * veloz;
+      c.fillStyle = COLORES.rojoHondo;
+      c.beginPath();
+      c.roundRect(x, 760 + i * 86, largo, 22, 11);
+      c.fill();
+    }
+    c.globalAlpha = 1;
+    // El suelo, de gajos.
+    const suelo = CUBO.y + RUEDA.fuera + 8;
+    const entra = muelle(f + 2, 2, 0.7);
+    for (let i = -1; i < 9; i++) {
+      const k = i + Math.floor(corre / 150);
+      const x = i * 150 - (corre % 150);
+      c.fillStyle = COLORES[["amarillo", "azul", "naranja", "verde", "celeste", "azulHondo"][((k % 6) + 6) % 6]];
+      c.beginPath();
+      c.roundRect(x + 4, suelo + 700 * (1 - entra) + 14 * Math.sin(k * 2.3), 142, 700, 22);
+      c.fill();
+    }
+    // La rueda: los gajos llegan de fuera y calzan de a uno.
+    const bote = -Math.abs(Math.sin(corre / 95)) * 13 * veloz;
+    c.save();
+    c.translate(CUBO.x, CUBO.y + bote);
+    c.rotate((giro * Math.PI) / 180);
+    for (let i = 0; i < 12; i++) {
+      const t = f - 3 - i * 2.1;
+      if (t <= -3) continue;
+      const lejosDe = 1500 * (1 - tramo(t, -3, 0));
+      const a = (i * Math.PI) / 6;
+      c.save();
+      c.translate(Math.sin(a) * lejosDe, -Math.cos(a) * lejosDe);
+      const z = t < 0 ? 1 : 1 + 0.12 * Math.exp(-t / 4);
+      c.scale(z, z);
+      pieza(c, gajoSvg(i * 30, 15, RUEDA.dentro + 13, RUEDA.fuera - 13, 21, [0, 0]), COLORES[COLOR[i % 6]], 26);
+      c.restore();
+    }
+    c.restore();
+    l.forEach((x, k) => {
+      saltan(x, n - horas[k] + 3, { cada: 0.9 });
+      const inclina = k === 2 ? -15 * muelle(n - ANDA - 6, 1.7, 0.5) : 0;
+      x.e.style.transform = `translateX(${k === 2 ? -Math.sin(n * 1.7) * 4 * veloz : 0}px) skewX(${inclina}deg)`;
+    });
+  };
+});
+CAMINO.push({ n: DE.idea + 53, x: punto.x, y: punto.y, r: punto.r }, { n: DE.andar + 6, x: CUBO.x, y: CUBO.y, r: 120, alto: 420, golpe: true });
+
+// ---------- 3. Somos Aurora Studios ----------
+const VISTA = { x: 540, y: 1265, ancho: 1010 };
+/** Dónde queda la bola del logo en 3D: por ahí se mete la cámara al salir. */
+const CENTRO = { x: 540, y: 1277 };
+escena(DE.marca, FIN.marca, "azul", (s, desde) => {
+  const ring = anillo(s, { h: H });
+  const letrero = el("letrero", "", s);
+  const somos = el("pegatina", "Somos", letrero);
+  Object.assign(somos.style, { left: "72px", top: "206px", width: "330px", height: "112px", background: COLORES.amarillo, color: NOCHE, fontSize: "68px", clipPath: gajo(330, 112, { r: 30, bi: 14, bd: 14 }) });
+  const l = [linea(letrero, "Aurora", { y: 324, alto: 236 }), linea(letrero, "Studios", { y: 554, alto: 236 })];
+  const horas = [dicho("marca", 0), dicho("marca", 1)];
+  suena(desde, "abre"), suena(horas[0], "salta", -0.3), suena(horas[1], "salta", 0.3), suena(desde + 24, "logo");
+  return (f, n) => {
+    const nace = (i) => muelle(f + 1 - ((i * 7) % 24) * 0.42, 2.2, 0.55);
+    const baja = muelle(f - 6, 1.25, 0.75);
+    const giro = 0.12 + 5.2 * Math.exp(-f / 11) + f * 0.012;
+    // La cámara parte mirando desde arriba y baja hasta ver la A de pie.
+    const entra = tramo(f, 49, 60) ** 2.6;
+    const k = 1 + 15 * entra;
+    letrero.style.transform = `translateY(${-900 * tramo(f, 47, 57) ** 2}px)`;
+    ring.pinta({
+      x: CENTRO.x + (VISTA.x - CENTRO.x) * k, y: mezcla(CENTRO.y, 960, entra) + (VISTA.y - CENTRO.y) * k, ancho: VISTA.ancho * k, giro, nace, altura: mezcla(1.5, 0.6, baja), a: Math.max(0, muelle(f - 14, 2, 0.5)), bola: 0.55 * Math.exp(-Math.max(0, f - 6) / 9) * Math.abs(Math.cos(Math.max(0, f - 6) * 0.42)),
+      sube: (i) => horas.reduce((v, h) => v + 0.9 * Math.exp(-(((lejos(i, giro) - (n - h) * 1.1) / 1.6) ** 2)) * (n > h ? 1 : 0), 0),
+    });
+    const p = muelle(n - guion.escenas.find((e) => e.escena === "marca").palabras[0].en + 3, 2.6, 0.55);
+    somos.style.transform = `perspective(900px) rotateX(${mezcla(-105, 0, p)}deg) rotate(-3deg)`;
+    somos.style.opacity = tramo(p, 0, 0.1);
+    l.forEach((x, k) => saltan(x, n - horas[k] + 3));
+  };
+});
+CAMINO.push({ n: DE.marca - 1, x: CUBO.x, y: CUBO.y, r: 120 }, { n: DE.marca + 7, x: 540, y: 1215, r: 130 }, { n: DE.marca + 8, x: 540, y: 1215, r: 1, fuera: true });
+
+// ---------- 4 a 7. Los servicios: láminas que se despliegan ----------
+const porId = Object.fromEntries(catalogo.servicios.map((x) => [x.id, x]));
+const TARJETA = { x: 100, w: 880, y: 286, altos: [330, 716, 236], dibujo: 820 };
+const VITRINA = [
+  { id: "bots", mundo: "azul", atras: "amarillo", titulo: ["Bots", "de Discord"], cuadro: 4, sale: -1 },
+  { id: "web", mundo: "amarillo", atras: "azul", titulo: ["Páginas", "web"], cuadro: 26, sale: 1 },
+  { id: "reels", mundo: "rojo", atras: "celeste", titulo: ["Reels"], cuadro: 46, sale: -1 },
+  { id: "video", mundo: "verde", atras: "naranja", titulo: ["Videos", "para YouTube"], cuadro: 10, sale: 1 },
+];
+const numero = (texto) => [...texto].map((c) => (/\d/.test(c) ? `<span class="cifra" data-n="${c}">${[..."01234567890123456789"].map((d) => `<span>${d}</span>`).join("")}</span>` : `<span>${c}</span>`)).join("");
+/** Las cifras ruedan hasta su número. */
+const ruedan = (cifras, t, dura = 24) => cifras.forEach((c, i) => (c.firstChild.style.marginTop = `${-mezcla(0, 10 + Number(c.dataset.n), llega(tramo(t, i * 2, dura + i * 3)))}em`));
+
+/** Una lámina que cuelga del borde de abajo de la anterior y se abre como una bisagra. */
+function lamina(padre, y, w, h, mundo, redondo) {
+  const e = el("lamina", `<div class="dorso" style="background:${segundo[mundo]};border-radius:${redondo.split(" ").reverse().join(" ")}"></div><div class="cara" style="background:${COLORES[mundo]};color:${MUNDOS[mundo]};border-radius:${redondo}"></div>`, padre);
+  Object.assign(e.style, { top: `${y}px`, width: `${w}px`, height: `${h}px` });
+  const cara = e.lastElementChild;
+  return {
+    e,
+    cara,
+    abre(t, desde = -168) {
+      const g = mezcla(desde, 0, muelle(t, 1.9, 0.46));
+      e.style.visibility = t <= 0 ? "hidden" : "visible";
+      e.style.transform = `rotateX(${g}deg)`;
+      cara.style.setProperty("--sombra", acota(-g / 170, 0, 0.55));
+    },
+  };
+}
+
+escena(DE.bots, FIN.video, "amarillo", (s) => {
+  const centro = [540, TARJETA.y + 600];
+  const atras = fondo(s, "amarillo", VITRINA.slice(1).map((v) => ({ n: DE[v.id] - 6, mundo: v.atras, desde: () => centro })));
+  const espacio = el("espacio", "", s);
+  const tarjetas = VITRINA.map((v, k) => {
+    const [h1, h2, h3] = TARJETA.altos;
+    const nodo = el("tres", "", espacio);
+    Object.assign(nodo.style, { left: `${TARJETA.x}px`, top: `${TARJETA.y}px`, width: `${TARJETA.w}px`, height: `${h1 + h2 + h3}px`, transformOrigin: "50% 40%" });
+    const a = lamina(nodo, 0, TARJETA.w, h1, v.mundo, "58px 58px 0 0");
+    const b = lamina(a.e, h1 - 1, TARJETA.w, h2, v.mundo, "0 0 0 0");
+    const c = lamina(b.e, h2 - 1, TARJETA.w, h3, v.mundo, "0 0 58px 58px");
+    const t = titulo(a.cara, v.titulo, { x: 56, y: v.titulo.length > 1 ? 48 : 66, ancho: TARJETA.w - 112, alto: v.titulo.length > 1 ? 146 : 236, tope: 150 });
+    const { c: dibujo, pinta: mueve } = bucle(b.cara, v.id, TARJETA.dibujo);
+    Object.assign(dibujo.style, { left: `${(TARJETA.w - TARJETA.dibujo) / 2}px`, top: `${h2 - TARJETA.dibujo}px` });
+    const minimo = Math.min(...porId[v.id].opciones.map((o) => o.precio));
+    const p = el("precio", `<span>Desde</span><strong>${numero(pesos(minimo))}</strong><span>CLP</span>`, c.cara);
+    p.style.height = `${h3 - 30}px`;
+    const cifras = [...p.querySelectorAll(".cifra")];
+    const [d0, dura] = [DE[v.id], FIN[v.id] - DE[v.id]];
+    const precio = dicho(v.id, v.id === "bots" || v.id === "web" || v.id === "video" ? 2 : 1) - d0; // «desde»
+    suena(d0 + 1, "bota", 0), suena(d0 + 2, "pliega", -0.3), suena(d0 + 8, "pliega", 0.2);
+    suena(d0 + precio - 2, "pliega", 0.4), suena(d0 + precio + 2, "cifras"), suena(d0 + precio + 28, "precio");
+    if (k < 3) suena(d0 + dura - 8, "vuela", v.sale);
+    return {
+      async pinta(n) {
+        const f = n - d0;
+        const va = f >= -1 && f < dura + 4;
+        nodo.style.visibility = va ? "visible" : "hidden";
+        nodo.style.display = va ? "" : "none";
+        if (!va) return;
+        a.abre(f + 1, -120), b.abre(f - 4), c.abre(f - precio + 3);
+        t.lineas.forEach((l, i) => {
+          const q = muelle(f - 1 - i * 3, 2.5, 0.55);
+          l.style.transform = `translateX(${(1 - q) * (i % 2 ? 260 : -260)}px)`;
+          l.style.opacity = tramo(f, 1 + i * 3, 4 + i * 3);
+        });
+        ruedan(cifras, f - precio);
+        await mueve(v.cuadro + Math.max(0, f));
+        // La última no se va: se da vuelta, y del otro lado está el teléfono.
+        const ida = k < 3 ? tramo(f, dura - 8, dura + 4) ** 1.9 : tramo(f, dura - 9, dura) ** 2;
+        const llegada = 1 - muelle(f + 2, 2, 0.6);
+        const vaiven = Math.sin(f / 15) * 5;
+        const golpe = hunde(f - 1, 0.05);
+        nodo.style.transform = k < 3
+          ? `translate3d(${v.sale * 1500 * ida}px, ${-llegada * 160 - 260 * ida}px, ${-llegada * 500}px) rotateY(${vaiven - v.sale * 24 * ida}deg) rotateZ(${llegada * 9 * v.sale + v.sale * 34 * ida}deg) scale(${1 + golpe}, ${1 - golpe})`
+          : `translate3d(0, ${-llegada * 160 + 300 * ida}px, ${-llegada * 500}px) rotateY(${mezcla(vaiven, 88, ida)}deg) rotateZ(${llegada * 9}deg) scale(${1 - 0.28 * ida}, ${1 + 0.04 * ida})`;
+      },
+    };
+  });
+  return async (f, n) => {
+    atras(n, centro);
+    for (const t of tarjetas) await t.pinta(n);
+  };
+});
+// La bola entra con cada servicio: su bote en el borde de arriba es lo que lo abre.
+const BORDE = TARJETA.y - 62;
+CAMINO.push({ n: DE.bots - 4, x: 860, y: -400, r: 62 }, { n: DE.bots + 1, x: 800, y: BORDE, r: 62, alto: 10, golpe: true });
+VITRINA.slice(1).forEach((v, k) => {
+  const x = [300, 780, 330][k];
+  const antes = CAMINO.at(-1);
+  const medio = Math.round((antes.n + DE[v.id]) / 2);
+  CAMINO.push({ n: medio, x: (antes.x + x) / 2, y: -900, r: 62 }, { n: DE[v.id] + 1, x, y: BORDE, r: 62, alto: 10, golpe: true });
+});
+
+// ---------- 8 a 11. La app de verdad, dentro del teléfono ----------
+const PUNTO = 2; // píxeles del teléfono por punto de su pantalla
+const [ANCHO_T, ALTO_T, MARCO] = [824, 1732, 22];
+const OJO = { d: 2300, x: 540, y: H * 0.46 };
+const ENTRA = DE.app; // la última tarjeta queda de canto, y al terminar de girar es el teléfono
+/** Dónde está la cámara. Cada pose solo dice lo que cambia, y desde qué cuadro empieza a cambiar. */
+const POSES = [
+  { n: 0, z: 0.77, arriba: 552, x: 540, giro: -92, cabeza: 0, cae: 0 },
+  { n: ENTRA, giro: -13, cabeza: 5, cae: -3, f: 1.5, d: 0.52 },
+  { n: DE.app + 34, giro: 10, cae: 2, f: 0.8, d: 0.9 },
+  { n: DE.eliges - 12, giro: 0, cabeza: 9, cae: 0, f: 1.3, d: 0.9 },
+  { n: DE.eliges + 15, z: 1.06, giro: 10, cabeza: 3, cae: 2, f: 1.3, d: 0.8 },
+  { n: DE.eliges + 52, z: 1.12, giro: -8, cae: -2, f: 0.9, d: 0.9 },
+  { n: DE.armas - 9, z: 0.77, giro: 0, cabeza: 9, cae: 0, f: 1.6, d: 0.85 },
+  { n: DE.armas + 17, z: 1.1, giro: -10, cabeza: 3, cae: -2, f: 1.3, d: 0.8 },
+  { n: DE.armas + 46, z: 1.16, giro: 7, cae: 1.5, f: 1, d: 0.9 },
+  { n: DE.armas + 82, giro: -6, cae: -1.5, f: 0.9, d: 0.9 },
+  { n: DE.mandas - 6, z: 0.98, giro: 5, cabeza: 6, cae: 1, f: 1.3, d: 0.85 },
+  { n: DE.mandas + 24, z: 0.86, giro: -7, cabeza: 3, cae: -1.5, f: 1.3, d: 0.7 },
+];
+function pose(n) {
+  const v = { ...POSES[0] };
+  let antes = POSES[0];
+  for (const p of POSES.slice(1)) {
+    const este = { ...antes, ...p };
+    const a = muelle(n - p.n, p.f, p.d);
+    for (const k of ["z", "arriba", "x", "giro", "cabeza", "cae"]) v[k] += (este[k] - antes[k]) * a;
+    antes = este;
+  }
+  return v;
+}
+/** Los toques que hizo la cámara de app.mjs, en puntos de la pantalla del teléfono. */
+const TOQUES = filmado.toques;
+const DEDAZOS = TOQUES.filter((t, i) => t.tipo === "baja" && TOQUES[i + 1].tipo === "sube");
+function postura(n) {
+  const p = pose(n);
+  // Cada toque empuja el teléfono hacia ese lado.
+  let [x, y, z] = [0, 0, 0];
+  for (const t of DEDAZOS) {
+    const g = n < t.n ? 0 : Math.exp(-(n - t.n) / 5) * Math.sin(Math.min(1, (n - t.n + 1) / 3) * 1.57);
+    x += ((t.x - 195) / 195) * 5 * g;
+    y += ((t.y - 422) / 422) * -5 * g;
+    z += -46 * g;
+  }
+  for (const g of TRAGOS) z += 60 * hunde(n - g, 1);
+  const alto = (ALTO_T / 2) * p.z;
+  return `translate3d(${p.x}px, ${p.arriba + alto}px, ${z}px) rotateZ(${p.cae}deg) rotateY(${p.giro + x}deg) rotateX(${p.cabeza + y}deg) scale(${p.z})`;
+}
+/** Dónde se ve en el video un punto de la pantalla del teléfono, y cuánto mide ahí un punto. */
+function seVe(n, x, y, z = 0) {
+  const p = new DOMMatrix(postura(n)).transformPoint({ x: (x - 195) * PUNTO, y: (y - 422) * PUNTO, z });
+  const k = OJO.d / (OJO.d - p.z);
+  return { x: OJO.x + (p.x - OJO.x) * k, y: OJO.y + (p.y - OJO.y) * k, k: k * pose(n).z * PUNTO };
+}
+/** Dónde anda el dedo entre toque y toque. `baja` va de 0 a 1 cuando aprieta. */
+function dedo(n) {
+  const i = TOQUES.findLastIndex((t) => t.n <= n);
+  if (i < 0) return { ...TOQUES[0], baja: 0 };
+  const [a, b] = [TOQUES[i], TOQUES[i + 1]];
+  if (!b) return { ...a, baja: 1 - tramo(n, a.n, a.n + 3) };
+  if (a.tipo !== "sube") {
+    const u = (n - a.n) / (b.n - a.n);
+    return { x: mezcla(a.x, b.x, u), y: mezcla(a.y, b.y, u), baja: 1 };
+  }
+  // Se queda un poco donde soltó y llega justo a tiempo.
+  const u = suave(tramo(n, Math.max(a.n + 2, b.n - 17), b.n - 1));
+  return { x: mezcla(a.x, b.x, u), y: mezcla(a.y, b.y, u) - 60 * Math.sin(Math.PI * u), baja: Math.max(1 - tramo(n, a.n, a.n + 3), tramo(n, b.n - 2, b.n)) };
+}
+
+const pantallas = new Map();
+async function pantalla(n) {
+  const k = acota(Math.round(n), filmado.desde, filmado.hasta - 1);
+  if (!pantallas.has(k)) {
+    if (pantallas.size > 8) pantallas.delete(pantallas.keys().next().value);
+    const im = new Image();
+    im.src = `/app/${k}.jpg`;
+    pantallas.set(k, im.decode().then(() => im));
+  }
+  return pantallas.get(k);
+}
+const SENALES = `<svg viewBox="0 0 92 26" fill="currentColor"><path d="M0 17h5v9H0zM8 12h5v14H8zM16 6h5v20h-5zM24 0h5v26h-5z"/><path d="M49 4c5 0 9.6 2 13 5.2l-3 3.3A14.5 14.5 0 0 0 49 8.5c-3.9 0-7.4 1.5-10 4l-3-3.3A18.9 18.9 0 0 1 49 4zm0 8.7c2.8 0 5.3 1.1 7.2 2.9L49 23.5l-7.2-7.9a10.4 10.4 0 0 1 7.2-2.9z"/><path d="M71 5h17a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H71a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zm1 3.5v10h11v-10z" fill-rule="evenodd"/></svg>`;
+function telefono(padre) {
+  const t = el("telefono", "", padre);
+  for (let i = 1; i < 26; i++) el("canto", "", t).style.transform = `translateZ(${-i * 2}px)`;
+  el("marco", "", t);
+  const vidrio = el("vidrio", "", t);
+  const c = lienzo(vidrio, 975, 2110);
+  const estado = el("estado", `<span>10:24</span>${SENALES}`, vidrio);
+  el("ojal", "", vidrio);
+  const brillo = el("brillo", "", t);
+  const ondas = DEDAZOS.map((d) => {
+    const o = el("onda", "", t);
+    Object.assign(o.style, { left: `${MARCO + d.x * PUNTO}px`, top: `${MARCO + d.y * PUNTO}px` });
+    return { ...d, o };
+  });
+  return async (n) => {
+    t.style.transform = postura(n);
+    c.drawImage(await pantalla(n), 0, 0, 975, 2110);
+    const [r, g, b] = c.getImageData(40, 24, 1, 1).data;
+    estado.style.color = r * 0.3 + g * 0.59 + b * 0.11 > 150 ? NOCHE : BLANCO;
+    // El reflejo corre por el vidrio al girar.
+    const luz = 50 + pose(n).giro * 3.2;
+    brillo.style.background = `linear-gradient(112deg, transparent ${luz - 16}%, rgb(255 255 255 / .16) ${luz - 15.7}%, rgb(255 255 255 / .16) ${luz + 6}%, transparent ${luz + 6.3}%, transparent ${luz + 10}%, rgb(255 255 255 / .1) ${luz + 10.3}%, rgb(255 255 255 / .1) ${luz + 14}%, transparent ${luz + 14.3}%)`;
+    for (const { n: d, o } of ondas) {
+      const u = tramo(n, d, d + 13);
+      o.style.opacity = u > 0 && u < 1 ? 1 - u ** 2 : 0;
+      o.style.transform = `translateZ(3px) scale(${llega(u)})`;
+    }
+  };
+}
+/** Un rótulo de dos líneas: entra con la voz y se va volando. */
+function rotulo(padre, lineas, horas, fin) {
+  const l = lineas.map(([texto, y, alto]) => linea(padre, texto, { y, alto }));
+  return (n, tinta) =>
+    l.forEach((x, k) => {
+      const va = n > horas[k] - 4 && n < fin + 6;
+      x.e.style.display = va ? "" : "none";
+      if (!va) return;
+      saltan(x, n - horas[k] + 3, { cada: 0.8 });
+      const s = tramo(n, fin - 3 + k, fin + 3 + k) ** 2;
+      x.e.style.transform = `translateY(${-s * 760}px) rotate(${s * (k ? 6 : -6)}deg)`;
+      x.e.style.color = tinta;
+    });
+}
+/** Lo que cae dentro del teléfono: una ficha por servicio. */
+const TRAGOS = [0, 1, 2, 3].map((k) => Math.round(dicho("app", 0)) - 3 + k * 4);
+const BURBUJA = { n: Math.round(dicho("mandas", 1)) + 6, x: 60, y: 1176, w: 960 };
+let total; // dónde quedó el total dentro del mensaje: de ahí salta a la etiqueta
+let viajera;
+
+escena(ENTRA, DE.precio, "naranja", (s) => {
+  const centro = [540, TARJETA.y + 600];
+  const toca = (k) => DEDAZOS[k].n + 3.5;
+  const de = (k) => () => {
+    const p = seVe(toca(k), DEDAZOS[k].x, DEDAZOS[k].y);
+    return [p.x, p.y];
+  };
+  const ultimo = DEDAZOS.length - 1;
+  const paneles = DEDAZOS.findIndex((t) => t.n > DE.armas);
+  const CAMBIOS = [{ n: toca(0), mundo: "rojo", desde: de(0) }, { n: toca(paneles), mundo: "amarillo", desde: de(paneles) }, { n: toca(ultimo), mundo: "verde", desde: de(ultimo) }];
+  const atras = fondo(s, "naranja", CAMBIOS);
+  const textos = [
+    rotulo(s, [["Todo en", 206, 160], ["una app", 352, 190]], [dicho("app", 0), dicho("app", 1)], DE.eliges - 3),
+    rotulo(s, [["Eliges", 206, 170], ["lo que necesitas", 366, 160]], [dicho("eliges", 0), dicho("eliges", 0) + 15], DE.armas - 3),
+    rotulo(s, [["Armas", 206, 170], ["tu pedido", 366, 170]], [dicho("armas", 0), dicho("armas", 0) + 14], DE.mandas - 1),
+    rotulo(s, [["y lo mandas", 206, 160], ["por WhatsApp", 352, 170]], [DE.mandas + 5, dicho("mandas", 1) - 5], DE.precio + 9),
+  ];
+  const espacio = el("espacio", "", s);
+  const pinta = telefono(espacio);
+  const fichas = VITRINA.map((v, k) => {
+    const f = el("ficha", "", s);
+    f.style.background = COLORES[v.mundo];
+    return { ...v, f, ...bucle(f, v.id, 300), en: TRAGOS[k], x: [-170, 1250, -170, 1250][k], y: [380, 520, 1500, 1640][k] };
+  });
+  const burbuja = el("globo", `<span>Hola Aurora Studios, quiero cotizar un proyecto.</span><span class="servicio">• Páginas Web (Con dominio anual): $85.000</span><span class="servicio">• Reels (Creación): $15.000</span><b>Total: <em>$100.000</em></b><small>10:24 <svg viewBox="0 0 30 18" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5l5 5L18 3"/><path d="M12.5 13.5l1.2 1L25 3"/></svg></small>`, s);
+  Object.assign(burbuja.style, { left: `${BURBUJA.x}px`, top: `${BURBUJA.y}px`, width: `${BURBUJA.w}px` });
+  const cifra = burbuja.querySelector("em").getBoundingClientRect();
+  total = { x: cifra.left + cifra.width / 2, y: cifra.top + cifra.height / 2, talla: 74 };
+  suena(ENTRA - 4, "vuela", -0.4);
+  TRAGOS.forEach((n, k) => suena(n, "traga", k % 2 ? 0.4 : -0.4, 0.7 + k * 0.1));
+  for (const t of TOQUES) if (t.tipo === "baja") suena(t.n, DEDAZOS.includes(t) ? "toca" : "desliza", (t.x - 195) / 260);
+  for (const c of CAMBIOS) suena(c.n + LISTO, "tapa"), suena(c.n + LISTO + 6, "abre");
+  suena(DE.armas + 50, "pliega", 0.2), suena(DE.armas + 85, "pliega", -0.2);
+  suena(DE.armas + 71, "cifras"), suena(DE.armas + 105, "cifras");
+  suena(DE.mandas + 26, "logo", 0, 0.6), suena(BURBUJA.n, "burbuja"), suena(BURBUJA.n + 24, "visto");
+  return async (f, n) => {
+    atras(n, centro);
+    // La tinta cambia cuando el anillo pasa por el rótulo.
+    const claro = tramo(n, toca(0) + 4, toca(0) + 7) - tramo(n, toca(paneles) + 5, toca(paneles) + 8);
+    for (const t of textos) t(n, claro > 0.5 ? BLANCO : NOCHE);
+    await pinta(n);
+    for (const { f: e, pinta: mueve, cuadro, en, x, y } of fichas) {
+      const u = tramo(n, en - 13, en);
+      const va = u > 0 && u < 1;
+      e.style.display = va ? "" : "none";
+      if (!va) continue;
+      await mueve(cuadro + 30);
+      const d = seVe(en, 195, 300);
+      const k = u ** 1.7;
+      e.style.transform = `translate(${mezcla(x, d.x, k)}px, ${mezcla(y, d.y, k) - 260 * Math.sin(Math.PI * k)}px) rotate(${mezcla(x < 0 ? -50 : 50, 0, k)}deg) scale(${mezcla(1.15, 0.12, u ** 3)})`;
+    }
+    const a = muelle(n - BURBUJA.n, 2.3, 0.55);
+    burbuja.style.display = n > BURBUJA.n ? "" : "none";
+    const desde = seVe(n, 195, 300);
+    burbuja.style.transform = `translate(${mezcla(desde.x - 540, 0, a)}px, ${mezcla(desde.y - BURBUJA.y - 200, 0, a) + Math.sin(n / 9) * 5}px) rotate(${mezcla(-14, -2, a)}deg) scale(${mezcla(0.08, 1, a)})`;
+    burbuja.querySelector("em").style.opacity = n < viajera.desde ? 1 : 0;
+    burbuja.querySelector("svg").style.stroke = n > BURBUJA.n + 24 ? COLORES.azul : "#7c8a80";
+  };
+});
+// La bola hace de dedo: entra a tiempo para girar el anillo y se va después de mandar la solicitud.
+const PRIMER = TOQUES[0].n - 1;
+const ULTIMO = TOQUES.at(-1).n + 3;
+const comoDedo = (n) => {
+  const d = dedo(n);
+  const p = seVe(n, d.x, d.y, 26);
+  return { x: p.x, y: p.y, r: 27 * p.k * mezcla(1, 0.78, d.baja), baja: d.baja };
+};
+{
+  const [a, b] = [comoDedo(PRIMER), comoDedo(ULTIMO)];
+  const aqui = CAMINO.at(-1);
+  CAMINO.push(
+    { ...aqui, n: ENTRA - 8, golpe: false },
+    { n: ENTRA + 6, x: 700, y: -300, r: 62 },
+    { n: PRIMER - 14, x: 60, y: -260, r: 62 },
+    { n: PRIMER, ...a, alto: 40, dedo: true, sigue: comoDedo },
+    { n: ULTIMO, ...b },
+    { n: ULTIMO + 16, x: 1240, y: 420, r: 62, alto: 260, fuera: true },
+  );
+}
+
+// ---------- 12. El precio se confirma antes de empezar ----------
+const TIMBRA = Math.round(dicho("precio", 1)); // la bola cae como un timbre
+const ETIQUETA = { x: 90, y: 676, eje: [92, 300] };
+const FIRMA = { x: 610, y: ETIQUETA.y + 430 };
+/** Cómo cuelga la etiqueta en cada cuadro: entra desde el cordel, se mece, y acusa el timbrazo. */
+function cuelga(n) {
+  const f = n - DE.precio;
+  const llegada = 1 - muelle(f + 3, 2.1, 0.62);
+  const golpe = n - TIMBRA;
+  const mece = -15 * Math.exp(-Math.max(0, f) / 15) * Math.cos(f * 0.3) + (golpe > 0 ? 6 * Math.exp(-golpe / 13) * Math.sin(golpe * 0.42) : 0);
+  return { x: llegada * -900, y: llegada * -300, gira: mece - 3, z: 1 - hunde(golpe, 0.07) };
+}
+escena(DE.precio, FIN.precio, "celeste", (s) => {
+  const atras = fondo(s, "celeste", []);
+  const grada = publico(s);
+  const texto = rotulo(s, [["El precio", 206, 160], ["se confirma", 352, 170]], [dicho("precio", 0), TIMBRA - 4], 9999);
+  const c = lienzo(s);
+  const espacio = el("espacio", "", s);
+  const nodo = el("tres etiqueta", `<svg viewBox="0 0 900 600"><path d="M150 40H840a20 20 0 0 1 20 20V540a20 20 0 0 1-20 20H150L40 430V170Z" fill="#fff" stroke="#fff" stroke-width="44" stroke-linejoin="round"/><circle cx="92" cy="300" r="34" fill="${COLORES.celeste}"/></svg><p>Total estimado</p><strong>${pesos(100000)}</strong><div class="sello">Confirmado</div>`, espacio);
+  Object.assign(nodo.style, { left: `${ETIQUETA.x}px`, top: `${ETIQUETA.y}px` });
+  const sello = nodo.querySelector(".sello");
+  const cifra = nodo.querySelector("strong");
+  const tira = lamina(nodo, 596, 700, 158, "azul", "0 0 44px 44px");
+  tira.e.style.left = "150px";
+  titulo(tira.cara, ["antes de empezar"], { x: 40, y: 38, ancho: 620, alto: 84 });
+  const abre = Math.round(dicho("precio", 2));
+  suena(DE.precio + 2, "salta"), suena(TIMBRA, "timbre"), suena(abre - 1, "pliega", 0.2);
+  viajera = llevar(cifra);
+  return (f, n) => {
+    atras(n, [540, ETIQUETA.y + 300]);
+    texto(n, NOCHE);
+    const golpe = n - TIMBRA;
+    const { x, y, gira, z } = cuelga(n);
+    nodo.style.transform = `translate(${x}px, ${y}px) rotateZ(${gira}deg) scale(${z})`;
+    cifra.style.opacity = n < viajera.hasta ? 0 : 1;
+    sello.style.opacity = golpe >= 0 ? 1 : 0;
+    sello.style.transform = `rotate(-6deg) scale(${1 + 0.25 * Math.exp(-Math.max(0, golpe) / 2.5)})`;
+    tira.abre(n - abre + 3, -178);
+    grada({ sube: 0.86 * muelle(f + 2, 1.7, 0.7), evita: "celeste", salto: (i) => (golpe > 0 ? 1.1 * Math.exp(-golpe / 14) * Math.max(0, Math.sin((golpe - i * 0.4) * 0.3)) : 0) });
+    // El cordel, y lo que salta con el timbrazo.
+    c.clearRect(0, 0, W, H);
+    c.strokeStyle = NOCHE;
+    c.lineWidth = 12;
+    c.lineCap = "round";
+    c.beginPath();
+    c.moveTo(ETIQUETA.x + ETIQUETA.eje[0] + x, ETIQUETA.y + ETIQUETA.eje[1] + y);
+    c.quadraticCurveTo(60, ETIQUETA.y + 230, -40, ETIQUETA.y - 30);
+    c.stroke();
+    if (golpe > 0 && golpe < 22)
+      for (let k = 0; k < 14; k++) {
+        const u = llega(tramo(golpe, 0, 16));
+        const dentro = 230 + 560 * u + (k % 2) * 60;
+        const fuera = dentro + 150 * (1 - tramo(golpe, 5, 20));
+        if (fuera - dentro > 26) pieza(c, gajoSvg(k * 25.7 + 9, 5.5, dentro + 12, fuera - 12, 4, [FIRMA.x, FIRMA.y]), COLORES[["rojo", "amarillo", "azul", "verde", "naranja"][k % 5]]);
+      }
+  };
+});
+/** El total, que salta del mensaje a la etiqueta por encima del cambio de escena. */
+function llevar(cifra) {
+  const e = el("viajera", cifra.textContent, document.body);
+  const [desde, hasta] = [DE.precio - 9, DE.precio + 24];
+  const centro = [cifra.offsetLeft + cifra.offsetWidth / 2, cifra.offsetTop + cifra.offsetHeight / 2];
+  Object.assign(e.style, { left: `${-cifra.offsetWidth / 2}px`, top: `${-cifra.offsetHeight / 2}px` });
+  return {
+    desde,
+    hasta,
+    pinta(n) {
+      e.style.display = n >= desde && n < hasta ? "" : "none";
+      if (n < desde || n >= hasta) return;
+      const { x, y, gira, z } = cuelga(n);
+      const [ex, ey] = ETIQUETA.eje;
+      const p = new DOMMatrix(`rotate(${gira}deg) scale(${z})`).transformPoint({ x: centro[0] - ex, y: centro[1] - ey });
+      const a = muelle(n - desde, 1.9, 0.8);
+      const junto = tramo(n, desde + 8, hasta - 6);
+      const meta = [ETIQUETA.x + ex + p.x + x * junto, ETIQUETA.y + ey + p.y + y * junto];
+      e.style.transform = `translate(${mezcla(total.x, meta[0], a)}px, ${mezcla(total.y, meta[1], a)}px) rotate(${mezcla(-2, gira, a)}deg) scale(${mezcla(total.talla / 186, z, a)})`;
+    },
+  };
+}
+CAMINO.push(
+  { n: TIMBRA - 9, x: 700, y: -260, r: 150 },
+  { n: TIMBRA, ...FIRMA, r: 150, alto: 1, golpe: true },
+  { n: TIMBRA + 3, ...FIRMA, r: 150 },
+  { n: TIMBRA + 17, x: 1320, y: 1000, r: 90, alto: 260, fuera: true },
+);
+
+// ---------- 13. Sin cobros sorpresa ----------
+const CAJA = { x: 540, y: 1090, w: 620, alto: 440, tapa: 66 };
+const CIERRA = Math.round(dicho("sorpresa", 1)) + 1; // la bola cierra la tapa de un golpe y no deja salir nada
+const EMPUJA = CIERRA - 5; // cuando la alcanza
+/** Cuánto está abierta la tapa, en grados: la empuja lo que quiere salir y la cierra la bola. */
+function tapa13(n) {
+  if (n < EMPUJA) return 62 * muelle(n - DE.sorpresa - 8, 2.3, 0.42);
+  if (n < CIERRA) return tapa13(EMPUJA - 0.01) * (1 - tramo(n, EMPUJA, CIERRA) ** 2);
+  return 6 * Math.max(0, Math.sin(tramo(n, CIERRA + 1, CIERRA + 8) * Math.PI));
+}
+const RADIO = 92;
+/** La bola, apoyada en medio de la tapa mientras la cierra. */
+function sobreLaTapa(n) {
+  const a = (tapa13(n) * Math.PI) / 180;
+  const [largo, aire] = [CAJA.w / 2 + 20, CAJA.tapa + RADIO + 4];
+  return { x: CAJA.x - largo + Math.cos(a) * largo - Math.sin(a) * aire, y: CAJA.y - Math.sin(a) * largo - Math.cos(a) * aire, r: RADIO };
+}
+escena(DE.sorpresa, FIN.sorpresa, "naranja", (s, desde) => {
+  const atras = fondo(s, "naranja", []);
+  const texto = rotulo(s, [["Sin cobros", 206, 180], ["sorpresa", 372, 220]], [dicho("sorpresa", 0), CIERRA - 1], 9999);
+  const c = lienzo(s);
+  suena(desde + 4, "aterriza"), suena(desde + 9, "resorte"), suena(CIERRA, "portazo");
+  return (f, n) => {
+    atras(n, [CAJA.x, CAJA.y + 100]);
+    texto(n, NOCHE);
+    c.clearRect(0, 0, W, H);
+    const t = n - CIERRA;
+    const cae = f < 4 ? 1750 * (1 - (tramo(f, -2, 4)) ** 2) : 70 * Math.max(0, Math.sin(tramo(f, 4, 11) * Math.PI));
+    const h = hunde(f - 4, 0.12) + hunde(t, 0.17);
+    const base = CAJA.y + CAJA.alto;
+    const [w, alto] = [CAJA.w, CAJA.alto];
+    c.fillStyle = "rgb(11 16 70 / .16)";
+    c.beginPath();
+    c.ellipse(CAJA.x, base + 6, 400 * (1 - cae / 3000), 34, 0, 0, 7);
+    c.fill();
+    c.save();
+    c.translate(CAJA.x, base - cae);
+    c.scale(1 + h * 0.6, 1 - h);
+    // Tiembla, porque algo quiere salir.
+    c.rotate(n < EMPUJA ? Math.sin(n * 2.6) * 0.026 * tramo(f, 5, 10) : 0);
+    const abierta = (tapa13(n) * Math.PI) / 180;
+    // El resorte con el cobro que nadie avisó: sale hasta donde la tapa lo deja.
+    const cabe = Math.tan(Math.min(1.35, Math.max(0, abierta))) * (w / 2 - 70) - 150;
+    const largo = Math.min(300 * muelle(f - 8, 2.3, 0.34), cabe);
+    if (t < 0 && f > 8) {
+      const tiembla = Math.sin(n * 1.1) * 26 * tramo(largo, 0, 300);
+      const pie = -alto + 60;
+      const cabeza = Math.min(pie, -alto - largo + 130);
+      c.strokeStyle = NOCHE;
+      c.lineWidth = 20;
+      c.lineJoin = c.lineCap = "round";
+      c.beginPath();
+      for (let i = 0; i <= 8; i++) c.lineTo((i % 2 ? 78 : -78) + tiembla * (i / 8) ** 2, mezcla(pie, cabeza, i / 8));
+      c.stroke();
+      c.save();
+      c.translate(tiembla * 1.3, cabeza - 118);
+      c.rotate(tiembla / 130);
+      pieza(c, "M-138 -104L138 -104L112 124L-112 124Z", COLORES.rojo, 60);
+      c.fillStyle = BLANCO;
+      c.font = "900 150px Anybody";
+      c.textAlign = "center";
+      c.fillText("+$", 0, 108);
+      for (const l of [-1, 1]) {
+        c.fillStyle = BLANCO;
+        c.beginPath();
+        c.ellipse(l * 58, -58, 36, 42, 0, 0, 7);
+        c.fill();
+        // Mira la bola que se le viene encima.
+        c.fillStyle = NOCHE;
+        c.beginPath();
+        c.arc(l * 58 - 16 * tramo(n, EMPUJA - 8, EMPUJA - 4), -58 - 18 * tramo(n, EMPUJA - 8, EMPUJA - 4), 18, 0, 7);
+        c.fill();
+      }
+      c.restore();
+    }
+    // La caja, de cuatro gajos, y su tapa.
+    for (let i = 0; i < 4; i++) {
+      const [a, b, k] = [-w / 2 + (w * i) / 4, -w / 2 + (w * (i + 1)) / 4, 0.9];
+      pieza(c, `M${a + 15} ${-alto + 16}L${b - 15} ${-alto + 16}L${b * k - 15} -16L${a * k + 15} -16Z`, COLORES[i % 2 ? "amarillo" : "azul"]);
+    }
+    c.translate(-w / 2 - 20, -alto);
+    c.rotate(-abierta);
+    pieza(c, `M16 ${-CAJA.tapa + 14}L${w + 24} ${-CAJA.tapa + 14}L${w + 24} -16L16 -16Z`, COLORES.azulHondo, 32);
+    c.restore();
+    // Lo que salta con el portazo.
+    if (t > 0 && t < 20)
+      for (let k = 0; k < 8; k++) {
+        const u = llega(tramo(t, 0, 16));
+        const dentro = w / 2 + 70 + 260 * u + (k % 2) * 50;
+        const fuera = dentro + 130 * (1 - tramo(t, 4, 19));
+        const lado = k < 4 ? 90 : 270;
+        if (fuera - dentro > 26) pieza(c, gajoSvg(lado + ((k % 4) - 1.5) * 17, 6, dentro + 12, fuera - 12, 4, [CAJA.x, CAJA.y - 30]), COLORES[["rojo", "azul", "amarillo", "verde"][(k * 3) % 4]]);
+      }
+  };
+});
+CAMINO.push(
+  { n: EMPUJA - 8, x: -260, y: 260, r: RADIO },
+  { n: EMPUJA, ...sobreLaTapa(EMPUJA), alto: 90, sigue: sobreLaTapa },
+  { n: CIERRA, ...sobreLaTapa(CIERRA), golpe: true },
+  { n: CIERRA + 1, ...sobreLaTapa(CIERRA), sigue: (n) => ({ ...sobreLaTapa(n), y: sobreLaTapa(n).y - 46 * Math.max(0, Math.sin(tramo(n, CIERRA + 1, CIERRA + 9) * Math.PI)) }) },
+);
+
+// ---------- 14. ¿Partimos? ----------
+let salta;
+escena(DE.partimos, FIN.partimos, "rojo", (s) => {
+  const atras = fondo(s, "rojo", []);
+  const l = linea(s, "¿Partımos?", { y: 730, alto: 236, ancho: 1000 });
+  const i = l.letras[5];
+  const cuerpo = parseFloat(getComputedStyle(l.e).fontSize);
+  salta = { x: l.x + i.offsetLeft + i.offsetWidth / 2, y: l.y + l.h * 0.5 - cuerpo * 0.445, r: cuerpo * 0.135 };
+  const grada = publico(s);
+  const dice = dicho("partimos", 0);
+  suena(dice, "salta"), suena(dice + 8, "idea", 0, 0.7);
+  return (f, n) => {
+    atras(n * 2.5, [540, 860]);
+    saltan(l, n - dice + 4, { cada: 0.45 });
+    const g = hunde(n - dice - 8, 0.22);
+    l.e.style.transform = `scale(${1 + g * 0.3}, ${1 - g})`;
+    grada({ sube: muelle(f + 4, 2, 0.6), evita: "rojo", salto: (k) => Math.abs(Math.sin(n * 0.42 + k * 0.9)) * 1.15 });
+  };
+});
+{
+  const n = Math.round(dicho("partimos", 0)) + 8;
+  CAMINO.push({ n: FIN.sorpresa - 5, ...sobreLaTapa(FIN.sorpresa) }, { n, ...salta, alto: 760, golpe: true }, { n: FIN.partimos - 6, ...salta }, { n: FIN.partimos + 9, x: 540, y: -260, r: 80, fuera: true });
+}
+
+// ---------- 15. Escríbenos ----------
+escena(DE.cierre, TOTAL + 1, "azul", (s, desde) => {
+  const ring = anillo(s, { y: 330, h: 810 });
+  const VE = { x: 540, y: 775, ancho: 880 };
+  const dice = dicho("cierre", 0);
+  const l = linea(s, "Escríbenos", { y: 206, alto: 190 });
+  // La dirección se escribe sola, al ritmo de la voz.
+  const [marca, fin] = new URL(catalogo.origen).host.split(".");
+  const [d1, d2] = [dicho("cierre", 1), dicho("cierre", 2)];
+  const direccion = el("direccion", `<i>${[...marca].map((x) => `<i>${x}</i>`).join("")}</i><b>${[...`.${fin}`].map((x) => `<i>${x}</i>`).join("")}</b><u></u>`, s);
+  direccion.style.clipPath = gajo(960, 156, { r: 46, bi: 22, bd: 22 });
+  const teclas = [...direccion.querySelectorAll("i i, b i")];
+  const cuando = (i) => (i < marca.length ? mezcla(d1 - 1, d1 + 27, i / marca.length) : i === marca.length ? d2 - 7 : d2 + (i - marca.length - 1) * 2);
+  const numero = `+${catalogo.estudio.whatsapp.replace(/^(..)(.)(....)(....)$/, "$1 $2 $3 $4")}`;
+  const llama = guion.remate - 14;
+  const espacio = el("espacio", "", s);
+  const boton = el("tres boton-wa", `${ICONOS.whatsapp}<span>${numero}</span>`, espacio);
+  boton.style.clipPath = gajo(900, 176, { r: 54, bi: 28, bd: 28 });
+  const hace = el("hace", "Páginas web · Bots de Discord · Reels · Videos", s);
+  const grada = publico(s);
+  const lluvia = papelitos(s, "azul", direccion);
+  teclas.forEach((_, i) => suena(cuando(i), "tecla", (i / teclas.length - 0.5) * 0.8));
+  suena(desde + 1, "abre"), suena(dice, "salta"), suena(llama, "pliega"), suena(guion.remate, "toca"), suena(guion.remate, "remate");
+  return (f, n) => {
+    const giro = 0.12 + 4 * Math.exp(-f / 12) + f * 0.011;
+    const remate = n - guion.remate;
+    ring.pinta({
+      ...VE, giro, altura: mezcla(1.2, 0.62, muelle(f, 1.2, 0.8)), nace: (i) => muelle(f - ((i * 7) % 24) * 0.4, 2.2, 0.55), a: Math.max(0, muelle(f - 9, 2, 0.5)), bola: f < 8 ? -9 : botes((f - 8) / 30, 4),
+      sube: (i) => [[d1, 0.5], [guion.remate, 1.1], [guion.remate + 30, 0.6], [guion.remate + 60, 0.6]].reduce((v, [h, k]) => v + (n > h ? k * Math.exp(-(((lejos(i, giro) - (n - h) * 0.95) / 1.7) ** 2)) : 0), 0),
+    });
+    saltan(l, n - dice + 3);
+    const sale = muelle(n - d1 + 9, 2.2, 0.6);
+    direccion.style.opacity = tramo(n, d1 - 9, d1 - 6);
+    direccion.style.transform = `perspective(1400px) rotateX(${mezcla(-100, 0, sale)}deg) scale(${1 - hunde(remate, 0.04)})`;
+    teclas.forEach((t, i) => {
+      t.style.opacity = n >= cuando(i) ? 1 : 0;
+      t.style.transform = `translateY(${-14 * Math.exp(-Math.max(0, n - cuando(i)) / 2.5)}px)`;
+    });
+    const escritas = teclas.filter((_, i) => n >= cuando(i)).length;
+    const cursor = direccion.lastElementChild;
+    cursor.style.left = `${escritas ? teclas[escritas - 1].getBoundingClientRect().right - direccion.getBoundingClientRect().left + 6 : teclas[0].offsetLeft - 6}px`;
+    cursor.style.opacity = n < guion.remate && Math.floor(n / 8) % 2 === 0 ? 1 : 0;
+    const a = muelle(n - llama, 2.1, 0.5);
+    boton.style.display = n > llama ? "" : "none";
+    boton.style.transform = `rotateX(${mezcla(-112, 0, a)}deg) scale(${1 - hunde(remate, 0.1) + 0.012 * Math.sin(Math.max(0, remate) * 0.42) * tramo(remate, 14, 24)})`;
+    entrarSuave(hace, n - guion.remate - 4);
+    // El público celebra con el pulso de la música.
+    const compas = (k) => { const x = (n - guion.remate - k * 0.5) % 15; return x > 0 ? Math.sin(Math.PI * tramo(x, 0, 13)) : 0; };
+    grada({ sube: 0.94 * muelle(f - 2, 1.6, 0.7), evita: "azul", salto: (k) => (remate > 0 ? (0.3 + 0.5 * Math.exp(-remate / 16)) * compas(k + 5) : 0.25 * Math.max(0, Math.sin(n * 0.42 + k))) });
+    lluvia(remate + 4);
+  };
+});
+const entrarSuave = (e, f) => {
+  const a = muelle(f, 2, 0.8);
+  e.style.opacity = tramo(f, 0, 5);
+  e.style.transform = `translateY(${(1 - a) * 50}px)`;
+};
+
+
+// ---------- Todo junto ----------
+const arriba = lienzo(document.body);
+arriba.canvas.className = "encima";
+/** El paso de una escena a otra: el anillo termina de tapar justo en el primer cuadro de la que llega. */
+const PASOS = [
+  { n: DE.andar, mundo: "rojo", desde: () => [punto.x, punto.y] },
+  { n: DE.marca, mundo: "azul", desde: () => [CUBO.x, CUBO.y] },
+  { n: DE.precio, mundo: "celeste", desde: () => [total.x, total.y] },
+  { n: DE.sorpresa, mundo: "naranja", desde: () => [590, ETIQUETA.y + 670] },
+  { n: DE.partimos, mundo: "rojo", desde: () => [CAJA.x, CAJA.y - 160] },
+  { n: DE.cierre, mundo: "azul", desde: () => [salta.x, salta.y] },
+];
+for (const p of PASOS) suena(p.n, "tapa");
+
+await Promise.all([...document.images].map((i) => i.decode()));
+window.TOTAL = TOTAL;
+window.datos = { golpes: golpes.sort((a, b) => a.n - b.n), total: TOTAL };
+window.pintar = async (n) => {
+  for (const x of escenas) {
+    const va = n >= x.desde && n < x.hasta;
+    x.s.style.visibility = va ? "visible" : "hidden";
+    if (va) await x.pinta(n - x.desde, n);
+  }
+  arriba.clearRect(0, 0, W, H);
+  for (const p of PASOS) if (n >= p.n - LISTO && n < p.n) tapa(arriba, (n - p.n + LISTO + 0.5) / LISTO, p.desde(), p.mundo);
+  viajera.pinta(n);
+  pintarBola(n);
+};
+window.listo = true;
+</script>
+</body>
+</html>

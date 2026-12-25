@@ -15,7 +15,7 @@ export function ffmpeg(...a) {
 }
 
 /** En qué cuadro del bucle empieza cada video (ver scripts/3d/servicios.sh). */
-const INICIO = { bots: 58, web: 20, reels: 30, video: 73, medida: 58 };
+export const INICIO = { bots: 58, web: 20, reels: 30, video: 73, medida: 58 };
 /** De dónde sale cada cuadro de los bucles 3D: los originales, si se indican en CUADROS, o sacados de sus videos. */
 export function bucles(trabajo) {
   let cuadros = process.env.CUADROS;
@@ -40,10 +40,12 @@ export async function dibujante(pagina, desviar, { ancho = 1080, alto = 1920 } =
   const navegador = await chromium.launch();
   const abrir = async () => {
     const p = await navegador.newPage({ viewport: { width: ancho, height: alto } });
-    p.on("pageerror", (e) => console.error(e.stack));
+    // Si la página falla al abrir, se corta de inmediato.
+    const falla = new Promise((_, corta) => p.on("pageerror", (e) => (console.error(e.stack), corta(e))));
+    falla.catch(() => {});
     p.on("console", (m) => m.type() === "error" && console.error(m.text(), m.location().url));
     await p.goto(`${servidor.url}${pagina}`);
-    await p.waitForFunction("window.listo", null, { timeout: 60000 });
+    await Promise.race([p.waitForFunction("window.listo", null, { timeout: 60000 }), falla]);
     return p;
   };
   const obreros = Number(process.env.OBREROS) || Math.max(1, Math.min(3, cpus().length - 1));
@@ -53,14 +55,19 @@ export async function dibujante(pagina, desviar, { ancho = 1080, alto = 1920 } =
   return {
     total: await primera.evaluate(() => window.TOTAL),
     datos: await primera.evaluate(() => window.datos),
-    /** Guarda los cuadros de la lista como 0000.jpg, 0001.jpg… Cada página toma un tramo seguido. En png salen sin fondo, si la página no lo pinta. */
+    /** Guarda los cuadros de la lista como 0000.jpg, 0001.jpg… Cada página toma un tramo corto, y al terminar, otro. En png salen sin fondo, si la página no lo pinta. */
     async cuadros(lista, carpeta, tipo = "jpg") {
       const t0 = Date.now();
-      const parte = Math.ceil(lista.length / obreros);
-      await Promise.all(paginas.map(async (p, k) => {
-        for (let i = k * parte; i < Math.min(lista.length, (k + 1) * parte); i++) {
-          await p.evaluate((x) => window.pintar(x), lista[i]);
-          await guardar(p, join(carpeta, `${String(i).padStart(4, "0")}.${tipo}`));
+      const TRAMO = 20;
+      let sigue = 0;
+      await Promise.all(paginas.map(async (p) => {
+        while (sigue < lista.length) {
+          const desde = sigue;
+          sigue += TRAMO;
+          for (let i = desde; i < Math.min(lista.length, desde + TRAMO); i++) {
+            await p.evaluate((x) => window.pintar(x), lista[i]);
+            await guardar(p, join(carpeta, `${String(i).padStart(4, "0")}.${tipo}`));
+          }
         }
       }));
       console.log(`${lista.length} cuadros en ${((Date.now() - t0) / 1000).toFixed(1)} s`);

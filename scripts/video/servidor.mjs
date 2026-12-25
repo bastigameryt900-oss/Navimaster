@@ -9,7 +9,7 @@ import { fileURLToPath } from "node:url";
 import ts from "typescript";
 
 export const RAIZ = resolve(fileURLToPath(import.meta.url), "../../..");
-const TIPOS = { ".html": "text/html; charset=utf-8", ".ts": "text/javascript", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json", ".woff2": "font/woff2", ".webp": "image/webp", ".png": "image/png" };
+const TIPOS = { ".html": "text/html; charset=utf-8", ".ts": "text/javascript", ".js": "text/javascript", ".mjs": "text/javascript", ".css": "text/css", ".json": "application/json", ".woff2": "font/woff2", ".webp": "image/webp", ".png": "image/png", ".jpg": "image/jpeg", ".svg": "image/svg+xml", ".webmanifest": "application/manifest+json" };
 
 /** `desviar` recibe la ruta pedida y puede devolver otro archivo. Entrega la dirección y cómo cerrarlo. */
 export async function servir(desviar = () => undefined) {

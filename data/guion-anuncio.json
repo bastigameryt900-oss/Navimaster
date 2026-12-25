@@ -1,0 +1,22 @@
+{
+  "voces": { "ella": { "quien": 0, "ritmo": 1.06 }, "el": { "quien": 5, "ritmo": 1.06 } },
+  "ritmo": { "pulso": 15, "antes": 4, "despues": 3, "cola": 90 },
+  "se_lee": { "Reels": "Rils", "YouTube": "Yutúb" },
+  "escenas": [
+    { "capitulo": "Idea", "voz": "ella", "escena": "idea", "mundo": "azul", "dice": "[¿Tienes] [una] [idea?]" },
+    { "capitulo": "Andar", "voz": "el", "escena": "andar", "mundo": "rojo", "dice": "[Nosotros] [la echamos] [a andar.]" },
+    { "capitulo": "Marca", "voz": "ella", "escena": "marca", "mundo": "azul", "dice": "Somos [Aurora] [Studios.]" },
+    { "capitulo": "Bots", "voz": "el", "escena": "bots", "mundo": "azul", "dice": "[Bots] para tu [Discord,] [desde] [cuarenta mil pesos.|$40.000]" },
+    { "capitulo": "Web", "voz": "ella", "escena": "web", "mundo": "amarillo", "dice": "[Páginas] [web,] [desde] [setenta mil.|$70.000]" },
+    { "capitulo": "Reels", "voz": "el", "escena": "reels", "mundo": "rojo", "dice": "[Reels,] [desde] [diez mil.|$10.000]" },
+    { "capitulo": "Videos", "voz": "ella", "escena": "video", "mundo": "verde", "dice": "Y [videos] para [YouTube,] [desde] [veinte mil.|$20.000]" },
+    { "capitulo": "App", "voz": "el", "escena": "app", "mundo": "naranja", "dice": "Y ahora, [todo] [en una app.]" },
+    { "capitulo": "Eliges", "minimo": 90, "voz": "ella", "escena": "eliges", "mundo": "rojo", "dice": "[Eliges] lo que [necesitas,]" },
+    { "capitulo": "Armas", "minimo": 120, "voz": "el", "escena": "armas", "mundo": "amarillo", "dice": "[armas] tu [pedido,]" },
+    { "capitulo": "Mandas", "minimo": 90, "voz": "ella", "escena": "mandas", "mundo": "verde", "dice": "y lo [mandas] por [WhatsApp.]" },
+    { "capitulo": "Precio", "voz": "el", "escena": "precio", "mundo": "celeste", "dice": "El [precio] se [confirma] [antes] de [empezar.]" },
+    { "capitulo": "Sorpresa", "voz": "ella", "escena": "sorpresa", "mundo": "naranja", "dice": "[Sin] cobros [sorpresa.]" },
+    { "capitulo": "Partimos", "voz": "el", "escena": "partimos", "mundo": "rojo", "dice": "[¿Partimos?]" },
+    { "capitulo": "Cierre", "voz": "ella", "escena": "cierre", "mundo": "azul", "dice": "[Escríbenos:] [aurorastudios] punto [shop.]" }
+  ]
+}

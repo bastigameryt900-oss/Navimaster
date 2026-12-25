@@ -6,41 +6,18 @@ El compás sale de la duración de cada escena, así que calza con cualquier tex
 la voz, la música se aparta; en cada cambio de escena, los gajos suben con una escala.
 """
 
-import json
 import sys
-from pathlib import Path
 
 import numpy as np
-import soundfile as sf
 
 from instrumentos import SR, TAU, azar, banda, barrido, bombo, burbuja, campana, clic, hz, palma, plato, t_, tecla
+from mezcla import CUADRO, abrir, bombeo, mezclar, pistas, poner
 
-taller = Path(sys.argv[1])
-guion = json.loads((taller / "tiempos.json").read_text())
-voz, _ = sf.read(taller / "voz.wav")
-CUADRO = SR // 30
+guion, voz = abrir(sys.argv[1])
 PULSO = 16 * CUADRO
 N = guion["cuadros"] * CUADRO
 escenas = guion["escenas"]
-
-
-def pista():
-    return np.zeros((2, N + 4 * SR))
-
-
-def poner(p, sonido, en, nivel=1.0, lado=0.0):
-    """Suma un sonido en la muestra `en`. `lado` va de -1 (izquierda) a 1 (derecha)."""
-    i = int(en)
-    if i < 0:
-        sonido, i = sonido[-i:], 0
-    if i >= p.shape[1]:
-        return
-    sonido = sonido[: p.shape[1] - i]
-    p[0, i : i + len(sonido)] += sonido * nivel * np.cos((lado + 1) * np.pi / 4) * 1.414
-    p[1, i : i + len(sonido)] += sonido * nivel * np.sin((lado + 1) * np.pi / 4) * 1.414
-
-
-colchon, marimba, bajo, golpes, efectos = (pista() for _ in range(5))
+colchon, marimba, bajo, golpes, efectos = pistas(N, 5)
 
 # ---------- Armonía ----------
 ACORDES = {
@@ -165,65 +142,6 @@ for _ in range(150):
 for i, n in enumerate(["D5", "A5", "D6", "F#6"]):
     poner(efectos, campana(hz(n)), final + (8 + i * 4) * CUADRO, 0.09, -0.3 + 0.2 * i)
 
-# ---------- Mezcla ----------
-total = N + 4 * SR
-
-
-def sonoridad(x):
-    """LUFS aproximados (curva K) de lo que suena, sin contar los silencios."""
-    f = np.fft.rfftfreq(x.shape[-1], 1 / SR) + 1e-6
-    peso = (1 + 0.585 * (f / 1500) ** 2 / (1 + (f / 1500) ** 2)) / np.sqrt(1 + (38 / f) ** 4)
-    y = np.fft.irfft(np.fft.rfft(np.atleast_2d(x)) * peso, x.shape[-1])
-    n = int(0.4 * SR)
-    m = y.shape[1] // n * n
-    trozos = (y[:, :m].reshape(y.shape[0], -1, n) ** 2).mean(2).sum(0)
-    trozos = trozos[trozos > trozos.max() * 0.01]
-    return -0.691 + 10 * np.log10(trozos.mean())
-
-
-# El bombo aparta un poco al resto: de ahí el vaivén.
-fase = (np.arange(total) % PULSO) / SR
-vaiven = np.where(np.arange(total) >= escenas[1]["desde"] * CUADRO, 1 - 0.45 * np.exp(-fase * 9) * np.clip(fase / 0.004, 0, 1), 1.0)
+vaiven = bombeo(N, PULSO, escenas[1]["desde"] * CUADRO)
 musica = colchon * vaiven + marimba * (0.4 + 0.6 * vaiven) + bajo * vaiven + golpes
-# La sala: una cola corta de ruido que se oscurece.
-largo = int(1.6 * SR)
-cola = np.arange(largo) / SR
-sala = np.stack([banda(azar.standard_normal(largo), 250, 5200) * np.exp(-cola * 3.6) * np.clip((cola - 0.012) / 0.01, 0, 1) for _ in range(2)])
-sala /= np.sqrt((sala**2).sum(1, keepdims=True))
-
-
-def con_sala(x, cuanto):
-    m = x.shape[1] + largo
-    return x + cuanto * np.fft.irfft(np.fft.rfft(x, m) * np.fft.rfft(sala, m), m)[:, : x.shape[1]]
-
-
-musica = con_sala(musica, 0.22)
-efectos = con_sala(efectos, 0.4)
-musica *= 10 ** ((-20.5 - sonoridad(musica)) / 20)
-
-# Al hablar la voz, la música baja; vuelve despacio en las pausas largas.
-habla = np.zeros(total)
-habla[: len(voz)] = np.abs(voz)
-paso = SR // 200
-e1, env = 0.0, []
-for x in np.add.reduceat(habla, np.arange(0, total, paso)) / paso:
-    meta = 1.0 if x > 0.012 else 0.0
-    e1 += (meta - e1) * (0.16 if meta > e1 else 0.014)
-    env.append(e1)
-aparta = np.interp(np.arange(total), np.arange(len(env)) * paso, env)
-aparta *= np.clip((fin - 0.05 * SR - np.arange(total)) / (0.2 * SR), 0, 1)  # El remate entra con todo.
-musica *= 1 - 0.62 * aparta
-efectos *= 0.9 * (1 - 0.38 * aparta)
-
-voces = np.zeros((2, total))
-voces[:, : len(voz)] = voz * 10 ** ((-15.4 - sonoridad(np.stack([voz, voz]))) / 20)
-mezcla = voces + musica + efectos
-mezcla = np.fft.irfft(np.fft.rfft(mezcla) / (1 + (32 / (np.fft.rfftfreq(total, 1 / SR) + 1e-6)) ** 4), total)[:, :N]
-mezcla[:, -int(0.35 * SR) :] *= np.linspace(1, 0, int(0.35 * SR)) ** 0.7
-print(f"voz {sonoridad(voces):.1f}  música {sonoridad(musica):.1f}  todo {sonoridad(mezcla):.1f} LUFS, {N / SR:.1f} s")
-mezcla *= 10 ** ((-14.8 - sonoridad(mezcla)) / 20)
-# Techo blando: los golpes no pasan de -1 dB.
-techo = 0.89
-fuera = np.abs(mezcla) > 0.6
-mezcla[fuera] = np.sign(mezcla[fuera]) * (0.6 + (techo - 0.6) * np.tanh((np.abs(mezcla[fuera]) - 0.6) / (techo - 0.6)))
-sf.write(sys.argv[2], mezcla.T.astype(np.float32), SR, subtype="PCM_16")
+mezclar(sys.argv[2], voz, musica, efectos, fin, N)

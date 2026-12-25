@@ -1,6 +1,6 @@
 {
   "name": "aurora-studios-app",
-  "version": "2.0.0",
+  "version": "2.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -9,7 +9,9 @@
     "importar": "node scripts/importar-catalogo.mjs",
     "iconos": "node scripts/generar-iconos.mjs",
     "laminas": "node scripts/generar-laminas.mjs",
+    "logos": "node --experimental-strip-types --no-warnings scripts/logos/logos.mjs",
     "proceso": "node scripts/video/proceso.mjs",
+    "anuncio": "node scripts/video/anuncio.mjs",
     "promo": "node scripts/video/promo.mjs"
   },
   "dependencies": {

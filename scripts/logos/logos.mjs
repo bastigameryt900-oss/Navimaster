@@ -1,9 +1,9 @@
 /**
  * Las propuestas de logo, en todos los formatos.
  *
- *   node scripts/logos/logos.mjs <carpeta de salida>
- *   node scripts/logos/anima.mjs <carpeta de salida>      los mismos, armándose en un video
- *   node scripts/logos/lamina.mjs lamina.png              todos juntos, para elegir
+ *   npm run logos -- <carpeta de salida>
+ *
+ * Al final corre anima.mjs, que los arma en un video. lamina.mjs los pone todos juntos, para elegir.
  *
  * Los SVG llevan las letras en trazos (letras.json, que hace letras.py): se ven igual en cualquier programa.
  */
@@ -42,4 +42,5 @@ await Promise.all(
     await writeFile(path.join(carpeta, "favicon.png"), await aPng(componer(letras, l, "simbolo", { aire: 2 }), 64));
   }),
 );
+await import("./anima.mjs");
 console.log(LOGOS.length, "logos en", salida);

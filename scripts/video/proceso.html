@@ -26,7 +26,6 @@
   .promesa { justify-content: space-between; font-stretch: 104%; }
   .llamada { white-space: nowrap; justify-content: center; gap: 28px; }
   .llamada svg { width: 100px; height: 100px; }
-  .papel { position: absolute; left: 0; top: 0; }
   .sitio { position: absolute; left: 0; right: 0; text-align: center; font: 700 60px Rubik; letter-spacing: -0.02em; }
 </style>
 </head>
@@ -35,7 +34,7 @@
 import catalogo from "/data/catalogo.json" with { type: "json" };
 import guion from "/tiempos.json" with { type: "json" };
 import {
-  BLANCO, COLORES, FILA, ICONOS, LOGO, MUNDOS, N, NOCHE, acota, anillo, botes, bucle, el, enLineas, entrar, gajo, lejos, letras, llega, losa, mezcla, muelle, publico, seccion, sector, segundo, suave, titulo, tramo,
+  BLANCO, COLORES, FILA, ICONOS, LOGO, MUNDOS, N, NOCHE, acota, anillo, botes, bucle, el, enLineas, entrar, gajo, lejos, letras, llega, losa, mezcla, muelle, papelitos, publico, seccion, sector, segundo, suave, titulo, tramo,
 } from "/scripts/video/piezas.js";
 
 /*
@@ -394,14 +393,7 @@ function despedida(s, e) {
   sitio.style.top = "1390px";
   // Papelitos que lanza el público con el golpe final.
   const remate = guion.remate - e.desde;
-  const papeles = Array.from({ length: 96 }, (_, i) => {
-    const azar = (k) => (Math.sin((i + 1) * k) * 43758.5453) % 1;
-    const p = el("papel", "", s);
-    boton.before(p);
-    const [w, h] = [40 + 22 * azar(3.1), 30 + 12 * azar(4.7)];
-    Object.assign(p.style, { width: `${w}px`, height: `${h}px`, background: COLORES[FILA.filter((c) => c !== "azul")[i % (FILA.length - 1)]], clipPath: gajo(w, h, { r: 9, bi: 7, bd: 7 }) });
-    return { p, x: 540 + 560 * azar(12.9), vx: 7 * azar(7.7), sale: 5 + 5 * azar(2.3), sube: 50 + 15 * azar(5.3), gira: 16 * azar(9.1), vuelca: 0.2 + 0.09 * azar(6.1) };
-  });
+  const lluvia = papelitos(s, "azul", boton);
   return {
     titulos: [{ ...t, horas }],
     usadas: e.palabras.map((_, i) => i),
@@ -414,13 +406,7 @@ function despedida(s, e) {
       boton.style.opacity = tramo(f, llama - 5, llama - 2);
       boton.style.transform = `translateY(${mezcla(340, 0, a)}px) scale(${mezcla(0.6, 1, a) - hunde})`;
       entrar(sitio, f - llama - 9, { gira: 0, desde: 1 });
-      for (const { p, x, vx, sale, sube, gira, vuelca } of papeles) {
-        const t = f - remate - sale + 5;
-        p.style.visibility = t > 0 ? "inherit" : "hidden";
-        // El aire los frena: suben de golpe y bajan planeando.
-        const y = 1840 - sube * 26 * (1 - Math.exp(-t / 15)) + 5.5 * Math.max(0, t - 16) + 9 * Math.sin(t * 0.16 + x);
-        p.style.transform = `translate(${x + vx * 14 * (1 - Math.exp(-t / 18)) + 16 * Math.sin(t * 0.13 + vx)}px, ${y}px) rotate(${gira * t}deg) scaleY(${Math.cos(t * vuelca + x)})`;
-      }
+      lluvia(f - remate + 5);
     },
   };
 }

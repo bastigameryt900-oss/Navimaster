@@ -1,6 +1,8 @@
-"""La voz del video «Cómo trabajamos»: lee data/guion-proceso.json y dice cuándo suena cada palabra.
+"""La voz de un video: lee su guion y dice cuándo suena cada palabra.
 
-    MODELOS=carpeta python voz.py salida/     deja salida/voz.wav y salida/tiempos.json
+    MODELOS=carpeta python voz.py data/guion-proceso.json salida/     deja salida/voz.wav y salida/tiempos.json
+
+El guion trae una sola voz («voz») o varias («voces»), y en ese caso cada escena dice cuál habla.
 
 Las frases ya dichas quedan guardadas en salida/frases: al cambiar el texto solo se graban las nuevas.
 
@@ -28,15 +30,16 @@ import soundfile as sf
 from scipy.signal import butter, resample_poly, sosfilt
 
 RAIZ = Path(__file__).resolve().parents[2]
-GUION = json.loads((RAIZ / "data/guion-proceso.json").read_text())
+GUION = json.loads(Path(sys.argv[1]).read_text())
 MODELOS = Path(os.environ["MODELOS"])
 SR = 48000
 CPS = 30  # cuadros por segundo del video
-PULSO = 16  # cuadros: 112,5 pulsos por minuto, como la música
+RITMO = {"pulso": 16, "calce": 2, "antes": 13, "despues": 12, "cola": 64, **GUION.get("ritmo", {})}
+PULSO = RITMO["pulso"]  # cuadros: con 16 son 112,5 pulsos por minuto, como la música
 TOMAS = int(os.environ.get("TOMAS", 3))
 PAUSA = 0.3  # entre una frase y otra
-ANTES, DESPUES = 13, 12  # cuadros de aire al entrar y al salir de una escena
-COLA = 64  # un compás más al final: el golpe de cierre, sin voz
+ANTES, DESPUES = RITMO["antes"], RITMO["despues"]  # cuadros de aire al entrar y al salir de una escena
+COLA = RITMO["cola"]  # un compás más al final: el golpe de cierre, sin voz
 
 
 def modelo(nombre):
@@ -60,6 +63,7 @@ def oido():
 
 
 CIFRAS = {n: str(i) for i, n in enumerate("cero uno dos tres cuatro cinco seis siete ocho nueve diez".split())}
+MILES = {f"{i}0000": f"{n} mil".split() for i, n in enumerate("diez veinte treinta cuarenta cincuenta sesenta setenta ochenta noventa".split(), 1)}
 
 
 def pelar(palabra):
@@ -99,7 +103,14 @@ def escuchar(x, sr):
         else:
             oidas[-1][0] += ficha
         oidas[-1][2] = cuando - margen + 0.08
-    return [(pelar(p), a, b) for p, a, b in oidas if pelar(p)]
+    # «70.000» son dos palabras dichas.
+    sueltas = [(q, a + (b - a) * i / 2, a + (b - a) * (i + 1) / 2) if pelar(p) in MILES else (q, a, b) for p, a, b in oidas for i, q in enumerate(MILES.get(pelar(p), [p]))]
+    return [(pelar(p), a, b) for p, a, b in sueltas if pelar(p)]
+
+
+def parecido(texto, oidas):
+    """De 0 a 1, cuánto de lo escrito se oyó."""
+    return difflib.SequenceMatcher(None, [pelar(p) for p in texto.split()], [p for p, _, _ in oidas], autojunk=False).ratio()
 
 
 def ubicar(palabras, oidas, dura):
@@ -149,21 +160,20 @@ def afinar(horas, x, sr):
     return afinadas
 
 
-def grabar(se_dice):
+def grabar(texto, se_dice, voz):
     """La mejor de varias tomas de una frase: (cuánto se entiende, sonido, frecuencia, lo que se oye)."""
-    palabras = se_dice.split()
-    guardada = FRASES / (hashlib.sha1(json.dumps([se_dice, GUION["voz"]]).encode()).hexdigest()[:16] + ".npz")
+    guardada = FRASES / (hashlib.sha1(json.dumps([se_dice, voz]).encode()).hexdigest()[:16] + ".npz")
     if guardada.exists():
         g = np.load(guardada)
         return float(g["igual"]), g["x"], int(g["sr"]), json.loads(str(g["oidas"]))
     mejor = None
     for _ in range(TOMAS):
         g = s.GenerationConfig()
-        g.sid, g.num_steps, g.speed, g.extra = GUION["voz"]["quien"], 14, GUION["voz"]["ritmo"], {"lang": "es"}
+        g.sid, g.num_steps, g.speed, g.extra = voz["quien"], 14, voz["ritmo"], {"lang": "es"}
         a = boca().generate(como_suena(se_dice), g)
         x = recortar(np.array(a.samples), a.sample_rate)
         oidas = escuchar(x, a.sample_rate)
-        igual = difflib.SequenceMatcher(None, [pelar(p) for p in palabras], [p for p, _, _ in oidas], autojunk=False).ratio()
+        igual = max(parecido(texto, oidas), parecido(se_dice, oidas))
         if mejor is None or igual > mejor[0]:
             mejor = (igual, x, a.sample_rate, oidas)
         if igual == 1:
@@ -172,36 +182,33 @@ def grabar(se_dice):
     return mejor
 
 
-def decir(texto, se_dice):
+def decir(texto, se_dice, voz):
     """Una frase y la hora de cada una de sus palabras escritas."""
-    palabras = se_dice.split()
-    igual, x, sr, oidas = grabar(se_dice)
+    if len(texto.split()) != len(se_dice.split()):
+        raise SystemExit(f"En «se_lee», cada cambio tiene que conservar el número de palabras: {texto}")
+    igual, x, sr, oidas = grabar(texto, se_dice, voz)
     aviso = "" if igual > 0.97 else "   ← se oye: " + " ".join(p for p, _, _ in oidas)
     print(f"  {igual:4.0%}  {len(x) / sr:4.1f} s  {texto}{aviso}", flush=True)
-    horas = afinar(ubicar(palabras, oidas, len(x) / sr), x, sr)
-    # «V Región» se lee «Quinta Región»: la hora de cada palabra escrita es la de la que le toca.
-    escritas = texto.split()
-    if len(escritas) != len(palabras):
-        raise SystemExit(f"En «se_lee», cada cambio tiene que conservar el número de palabras: {texto}")
-    return resample_poly(x, SR, sr), list(zip(escritas, horas))
+    # «V Región» se lee «Quinta Región», y el oído puede anotarlo de cualquiera de las dos formas.
+    como = max((se_dice, texto), key=lambda t: parecido(t, oidas))
+    horas = afinar(ubicar(como.split(), oidas, len(x) / sr), x, sr)
+    return resample_poly(x, SR, sr), list(zip(texto.split(), horas))
 
 
 def compas(cuadros):
-    """El siguiente cuadro que cae en pulso par: así cada escena entra a tiempo con la música."""
-    return -(-cuadros // (2 * PULSO)) * 2 * PULSO
+    """El siguiente cuadro que cae en pulso (o en pulso par, si «calce» es 2): así cada escena entra a tiempo con la música."""
+    paso = RITMO["calce"] * PULSO
+    return -(-cuadros // paso) * paso
 
 
-DIBUJOS = ["hola", "charla", "piezas", "productos", "entrega", "compromisos", "cierre"]
 MUNDOS = ["azul", "amarillo", "rojo", "verde", "naranja", "celeste"]
 for e in GUION["escenas"]:
-    if e.get("escena") not in DIBUJOS:
-        sys.exit(f"«{e['capitulo']}»: la escena tiene que ser una de estas: {', '.join(DIBUJOS)}.")
     if e.get("mundo") not in MUNDOS:
         sys.exit(f"«{e['capitulo']}»: el mundo tiene que ser uno de estos colores: {', '.join(MUNDOS)}.")
     if not re.search(r"\[[^\]]*\w[^\]]*\]", e["dice"]):
         sys.exit(f"«{e['capitulo']}»: falta marcar entre [corchetes] lo que se dibuja.")
 
-salida = Path(sys.argv[1])
+salida = Path(sys.argv[2])
 FRASES = salida / "frases"
 FRASES.mkdir(parents=True, exist_ok=True)
 
@@ -223,13 +230,16 @@ for e in GUION["escenas"]:
         se_dice = frase
         for escrito, leido in GUION["se_lee"].items():
             se_dice = se_dice.replace(escrito, leido)
-        x, dichas = decir(frase, se_dice)
+        x, dichas = decir(frase, se_dice, GUION["voces"][e["voz"]] if "voces" in GUION else GUION["voz"])
+        if "voces" in GUION:  # Dos personas que se turnan tienen que sonar igual de fuerte.
+            fuerte = x[np.abs(x) > 0.1 * np.abs(x).max()]
+            x = x * 0.12 / np.sqrt((fuerte**2).mean())
         pistas.append((n0 / CPS + en, x))
         palabras += [{"t": p, "en": round((n0 / CPS + en + h) * CPS, 2), "frase": len(pistas) - 1} for p, h in dichas]
         en += len(x) / SR
         fin = en
         en += PAUSA
-    dura = compas(round(fin * CPS) + DESPUES) + (COLA if e is GUION["escenas"][-1] else 0)
+    dura = compas(max(round(fin * CPS) + DESPUES, e.get("minimo", 0))) + (COLA if e is GUION["escenas"][-1] else 0)
     escenas.append({**{c: e[c] for c in e if c != "dice"}, "desde": n0, "dura": dura, "calla": round((n0 / CPS + fin) * CPS, 2), "palabras": palabras,
                     "marcas": [{"t": t, "en": palabras[k]["en"], "palabra": k, "cuantas": n} for k, n, t in marcas]})
     n0 += dura

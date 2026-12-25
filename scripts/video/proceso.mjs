@@ -9,13 +9,18 @@
  *   --mira 0,120,300   solo una hoja con esos cuadros, para revisar (usa la última voz)
  */
 import { spawnSync } from "node:child_process";
-import { copyFileSync, existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
+import { copyFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { bucles, dibujante, ffmpeg, hoja, montar } from "./cuadros.mjs";
 import { RAIZ } from "./servidor.mjs";
 
 const TALLER = process.env.TALLER ?? join(tmpdir(), "video-proceso");
+const GUION = join(RAIZ, "data/guion-proceso.json");
+const DIBUJOS = ["hola", "charla", "piezas", "productos", "entrega", "compromisos", "cierre"];
+for (const { capitulo, escena } of JSON.parse(readFileSync(GUION, "utf8")).escenas)
+  if (!DIBUJOS.includes(escena)) throw new Error(`«${capitulo}»: la escena tiene que ser una de estas: ${DIBUJOS.join(", ")}.`);
+
 const python = (...a) => {
   const r = spawnSync(process.env.PYTHON ?? "python3", a, { stdio: "inherit" });
   if (r.status) throw new Error(`falló ${a[0]}`);
@@ -24,7 +29,7 @@ const i = process.argv.indexOf("--mira");
 const mira = i > 0 && process.argv[i + 1].split(",").map(Number);
 
 mkdirSync(TALLER, { recursive: true });
-if (!mira || !existsSync(join(TALLER, "tiempos.json"))) python(join(RAIZ, "scripts/video/voz.py"), TALLER);
+if (!mira || !existsSync(join(TALLER, "tiempos.json"))) python(join(RAIZ, "scripts/video/voz.py"), GUION, TALLER);
 const carpeta = mkdtempSync(join(tmpdir(), "proceso-"));
 const deBucles = bucles(carpeta);
 const d = await dibujante("/scripts/video/proceso.html", (ruta) => (ruta === "/tiempos.json" ? join(TALLER, "tiempos.json") : deBucles(ruta)));

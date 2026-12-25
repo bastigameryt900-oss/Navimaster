@@ -14,9 +14,9 @@ export type Punto = { x: number; y: number };
 type Viaje = { desde: Punto; mundo: Mundo; regreso: boolean; llegar: () => void };
 
 /** Milisegundos: lo que tarda el anillo en tapar, el telón en subir y lo que se reparten sus gajos. */
-const TAPA = 330;
-const SUBE = 420;
-const TURNOS = 160;
+export const TAPA = 330;
+export const SUBE = 420;
+export const TURNOS = 160;
 /** Lo que puede atrasarse el viaje, en total, si el teléfono se atasca; pasado eso, manda el reloj. */
 const PACIENCIA = 220;
 const GAJOS = 12;
@@ -45,8 +45,8 @@ function trozo(c: Pincel, { x, y }: Punto, angulo: number, dentro: number, fuera
   if (redondo) c.stroke();
 }
 
-/** El anillo que sale del dedo: dos filas de gajos montadas en un disco del color de la sección. En t = TAPA no queda nada sin tapar. */
-function anillo(c: Pincel, t: number, desde: Punto, color: string, ancho: number, alto: number) {
+/** El anillo que sale del dedo: dos filas de gajos montadas en un disco del color de la sección. En t = TAPA no queda nada sin tapar. Lo usa también el anuncio. */
+export function anillo(c: Pincel, t: number, desde: Punto, color: string, ancho: number, alto: number) {
   const lejos = Math.hypot(Math.max(desde.x, ancho - desde.x), Math.max(desde.y, alto - desde.y));
   const fila = Math.min(170, Math.max(58, lejos * 0.17));
   const fin = lejos / Math.cos(PASO / 2) + fila * 2 + 8;
@@ -77,7 +77,7 @@ function anillo(c: Pincel, t: number, desde: Punto, color: string, ancho: number
 type Fleco = { x: number; ancho: number; alto: number; color: string; inclina: number };
 
 /** Los gajos que cuelgan de la cabecera, medidos de los de verdad; si la pantalla no tiene, unos parecidos. */
-function flecos(cabeza: Element | null, ancho: number): Fleco[] {
+export function flecos(cabeza: Element | null, ancho: number): Fleco[] {
   const suyos = cabeza?.querySelectorAll<HTMLElement>(".grada[data-cuelga] i") ?? [];
   if (suyos.length)
     return [...suyos].map((g) => ({
@@ -98,7 +98,7 @@ function flecos(cabeza: Element | null, ancho: number): Fleco[] {
 }
 
 /** El telón: columnas del color de la sección, cada una con su gajo en la punta. En t = 0 lo tapa todo; al final cuelga de `borde`. */
-function telon(c: Pincel, t: number, desde: Punto, color: string, tela: Fleco[], borde: number, ancho: number, alto: number) {
+export function telon(c: Pincel, t: number, desde: Punto, color: string, tela: Fleco[], borde: number, ancho: number, alto: number) {
   const lados = Math.max(desde.x, ancho - desde.x);
   const radio = Math.min(13, Math.max(5, ancho * 0.013));
   for (const f of tela) {

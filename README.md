@@ -49,6 +49,31 @@ que dura cada frase. Tarda unos cinco minutos.
 La voz es sintética y se graba sin internet, con dos modelos abiertos. Al principio de `scripts/video/voz.py` dice
 cuáles son y de dónde se bajan.
 
+## El video publicitario
+
+Es vertical, dura 40 segundos y lo cuentan dos voces que se turnan. El texto está en `data/guion-anuncio.json`, con las
+mismas reglas del video de «Cómo trabajamos»; además, cada escena dice cuál de las dos `voces` habla.
+
+```bash
+npm run build      # el teléfono del anuncio muestra esta app, filmada cuadro a cuadro
+MODELOS=/ruta/a/los/modelos PYTHON=/ruta/a/python npm run anuncio -- anuncio.mp4
+```
+
+Los precios salen de `data/catalogo.json`, pero también los dice la voz: si cambian, hay que cambiarlos en el guion.
+
+## Términos, privacidad y cookies
+
+Se leen dentro de la app, sin salir a la web, y también sin conexión. `npm run importar` los copia de aurorastudios.shop
+a `data/legal.json`. Lo propio de la app (qué guarda el teléfono y qué no) va aparte, en `lib/legal.ts`.
+
+## Logos
+
+```bash
+npm run logos -- carpeta/     # seis logos nuevos y el actual, en SVG, PNG y con animación
+```
+
+Los dibujos están en `scripts/logos/simbolos.mjs`. Para usar otro en la app, cambia `lib/logo.ts` y corre `npm run iconos`.
+
 ## Publicar la web
 
 **En Netlify**, donde ya está aurorastudios.shop: *Add new site → Import an existing project*, elige este
@@ -105,6 +130,8 @@ Todo está hecho con código, sin bancos de imágenes. Solo hace falta volver a 
 | `npm run laminas` | El anillo de la portada en imagen fija y la imagen para compartir | Playwright |
 | `npm run proceso` | El video con voz de «Cómo trabajamos» | Playwright, ffmpeg y Python con numpy, scipy, soundfile y sherpa-onnx |
 | `npm run promo` | El video promocional, con su música | Playwright, ffmpeg y Python con numpy |
+| `npm run anuncio` | El video publicitario a dos voces | Lo mismo que `proceso`, y la app compilada en `out/` |
+| `npm run logos` | Los logos en todos sus formatos | Playwright y ffmpeg |
 | `scripts/3d/servicios.sh` | Las animaciones 3D de los servicios | Blender como módulo (`bpy` 5.3, Python 3.13), ffmpeg y la letra Anybody en `.ttf` |
 
 ## Cómo está organizado
