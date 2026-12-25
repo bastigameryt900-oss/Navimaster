@@ -24,6 +24,8 @@ public class MainActivity extends BridgeActivity {
         super.onCreate(savedInstanceState);
         EdgeToEdge.enable(this);
         if (getBridge() == null) return; // Sin WebView, Capacitor muestra su propio aviso.
+        // Mientras llega la página, y donde ella no alcance, el mismo fondo que la pantalla de carga.
+        getBridge().getWebView().setBackgroundColor(getColor(R.color.fondo));
         llegarALosBordes();
         // Después de que Capacitor coloque las barras a su manera.
         getWindow().getDecorView().post(() -> esconderLaHora(getResources().getConfiguration()));

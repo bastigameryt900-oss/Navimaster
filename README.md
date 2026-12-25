@@ -29,6 +29,26 @@ npm run build
 Las apps instaladas además consultan los precios de la web cada vez que se abren, así que un cambio de precio
 se ve sin publicar una versión nueva. Un servicio nuevo sí necesita estos pasos.
 
+## Cambiar el texto del video «Cómo trabajamos»
+
+Lo que dice la voz está en `data/guion-proceso.json`, escena por escena. Cambia el texto y corre:
+
+```bash
+MODELOS=/ruta/a/los/modelos PYTHON=/ruta/a/python npm run proceso
+```
+
+Con eso se graba otra vez la voz, y la música, los dibujos, los subtítulos y los capítulos se acomodan solos a lo
+que dura cada frase. Tarda unos cinco minutos.
+
+- Lo que va entre `[corchetes]` aparece dibujado justo cuando la voz lo dice. Si el dibujo debe decir otra cosa, va
+  después de una barra: `[todo funcione|todo funciona]`.
+- `se_lee` corrige cómo se pronuncia algo: «V Región» se dice «Quinta Región».
+- `voz.quien` elige la voz: de 0 a 4 son de mujer y de 5 a 9, de hombre. `voz.ritmo` es la velocidad.
+- `escena` elige el dibujo: `hola`, `charla`, `piezas`, `productos`, `entrega`, `compromisos` o `cierre`.
+
+La voz es sintética y se graba sin internet, con dos modelos abiertos. Al principio de `scripts/video/voz.py` dice
+cuáles son y de dónde se bajan.
+
 ## Publicar la web
 
 **En Netlify**, donde ya está aurorastudios.shop: *Add new site → Import an existing project*, elige este
@@ -81,17 +101,19 @@ Todo está hecho con código, sin bancos de imágenes. Solo hace falta volver a 
 
 | Orden | Qué hace | Necesita |
 | --- | --- | --- |
-| `npm run iconos` | Iconos de la web y de iPhone. Los de Android son vectores en `android/app/src/main/res` | — |
-| `npm run laminas` | La portada fija y la imagen para compartir | Playwright |
+| `npm run iconos` | Los iconos y la pantalla de carga de la web, iPhone y Android | — |
+| `npm run laminas` | El anillo de la portada en imagen fija y la imagen para compartir | Playwright |
+| `npm run proceso` | El video con voz de «Cómo trabajamos» | Playwright, ffmpeg y Python con numpy, scipy, soundfile y sherpa-onnx |
 | `npm run promo` | El video promocional, con su música | Playwright, ffmpeg y Python con numpy |
-| `scripts/3d/servicios.sh` | Las animaciones 3D de los servicios | Blender como módulo (`bpy` 5.3, Python 3.13) y ffmpeg |
-| `scripts/3d/portada.py` | La luz de la portada, calculada para cada altura del sol | Blender como módulo |
+| `scripts/3d/servicios.sh` | Las animaciones 3D de los servicios | Blender como módulo (`bpy` 5.3, Python 3.13), ffmpeg y la letra Anybody en `.ttf` |
 
 ## Cómo está organizado
 
-- `app/`: páginas, colores y animaciones CSS.
+- `app/`: páginas, estilos y animaciones CSS.
 - `components/`: pantallas (`pantallas/`), piezas y botones (`ui/`).
-- `lib/luz.ts`: el sol de la portada. Su altura es la variable `--dia`, y de ella salen todos los colores.
-- `lib/movimiento.ts`: cómo se hunden y rebotan los botones.
-- `lib/escena/`: el dibujo de la portada en WebGL.
-- `public/licencias/`: licencias de las tipografías Archivo y Geist.
+- `lib/paleta.ts`: los colores de la marca y qué color lleva cada servicio.
+- `lib/logo.ts`: el dibujo del logo, el mismo en la app, los iconos y los videos.
+- `lib/luz.ts`: el día y la noche. Los mueve la variable `--dia`, y de ella salen los colores de cada página.
+- `lib/movimiento.ts`: cómo se hunden los botones y la ola de colores que los recorre.
+- `lib/escena/`: el anillo 3D de la portada, en WebGL.
+- `public/licencias/`: licencias de las tipografías Anybody y Rubik.

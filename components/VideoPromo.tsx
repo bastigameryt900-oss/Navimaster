@@ -44,7 +44,7 @@ export function VideoPromo({ activa }: { activa: boolean }) {
   }
 
   return (
-    <div className="promo">
+    <div className="promo gajo">
       <video
         ref={video}
         src={recurso("/media/promo.mp4")}

@@ -3,10 +3,8 @@
 @import "./animaciones.css";
 
 /*
- * --dia es la altura del sol hecha número: 0 noche cerrada, 1 pleno día.
- * lib/luz.ts la mueve cuadro a cuadro y todos los colores salen de ella.
- * El sombreador de la portada (lib/escena/sombreador.ts) repite la mezcla de
- * --fondo: si cambia aquí, cambia allá.
+ * --dia va de 0 (noche) a 1 (día): lib/luz.ts la mueve cuadro a cuadro y de
+ * ella salen todos los colores de la página. Los seis vivos no cambian nunca.
  */
 @property --dia {
   syntax: "<number>";
@@ -14,34 +12,59 @@
   initial-value: 1;
 }
 
+/* El color de la cabecera, para que pueda pasar de uno a otro. */
+@property --cinta {
+  syntax: "<color>";
+  inherits: true;
+  initial-value: transparent;
+}
+
 :root {
-  /* La marca: no cambian con la luz */
-  --tinta: #15141b;
-  --crema: #fdfcf9;
-  --sol: #ffd43b;
-  --sol-claro: #fff2b0;
+  /* Los mismos valores que lib/paleta.ts */
+  --rojo: #e8193a;
+  --naranja: #ff7a1a;
+  --amarillo: #ffc91f;
+  --verde: #12b76a;
+  --celeste: #2bb8f5;
+  --azul: #2a46f0;
+  --rojo-hondo: #a80f38;
+  --naranja-claro: #ffa552;
+  --amarillo-claro: #ffe27a;
+  --verde-hondo: #067a4c;
+  --celeste-claro: #a4e2ff;
+  --azul-hondo: #1a2a9e;
+  --noche: #0b1046;
   --whatsapp: #25d366;
 
   /* Pleno día, para navegadores sin color-mix */
-  --fondo: #fdfcf9;
-  --superficie: #f5f2eb;
-  --superficie-2: #ebe7dd;
-  --texto: #15141b;
-  --suave: #4c4855;
-  --linea: #15141b24;
-  --linea-fuerte: #15141b8c;
-  --foco: #3651f2;
-  --error: #c02238;
-  --banda: #15141b;
+  --fondo: #ffffff;
+  --superficie: #eef2ff;
+  --superficie-2: #dde5ff;
+  --texto: #0b1046;
+  --suave: #474d7e;
+  /* Los de la página, también dentro de un bloque de color. */
+  --pagina: var(--fondo);
+  --sobre-pagina: var(--texto);
+  --linea: #0b104626;
+  --linea-fuerte: #0b104694;
+  --foco: #2a46f0;
+  --error: #c4123a;
 
   --arriba: var(--safe-area-inset-top, env(safe-area-inset-top, 0px));
   --abajo: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
   /* Con el teléfono acostado, la cámara y los botones del sistema quedan a los lados. */
   --costados: max(var(--safe-area-inset-left, env(safe-area-inset-left, 0px)), var(--safe-area-inset-right, env(safe-area-inset-right, 0px)));
   --margen: max(20px, 5vw, var(--costados));
-  --alto-cabecera: 60px;
-  --alto-pestanas: 66px;
-  --sobre-pestanas: calc(var(--alto-pestanas) + var(--abajo) + 10px);
+  /* Lo que agranda la letra el teléfono (app/layout.tsx). Los titulares ya llenan el ancho: no crecen con ella. */
+  --letra: 1;
+  /* Los subtítulos sí crecen, hasta donde caben. */
+  --tope: calc(min(var(--letra), 1.3) / var(--letra));
+  --alto-cabecera: 62px;
+  --alto-pestanas: 74px;
+  /* El anillo del que las pestañas son cuatro gajos. */
+  --ancho-pestanas: min(430px, calc(100vw - 14px - var(--costados) * 2));
+  --radio-pestanas: calc(var(--ancho-pestanas) * 2.405);
+  --sobre-pestanas: calc(var(--alto-pestanas) + var(--abajo) + 8px);
 
   /* Muelles (los mismos que lib/movimiento.ts) */
   --muelle: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -51,27 +74,74 @@
 
 @supports (color: color-mix(in srgb-linear, red calc(1 * 50%), blue)) {
   :root {
-    --d: calc(var(--dia) * 100%);
-    /* El texto se da vuelta más rápido que el fondo: así se lee durante casi todo el amanecer. */
-    --t: calc(clamp(0, (var(--dia) - 0.3) * 4, 1) * 100%);
-    --alba: calc(var(--dia) * (1 - var(--dia)) * 220%);
-    --fondo: color-mix(in srgb-linear, #ffb347 var(--alba), color-mix(in srgb-linear, #fdfcf9 var(--d), #141319));
-    --superficie: color-mix(in srgb-linear, #ffa62e var(--alba), color-mix(in srgb-linear, #f5f2eb var(--d), #211f28));
-    --superficie-2: color-mix(in srgb-linear, #ff9d1f var(--alba), color-mix(in srgb-linear, #ebe7dd var(--d), #2f2c38));
-    --texto: color-mix(in srgb-linear, #15141b var(--t), #f6f3ee);
-    --suave: color-mix(in srgb-linear, #4c4855 var(--t), #cbc5d3);
-    --linea: color-mix(in srgb-linear, #15141b24 var(--t), #f6f3ee29);
-    --linea-fuerte: color-mix(in srgb-linear, #15141b8c var(--t), #f6f3ee8c);
-    --foco: color-mix(in srgb-linear, #3651f2 var(--t), #a8b8ff);
-    --error: color-mix(in srgb-linear, #c02238 var(--t), #ff8c9b);
-    --banda: color-mix(in srgb-linear, #15141b var(--d), #211f28);
+    /* De la noche al día se pasa por un cielo celeste, no por un gris: primero --d1 y después --d2. */
+    --d1: calc(clamp(0, var(--dia) * 2, 1) * 100%);
+    --d2: calc(clamp(0, var(--dia) * 2 - 1, 1) * 100%);
+    /* El texto se da vuelta más rápido que el fondo: así se lee durante casi todo el cambio. */
+    --t: calc(clamp(0, (var(--dia) - 0.18) * 4, 1) * 100%);
+    --fondo: color-mix(in srgb-linear, #ffffff var(--d2), color-mix(in srgb-linear, #6cc4ff var(--d1), #0b1046));
+    --superficie: color-mix(in srgb-linear, #eef2ff var(--d2), color-mix(in srgb-linear, #97d6ff var(--d1), #171f66));
+    --superficie-2: color-mix(in srgb-linear, #dde5ff var(--d2), color-mix(in srgb-linear, #b4e1ff var(--d1), #26318c));
+    --texto: color-mix(in srgb-linear, #0b1046 var(--t), #ffffff);
+    --suave: color-mix(in srgb-linear, #474d7e var(--t), #c5ccf5);
+    --linea: color-mix(in srgb-linear, #0b104626 var(--t), #ffffff2e);
+    --linea-fuerte: color-mix(in srgb-linear, #0b104694 var(--t), #ffffff94);
+    --foco: color-mix(in srgb-linear, #2a46f0 var(--t), #a4e2ff);
+    --error: color-mix(in srgb-linear, #c4123a var(--t), #ff9bab);
   }
+}
+
+/* ---------- Cada color, con lo que se lee encima y su segundo tono ---------- */
+[data-mundo="azul"] {
+  --mundo: var(--azul);
+  --mundo-2: var(--azul-hondo);
+  --sobre-mundo: #ffffff;
+}
+[data-mundo="rojo"] {
+  --mundo: var(--rojo);
+  --mundo-2: var(--rojo-hondo);
+  --sobre-mundo: #ffffff;
+}
+[data-mundo="amarillo"] {
+  --mundo: var(--amarillo);
+  --mundo-2: var(--amarillo-claro);
+  --sobre-mundo: var(--noche);
+}
+[data-mundo="verde"] {
+  --mundo: var(--verde);
+  --mundo-2: #7be3b1;
+  --sobre-mundo: var(--noche);
+}
+[data-mundo="naranja"] {
+  --mundo: var(--naranja);
+  --mundo-2: var(--naranja-claro);
+  --sobre-mundo: var(--noche);
+}
+[data-mundo="celeste"] {
+  --mundo: var(--celeste);
+  --mundo-2: var(--celeste-claro);
+  --sobre-mundo: var(--noche);
+}
+/* Lo que se pinta entero de su color le presta sus tonos a todo lo que lleva dentro. */
+.color {
+  --fondo: var(--mundo);
+  --superficie: var(--mundo-2);
+  --superficie-2: var(--mundo-2);
+  --texto: var(--sobre-mundo);
+  --suave: var(--sobre-mundo);
+  --linea: color-mix(in srgb, var(--sobre-mundo) 22%, transparent);
+  --linea-fuerte: color-mix(in srgb, var(--sobre-mundo) 62%, transparent);
+  --foco: var(--sobre-mundo);
+  --principal: var(--sobre-mundo);
+  --sobre-principal: var(--mundo);
+  background: var(--mundo);
+  color: var(--sobre-mundo);
 }
 
 /* A lo ancho: en computador, y también en un teléfono acostado. */
 @media (min-width: 900px), (min-width: 640px) and (max-height: 480px) {
   :root {
-    --alto-cabecera: 78px;
+    --alto-cabecera: 80px;
     --margen: max(clamp(40px, 4vw, 64px), var(--costados));
     /* Del borde de la ventana al contenido. */
     --lado: max(var(--margen), calc((100vw - 1280px) / 2 + var(--margen)));
@@ -93,7 +163,7 @@
 }
 
 @theme inline {
-  --font-sans: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-rubik), ui-sans-serif, system-ui, sans-serif;
 }
 
 html {
@@ -119,10 +189,9 @@ html[data-luz="noche"] {
 body {
   margin: 0;
   color: var(--texto);
-  font-family: var(--font-geist), ui-sans-serif, system-ui, sans-serif;
-  font-feature-settings: "ss01", "cv11";
+  font-family: var(--font-rubik), ui-sans-serif, system-ui, sans-serif;
   font-size: 1.0625rem;
-  line-height: 1.55;
+  line-height: 1.5;
   overflow-x: clip;
   overflow-wrap: break-word;
 }
@@ -130,15 +199,20 @@ body {
 h1,
 h2,
 h3 {
-  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
-  font-weight: 800;
-  line-height: 1.02;
-  letter-spacing: -0.035em;
+  font-family: var(--font-anybody), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 900;
+  font-stretch: 112%;
+  line-height: 1;
+  letter-spacing: -0.02em;
   text-wrap: balance;
 }
 
 p {
   text-wrap: pretty;
+}
+
+b {
+  font-weight: 650;
 }
 
 button,
@@ -181,6 +255,6 @@ label:has(input:focus-visible) {
 }
 
 ::selection {
-  background: var(--sol);
-  color: var(--tinta);
+  background: var(--amarillo);
+  color: var(--noche);
 }

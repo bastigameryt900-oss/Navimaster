@@ -7,16 +7,16 @@ import { BotDemo } from "../BotDemo";
 import { useNavegacion } from "../Navegacion";
 import { Dispositivos, EnlaceWeb, Resena } from "../Proyecto";
 import { Boton, claseBoton } from "../ui/Boton";
+import { Banda, Cabeza } from "../ui/Bloque";
 import { Adelante, Externo } from "../ui/Iconos";
 
 export function Proyectos() {
   const { ir } = useNavegacion();
   return (
     <>
-      <div className="contenido pantalla">
-        <h1 className="titulo-pantalla">Proyectos</h1>
-        <p className="entradilla">Sitios reales, hechos para clientes reales. Entra a verlos funcionando.</p>
-      </div>
+      <Cabeza mundo="verde" titulo="Proyectos" desde={8}>
+        <p>Sitios reales, hechos para clientes reales. Entra a verlos funcionando.</p>
+      </Cabeza>
       {proyectos.map((p, i) => (
         <article key={p.id} className="proyecto contenido" aria-labelledby={`proyecto-${p.id}`}>
           <Dispositivos ancha={p.ancha} movil={p.movil} prioridad={i === 0} />
@@ -25,12 +25,12 @@ export function Proyectos() {
             <p>{p.descripcion}</p>
             <Resena resena={p.resena} />
             <div className="fila-botones">
-              <EnlaceWeb url={p.url} className={claseBoton("tinta")}>
+              <EnlaceWeb url={p.url} className={claseBoton("principal")}>
                 <span className="boton-texto">
                   Visitar sitio <Externo />
                 </span>
               </EnlaceWeb>
-              <Boton aspecto="linea" onClick={() => ir({ pantalla: "servicio", id: "web" })}>
+              <Boton aspecto="suave" onClick={() => ir({ pantalla: "servicio", id: "web" })}>
                 Quiero una página así
               </Boton>
             </div>
@@ -39,7 +39,7 @@ export function Proyectos() {
             {p.detalles.map((d) => (
               <li key={d.url}>
                 <EnlaceWeb url={d.url} className="detalle">
-                  <img src={recurso(d.src)} width={d.ancho} height={d.alto} alt="" loading="lazy" decoding="async" draggable={false} />
+                  <img className="gajo" src={recurso(d.src)} width={d.ancho} height={d.alto} alt="" loading="lazy" decoding="async" draggable={false} />
                   <span>
                     {d.nombre} <Externo />
                   </span>
@@ -49,18 +49,18 @@ export function Proyectos() {
           </ul>
         </article>
       ))}
-      <section className="banda">
+      <Banda mundo="azul" desde={3}>
         <div className="contenido demo">
           <div>
             <h2>Aurora Bot, en vivo</h2>
             <p>Un bot de muestra para que veas cómo responde uno hecho por nosotros. Toca un comando.</p>
-            <Boton aspecto="linea" icono={<Adelante />} onClick={() => ir({ pantalla: "servicio", id: "bots" })}>
+            <Boton icono={<Adelante />} onClick={() => ir({ pantalla: "servicio", id: "bots" })}>
               Ver bots de Discord
             </Boton>
           </div>
           <BotDemo />
         </div>
-      </section>
+      </Banda>
     </>
   );
 }

@@ -1,0 +1,40 @@
+{
+  "duracion": 59.733333333333334,
+  "capitulos": [
+    {
+      "nombre": "Hola",
+      "desde": 0,
+      "mundo": "azul"
+    },
+    {
+      "nombre": "Conversamos sobre tu idea",
+      "desde": 8.533,
+      "mundo": "amarillo"
+    },
+    {
+      "nombre": "Definimos la solución",
+      "desde": 18.133,
+      "mundo": "rojo"
+    },
+    {
+      "nombre": "Diseñamos y desarrollamos",
+      "desde": 26.667,
+      "mundo": "verde"
+    },
+    {
+      "nombre": "Probamos y entregamos",
+      "desde": 35.2,
+      "mundo": "naranja"
+    },
+    {
+      "nombre": "Lo que siempre cumplimos",
+      "desde": 44.8,
+      "mundo": "celeste"
+    },
+    {
+      "nombre": "¿Partimos?",
+      "desde": 54.4,
+      "mundo": "azul"
+    }
+  ]
+}

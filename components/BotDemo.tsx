@@ -8,6 +8,7 @@ import { Enlace } from "./Navegacion";
 import { Marca } from "./ui/Iconos";
 
 const ORDENES = ["servicios", "precios", "contacto"] as const;
+const TONOS = ["amarillo", "celeste", "naranja"] as const;
 type Orden = (typeof ORDENES)[number];
 type Mensaje = { id: number; de: "tu" | "bot"; orden?: Orden };
 
@@ -84,14 +85,14 @@ export function BotDemo() {
   }
 
   return (
-    <div className="chat">
+    <div className="chat gajo">
       <div className="chat-cabeza">
-        <b aria-hidden="true">#</b> cotizaciones <small>Demo</small>
+        <b aria-hidden="true">#</b> cotizaciones <small className="gajo">Demo</small>
       </div>
       <div ref={hilo} className="chat-hilo" role="log" aria-live="polite" aria-label="Conversación con Aurora Bot" tabIndex={0}>
         {mensajes.map(({ id, de, orden }) =>
           de === "tu" ? (
-            <p key={id} className="chat-orden">
+            <p key={id} className="chat-orden gajo">
               <span className="sr-only">Tú: </span>Usaste <b>/{orden}</b>
             </p>
           ) : (
@@ -123,8 +124,8 @@ export function BotDemo() {
         )}
       </div>
       <div className="chat-ordenes" role="group" aria-label="Comandos del bot">
-        {ORDENES.map((o) => (
-          <button key={o} type="button" className="chat-boton amanece" onClick={() => pedir(o)}>
+        {ORDENES.map((o, i) => (
+          <button key={o} type="button" className="chat-boton gajo ola" data-mundo={TONOS[i]} onClick={() => pedir(o)}>
             <span>/{o}</span>
           </button>
         ))}

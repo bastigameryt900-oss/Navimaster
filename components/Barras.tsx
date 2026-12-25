@@ -3,19 +3,20 @@
 import { useEffect, useRef, useState, type ComponentType, type CSSProperties, type SVGProps } from "react";
 import { mundo, servicioPorId } from "@/lib/catalogo";
 import { useCotizacion } from "@/lib/cotizacion";
-import { cambiarLuz, useLuz } from "@/lib/luz";
+import { cambiarLuz, useArriba, useLuz } from "@/lib/luz";
 import { marca } from "@/lib/marca";
 import { haciaApp } from "@/lib/nativo";
+import type { Mundo } from "@/lib/paleta";
 import { PESTANAS, type Pantalla } from "@/lib/rutas";
 import { enlaceWhatsApp } from "@/lib/whatsapp";
 import { Enlace, useNavegacion } from "./Navegacion";
-import { Etiqueta, Globo, Horizonte, Marca, Puerta, Ventana, WhatsApp } from "./ui/Iconos";
+import { Etiqueta, Globo, Inicial, Luz, Marca, Ventana, WhatsApp } from "./ui/Iconos";
 
-const DATOS: Record<(typeof PESTANAS)[number], { nombre: string; Icono: ComponentType<SVGProps<SVGSVGElement>> }> = {
-  inicio: { nombre: "Inicio", Icono: Puerta },
-  servicios: { nombre: "Servicios", Icono: Etiqueta },
-  proyectos: { nombre: "Proyectos", Icono: Ventana },
-  cotizar: { nombre: "Cotizar", Icono: Globo },
+const DATOS: Record<(typeof PESTANAS)[number], { nombre: string; mundo: Mundo; Icono: ComponentType<SVGProps<SVGSVGElement>> }> = {
+  inicio: { nombre: "Inicio", mundo: "azul", Icono: Inicial },
+  servicios: { nombre: "Servicios", mundo: "rojo", Icono: Etiqueta },
+  proyectos: { nombre: "Proyectos", mundo: "verde", Icono: Ventana },
+  cotizar: { nombre: "Cotizar", mundo: "amarillo", Icono: Globo },
 };
 
 /** Una ficha abierta pertenece a Servicios. */
@@ -31,59 +32,43 @@ function Contador({ n }: { n: number }) {
 }
 
 /**
- * Pestañas del celular. En la activa ha salido el sol: al cambiar se pone tras
- * el borde de la barra y sale en la nueva. La capa del sol repite los iconos en
- * tinta y solo se recorta, así cada trazo cambia de color justo por donde pasa.
+ * Pestañas del celular: cuatro gajos de un anillo enorme que asoma por abajo. El de
+ * la pantalla actual está levantado; al cambiar, la ola va del que estaba al nuevo.
  */
 export function BarraPestanas() {
   const { ruta } = useNavegacion();
   const { unidades } = useCotizacion();
   const i = PESTANAS.indexOf(pestanaDe(ruta.pantalla));
-  const [sol, setSol] = useState({ i, previa: -1, vez: 0 });
-  if (sol.i !== i) setSol({ i, previa: sol.i, vez: sol.vez + 1 });
-
-  const interior = (p: (typeof PESTANAS)[number], copia: boolean) => {
-    const { nombre, Icono } = DATOS[p];
-    return (
-      <>
-        <span className="pestana-icono" data-cotizar={!copia && p === "cotizar" ? "" : undefined}>
-          <Icono />
-          {p === "cotizar" && <Contador n={unidades} />}
-        </span>
-        <span>{nombre}</span>
-      </>
-    );
-  };
-  const capa = (n: number, va: "sale" | "pone") => (
-    <div key={`${va}-${sol.vez}`} className="pestanas-sol" data-va={va} aria-hidden="true" style={{ "--n": n } as CSSProperties}>
-      {PESTANAS.map((p) => (
-        <span key={p} className="pestana">
-          {interior(p, true)}
-        </span>
-      ))}
-    </div>
-  );
+  const [ola, setOla] = useState({ i, desde: i, vez: -1 });
+  if (ola.i !== i) setOla({ i, desde: ola.i, vez: ola.vez + 1 });
 
   return (
-    <nav className="pestanas" aria-label="Secciones">
-      {PESTANAS.map((p) => (
-        <Enlace
-          key={p}
-          a={{ pantalla: p }}
-          className="pestana"
-          aria-current={p === PESTANAS[i] ? "page" : undefined}
-          aria-label={p === "cotizar" && unidades ? `Cotizar, ${unidades} en tu cotización` : DATOS[p].nombre}
-        >
-          {interior(p, false)}
-        </Enlace>
-      ))}
-      {sol.previa >= 0 && capa(sol.previa, "pone")}
-      {capa(sol.i, "sale")}
+    <nav className="pestanas" aria-label="Secciones" data-ola={ola.vez < 0 ? undefined : ola.vez % 2}>
+      {PESTANAS.map((p, n) => {
+        const { nombre, mundo, Icono } = DATOS[p];
+        return (
+          <Enlace
+            key={p}
+            a={{ pantalla: p }}
+            className="pestana gajo ola"
+            data-mundo={mundo}
+            style={{ "--n": n, "--lejos": Math.abs(n - ola.desde) } as CSSProperties}
+            aria-current={n === i ? "page" : undefined}
+            aria-label={p === "cotizar" && unidades ? `Cotizar, ${unidades} en tu cotización` : nombre}
+          >
+            <span className="pestana-icono" data-cotizar={p === "cotizar" ? "" : undefined}>
+              <Icono />
+              {p === "cotizar" && <Contador n={unidades} />}
+            </span>
+            <span>{nombre}</span>
+          </Enlace>
+        );
+      })}
     </nav>
   );
 }
 
-/** Cambia de día a noche desde cualquier pantalla; en la portada se ve moverse el sol grande. */
+/** Cambia de día a noche desde cualquier pantalla; en la portada, el anillo se enciende. */
 function BotonLuz() {
   const luz = useLuz();
   return (
@@ -96,7 +81,7 @@ function BotonLuz() {
       className="boton-icono boton-luz"
       onClick={() => cambiarLuz(luz === "dia" ? "noche" : "dia")}
     >
-      <Horizonte />
+      <Luz />
     </button>
   );
 }
@@ -104,10 +89,13 @@ function BotonLuz() {
 export function Cabecera() {
   const { ruta } = useNavegacion();
   const { unidades } = useCotizacion();
+  const arriba = useArriba();
   const centinela = useRef<HTMLDivElement>(null);
   const [pegada, setPegada] = useState(false);
   const actual = pestanaDe(ruta.pantalla);
   const abierto = ruta.pantalla === "servicio" ? servicioPorId(ruta.id) : undefined;
+  // En una ficha la escena solo queda bajo el logo: el resto de la cabecera va sobre la página.
+  const color = abierto ? mundo(abierto) : ruta.pantalla === "servicio" ? undefined : arriba;
 
   useEffect(() => {
     const o = new IntersectionObserver(([e]) => setPegada(!e.isIntersecting));
@@ -118,7 +106,7 @@ export function Cabecera() {
   return (
     <>
       <div ref={centinela} className="centinela" />
-      <header className="cabecera" data-pegada={pegada} data-mundo={abierto && mundo(abierto)}>
+      <header className={color && !abierto ? "cabecera color" : "cabecera"} data-pegada={pegada} data-mundo={color} data-ficha={abierto ? "" : undefined}>
         <div className="contenido cabecera-fila">
           <Enlace a={{ pantalla: "inicio" }} className="logo" aria-label={`${marca.nombre}, inicio`}>
             <Marca />
@@ -138,11 +126,11 @@ export function Cabecera() {
             {...haciaApp(enlaceWhatsApp())}
             aria-label="Escríbenos por WhatsApp"
             title="Escríbenos por WhatsApp"
-            className="boton-icono amanece"
+            className="boton-icono gajo ola"
           >
             <WhatsApp />
           </a>
-          <Enlace a={{ pantalla: "cotizar" }} className="boton boton-tinta amanece cabecera-cotizar" aria-current={actual === "cotizar" ? "page" : undefined} data-cotizar="">
+          <Enlace a={{ pantalla: "cotizar" }} className="boton gajo ola boton-principal cabecera-cotizar" aria-current={actual === "cotizar" ? "page" : undefined} data-cotizar="">
             <span className="boton-texto">
               Cotizar <Contador n={unidades} />
             </span>

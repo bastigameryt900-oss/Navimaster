@@ -18,10 +18,10 @@ export function Cantidad({
   de: string;
 }) {
   return (
-    <div className="cantidad" role="group" aria-label={`Cantidad de ${de}`}>
+    <div className="cantidad gajo" role="group" aria-label={`Cantidad de ${de}`}>
       <button
         type="button"
-        className="amanece"
+        className="ola"
         aria-label={valor > 1 || !alQuitar ? "Uno menos" : `Quitar ${de}`}
         disabled={valor <= 1 && !alQuitar}
         onClick={() => (valor > 1 ? alCambiar(valor - 1) : alQuitar?.())}
@@ -31,7 +31,7 @@ export function Cantidad({
       <span aria-live="polite">
         <Rodillo texto={String(valor)} />
       </span>
-      <button type="button" className="amanece" aria-label="Uno más" disabled={valor >= MAXIMO} onClick={() => alCambiar(valor + 1)}>
+      <button type="button" className="ola" aria-label="Uno más" disabled={valor >= MAXIMO} onClick={() => alCambiar(valor + 1)}>
         <Mas />
       </button>
     </div>

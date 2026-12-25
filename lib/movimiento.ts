@@ -1,8 +1,9 @@
 "use client";
 
 import { vibrar } from "./nativo";
+import { COLORES, FILA, type Color } from "./paleta";
 
-/** Muelles calculados a partir de su física (amortiguación y frecuencia); los mismos valores están en animaciones.css. */
+/** Muelles calculados a partir de su física (amortiguación y frecuencia); los mismos valores están en globals.css. */
 const VIVO =
   "linear(0, 0.147, 0.467, 0.805, 1.063, 1.203, 1.232, 1.187, 1.109, 1.032, 0.977, 0.95, 0.947, 0.959, 0.978, 0.995, 1.007, 1.012, 1.012, 1.009, 1.004, 1, 0.998, 0.997, 0.997, 0.998, 1)";
 const GELATINA =
@@ -16,14 +17,60 @@ function muelle(curva: string) {
 
 const INTERACTIVO = 'button, a[href], summary, .pulsa';
 
+/** Los gajos que pasan por detrás de un texto oscuro y los que pasan por detrás de uno claro: siempre se puede leer. */
+const CLAROS: Color[] = ["amarillo", "celeste", "naranja", "verde", "amarilloClaro", "celesteClaro", "naranjaClaro"];
+const HONDOS: Color[] = ["rojo", "azulHondo", "rojoHondo", "azul", "verdeHondo"];
+const esClaro = (color: string) => {
+  const [r, g, b] = color.match(/[\d.]+/g)?.map(Number) ?? [0, 0, 0];
+  return 0.3 * r + 0.59 * g + 0.11 * b > 140;
+};
+const aRgb = (c: Color) => `rgb(${[1, 3, 5].map((i) => parseInt(COLORES[c].slice(i, i + 2), 16)).join(", ")})`;
+
+/**
+ * La ola: dentro del botón se levantan gajos de colores, primero donde está el dedo y
+ * luego los de los lados, y pasan de largo. El texto queda siempre por delante.
+ */
+function ola(el: HTMLElement, x: number) {
+  const r = el.getBoundingClientRect();
+  const n = Math.min(9, Math.max(3, Math.round(r.width / 30)));
+  const estilo = getComputedStyle(el);
+  const colores = (esClaro(estilo.color) ? HONDOS : CLAROS).filter((c) => aRgb(c) !== estilo.backgroundColor);
+  const capa = el.ownerDocument.createElement("span");
+  capa.className = "ola-dentro";
+  capa.ariaHidden = "true";
+  const desde = Math.min(n - 1, Math.max(0, Math.floor(((x - r.left) / r.width) * n)));
+  const primero = Math.floor(Math.random() * colores.length);
+  const pasos: Promise<unknown>[] = [];
+  for (let i = 0; i < n; i++) {
+    const gajo = el.ownerDocument.createElement("i");
+    const inclina = n > 1 ? (0.5 - i / (n - 1)) * 26 : 0;
+    Object.assign(gajo.style, { left: `${(i / n) * 100}%`, width: `calc(${100 / n}% + 1px)`, background: COLORES[colores[(primero + i) % colores.length]] });
+    capa.append(gajo);
+    const paso = gajo.animate(
+      sinMovimiento()
+        ? [{ opacity: 0.55 }, { opacity: 0 }]
+        : [
+            { transform: `translateY(118%) skewX(${inclina}deg)`, easing: "cubic-bezier(.16,.9,.3,1)" },
+            { transform: `translateY(0) skewX(${inclina}deg)`, offset: 0.42 },
+            { transform: `translateY(0) skewX(${inclina}deg)`, offset: 0.56, easing: "cubic-bezier(.6,0,.85,.3)" },
+            { transform: `translateY(-118%) skewX(${inclina}deg)` },
+          ],
+      { duration: 520, delay: Math.abs(i - desde) * 34, fill: "both" },
+    );
+    pasos.push(paso.finished);
+  }
+  el.prepend(capa);
+  Promise.allSettled(pasos).then(() => capa.remove());
+}
+
 /**
  * Física de pulsación para TODOS los botones y enlaces de la app, con un solo
- * oyente: se hunden hacia el dedo, por dentro les amanece un sol justo donde se
- * tocan, rebotan al soltar y despiertan la animación propia de su icono
+ * oyente: se hunden hacia el dedo, por dentro les pasa la ola justo desde donde
+ * se tocan, rebotan al soltar y despiertan la animación propia de su icono
  * (`data-tocado`).
  *
  * - `data-mueve="selector"`: hunde un ancestro (la tarjeta entera, no solo el enlace).
- * - clase `amanece`: el sol sale dentro del elemento.
+ * - clase `ola`: los gajos pasan por dentro del elemento.
  */
 export function instalarPulsacion(doc: Document) {
   let hundido: { el: HTMLElement; anim: Animation; escala: number } | null = null;
@@ -36,32 +83,7 @@ export function instalarPulsacion(doc: Document) {
     el.setAttribute("data-tocado", "");
     clearTimeout(temporizadores.get(el));
     temporizadores.set(el, window.setTimeout(() => el.removeAttribute("data-tocado"), 900));
-
-    if (!el.classList.contains("amanece")) return;
-    const r = el.getBoundingClientRect();
-    const sol = doc.createElement("span");
-    sol.className = "sol-dentro";
-    sol.ariaHidden = "true";
-    // Un círculo lo bastante grande para cubrir el botón entero desde donde se toca.
-    const px = Math.min(Math.max(x - r.left, 0), r.width);
-    const radio = Math.hypot(Math.max(px, r.width - px), r.height) + 4;
-    Object.assign(sol.style, { width: `${radio * 2}px`, height: `${radio * 2}px`, left: `${px - radio}px`, top: `${r.height - radio}px` });
-    el.prepend(sol);
-    const bajo = `translateY(${radio + 2}px) scale(.35)`;
-    sol
-      .animate(
-        sinMovimiento()
-          ? [{ opacity: 0.6 }, { opacity: 0 }]
-          : [
-              { transform: bajo, easing: "cubic-bezier(.2,.8,.25,1)" },
-              { transform: "none", offset: 0.42, easing: "linear" },
-              { transform: "none", offset: 0.6, easing: "cubic-bezier(.6,0,.8,.3)" },
-              { transform: `translateY(${radio * 2}px)` },
-            ],
-        { duration: 720 },
-      )
-      .finished.catch(() => {})
-      .finally(() => sol.remove());
+    if (el.classList.contains("ola")) ola(el, x);
   }
 
   function soltar() {
@@ -79,7 +101,7 @@ export function instalarPulsacion(doc: Document) {
   function pulsar(e: PointerEvent) {
     if (e.button !== 0) return;
     const el = (e.target as Element | null)?.closest<HTMLElement>(INTERACTIVO);
-    if (!el || el.matches(':disabled, [aria-disabled="true"]')) return;
+    if (!el || el.matches(':disabled, [aria-disabled="true"], [data-quieto]')) return;
     soltar();
     ultimoToque = e.timeStamp;
     tocar(el, e.clientX);
@@ -93,12 +115,12 @@ export function instalarPulsacion(doc: Document) {
     hundido = { el: cuerpo, anim, escala };
   }
 
-  /** Con teclado no hay puntero: el sol sale del centro. */
+  /** Con teclado no hay puntero: la ola sale del centro. */
   function teclado(e: MouseEvent) {
     // Tocar una casilla también dispara un clic sin puntero: ese ya se animó.
     if (e.detail !== 0 || e.timeStamp - ultimoToque < 1000) return;
     const el = (e.target as Element | null)?.closest<HTMLElement>(INTERACTIVO);
-    if (!el) return;
+    if (!el || el.matches("[data-quieto]")) return;
     const r = el.getBoundingClientRect();
     tocar(el, r.left + r.width / 2);
     if (!sinMovimiento()) el.animate([{ scale: 0.95 }, { scale: 1 }], { duration: 760, easing: muelle(VIVO) });
@@ -133,31 +155,33 @@ export function instalarPulsacion(doc: Document) {
   };
 }
 
-/** Rayos de sol que salen de un punto. */
-export function chispas(desde: Element, cuantas = 14) {
+/** Confeti de gajos: salen de un punto, giran y caen. */
+export function confeti(desde: Element, cuantos = 14) {
   if (sinMovimiento()) return;
   const r = desde.getBoundingClientRect();
   const capa = document.createElement("div");
-  capa.className = "chispas";
+  capa.className = "confeti";
   capa.ariaHidden = "true";
   Object.assign(capa.style, { left: `${r.left + r.width / 2}px`, top: `${r.top + r.height / 2}px` });
-  for (let i = 0; i < cuantas; i++) {
-    const rayo = document.createElement("i");
-    const giro = (i / cuantas) * 360 + Math.random() * 14;
-    const lejos = 34 + Math.random() * 46;
-    if (i % 3 === 0) rayo.style.background = "var(--texto)";
-    capa.append(rayo);
-    rayo.animate(
+  for (let i = 0; i < cuantos; i++) {
+    const gajo = document.createElement("i");
+    gajo.style.background = COLORES[FILA[i % FILA.length]];
+    const rumbo = (i / cuantos) * Math.PI * 2 + Math.random() * 0.4;
+    const lejos = 46 + Math.random() * 58;
+    const [x, y] = [Math.sin(rumbo) * lejos, -Math.cos(rumbo) * lejos];
+    const giro = (rumbo * 180) / Math.PI;
+    capa.append(gajo);
+    gajo.animate(
       [
-        { transform: `rotate(${giro}deg) translateY(-8px) scaleY(.3)`, opacity: 1 },
-        { transform: `rotate(${giro}deg) translateY(-${lejos * 0.75}px) scaleY(1.5)`, opacity: 1, offset: 0.45 },
-        { transform: `rotate(${giro + 10}deg) translateY(-${lejos}px) scaleY(.1)`, opacity: 0 },
+        { transform: `rotate(${giro}deg) scale(.2)`, opacity: 1, easing: "cubic-bezier(.1,.8,.3,1)" },
+        { transform: `translate(${x}px, ${y}px) rotate(${giro + 40}deg) scale(1)`, opacity: 1, offset: 0.5, easing: "cubic-bezier(.5,0,.9,.6)" },
+        { transform: `translate(${x * 1.25}px, ${y * 1.1 + 74}px) rotate(${giro + 190}deg) scale(.5)`, opacity: 0 },
       ],
-      { duration: 620 + Math.random() * 260, easing: "cubic-bezier(.15,.8,.35,1)", fill: "forwards" },
+      { duration: 820 + Math.random() * 320, fill: "forwards" },
     );
   }
   document.body.append(capa);
-  setTimeout(() => capa.remove(), 950);
+  setTimeout(() => capa.remove(), 1200);
 }
 
 /** Lleva la imagen del servicio volando en arco hasta la pestaña Cotizar. */
@@ -176,7 +200,7 @@ export async function volarACotizar(origen: HTMLElement | null, foto?: string) {
     const ficha = new Image();
     ficha.src = foto;
     ficha.alt = "";
-    ficha.className = "vuelo";
+    ficha.className = "vuelo gajo";
     Object.assign(ficha.style, {
       width: `${lado}px`,
       height: `${lado}px`,
@@ -196,7 +220,7 @@ export async function volarACotizar(origen: HTMLElement | null, foto?: string) {
   }
   vibrar("exito");
   if (sinMovimiento()) return;
-  chispas(destino, 12);
+  confeti(destino, 12);
   destino.animate(
     [
       { transform: "none" },

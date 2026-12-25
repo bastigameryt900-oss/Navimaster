@@ -1,0 +1,254 @@
+"""La voz del video «Cómo trabajamos»: lee data/guion-proceso.json y dice cuándo suena cada palabra.
+
+    MODELOS=carpeta python voz.py salida/     deja salida/voz.wav y salida/tiempos.json
+
+Las frases ya dichas quedan guardadas en salida/frases: al cambiar el texto solo se graban las nuevas.
+
+Funciona sin internet. En MODELOS van, descomprimidos, dos modelos abiertos que publica
+https://github.com/k2-fsa/sherpa-onnx/releases: la voz (sherpa-onnx-supertonic-3-tts-int8,
+etiqueta tts-models) y el oído (sherpa-onnx-nemo-parakeet-tdt-0.6b-v3-int8, etiqueta
+asr-models). El oído escucha cada toma: elige la que se entiende mejor y ubica cada palabra.
+
+Necesita: pip install sherpa-onnx numpy scipy soundfile
+"""
+
+import difflib
+import hashlib
+import json
+import os
+import re
+import sys
+import unicodedata
+from functools import cache
+from pathlib import Path
+
+import numpy as np
+import sherpa_onnx as s
+import soundfile as sf
+from scipy.signal import butter, resample_poly, sosfilt
+
+RAIZ = Path(__file__).resolve().parents[2]
+GUION = json.loads((RAIZ / "data/guion-proceso.json").read_text())
+MODELOS = Path(os.environ["MODELOS"])
+SR = 48000
+CPS = 30  # cuadros por segundo del video
+PULSO = 16  # cuadros: 112,5 pulsos por minuto, como la música
+TOMAS = int(os.environ.get("TOMAS", 3))
+PAUSA = 0.3  # entre una frase y otra
+ANTES, DESPUES = 13, 12  # cuadros de aire al entrar y al salir de una escena
+COLA = 64  # un compás más al final: el golpe de cierre, sin voz
+
+
+def modelo(nombre):
+    return next(MODELOS.glob(f"**/{nombre}")).parent
+
+
+@cache
+def boca():
+    v = modelo("vocoder.int8.onnx")
+    return s.OfflineTts(s.OfflineTtsConfig(model=s.OfflineTtsModelConfig(num_threads=3, supertonic=s.OfflineTtsSupertonicModelConfig(
+        duration_predictor=f"{v}/duration_predictor.int8.onnx", text_encoder=f"{v}/text_encoder.int8.onnx",
+        vector_estimator=f"{v}/vector_estimator.int8.onnx", vocoder=f"{v}/vocoder.int8.onnx",
+        tts_json=f"{v}/tts.json", unicode_indexer=f"{v}/unicode_indexer.bin", voice_style=f"{v}/voice.bin"))))
+
+
+@cache
+def oido():
+    o = modelo("joiner.int8.onnx")
+    return s.OfflineRecognizer.from_transducer(encoder=f"{o}/encoder.int8.onnx", decoder=f"{o}/decoder.int8.onnx", joiner=f"{o}/joiner.int8.onnx",
+                                               tokens=f"{o}/tokens.txt", num_threads=3, model_type="nemo_transducer")
+
+
+CIFRAS = {n: str(i) for i, n in enumerate("cero uno dos tres cuatro cinco seis siete ocho nueve diez".split())}
+
+
+def pelar(palabra):
+    """'¿Partimos?' → 'partimos', para comparar lo escrito con lo oído (que anota «uno» como 1)."""
+    t = unicodedata.normalize("NFD", palabra.lower().replace("ñ", "~"))
+    t = re.sub(r"[^a-z0-9~]", "", "".join(c for c in t if not unicodedata.combining(c)))
+    return CIFRAS.get(t, t)
+
+
+def como_suena(texto):
+    """La voz pronuncia la z y la c como en España: se le escribe con s, como se habla en Chile."""
+    texto = re.sub(r"(?i)(?<=x)c(?=[eiéí])", "", texto)
+    texto = re.sub(r"(?i)sc(?=[eiéí])", "s", texto)
+    return re.sub(r"c(?=[eiéí])|z", "s", re.sub(r"C(?=[eiéíEIÉÍ])|Z", "S", texto))
+
+
+def recortar(x, sr):
+    """Quita el silencio de las puntas."""
+    n = int(0.01 * sr)
+    e = np.sqrt(np.convolve(x**2, np.ones(n) / n, "same"))
+    hay = np.flatnonzero(e > e.max() * 0.012)
+    return x[max(0, hay[0] - int(0.03 * sr)) : hay[-1] + int(0.09 * sr)]
+
+
+def escuchar(x, sr):
+    """Lo que se entiende, palabra por palabra: [(texto pelado, desde, hasta)] en segundos."""
+    margen = 0.4  # Sin un poco de silencio alrededor, se come la primera palabra.
+    silencio = np.zeros(int(margen * 16000))
+    t = oido().create_stream()
+    t.accept_waveform(16000, np.concatenate([silencio, resample_poly(x, 16000, sr), silencio]).astype(np.float32))
+    oido().decode_stream(t)
+    oidas = []
+    for ficha, cuando in zip(t.result.tokens, t.result.timestamps):
+        ficha = ficha.replace("▁", " ")
+        if ficha.startswith(" ") or not oidas:
+            oidas.append([ficha.strip(), cuando - margen, cuando - margen])
+        else:
+            oidas[-1][0] += ficha
+        oidas[-1][2] = cuando - margen + 0.08
+    return [(pelar(p), a, b) for p, a, b in oidas if pelar(p)]
+
+
+def ubicar(palabras, oidas, dura):
+    """Le pone hora a cada palabra escrita. Las que el oído escribió distinto se reparten en su hueco."""
+    escritas = [pelar(p) for p in palabras]
+    horas = [None] * len(palabras)
+    for i, j, n in difflib.SequenceMatcher(None, escritas, [p for p, _, _ in oidas], autojunk=False).get_matching_blocks():
+        for k in range(n):
+            horas[i + k] = oidas[j + k][1]
+    i = 0
+    while i < len(horas):
+        if horas[i] is not None:
+            i += 1
+            continue
+        j = i
+        while j < len(horas) and horas[j] is None:
+            j += 1
+        a = horas[i - 1] if i else 0.0
+        b = horas[j] if j < len(horas) else dura
+        # Dentro del hueco, cada palabra ocupa según su largo.
+        pesos = np.array([len(escritas[k]) + 1 for k in range(max(0, i - 1), j)], float)
+        corte = a + (b - a) * np.cumsum(pesos)[:-1] / pesos.sum() if i else (b * np.cumsum(np.r_[0, pesos])[:-1] / pesos.sum())
+        for k in range(i, j):
+            horas[k] = float(corte[k - i])
+        i = j
+    return horas
+
+
+def afinar(horas, x, sr):
+    """El oído adelanta las palabras que siguen a una pausa: su hora es cuando de verdad vuelve a sonar."""
+    n = int(0.01 * sr)
+    e = np.sqrt(np.add.reduceat(x**2, np.arange(0, len(x) - n, n)) / n)
+    calla = e < np.percentile(e, 90) * 0.07
+    pausas, i = [], 0
+    while i < len(calla):
+        j = i
+        while j < len(calla) and calla[j]:
+            j += 1
+        if j - i >= 6 or (i == 0 and j):
+            pausas.append((i * 0.01, j * 0.01))
+        i = max(j, i + 1)
+    afinadas = []
+    for k, h in enumerate(horas):
+        # La pausa más cercana que termina justo después (o apenas antes) de donde la oyó.
+        fines = [b for a, b in pausas if a - 0.06 <= h <= b + 0.05 and (k + 1 == len(horas) or b < horas[k + 1] - 0.05) and b not in afinadas]
+        afinadas.append(fines[0] if fines else max(h, afinadas[-1] + 0.07 if afinadas else 0.0))
+    return afinadas
+
+
+def grabar(se_dice):
+    """La mejor de varias tomas de una frase: (cuánto se entiende, sonido, frecuencia, lo que se oye)."""
+    palabras = se_dice.split()
+    guardada = FRASES / (hashlib.sha1(json.dumps([se_dice, GUION["voz"]]).encode()).hexdigest()[:16] + ".npz")
+    if guardada.exists():
+        g = np.load(guardada)
+        return float(g["igual"]), g["x"], int(g["sr"]), json.loads(str(g["oidas"]))
+    mejor = None
+    for _ in range(TOMAS):
+        g = s.GenerationConfig()
+        g.sid, g.num_steps, g.speed, g.extra = GUION["voz"]["quien"], 14, GUION["voz"]["ritmo"], {"lang": "es"}
+        a = boca().generate(como_suena(se_dice), g)
+        x = recortar(np.array(a.samples), a.sample_rate)
+        oidas = escuchar(x, a.sample_rate)
+        igual = difflib.SequenceMatcher(None, [pelar(p) for p in palabras], [p for p, _, _ in oidas], autojunk=False).ratio()
+        if mejor is None or igual > mejor[0]:
+            mejor = (igual, x, a.sample_rate, oidas)
+        if igual == 1:
+            break
+    np.savez(guardada, igual=mejor[0], x=mejor[1].astype(np.float32), sr=mejor[2], oidas=json.dumps(mejor[3]))
+    return mejor
+
+
+def decir(texto, se_dice):
+    """Una frase y la hora de cada una de sus palabras escritas."""
+    palabras = se_dice.split()
+    igual, x, sr, oidas = grabar(se_dice)
+    aviso = "" if igual > 0.97 else "   ← se oye: " + " ".join(p for p, _, _ in oidas)
+    print(f"  {igual:4.0%}  {len(x) / sr:4.1f} s  {texto}{aviso}", flush=True)
+    horas = afinar(ubicar(palabras, oidas, len(x) / sr), x, sr)
+    # «V Región» se lee «Quinta Región»: la hora de cada palabra escrita es la de la que le toca.
+    escritas = texto.split()
+    if len(escritas) != len(palabras):
+        raise SystemExit(f"En «se_lee», cada cambio tiene que conservar el número de palabras: {texto}")
+    return resample_poly(x, SR, sr), list(zip(escritas, horas))
+
+
+def compas(cuadros):
+    """El siguiente cuadro que cae en pulso par: así cada escena entra a tiempo con la música."""
+    return -(-cuadros // (2 * PULSO)) * 2 * PULSO
+
+
+salida = Path(sys.argv[1])
+FRASES = salida / "frases"
+FRASES.mkdir(parents=True, exist_ok=True)
+
+pistas, escenas, n0 = [], [], 0
+for e in GUION["escenas"]:
+    print(e["capitulo"], flush=True)
+    limpio = re.sub(r"\|[^\]]*\]|[\[\]]", "", e["dice"])
+    # Las marcas [así] son lo que aparece en pantalla justo cuando se dice; con [dicho|escrito] se muestra otra cosa.
+    marcas, k = [], 0
+    for trozo in re.split(r"(\[[^\]]+\])", e["dice"]):
+        dicho, _, escrito = trozo.strip("[]").partition("|")
+        n = len(re.findall(r"\S*\w\S*", dicho))
+        if trozo.startswith("["):
+            marcas.append((k, n, re.sub(r"^[\s.,;:]+|[\s.,;:]+$", "", escrito or dicho)))
+        k += n
+    en = ANTES / CPS
+    palabras = []
+    for frase in re.split(r"(?<=[.?!])\s+", limpio):
+        se_dice = frase
+        for escrito, leido in GUION["se_lee"].items():
+            se_dice = se_dice.replace(escrito, leido)
+        x, dichas = decir(frase, se_dice)
+        pistas.append((n0 / CPS + en, x))
+        palabras += [{"t": p, "en": round((n0 / CPS + en + h) * CPS, 2), "frase": len(pistas) - 1} for p, h in dichas]
+        en += len(x) / SR
+        fin = en
+        en += PAUSA
+    dura = compas(round(fin * CPS) + DESPUES) + (COLA if e is GUION["escenas"][-1] else 0)
+    escenas.append({**{c: e[c] for c in e if c != "dice"}, "desde": n0, "dura": dura, "calla": round((n0 / CPS + fin) * CPS, 2), "palabras": palabras,
+                    "marcas": [{"t": t, "en": palabras[k]["en"], "palabra": k, "cuantas": n} for k, n, t in marcas]})
+    n0 += dura
+
+N = n0 * SR // CPS
+voz = np.zeros(N)
+for en, x in pistas:
+    i = int(en * SR)
+    voz[i : i + len(x)] += x[: N - i]
+# Sin retumbe, con algo de presencia para el parlante de un celular y los golpes más fuertes contenidos.
+voz = sosfilt(butter(2, 75, "high", fs=SR, output="sos"), voz)
+voz = voz + 0.22 * sosfilt(butter(1, [2600, 6500], "band", fs=SR, output="sos"), voz)
+ataque, suelta = np.exp(-1 / (0.004 * SR)), np.exp(-1 / (0.13 * SR))
+paso = 48
+nivel = np.sqrt(np.add.reduceat(voz**2, np.arange(0, N, paso)) / paso)
+env, e1 = np.zeros(len(nivel)), 0.0
+for i, x in enumerate(nivel):
+    c = (ataque if x > e1 else suelta) ** paso
+    e1 = c * e1 + (1 - c) * x
+    env[i] = e1
+umbral = np.percentile(env[env > env.max() * 0.05], 55)
+gana = np.minimum(1, (np.maximum(env, 1e-6) / umbral) ** -0.45)
+voz *= np.interp(np.arange(N), np.arange(len(gana)) * paso, gana)
+voz *= 0.82 / np.abs(voz).max()
+
+# Cuánto suena la voz en cada cuadro (0 a 1): es lo que mueve a la grada.
+cuadros = np.sqrt(np.add.reduceat(voz**2, np.arange(n0) * (SR // CPS)) / (SR // CPS))
+fuerza = np.clip(cuadros / np.percentile(cuadros[cuadros > 0.01], 92), 0, 1) ** 0.8
+
+sf.write(salida / "voz.wav", voz.astype(np.float32), SR)
+(salida / "tiempos.json").write_text(json.dumps({"cuadros": n0, "remate": n0 - COLA, "escenas": escenas, "fuerza": [round(float(f), 3) for f in fuerza]}, ensure_ascii=False))
+print(f"voz: {n0 / CPS:.1f} s")

@@ -5,15 +5,24 @@ import { sinMovimiento } from "@/lib/movimiento";
 import { BotonIcono } from "./ui/Boton";
 import { Adelante, Atras } from "./ui/Iconos";
 
-/** Fila que se arrastra con el dedo; con ratón aparecen las flechas. */
+/** Una rueda de tarjetas que se gira con el dedo; con ratón aparecen las flechas. */
 export function Carrusel({ titulo, children, clase = "" }: { titulo: ReactNode; children: ReactNode; clase?: string }) {
   const pista = useRef<HTMLUListElement>(null);
   const [borde, setBorde] = useState({ inicio: true, fin: false });
 
   useEffect(() => {
     const el = pista.current!;
-    const mirar = () =>
+    // Donde el CSS no puede seguir el desplazamiento, la rueda se gira desde aquí (@keyframes rueda).
+    const aMano = !CSS.supports("animation-timeline: view()") && !sinMovimiento();
+    const mirar = () => {
       setBorde({ inicio: el.scrollLeft < 8, fin: el.scrollLeft + el.clientWidth > el.scrollWidth - 8 });
+      if (!aMano) return;
+      const medio = el.scrollLeft + el.clientWidth / 2;
+      for (const t of el.children as HTMLCollectionOf<HTMLElement>) {
+        const q = Math.max(-1, Math.min(1, (t.offsetLeft - el.offsetLeft + t.offsetWidth / 2 - medio) / ((el.clientWidth + t.offsetWidth) / 2)));
+        t.style.transform = `translateY(${22 * q * q}px) rotate(${7 * q}deg)`;
+      }
+    };
     const o = new ResizeObserver(mirar);
     o.observe(el);
     el.addEventListener("scroll", mirar, { passive: true });

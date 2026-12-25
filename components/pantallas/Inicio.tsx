@@ -1,25 +1,35 @@
 "use client";
 
-import { useRef } from "react";
+import { useRef, type CSSProperties } from "react";
 import { estudio, proyectos, servicios } from "@/lib/catalogo";
+import type { Mundo } from "@/lib/paleta";
+import { Anillo } from "../Anillo";
 import { Carrusel } from "../Carrusel";
 import { BotonWhatsApp, Contacto } from "../Contacto";
 import { useNavegacion } from "../Navegacion";
 import { Proceso } from "../Proceso";
 import { Dispositivos, Resena } from "../Proyecto";
-import { Puerta } from "../Puerta";
 import { TarjetaServicio } from "../TarjetaServicio";
+import { Banda } from "../ui/Bloque";
 import { Boton } from "../ui/Boton";
 import { Adelante, Mas } from "../ui/Iconos";
 import { VideoPromo } from "../VideoPromo";
 
-/** El titular de la web, con cada palabra lista para salir por su horizonte. */
+const COMPROMISOS: Mundo[] = ["amarillo", "rojo", "celeste", "verde"];
+const PREGUNTAS: Mundo[] = ["azul", "naranja", "rojo", "verde", "amarillo"];
+
+/** El titular de la web: cada letra se levanta en su turno. */
 function Titular({ texto }: { texto: string }) {
+  let n = 0;
   return (
     <h1 aria-label={texto}>
-      {texto.split(" ").map((p, i) => (
+      {texto.split(" ").map((palabra, i) => (
         <span key={i} aria-hidden="true">
-          <span style={{ "--i": i } as React.CSSProperties}>{p}</span>{" "}
+          {[...palabra].map((letra) => (
+            <i key={n} style={{ "--i": n++ } as CSSProperties}>
+              {letra}
+            </i>
+          ))}{" "}
         </span>
       ))}
     </h1>
@@ -33,12 +43,12 @@ export function Inicio({ activa }: { activa: boolean }) {
   return (
     <>
       <section className="portada">
-        <Puerta activa={activa} hueco={hueco} />
+        <Anillo activa={activa} hueco={hueco} />
+        <div ref={hueco} className="portada-hueco" />
         <div className="contenido portada-texto">
           <Titular texto={estudio.titular} />
           <p>{estudio.entrada.split(". ")[0]}.</p>
         </div>
-        <div ref={hueco} className="portada-hueco" />
         <div className="contenido portada-pie">
           <Boton onClick={() => ir({ pantalla: "cotizar" })}>Cotizar proyecto</Boton>
           <BotonWhatsApp>WhatsApp</BotonWhatsApp>
@@ -55,64 +65,58 @@ export function Inicio({ activa }: { activa: boolean }) {
         </Carrusel>
       </div>
 
-      <section className="banda">
+      <Banda mundo="celeste">
         <div className="contenido destacado">
           <div>
             <h2>Sitios reales, hechos para clientes reales</h2>
             <Resena resena={destacado.resena} />
-            <Boton aspecto="linea" icono={<Adelante />} onClick={() => ir({ pantalla: "proyectos" })}>
+            <Boton icono={<Adelante />} onClick={() => ir({ pantalla: "proyectos" })}>
               Ver proyectos
             </Boton>
           </div>
           <Dispositivos ancha={destacado.ancha} movil={destacado.movil} />
         </div>
-      </section>
+      </Banda>
 
-      <div className="contenido">
-        <Proceso />
-      </div>
+      <Proceso />
 
-      <section className="tinta-banda">
-        <div className="contenido">
-          <div className="presentacion">
-            <h2>¿Por qué Aurora Studios?</h2>
-            <p>{estudio.presentacion}</p>
-          </div>
-          <VideoPromo activa={activa} />
-          <div>
-            <h3>Lo que acordamos contigo antes de empezar</h3>
-            <ul className="compromisos">
-              {estudio.compromisos.map((c) => (
-                <li key={c.titulo}>
-                  <h4>{c.titulo}</h4>
-                  <p>{c.texto}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
+      <section className="contenido seccion porque">
+        <div className="presentacion">
+          <h2>¿Por qué Aurora Studios?</h2>
+          <p>{estudio.presentacion}</p>
+        </div>
+        <VideoPromo activa={activa} />
+        <div>
+          <h3>Lo que acordamos contigo antes de empezar</h3>
+          <ul className="compromisos">
+            {estudio.compromisos.map((c, i) => (
+              <li key={c.titulo} className="gajo" data-mundo={COMPROMISOS[i % COMPROMISOS.length]}>
+                <h4>{c.titulo}</h4>
+                <p>{c.texto}</p>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
-      <div className="contenido">
-        <section className="seccion preguntas" id="preguntas">
-          <h2>Preguntas frecuentes</h2>
-          <div>
-            {estudio.preguntas.map((q) => (
-              <details key={q.pregunta} name="preguntas">
-                <summary>
-                  {q.pregunta}
-                  <span aria-hidden="true">
-                    <Mas />
-                  </span>
-                </summary>
-                {q.respuesta.map((r) => (
-                  <p key={r}>{r}</p>
-                ))}
-              </details>
-            ))}
-          </div>
-        </section>
-      </div>
+      <section className="contenido seccion preguntas" id="preguntas">
+        <h2>Preguntas frecuentes</h2>
+        <div>
+          {estudio.preguntas.map((q, i) => (
+            <details key={q.pregunta} name="preguntas" className="gajo" data-mundo={PREGUNTAS[i % PREGUNTAS.length]}>
+              <summary>
+                {q.pregunta}
+                <span className="gajo" aria-hidden="true">
+                  <Mas />
+                </span>
+              </summary>
+              {q.respuesta.map((r) => (
+                <p key={r}>{r}</p>
+              ))}
+            </details>
+          ))}
+        </div>
+      </section>
 
       <Contacto />
     </>

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Lo escribe scripts/generar-iconos.mjs. -->
+<resources>
+    <color name="fondo">#0b1046</color>
+    <color name="letra">#ffffff</color>
+    <bool name="de_dia">false</bool>
+</resources>

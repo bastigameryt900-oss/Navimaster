@@ -17,9 +17,12 @@
 
 
     <style name="AppTheme.NoActionBarLaunch" parent="Theme.SplashScreen">
-        <item name="windowSplashScreenBackground">@color/ic_launcher_background</item>
-        <item name="windowSplashScreenAnimatedIcon">@drawable/amanecer</item>
-        <item name="windowSplashScreenAnimationDuration">700</item>
+        <!-- Blanca o azul noche, según cómo esté el teléfono. -->
+        <item name="windowSplashScreenBackground">@color/fondo</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/carga</item>
+        <item name="windowSplashScreenAnimationDuration">900</item>
+        <item name="android:windowLightStatusBar">@bool/de_dia</item>
+        <item name="android:windowLightNavigationBar">@bool/de_dia</item>
         <item name="postSplashScreenTheme">@style/AppTheme.NoActionBar</item>
     </style>
 </resources>

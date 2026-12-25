@@ -6,9 +6,34 @@ import sys
 
 import bpy
 import numpy as np
-from mathutils import Euler, Vector
+from mathutils import Euler, Matrix, Vector
 
-TINTA, CREMA, SOL = "#15141b", "#fdfcf9", "#ffd43b"
+# Los mismos colores y el mismo anillo que lib/paleta.ts.
+NOCHE, BLANCO = "#0b1046", "#ffffff"
+COLORES = {
+    "rojo": "#e8193a",
+    "naranja": "#ff7a1a",
+    "amarillo": "#ffc91f",
+    "verde": "#12b76a",
+    "celeste": "#2bb8f5",
+    "azul": "#2a46f0",
+    "rojoHondo": "#a80f38",
+    "naranjaClaro": "#ffa552",
+    "amarilloClaro": "#ffe27a",
+    "verdeHondo": "#067a4c",
+    "celesteClaro": "#a4e2ff",
+    "azulHondo": "#1a2a9e",
+    "blanco": BLANCO,
+    "noche": NOCHE,
+}
+GAJOS = [
+    ("azulHondo", "rojo", 0.38), ("naranja", "celeste", 0.56), ("verde", "amarillo", 0.44), ("rojo", "azul", 0.6),
+    ("celeste", "naranja", 0.36), ("amarillo", "verde", 0.52), ("rojo", "azulHondo", 0.42), ("azul", "amarillo", 0.6),
+    ("amarilloClaro", "rojo", 0.36), ("naranja", "celesteClaro", 0.5), ("azulHondo", "naranja", 0.62), ("amarillo", "verdeHondo", 0.4),
+    ("celeste", "amarillo", 0.54), ("naranja", "azul", 0.38), ("verde", "rojo", 0.6), ("amarillo", "verde", 0.46),
+    ("azul", "naranjaClaro", 0.36), ("celesteClaro", "azulHondo", 0.58), ("naranja", "celeste", 0.44), ("verde", "rojoHondo", 0.62),
+    ("azul", "amarillo", 0.38), ("rojo", "verde", 0.52), ("celeste", "naranja", 0.42), ("amarilloClaro", "azul", 0.6),
+]
 AQUI = os.path.dirname(os.path.abspath(__file__))
 RAIZ = os.path.dirname(os.path.dirname(AQUI))
 
@@ -206,7 +231,7 @@ def camara(pos, mira, lente=50, desplaza=(0, 0)):
     return ob
 
 
-def area(pos, mira, tam, vatios, color=CREMA, alto=None):
+def area(pos, mira, tam, vatios, color=BLANCO, alto=None):
     d = bpy.data.lights.new("area", "AREA")
     d.energy, d.size, d.color = vatios, tam, tuple(lineal(color))
     if alto:
@@ -219,7 +244,7 @@ def area(pos, mira, tam, vatios, color=CREMA, alto=None):
     return ob
 
 
-def punto(pos, radio, vatios, color=SOL):
+def punto(pos, radio, vatios, color=COLORES["amarillo"]):
     d = bpy.data.lights.new("punto", "POINT")
     d.energy, d.shadow_soft_size, d.color = vatios, radio, tuple(lineal(color))
     ob = bpy.data.objects.new("punto", d)

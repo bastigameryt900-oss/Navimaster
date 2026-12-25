@@ -4,7 +4,7 @@
  * - Archivos con huella en el nombre e imágenes: primero la copia, porque no cambian.
  * - Video: nunca se guarda (Safari los pide a trozos y pesan demasiado); queda su imagen fija.
  */
-const CACHE = "aurora-v1";
+const CACHE = "aurora-v2";
 const BASICO = ["/", "/servicios/", "/proyectos/", "/cotizar/"];
 
 self.addEventListener("install", (e) => {

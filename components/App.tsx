@@ -1,11 +1,12 @@
 "use client";
 
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
-import { useEffect, useState } from "react";
+import { useEffect, useState, type CSSProperties } from "react";
 import { cerrarAviso, useAviso } from "@/lib/avisos";
 import { despertarLuz } from "@/lib/luz";
 import { instalarPulsacion } from "@/lib/movimiento";
 import { esNativa, ocultarPantallaDeCarga } from "@/lib/nativo";
+import { MUNDOS } from "@/lib/paleta";
 import { ponerPreciosAlDia, usePreciosAlDia } from "@/lib/precios";
 import { RUTAS_EN_ANCLA, type Pantalla, type Ruta } from "@/lib/rutas";
 import { BarraPestanas, Cabecera } from "./Barras";
@@ -15,6 +16,7 @@ import { Inicio } from "./pantallas/Inicio";
 import { Proyectos } from "./pantallas/Proyectos";
 import { Servicio } from "./pantallas/Servicio";
 import { Servicios } from "./pantallas/Servicios";
+import { VideoProceso } from "./VideoProceso";
 
 export function App({ inicial }: { inicial: Ruta }) {
   usePreciosAlDia();
@@ -24,6 +26,8 @@ export function App({ inicial }: { inicial: Ruta }) {
     if (!esNativa() && !RUTAS_EN_ANCLA && process.env.NODE_ENV === "production" && "serviceWorker" in navigator)
       navigator.serviceWorker.register("/sw.js").catch(() => {}); // Sin él la web funciona igual, solo que con red.
     const apagar = despertarLuz();
+    // Con la app despierta entra el titular (ver PRIMERA_LUZ en app/layout.tsx).
+    requestAnimationFrame(() => delete document.documentElement.dataset.abre);
     const soltar = instalarPulsacion(document);
     return () => {
       apagar();
@@ -36,13 +40,26 @@ export function App({ inicial }: { inicial: Ruta }) {
         <Cabecera />
         <Pantallas />
         <BarraPestanas />
+        <Franja />
         <Avisos />
+        <VideoProceso />
       </ProveedorNavegacion>
     </MotionConfig>
   );
 }
 
-/** Las pestañas visitadas siguen montadas al salir: conservan el sol de la portada y lo escrito en el formulario. */
+/** Los gajos que cruzan la pantalla al cambiar de pestaña: solo existen durante el viaje (animaciones.css). */
+const Franja = () => (
+  <div className="franja" aria-hidden="true">
+    {Object.keys(MUNDOS)
+      .slice(0, 4)
+      .map((m, i) => (
+        <i key={m} style={{ "--c": `var(--${m})`, "--i": i } as CSSProperties} />
+      ))}
+  </div>
+);
+
+/** Las pestañas visitadas siguen montadas al salir: conservan el giro del anillo y lo escrito en el formulario. */
 function Pantallas() {
   const { ruta } = useNavegacion();
   const { pantalla } = ruta;
@@ -77,7 +94,7 @@ function Avisos() {
         {aviso && (
           <motion.div
             key={aviso.id}
-            className="aviso"
+            className="aviso gajo"
             initial={{ opacity: 0, y: 40, scale: 0.9 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 24, scale: 0.95 }}
@@ -87,7 +104,7 @@ function Avisos() {
             {aviso.accion && (
               <button
                 type="button"
-                className="amanece"
+                className="gajo ola"
                 onClick={() => {
                   aviso.accion?.hacer();
                   cerrarAviso();

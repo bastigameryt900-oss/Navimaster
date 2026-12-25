@@ -12,8 +12,8 @@ export default function manifest(): MetadataRoute.Manifest {
     lang: "es-CL",
     start_url: "/",
     display: "standalone",
-    background_color: marca.tinta,
-    theme_color: marca.tinta,
+    background_color: marca.noche,
+    theme_color: marca.noche,
     icons: [
       { src: "/iconos/icono-192.png", sizes: "192x192", type: "image/png" },
       { src: "/iconos/icono-512.png", sizes: "512x512", type: "image/png" },

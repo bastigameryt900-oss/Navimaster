@@ -1,10 +1,10 @@
 import type { ComponentProps, ReactNode } from "react";
 
 /**
- * tinta: la acción principal. sol: la que cierra (enviar). whatsapp: hablar con el estudio.
- * linea: lo secundario. En todos sale un sol por dentro al tocarlos (clase `amanece`).
+ * principal: la acción de la pantalla. whatsapp: hablar con el estudio. suave: lo secundario.
+ * Todos son un gajo y por dentro les pasa la ola al tocarlos.
  */
-export type Aspecto = "tinta" | "sol" | "whatsapp" | "linea";
+export type Aspecto = "principal" | "whatsapp" | "suave";
 
 type Comun = { aspecto?: Aspecto; icono?: ReactNode; antes?: ReactNode; children: ReactNode; className?: string };
 
@@ -25,9 +25,9 @@ function Interior({ icono, antes, children }: Pick<Comun, "icono" | "antes" | "c
   );
 }
 
-export const claseBoton = (aspecto: Aspecto, extra = "") => `boton boton-${aspecto} amanece ${extra}`;
+export const claseBoton = (aspecto: Aspecto, extra = "") => `boton gajo ola boton-${aspecto} ${extra}`;
 
-export function Boton({ aspecto = "tinta", icono, antes, children, className = "", ...p }: Comun & ComponentProps<"button">) {
+export function Boton({ aspecto = "principal", icono, antes, children, className = "", ...p }: Comun & ComponentProps<"button">) {
   return (
     <button type="button" className={claseBoton(aspecto, className)} {...p}>
       <Interior icono={icono} antes={antes}>
@@ -37,7 +37,7 @@ export function Boton({ aspecto = "tinta", icono, antes, children, className = "
   );
 }
 
-export function BotonEnlace({ aspecto = "tinta", icono, antes, children, className = "", ...p }: Comun & ComponentProps<"a">) {
+export function BotonEnlace({ aspecto = "principal", icono, antes, children, className = "", ...p }: Comun & ComponentProps<"a">) {
   return (
     <a className={claseBoton(aspecto, className)} {...p}>
       <Interior icono={icono} antes={antes}>
@@ -54,7 +54,7 @@ export function BotonIcono({
   ...p
 }: { nombre: string; children: ReactNode } & ComponentProps<"button">) {
   return (
-    <button type="button" aria-label={nombre} title={nombre} className={`boton-icono amanece ${className}`} {...p}>
+    <button type="button" aria-label={nombre} title={nombre} className={`boton-icono gajo ola ${className}`} {...p}>
       {children}
     </button>
   );

@@ -6,30 +6,30 @@ import { Enlace } from "./Navegacion";
 import { Escena } from "./ui/Escena";
 import { Adelante } from "./ui/Iconos";
 
-export const PrecioDesde = ({ servicio: s }: { servicio: Servicio }) =>
+export const PrecioDesde = ({ servicio: s, className = "" }: { servicio: Servicio; className?: string }) =>
   s.opciones.length ? (
-    <span className="desde">
+    <span className={`desde ${className}`}>
       desde <b>{pesos(desde(s))}</b> <small>CLP</small>
     </span>
   ) : (
-    <span className="desde">
+    <span className={`desde ${className}`}>
       <b>{s.precioTexto}</b>
     </span>
   );
 
-/** Un servicio en su escenario. El fondo de la tarjeta es el mismo color que el de su video. */
+/** Un servicio en su gajo. El fondo de la tarjeta es el mismo color que el de su video. */
 export function TarjetaServicio({ servicio, amplia = false, prioridad = false }: { servicio: Servicio; amplia?: boolean; prioridad?: boolean }) {
   const cuerpo = useRef<HTMLElement>(null);
   return (
-    <article ref={cuerpo} className="servicio" data-mundo={mundo(servicio)} data-amplia={amplia}>
+    <article ref={cuerpo} className="servicio gajo" data-mundo={mundo(servicio)} data-amplia={amplia}>
       <Enlace a={{ pantalla: "servicio", id: servicio.id }} className="servicio-enlace" data-mueve=".servicio" alIr={() => ({ origen: cuerpo.current })}>
         <span className="servicio-texto">
           <span className="servicio-nombre">{servicio.nombre}</span>
           {amplia && <span className="servicio-detalle">{servicio.beneficio ?? servicio.gancho}</span>}
-          <PrecioDesde servicio={servicio} />
+          <PrecioDesde servicio={servicio} className="gajo" />
         </span>
         <Escena servicio={servicio} prioridad={prioridad} />
-        <span className="servicio-flecha" aria-hidden="true">
+        <span className="servicio-flecha gajo" aria-hidden="true">
           <Adelante />
         </span>
       </Enlace>

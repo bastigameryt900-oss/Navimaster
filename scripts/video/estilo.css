@@ -1,0 +1,27 @@
+/* La misma letra y las mismas formas de la app, para los videos (1080 × 1920). */
+@font-face { font-family: Anybody; src: url(/app/fonts/anybody.woff2); font-weight: 100 900; font-stretch: 50% 150%; }
+@font-face { font-family: Rubik; src: url(/app/fonts/rubik.woff2); font-weight: 300 900; }
+* { box-sizing: border-box; margin: 0; }
+body { width: 1080px; height: 1920px; overflow: hidden; background: #0b1046; font-family: Rubik; -webkit-font-smoothing: antialiased; }
+section { position: absolute; inset: 0; overflow: hidden; visibility: hidden; background: var(--mundo); color: var(--sobre); }
+i { font-style: normal; }
+
+/* Un titular en el que cada línea se estira hasta llenar el ancho, como un afiche. */
+.titulo { position: absolute; font-family: Anybody; font-weight: 900; line-height: 0.94; letter-spacing: -0.02em; white-space: nowrap; }
+.titulo > span { display: block; width: max-content; }
+.titulo i { display: inline-block; white-space: pre; transform-origin: 50% 90%; }
+
+/* El público: los gajos del borde de abajo, que saltan con la voz y tapan la pantalla entre escenas. */
+.publico { position: absolute; inset: 0; z-index: 40; overflow: hidden; }
+.publico i { position: absolute; top: 0; height: 2300px; border-radius: 30px 30px 0 0; transform-origin: 50% 0; }
+
+.subtitulo { position: absolute; z-index: 30; left: 0; right: 0; top: 1400px; height: 110px; display: grid; place-content: center; font-size: 64px; font-weight: 500; line-height: 1.2; letter-spacing: -0.012em; white-space: nowrap; }
+.subtitulo i { display: inline-block; transform-origin: 50% 100%; }
+.bola { position: absolute; z-index: 45; left: 0; top: 0; width: 100px; height: 100px; margin: -50px 0 0 -50px; border-radius: 50%; }
+
+.marca { position: absolute; display: flex; align-items: center; gap: 18px; font-size: 50px; letter-spacing: -0.02em; font-family: Anybody; font-stretch: 112%; font-weight: 400; }
+.marca svg { width: 84px; height: 84px; }
+.marca b { font-weight: 900; }
+canvas { position: absolute; }
+.losa { position: absolute; display: flex; align-items: center; font-family: Anybody; font-weight: 900; letter-spacing: -0.02em; line-height: 1; }
+.losa svg { flex: none; }

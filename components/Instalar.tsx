@@ -34,12 +34,12 @@ export function Instalar() {
   if (RUTAS_EN_ANCLA || donde === "instalada" || (donde !== "iphone" && !evento)) return null;
 
   return (
-    <div className="instalar">
+    <div className="instalar gajo">
       <p>
         <b>Ten {marca.nombre} en tu celular.</b> Se abre a pantalla completa y guarda tu cotización.
       </p>
       <Boton
-        aspecto="linea"
+        aspecto="suave"
         antes={<Descargar />}
         onClick={() => {
           if (evento) void evento.prompt().then(() => setEvento(null));

@@ -1,23 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- El logo de Aurora Studios al 60 % de la parte visible del icono (72 de 108). -->
-<vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="108"
-    android:viewportHeight="108">
-    <group
-        android:scaleX="0.432"
-        android:scaleY="0.432"
-        android:translateX="32.4"
-        android:translateY="32.4">
-        <path
-            android:pathData="M16.5,81L50,15l33.5,66"
-            android:strokeWidth="16"
-            android:strokeColor="#fdfcf9"
-            android:strokeLineCap="round"
-            android:strokeLineJoin="round" />
-        <path
-            android:fillColor="#ffd43b"
-            android:pathData="M33.5,89a16.5,16.5 0,0 1,33 0z" />
-    </group>
+<!-- Lo escribe scripts/generar-iconos.mjs. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android" android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+  <group android:translateX="4" android:translateY="4">
+    <group android:pivotX="50" android:pivotY="50" android:scaleX="0.8064" android:scaleY="0.8064"><path android:pathData="M33.4,64.6,50,32.6l16.6,32" android:strokeColor="#0b1046" android:strokeWidth="9" android:strokeLineCap="round" android:strokeLineJoin="round" /><path android:fillColor="#ffc91f" android:pathData="M44.4,63.4a5.6,5.6 0,1 1,11.2 0a5.6,5.6 0,1 1,-11.2 0z" /></group>
+  </group>
 </vector>

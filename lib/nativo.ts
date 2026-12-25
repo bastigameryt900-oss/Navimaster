@@ -1,6 +1,7 @@
 "use client";
 
 import { Capacitor, SystemBarType, SystemBars, SystemBarsStyle } from "@capacitor/core";
+import { NOCHE } from "./paleta";
 
 /** Puente con el teléfono. En la web cada función hace lo que el navegador permita. */
 export const esNativa = () => Capacitor.isNativePlatform();
@@ -45,7 +46,7 @@ const enlace = (url: string, enTelefono: () => void) => ({
 export const haciaWeb = (url: string) =>
   enlace(url, async () => {
     const { Browser } = await import("@capacitor/browser");
-    await Browser.open({ url, toolbarColor: "#15141b", presentationStyle: "popover" });
+    await Browser.open({ url, toolbarColor: NOCHE, presentationStyle: "popover" });
   });
 
 /** Enlace a WhatsApp o Instagram: en el teléfono se abre su app, si está instalada. */

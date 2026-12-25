@@ -1,4 +1,5 @@
 import datos from "@/data/catalogo.json";
+import type { Mundo } from "./paleta";
 
 export type Opcion = { id: string; nombre: string; precio: number };
 export type Servicio = {
@@ -31,9 +32,9 @@ export const servicios: Servicio[] = datos.servicios;
 export const proyectos: Proyecto[] = datos.proyectos;
 export const { estudio, portada } = datos;
 
-/** El color del escenario de cada servicio: tinta, sol o crema, como sus videos 3D. */
-const MUNDOS: Record<string, "tinta" | "sol" | "crema"> = { bots: "tinta", web: "sol", reels: "crema", video: "tinta", medida: "sol" };
-export const mundo = (s: Servicio) => MUNDOS[s.id] ?? "crema";
+/** El color de cada servicio: el de su tarjeta, su ficha y su video 3D. */
+const COLOR: Record<string, Mundo> = { bots: "azul", web: "amarillo", reels: "rojo", video: "verde", medida: "naranja" };
+export const mundo = (s: Servicio) => COLOR[s.id] ?? "celeste";
 
 /** Se encargan de a varios; un bot o una página, de a uno. */
 export const porUnidad = (s: Servicio) => s.id === "reels" || s.id === "video";

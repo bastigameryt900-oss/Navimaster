@@ -36,6 +36,13 @@ const enPantalla = (el: Element) => {
 const tarjetaDe = (id: string, dentro: ParentNode = document) =>
   [...dentro.querySelectorAll(`[data-escena="${CSS.escape(id)}"]`)].map((e) => e.closest<HTMLElement>(".servicio, .grupo-foto")).find((t) => t && enPantalla(t));
 
+/** Volver atrás cierra primero lo que esté abierto por encima: el video o las instrucciones para instalar. */
+function cerrarVentana() {
+  const abierta = document.querySelector<HTMLDialogElement>("dialog[open]");
+  abierta?.close();
+  return !!abierta;
+}
+
 /** Hacia dónde se mueve la pantalla nueva respecto a la anterior. */
 function sentido(de: Ruta, a: Ruta) {
   if (a.pantalla === "servicio") return "abrir";
@@ -68,10 +75,10 @@ export function ProveedorNavegacion({ inicial, children }: { inicial: Ruta; chil
     const raiz = document.documentElement;
     const nombrar = (tarjeta: HTMLElement | null | undefined) => {
       if (!tarjeta) return;
-      const { backgroundColor, borderTopLeftRadius } = getComputedStyle(tarjeta);
+      const estilo = getComputedStyle(tarjeta);
       tarjeta.style.viewTransitionName = ESCENA;
-      raiz.style.setProperty("--viaje-mundo", backgroundColor);
-      raiz.style.setProperty("--viaje-radio", borderTopLeftRadius);
+      raiz.style.setProperty("--viaje-mundo", estilo.backgroundColor);
+      raiz.style.setProperty("--viaje-radio", estilo.getPropertyValue("--r"));
     };
     const saliente = tipo === "abrir" && a.pantalla === "servicio" ? tarjetaDe(a.id, origen ?? document) : undefined;
     let entrante: HTMLElement | null | undefined;
@@ -129,6 +136,7 @@ export function ProveedorNavegacion({ inicial, children }: { inicial: Ruta; chil
     const real = desdeUrl(location);
     if (aUrl(real) !== aUrl(actual.current)) cambiar(real, { arriba: true, animar: false });
     const alVolver = (e: PopStateEvent) => {
+      cerrarVentana();
       const a = desdeUrl(location);
       if (aUrl(a) === aUrl(actual.current)) return;
       profundidad.current = Math.max(0, profundidad.current - 1);
@@ -142,6 +150,7 @@ export function ProveedorNavegacion({ inicial, children }: { inicial: Ruta; chil
     addEventListener("popstate", alVolver);
     if (RUTAS_EN_ANCLA) addEventListener("hashchange", alCambiarAncla);
     const quitarAtras = alPulsarAtras(() => {
+      if (cerrarVentana()) return true;
       if (profundidad.current > 0) return history.back(), true;
       if (actual.current.pantalla === "inicio") return false;
       cambiar({ pantalla: "inicio" }, { arriba: false });

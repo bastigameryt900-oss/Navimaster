@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import { avisar } from "@/lib/avisos";
 import { mundo, pesos, porUnidad, proyectos, servicioPorId, servicios, type Servicio as Datos } from "@/lib/catalogo";
 import { agregar, useCotizacion } from "@/lib/cotizacion";
-import { ponerEscenaArriba } from "@/lib/luz";
+import { ponerBorde } from "@/lib/luz";
 import { marca } from "@/lib/marca";
 import { volarACotizar } from "@/lib/movimiento";
 import { compartir } from "@/lib/nativo";
@@ -16,10 +16,12 @@ import { BotonWhatsApp } from "../Contacto";
 import { useNavegacion } from "../Navegacion";
 import { Dispositivos } from "../Proyecto";
 import { TarjetaServicio } from "../TarjetaServicio";
+import { Banda } from "../ui/Bloque";
 import { Boton, BotonIcono } from "../ui/Boton";
 import { Cantidad } from "../ui/Cantidad";
 import { Escena } from "../ui/Escena";
 import { FilaPrecio } from "../ui/FilaPrecio";
+import { Grada } from "../ui/Grada";
 import { Adelante, Atras, Compartir, Listo } from "../ui/Iconos";
 import { Rodillo } from "../ui/Rodillo";
 
@@ -28,7 +30,7 @@ export function Servicio({ id }: { id: string }) {
   const servicio = servicioPorId(id);
   if (!servicio)
     return (
-      <div className="contenido pantalla vacio">
+      <div className="contenido vacio">
         <h1>Este servicio ya no está</h1>
         <p>Puede que haya cambiado de nombre.</p>
         <Boton onClick={() => ir({ pantalla: "servicios" })}>Ver servicios</Boton>
@@ -56,8 +58,7 @@ function Ficha({ servicio }: { servicio: Datos }) {
     let asoma = false;
     // Con el teléfono acostado y en tabletas la escena ocupa media pantalla: la hora queda sobre la página.
     const pintar = () => {
-      const cubre = asoma && escena.offsetWidth >= innerWidth;
-      ponerEscenaArriba(cubre ? { color: getComputedStyle(escena).backgroundColor, luz: mundo(servicio) === "tinta" ? "noche" : "dia" } : undefined);
+      ponerBorde("arriba", escena, asoma && escena.offsetWidth >= innerWidth ? mundo(servicio) : undefined);
     };
     const o = new IntersectionObserver(
       ([e]) => {
@@ -72,7 +73,7 @@ function Ficha({ servicio }: { servicio: Datos }) {
     return () => {
       o.disconnect();
       removeEventListener("resize", pintar);
-      ponerEscenaArriba();
+      ponerBorde("arriba", escena);
     };
   }, [servicio]);
 
@@ -108,6 +109,7 @@ function Ficha({ servicio }: { servicio: Datos }) {
           </BotonIcono>
         </div>
         <div className="ficha-datos">
+          <Grada desde={6} />
           <h1>{servicio.nombre}</h1>
           {servicio.gancho && <p className="ficha-gancho">{servicio.gancho}</p>}
           <p className="ficha-descripcion">{servicio.descripcion}</p>
@@ -127,7 +129,7 @@ function Ficha({ servicio }: { servicio: Datos }) {
 
           <div className="dock">
             {opcion && porUnidad(servicio) && !dentro && <Cantidad valor={cantidad} de={`${servicio.nombre} (${opcion.nombre})`} alCambiar={setCantidad} />}
-            <Boton aspecto="sol" className="ancho" onClick={sumar}>
+            <Boton className="ancho" onClick={sumar}>
               {dentro && !volando ? (
                 <span className="entra" key="dentro">
                   Ver mi cotización <Adelante />
@@ -146,7 +148,10 @@ function Ficha({ servicio }: { servicio: Datos }) {
             <ul className="incluye" aria-label="Incluye">
               {servicio.incluye.map((t, i) => (
                 <li key={t} style={{ "--i": i } as React.CSSProperties}>
-                  <Listo /> {t}
+                  <span className="gajo">
+                    <Listo />
+                  </span>
+                  {t}
                 </li>
               ))}
             </ul>
@@ -166,18 +171,18 @@ function Ficha({ servicio }: { servicio: Datos }) {
         </section>
       )}
       {servicio.id === "web" && (
-        <section className="banda">
+        <Banda mundo="celeste">
           <div className="contenido destacado">
             <div>
               <h2>Mira páginas que ya hicimos</h2>
               <p>{web.descripcion}</p>
-              <Boton aspecto="linea" icono={<Adelante />} onClick={() => ir({ pantalla: "proyectos" })}>
+              <Boton icono={<Adelante />} onClick={() => ir({ pantalla: "proyectos" })}>
                 Ver proyectos reales
               </Boton>
             </div>
             <Dispositivos ancha={web.ancha} movil={web.movil} />
           </div>
-        </section>
+        </Banda>
       )}
       <div className="contenido con-dock">
         <Carrusel titulo="Otros servicios">

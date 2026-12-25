@@ -1,13 +1,14 @@
 import { pesos } from "@/lib/catalogo";
+import { Listo } from "./Iconos";
 
-/** La casilla de toda la app: una ventanita por la que sale el sol cuando está marcada. */
-export const Ventanita = () => (
-  <span className="ventanita" aria-hidden="true">
-    <i />
+/** La casilla de toda la app: un gajo que se llena y se marca. */
+export const Casilla = () => (
+  <span className="casilla gajo" aria-hidden="true">
+    <Listo />
   </span>
 );
 
-/** Una opción con su precio. */
+/** Una opción con su precio. Al elegirla, el color entra de lado con el canto inclinado del gajo. */
 export function FilaPrecio({
   nombre,
   precio,
@@ -25,9 +26,9 @@ export function FilaPrecio({
   alCambiar: () => void;
 }) {
   return (
-    <label className="fila-precio pulsa">
+    <label className="fila-precio gajo pulsa">
       <input type={tipo} name={grupo} className="sr-only" checked={elegida} onChange={alCambiar} />
-      <Ventanita />
+      <Casilla />
       <span className="fila-precio-nombre">{nombre}</span>
       <span className="fila-precio-cifra">
         {pesos(precio)} <small>CLP</small>

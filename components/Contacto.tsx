@@ -1,14 +1,13 @@
 "use client";
 
-import { useEffect, useRef } from "react";
 import { estudio, servicios } from "@/lib/catalogo";
-import { ponerSolAbajo } from "@/lib/luz";
 import { marca } from "@/lib/marca";
 import { haciaApp } from "@/lib/nativo";
 import { enlaceWhatsApp } from "@/lib/whatsapp";
 import { Instalar } from "./Instalar";
 import { useNavegacion } from "./Navegacion";
 import { EnlaceWeb } from "./Proyecto";
+import { Abanico } from "./ui/Abanico";
 import { Boton, BotonEnlace } from "./ui/Boton";
 import { Instagram, WhatsApp } from "./ui/Iconos";
 
@@ -23,21 +22,13 @@ export function BotonWhatsApp({ mensaje, children, className }: { mensaje?: stri
 
 const LEGAL = { terminos: "Términos y condiciones", privacidad: "Política de privacidad", cookies: "Política de cookies" };
 
-/** Cierre de la portada: la banda de sol de la web, con todas las formas de hablar con el estudio. */
+/** Cierre de la portada: se abre el abanico y están todas las formas de hablar con el estudio. */
 export function Contacto() {
   const { ir } = useNavegacion();
   const usuario = new URL(estudio.instagram).pathname.slice(1);
-  const pie = useRef<HTMLElement>(null);
-  useEffect(() => {
-    const o = new IntersectionObserver(([e]) => ponerSolAbajo(e.isIntersecting), { root: document, rootMargin: "0px 0px -3%" });
-    o.observe(pie.current!);
-    return () => {
-      o.disconnect();
-      ponerSolAbajo(false);
-    };
-  }, []);
   return (
-    <footer className="contacto" ref={pie}>
+    <footer className="contacto color" data-mundo="naranja">
+      <Abanico />
       <div className="contenido">
         <h2>Hablemos de tu próximo proyecto.</h2>
         <div className="fila-botones">

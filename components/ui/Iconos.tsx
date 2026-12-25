@@ -1,4 +1,7 @@
-import type { SVGProps } from "react";
+import { useId, type CSSProperties, type SVGProps } from "react";
+import { A, BOLA, TRAZO_GAJO, gajo, gajosDelLogo } from "@/lib/logo";
+
+const GAJOS = gajosDelLogo();
 
 /**
  * Iconos propios. Las piezas llevan clases `i-…` que animaciones.css mueve
@@ -24,31 +27,23 @@ function Icono({ children, className = "", ...p }: Props) {
   );
 }
 
-/** El logo de Aurora Studios sobre un lienzo de 100: el trazo de la A y el sol, que el horizonte corta por la mitad. */
-export const TRAZO_A = "M16.5 81L50 15l33.5 66";
-export const SOL = { cx: 50, cy: 89, r: 16.5 };
-
-/** El logo en su placa de tinta, igual que en la web y en el icono de la app. */
-export const Marca = ({ className = "" }: { className?: string }) => (
-  <svg viewBox="0 0 100 100" className={`marca ${className}`} aria-hidden="true">
-    <rect width="100" height="100" rx="24" fill="#15141b" />
-    <rect x="1" y="1" width="98" height="98" rx="23" fill="none" stroke="#fff" strokeOpacity=".16" strokeWidth="2" />
-    <svg x="20" y="20" width="60" height="60" viewBox="0 0 100 100">
-      <path d={TRAZO_A} fill="none" stroke="#fdfcf9" strokeWidth="16" strokeLinecap="round" strokeLinejoin="round" />
-      <svg x="0" y="0" width="100" height="89" viewBox="0 0 100 89">
-        <circle className="marca-sol" {...SOL} fill="#ffd43b" />
-      </svg>
-    </svg>
+/** El logo: el anillo de gajos con la A y su bola en medio. Al tocarlo, da la ola. */
+export const Marca = ({ className = "", ...p }: Props) => (
+  <svg viewBox="0 0 100 100" className={`marca ${className}`} aria-hidden="true" {...p}>
+    <circle className="marca-plato" cx="50" cy="50" r="51" />
+    {GAJOS.map(({ color, d }, i) => (
+      <path key={i} className="marca-gajo" style={{ "--k": i } as CSSProperties} d={d} fill={`var(--${color})`} stroke={`var(--${color})`} strokeWidth={TRAZO_GAJO} strokeLinejoin="round" />
+    ))}
+    <path className="marca-a" pathLength={1} d={A.d} fill="none" stroke="currentColor" strokeWidth={A.trazo} strokeLinecap="round" strokeLinejoin="round" />
+    <circle className="marca-bola" cx={BOLA.x} cy={BOLA.y} r={BOLA.r} fill="var(--amarillo)" />
   </svg>
 );
 
-/** La puerta del logo, en trazo de icono: es el inicio. */
-export const Puerta = (p: Props) => (
+/** La A con su bola, en trazo de icono: es el inicio. */
+export const Inicial = (p: Props) => (
   <Icono {...p}>
-    <path className="i-arco" strokeWidth={2.6} d="M4.6 19.4 12 4.8l7.4 14.6" />
-    <svg x="0" y="0" width="24" height="20.7" viewBox="0 0 24 20.7">
-      <circle className="i-sol" stroke="none" fill="currentColor" cx="12" cy="20.7" r="3.6" />
-    </svg>
+    <path className="i-arco" strokeWidth={3} d="M4.8 19.4 12 5l7.2 14.4" />
+    <circle className="i-bola" stroke="none" fill="currentColor" cx="12" cy="18" r="2.7" />
   </Icono>
 );
 
@@ -80,16 +75,41 @@ export const Globo = (p: Props) => (
   </Icono>
 );
 
-/** El horizonte y su sol: la altura sigue a --dia, la misma variable que manda en los colores. */
-export const Horizonte = (p: Props) => (
-  <Icono {...p}>
-    <svg x="0" y="0" width="24" height="16.5" viewBox="0 0 24 16.5">
-      <g className="i-astro">
-        <circle cx="12" cy="11" r="3.7" fill="currentColor" />
-        <path d="M12 4.6V3.2M16.5 6.5l1-1M18.4 11h1.4M7.5 6.5l-1-1M5.6 11H4.2" />
+const RAYOS = Array.from({ length: 8 }, (_, i) => gajo(i * 45, 10, 7.9, 10.6, 0.3, [12, 12])).join("");
+
+/** De día, un sol de gajos; de noche los rayos se guardan y queda la luna. Sigue a --dia, como los colores. */
+export const Luz = (p: Props) => {
+  const id = useId();
+  return (
+    <Icono {...p}>
+      <mask id={id} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+        <path fill="#fff" stroke="none" d="M0 0h24v24H0z" />
+        <circle className="i-eclipse" cx="25.5" cy="2.5" r="7.4" fill="#000" stroke="none" />
+      </mask>
+      <g className="i-luz">
+        <path className="i-rayos" fill="currentColor" strokeWidth={1.2} d={RAYOS} />
+        <g mask={`url(#${id})`}>
+          <circle className="i-astro" cx="12" cy="12" r="5" fill="currentColor" stroke="none" />
+        </g>
       </g>
-    </svg>
-    <path d="M3 19.5h18" />
+    </Icono>
+  );
+};
+
+/** Girar algo con el dedo, de lado a lado. */
+export const Girar = (p: Props) => (
+  <Icono strokeWidth={2.6} {...p}>
+    <path d="M3 9.5c0 3.6 4 6.5 9 6.5s9-2.9 9-6.5" />
+    <path d="M.8 12.4 3 9.3l3.2 2M23.2 12.4 21 9.3l-3.2 2" />
+  </Icono>
+);
+
+export const Repetir = (p: Props) => (
+  <Icono strokeWidth={2.4} {...p}>
+    <g className="i-repite">
+      <path d="M19.6 12a7.6 7.6 0 1 1-2.2-5.4" />
+      <path d="M19.9 3.2v4.2h-4.2" />
+    </g>
   </Icono>
 );
 
@@ -143,13 +163,6 @@ export const Mas = (p: Props) => (
 export const Menos = (p: Props) => (
   <Icono strokeWidth={2.4} {...p}>
     <path className="i-menos" d="M5 12h14" />
-  </Icono>
-);
-
-export const Papelera = (p: Props) => (
-  <Icono {...p}>
-    <path className="i-tapa" d="M4.5 7h15M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7" />
-    <path d="m6 7 .8 11.2a2 2 0 0 0 2 1.8h6.4a2 2 0 0 0 2-1.8L18 7M10 11v5M14 11v5" />
   </Icono>
 );
 
@@ -213,8 +226,8 @@ export const Estrella = (p: Props) => (
   <Icono strokeWidth={1.5} {...p}>
     <path
       className="i-estrella"
-      fill="var(--sol)"
-      stroke="var(--texto)"
+      fill="var(--amarillo)"
+      stroke="currentColor"
       d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5-4.7-4.6 6.5-.9Z"
     />
   </Icono>

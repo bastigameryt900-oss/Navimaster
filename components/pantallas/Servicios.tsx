@@ -1,29 +1,41 @@
 "use client";
 
 import { servicios } from "@/lib/catalogo";
+import { abrirVideo } from "@/lib/video";
 import { useNavegacion } from "../Navegacion";
 import { TarjetaServicio } from "../TarjetaServicio";
-import { Boton } from "../ui/Boton";
+import { Boton, type Aspecto } from "../ui/Boton";
+import { Cabeza } from "../ui/Bloque";
+import { Reproducir } from "../ui/Iconos";
+
+/** Abre el video con voz que cuenta el proceso completo. */
+const ComoTrabajamos = ({ aspecto }: { aspecto?: Aspecto }) => (
+  <Boton aspecto={aspecto} antes={<Reproducir />} onClick={abrirVideo}>
+    Cómo trabajamos
+  </Boton>
+);
 
 export function Servicios() {
   const { ir } = useNavegacion();
   return (
-    <div className="contenido pantalla">
-      <h1 className="titulo-pantalla">Servicios y precios</h1>
-      <p className="entradilla">Bots, sitios web y videos hechos a tu medida, con precios claros desde el primer mensaje. Todos en pesos chilenos (CLP).</p>
-      <ul className="pila">
-        {servicios.map((s, i) => (
-          <li key={s.id} style={{ "--i": i } as React.CSSProperties}>
-            <TarjetaServicio servicio={s} amplia prioridad={i < 2} />
-          </li>
-        ))}
-      </ul>
-      <div className="fila-botones">
-        <Boton onClick={() => ir({ pantalla: "cotizar" })}>Armar mi cotización</Boton>
-        <Boton aspecto="linea" onClick={() => ir({ pantalla: "inicio" }, { hasta: "proceso" })}>
-          Cómo trabajamos
-        </Boton>
+    <>
+      <Cabeza mundo="rojo" titulo="Servicios y precios" desde={2}>
+        <p>Bots, sitios web y videos hechos a tu medida, con precios claros desde el primer mensaje. Todos en pesos chilenos (CLP).</p>
+        <ComoTrabajamos />
+      </Cabeza>
+      <div className="contenido">
+        <ul className="pila">
+          {servicios.map((s, i) => (
+            <li key={s.id} style={{ "--i": i } as React.CSSProperties}>
+              <TarjetaServicio servicio={s} amplia prioridad={i < 2} />
+            </li>
+          ))}
+        </ul>
+        <div className="fila-botones">
+          <Boton onClick={() => ir({ pantalla: "cotizar" })}>Armar mi cotización</Boton>
+          <ComoTrabajamos aspecto="suave" />
+        </div>
       </div>
-    </div>
+    </>
   );
 }

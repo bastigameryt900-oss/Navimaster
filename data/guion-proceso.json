@@ -1,0 +1,52 @@
+{
+  "voz": { "quien": 5, "ritmo": 1.0 },
+  "se_lee": { "V Región": "Quinta Región" },
+  "escenas": [
+    {
+      "capitulo": "Hola",
+      "mundo": "azul",
+      "escena": "hola",
+      "dice": "Hola, somos [Aurora Studios], un estudio de tecnología de la V Región de Valparaíso. [Así trabajamos]."
+    },
+    {
+      "capitulo": "Conversamos sobre tu idea",
+      "mundo": "amarillo",
+      "escena": "charla",
+      "paso": 1,
+      "dice": "Paso uno: conversamos sobre tu idea. Nos escribes por [WhatsApp] o con el [formulario], y nos cuentas [qué necesitas] y [para qué]."
+    },
+    {
+      "capitulo": "Definimos la solución",
+      "mundo": "rojo",
+      "escena": "piezas",
+      "paso": 2,
+      "dice": "Paso dos: definimos la solución. Acordamos [alcance], [plazos] y una [cotización clara] antes de empezar."
+    },
+    {
+      "capitulo": "Diseñamos y desarrollamos",
+      "mundo": "verde",
+      "escena": "productos",
+      "paso": 3,
+      "dice": "Paso tres: diseñamos y desarrollamos. Construimos [tu bot], [tu sitio] o [tu video], y ajustamos los detalles contigo."
+    },
+    {
+      "capitulo": "Probamos y entregamos",
+      "mundo": "naranja",
+      "escena": "entrega",
+      "paso": 4,
+      "dice": "Paso cuatro: probamos y entregamos. Revisamos que [todo funcione|todo funciona], lo [publicamos o instalamos], y te explicamos [cómo usarlo]."
+    },
+    {
+      "capitulo": "Lo que siempre cumplimos",
+      "mundo": "celeste",
+      "escena": "compromisos",
+      "dice": "Y siempre: [precio confirmado antes de empezar]. [Sin cobros sorpresa]. [Todo definido desde el inicio]. Y [tu material sigue siendo tuyo]."
+    },
+    {
+      "capitulo": "¿Partimos?",
+      "mundo": "azul",
+      "escena": "cierre",
+      "dice": "[¿Partimos?] Escríbenos por WhatsApp."
+    }
+  ]
+}

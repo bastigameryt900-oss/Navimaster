@@ -3,270 +3,123 @@
 <head>
 <meta charset="utf-8" />
 <title>Video promocional de Aurora Studios</title>
+<link rel="stylesheet" href="/scripts/video/estilo.css" />
 <style>
-  @font-face { font-family: Archivo; src: url(/app/fonts/archivo.woff2); font-weight: 100 900; font-stretch: 62% 125%; }
-  @font-face { font-family: Geist; src: url(/app/fonts/geist.woff2); font-weight: 100 900; }
-  :root { --tinta: #15141b; --crema: #fdfcf9; --sol: #ffd43b; }
-  * { box-sizing: border-box; margin: 0; }
-  body { width: 1080px; height: 1920px; overflow: hidden; background: #141319; font-family: Geist; -webkit-font-smoothing: antialiased; }
-  section { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
-  /* La sombra tapa el hueco que deja un rebote al pasar de largo. */
-  .tinta, .sol, .crema { box-shadow: 0 300px 0 var(--mundo); background: var(--mundo); }
-  .tinta { --mundo: var(--tinta); --letra: var(--crema); --cifra: var(--sol); }
-  .sol { --mundo: var(--sol); --letra: var(--tinta); --cifra: var(--tinta); }
-  .crema { --mundo: #efeae0; --letra: var(--tinta); --cifra: var(--tinta); }
-  .marca { position: absolute; left: 84px; top: 116px; display: flex; align-items: center; gap: 18px; color: var(--letra); font-size: 41px; letter-spacing: -0.03em; }
-  .marca svg { width: 62px; height: 62px; }
-  .marca b { font-weight: 700; }
-  .titulo { position: absolute; left: 84px; top: 214px; color: var(--letra); font-family: Archivo; font-weight: 800; letter-spacing: -0.045em; line-height: 0.9; white-space: nowrap; }
-  .titulo > span { display: block; }
-  .titulo i { font-style: normal; display: inline-block; white-space: pre; }
-  .escena { position: absolute; left: 0; top: 510px; width: 1080px; height: 1080px; transform-origin: 50% 30%; }
-  .precio { position: absolute; left: 84px; bottom: 304px; color: var(--letra); }
-  .precio small { display: block; font-size: 48px; font-weight: 600; letter-spacing: -0.02em; }
-  .precio strong { display: flex; align-items: flex-start; font-family: Archivo; font-weight: 800; font-size: 196px; line-height: 1; letter-spacing: -0.05em; color: var(--cifra); font-variant-numeric: tabular-nums; }
-  .precio .texto { font-size: 122px; padding-bottom: 12px; }
-  .precio em { font: 600 48px/1 Geist; letter-spacing: -0.02em; margin: 118px 0 0 22px; color: var(--letra); }
+  .marca { left: 84px; top: 104px; }
+  .escena { position: absolute; left: 0; top: 520px; width: 1080px; height: 1080px; transform-origin: 50% 72%; }
+  .precio { gap: 26px; white-space: nowrap; }
+  .precio small { font: 600 50px/1 Rubik; letter-spacing: -0.02em; }
+  .precio strong { display: flex; font-size: 116px; font-stretch: 96%; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .precio em { font: 600 46px/1 Rubik; letter-spacing: -0.02em; align-self: flex-end; padding-bottom: 58px; }
   .cifra { display: inline-block; height: 1em; overflow: hidden; }
   .cifra span { display: block; height: 1em; }
-  canvas#puerta { position: absolute; inset: 0; width: 1080px; height: 1920px; }
   .muro { position: absolute; left: 540px; top: 1130px; width: 0; height: 0; transform-style: preserve-3d; }
   .muro div { position: absolute; }
-  .muro img { position: absolute; display: block; border-radius: 26px; box-shadow: 0 40px 70px #15141b38; }
-  .cita { position: absolute; left: 60px; right: 60px; bottom: 300px; padding: 46px 48px 44px; border-radius: 56px; background: var(--tinta); color: var(--crema); }
-  .cita p { font: 700 66px/1.06 Archivo; letter-spacing: -0.03em; text-wrap: balance; }
-  .cita footer { display: flex; justify-content: space-between; align-items: center; margin-top: 26px; font-size: 38px; color: #cbc5d3; }
-  .cita svg { width: 46px; height: 46px; fill: var(--sol); margin-left: 6px; }
-  .llamada { position: absolute; left: 50%; bottom: 312px; display: flex; align-items: center; gap: 28px; padding: 38px 62px 38px 50px; border-radius: 99px; background: #25d366; color: var(--tinta); font-size: 66px; font-weight: 700; letter-spacing: -0.03em; white-space: nowrap; translate: -50% 0; }
-  .llamada svg { width: 84px; height: 84px; }
-  .sitio { position: absolute; left: 84px; font: 600 66px Geist; letter-spacing: -0.035em; color: var(--sol); }
-  .cabezal { position: absolute; top: 0; bottom: 0; width: 16px; margin-left: -8px; background: var(--sol); }
-  .cabezal::before { content: ""; position: absolute; left: -30px; top: 470px; width: 76px; height: 76px; border-radius: 50%; background: inherit; }
-  .tirador { position: absolute; width: 16px; border-radius: 9px; background: var(--tinta); }
+  .muro img { position: absolute; display: block; border-radius: 26px; }
+  .cita { flex-direction: column; justify-content: center; align-items: stretch; gap: 26px; }
+  .cita p { font-size: 62px; line-height: 1.04; font-stretch: 100%; text-wrap: balance; }
+  .cita footer { display: flex; justify-content: space-between; align-items: center; font: 500 40px Rubik; letter-spacing: -0.01em; }
+  .cita svg { width: 50px; height: 50px; margin-left: 4px; fill: #ffc91f; stroke: #ffc91f; }
+  .llamada { justify-content: center; gap: 28px; white-space: nowrap; font-stretch: 92%; }
+  .llamada svg { width: 104px; height: 104px; }
+  .sitio { position: absolute; left: 84px; font: 700 66px Rubik; letter-spacing: -0.025em; }
+  .tirador { position: absolute; width: 16px; border-radius: 9px; background: currentColor; }
+  .cortina { position: absolute; z-index: 40; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
 </style>
 </head>
 <body>
 <svg width="0" height="0" style="position: absolute"><filter id="barrido" x="0" y="-20%" width="100%" height="140%"><feGaussianBlur stdDeviation="0 0" /></filter></svg>
 <script type="module">
 import catalogo from "/data/catalogo.json" with { type: "json" };
-import { prepararLienzo } from "/lib/escena/lienzo.ts";
-import { RADIO_SOL, proyectarSol } from "/lib/escena/sombreador.ts";
+import {
+  BLANCO, CIELO, COLORES, FILA, ICONOS, LOGO, MUNDOS, NOCHE, acota, anillo, botes, bucle, el, enLineas, letras, llega, losa, mezcla, muelle, publico, seccion, sector, suave, titulo, tramo, lejos,
+} from "/scripts/video/piezas.js";
 
 /*
  * 112,5 pulsos por minuto a 30 cuadros por segundo: cada pulso son 16 cuadros y cada
  * compás, 64. Todo se mide en cuadros y cada escena cuenta desde el primer golpe de su
  * compás. `pintar(n)` deja la página como debe verse en el cuadro n: no hay relojes.
  */
-await Promise.all(["800 100px Archivo", "600 40px Geist"].map((f) => document.fonts.load(f)));
+await letras();
 const COMPAS = 64;
 const COMPASES = 9;
 const TOTAL = COMPAS * COMPASES;
-
-const acota = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
-const tramo = (x, a, b) => acota((x - a) / (b - a));
-const suave = (x) => x * x * x * (x * (6 * x - 15) + 10);
-const llega = (x) => 1 - (1 - x) ** 4;
-const mezcla = (a, b, t) => a + (b - a) * t;
-/** Muelle de 0 a 1. `x` en cuadros, `f` en ciclos por segundo y `z` el freno (menos de 1 rebota). */
-function muelle(x, f = 2.6, z = 0.6) {
-  if (x <= 0) return 0;
-  const t = x / 30, w = 2 * Math.PI * f, wd = w * Math.sqrt(1 - z * z);
-  return 1 - Math.exp(-z * w * t) * (Math.cos(wd * t) + ((z * w) / wd) * Math.sin(wd * t));
-}
 const pesos = (n) => "$" + String(n).replace(/\B(?=(\d{3})+$)/g, ".");
-
-// ---------- Piezas ----------
-const el = (clase, html = "", padre) => {
-  const e = document.createElement(clase === "section" ? "section" : "div");
-  if (clase !== "section") e.className = clase;
-  e.innerHTML = html;
-  padre?.append(e);
-  return e;
-};
-const LOGO = `<svg viewBox="0 0 100 100"><rect width="100" height="100" rx="24" fill="#15141b"/><rect x="1" y="1" width="98" height="98" rx="23" fill="none" stroke="#fff" stroke-opacity=".16" stroke-width="2"/><g transform="translate(50 50) scale(.6) translate(-50 -50)"><path d="M16.5 81L50 15l33.5 66" fill="none" stroke="#fdfcf9" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/><path d="M33.5 89a16.5 16.5 0 0 1 33 0z" fill="#ffd43b"/></g></svg>`;
-const WHATSAPP = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3.4 20.6l1.3-4.4A8.8 8.8 0 1 1 8 19.4z"/><path d="M9 8.6c0 3.4 3 6.4 6.4 6.4.7 0 1.3-.6 1.3-1.3l-2-1-1 1a6 6 0 0 1-3.4-3.4l1-1-1-2C9.600 7.300 9 7.900 9 8.600z" fill="currentColor" stroke="none"/></svg>`;
-const ESTRELLA = `<svg viewBox="0 0 24 24"><path d="M12 2.600l2.900 6 6.500.900-4.700 4.600 1.100 6.500L12 17.500l-5.800 3.100 1.100-6.500L2.600 9.500l6.500-.9z"/></svg>`;
-
-function seccion(mundo) {
-  const s = el("section");
-  s.classList.add(mundo);
-  document.body.append(s);
-  return s;
-}
 const marca = (s) => el("marca", `${LOGO}<span><b>aurora</b>studios</span>`, s);
+const DATOS_TITULO = { x: 84, y: 226, ancho: 912, alto: 184, tope: 150 };
 
-/** Parte un nombre en dos líneas lo más parejas posible. */
-function enLineas(texto) {
-  const p = texto.split(" ");
-  if (p.length < 2) return [texto];
-  const cortes = p.slice(1).map((_, i) => [p.slice(0, i + 1).join(" "), p.slice(i + 1).join(" ")]);
-  return cortes.sort((a, b) => Math.abs(a[0].length - a[1].length) - Math.abs(b[0].length - b[1].length))[0];
-}
-/** Titular que llena el ancho de la pantalla con su línea más larga. Devuelve cada letra suelta. */
-function titulo(s, lineas, { ancho = 912, estira = 100, tope = 300 } = {}) {
-  const t = el("titulo", lineas.map((l) => `<span>${[...l].map((c) => `<i>${c}</i>`).join("")}</span>`).join(""), s);
-  t.style.fontStretch = `${estira}%`;
-  t.style.fontSize = "100px";
-  t.style.width = "max-content";
-  t.style.fontSize = `${Math.min(tope, (100 * ancho) / t.offsetWidth)}px`;
-  return { t, lineas: [...t.children].map((l) => [...l.children]), letras: [...t.querySelectorAll("i")] };
-}
-
-function precio(s, servicio) {
-  const minimo = servicio.opciones.length && Math.min(...servicio.opciones.map((o) => o.precio));
-  const p = el("precio", minimo ? `<small>Desde</small><strong>${[...pesos(minimo)].map((c) => (/\d/.test(c) ? `<span class="cifra" data-n="${c}">${[..."01234567890123456789"].map((d) => `<span>${d}</span>`).join("")}</span>` : `<span>${c}</span>`)).join("")}<em>CLP</em></strong>` : `<small>Precio</small><strong class="texto">${servicio.precioTexto.toLowerCase()}</strong>`, s);
-  const cifras = [...p.querySelectorAll(".cifra")];
-  return (f) => {
-    const a = muelle(f - 8, 2.2, 0.72);
-    p.style.transform = `translateY(${mezcla(190, 0, a)}px)`;
-    p.style.opacity = tramo(f, 8, 13);
-    cifras.forEach((c, i) => (c.firstChild.style.marginTop = `${-mezcla(0, 10 + Number(c.dataset.n), llega(tramo(f, 9 + i * 1.5, 30 + i * 3)))}em`));
-  };
-}
-
-// ---------- Los bucles 3D ----------
-const cache = new Map();
-async function cuadro3d(id, k) {
-  const i = ((Math.round(k) % 96) + 96) % 96;
-  const clave = `${id}/${String(i).padStart(4, "0")}`;
-  if (!cache.has(clave)) {
-    if (cache.size > 40) cache.delete(cache.keys().next().value);
-    const im = new Image();
-    im.src = `/cuadros/${clave}.png`;
-    cache.set(clave, im.decode().then(() => im));
-  }
-  return cache.get(clave);
-}
-function escena3d(s, id, reloj, talla = 1, sube = 0) {
-  const c = document.createElement("canvas");
-  c.className = "escena";
-  c.width = c.height = 1080;
-  s.append(c);
-  const ctx = c.getContext("2d");
-  ctx.imageSmoothingQuality = "high";
-  return async (f) => {
-    const im = await cuadro3d(id, reloj(f));
-    ctx.globalCompositeOperation = "source-over";
-    ctx.clearRect(0, 0, 1080, 1080);
-    // Un acercamiento lento mantiene viva la toma.
-    const z = 1 + 0.05 * tramo(f, -10, 74);
-    ctx.drawImage(im, 540 - 540 * z, 600 - 600 * z, 1080 * z, 1080 * z);
-    // Los bordes se funden con el color del mundo.
-    ctx.globalCompositeOperation = "destination-in";
-    const g = ctx.createLinearGradient(0, 0, 0, 1080);
-    g.addColorStop(0, "#0000"); g.addColorStop(0.07, "#000"); g.addColorStop(0.9, "#000"); g.addColorStop(1, "#0000");
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, 1080, 1080);
-    if (talla < 1) {
-      const lados = ctx.createLinearGradient(0, 0, 1080, 0);
-      lados.addColorStop(0, "#0000"); lados.addColorStop(0.09, "#000"); lados.addColorStop(0.91, "#000"); lados.addColorStop(1, "#0000");
-      ctx.fillStyle = lados;
-      ctx.fillRect(0, 0, 1080, 1080);
-    }
-    const a = muelle(f + 6, 1.9, 0.64);
-    c.style.transform = `translateY(${mezcla(620, 0, a) - sube}px) scale(${mezcla(0.6, 1, a) * talla})`;
-    c.style.opacity = tramo(f, -7, -3);
-  };
-}
-
-// ---------- La puerta ----------
-const CAJA = { w: 1141, h: 1268, x: (1080 - 1141) / 2, y: 560, lados: 0 };
-const DIA = 0.7;
-const claridad = (z) => { const t = acota((z - 0.12) / 0.5); return t * t * (3 - 2 * t); };
-const sRGB = (h) => [1, 3, 5].map((i) => { const x = parseInt(h.slice(i, i + 2), 16) / 255; return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; });
-function mezclaLuz(a, b, t) {
-  const [x, y] = [sRGB(a), sRGB(b)];
-  return `rgb(${x.map((v, i) => { const l = mezcla(v, y[i], t); return Math.round(255 * (l <= 0.0031308 ? l * 12.92 : 1.055 * l ** (1 / 2.4) - 0.055)); }).join(",")})`;
-}
-function dondeSol(z) {
-  const p = proyectarSol(z);
-  return { x: CAJA.x + p.x * CAJA.w, y: CAJA.y + p.y * CAJA.h, r: p.metro * CAJA.w * RADIO_SOL };
-}
-
-const circulo = (x, y, r) => `circle(${Math.max(0, r)}px at ${x}px ${y}px)`;
-
-const portada = seccion("tinta");
-const lienzo = document.createElement("canvas");
-lienzo.id = "puerta";
-portada.append(lienzo);
-marca(portada);
-const [lema, cierre] = [["Tecnología", "que impulsa", "tus ideas."], ["Cotiza tu", "proyecto."]].map((l) => titulo(portada, l));
-if (catalogo.estudio.titular !== "Tecnología que impulsa tus ideas.") throw new Error("Cambió el titular de la web: revisa cómo se parte en líneas.");
-const sitio = el("sitio", new URL(catalogo.origen).host, portada);
-sitio.style.top = `${cierre.t.offsetTop + cierre.t.offsetHeight + 26}px`;
-const llamada = el("llamada", `${WHATSAPP}<span>+${catalogo.estudio.whatsapp.replace(/^(..)(.)(....)(....)$/, "$1 $2 $3 $4")}</span>`, portada);
-let pintarPuerta;
-
-/** Las líneas de un titular suben una tras otra; `f0` es cuándo entran y `f1` cuándo se van. */
-function pasarLineas({ lineas }, f, f0, f1 = Infinity) {
-  lineas.forEach((letras, i) =>
-    letras.forEach((letra, j) => {
-      const a = muelle(f - f0 - i * 2 - j * 0.55, 2.3, 0.62), b = tramo(f, f1 + i + j * 0.25, f1 + 9 + i + j * 0.25) ** 2;
-      letra.style.transform = `translateY(${mezcla(0.75, 0, a) - b * 0.8}em) rotate(${mezcla(9, 0, a)}deg)`;
-      letra.style.opacity = acota(a * 2.2) * (1 - b);
-    }),
-  );
-}
-
-function pintarPortada(n) {
-  // El mismo muelle que mueve el sol en la app (lib/luz.ts).
-  const sube = muelle(n - 9, 1.212, 0.689), baja = muelle(n - (7 * COMPAS + 15), 1.212, 0.689);
-  const z = n < 5 * COMPAS ? DIA * sube : DIA * (1 - baja);
-  const dia = claridad(z);
-  const quieto = Math.sin((n / TOTAL) * 2 * Math.PI * 8) * 0.09 * (1 - tramo(Math.abs(z), 0, 0.05));
-  pintarPuerta(Math.min(0.79, z), dia, quieto, CAJA);
-  // Como en los servicios, un acercamiento lento mantiene viva la toma. Va hacia el sol, de donde nace la escena siguiente.
-  const o = dondeSol(DIA);
-  lienzo.style.transformOrigin = `${o.x}px ${o.y}px`;
-  lienzo.style.transform = `scale(${1 + 0.07 * tramo(n, 0, COMPAS + 6) * (n < 5 * COMPAS)})`;
-  portada.style.setProperty("--letra", mezclaLuz("#fdfcf9", "#15141b", acota((dia - 0.3) * 4)));
-  // El lema entra al terminar el cierre: el último cuadro continúa en el primero.
-  const final = n >= 5 * COMPAS;
-  const f = final ? n - 7 * COMPAS : n + 2 * COMPAS;
-  lema.t.style.visibility = f > 109 ? "inherit" : "hidden";
-  pasarLineas(lema, f, 110);
-  for (const e of [cierre.t, sitio, llamada]) e.style.visibility = final ? "inherit" : "hidden";
-  if (!final) return;
-  pasarLineas(cierre, f, 5, 98);
-  const s = muelle(f - 26, 2.2, 0.7), fuera = tramo(f, 100, 110) ** 2;
-  sitio.style.transform = `translateY(${mezcla(60, 0, s) - fuera * 60}px)`;
-  sitio.style.opacity = tramo(f, 26, 32) * (1 - fuera);
-  // El botón entra, y en cada compás se hunde y rebota como los de la app.
-  const toque = 1 - 0.07 * Math.sin(Math.PI * tramo(f, 72, 78)) + 0.05 * Math.sin(Math.PI * tramo(f, 78, 88)) * (1 - tramo(f, 78, 92));
-  const e = muelle(f - 34, 2.2, 0.55);
-  llamada.style.transform = `translateY(${mezcla(560, 0, e) + fuera * 560}px) scale(${toque})`;
+/** Parte cada línea de un titular en letras sueltas. */
+function porLetras(t) {
+  const lineas = t.lineas.map((l) => {
+    const texto = l.textContent;
+    l.innerHTML = [...texto].map((c) => `<i>${c}</i>`).join("");
+    return [...l.children];
+  });
+  return { ...t, letras: lineas.flat(), porLinea: lineas };
 }
 
 // ---------- Los servicios ----------
 const porId = Object.fromEntries(catalogo.servicios.map((s) => [s.id, s]));
 
-function escenaServicio(id, mundo, reloj, animarTitulo, { talla, sube, ...opciones } = {}) {
+function precio(s, servicio, mundo) {
+  const minimo = servicio.opciones.length && Math.min(...servicio.opciones.map((o) => o.precio));
+  const html = minimo
+    ? `<small>Desde</small><strong>${[...pesos(minimo)].map((c) => (/\d/.test(c) ? `<span class="cifra" data-n="${c}">${[..."01234567890123456789"].map((d) => `<span>${d}</span>`).join("")}</span>` : `<span>${c}</span>`)).join("")}</strong><em>CLP</em>`
+    : `<strong style="font-size:92px">${servicio.precioTexto}</strong>`;
+  const medir = el("losa precio", html, s);
+  const w = medir.offsetWidth + 116;
+  medir.remove();
+  const p = losa(s, { x: 78, y: 1560, w, h: 190, fondo: MUNDOS[mundo], letra: COLORES[mundo], html, relleno: 54, r: 56, bi: 24, bd: 0, ad: 24 });
+  p.classList.add("precio");
+  const cifras = [...p.querySelectorAll(".cifra")];
+  return (f) => {
+    const a = muelle(f - 7, 2.2, 0.58);
+    p.style.transform = `translateX(${mezcla(-900, 0, a)}px) rotate(${mezcla(-7, 0, a)}deg)`;
+    p.style.opacity = tramo(f, 7, 9);
+    cifras.forEach((c, i) => (c.firstChild.style.marginTop = `${-mezcla(0, 10 + Number(c.dataset.n), llega(tramo(f, 10 + i * 1.5, 32 + i * 3)))}em`));
+  };
+}
+
+function escenaServicio(id, mundo, reloj, animarTitulo, opciones = {}) {
   const s = seccion(mundo);
   const servicio = porId[id];
-  const video = escena3d(s, id, reloj, talla, sube);
+  const { c, pinta } = bucle(s, id, 1080);
+  c.className = "escena";
   marca(s);
-  const mover = animarTitulo(s, titulo(s, enLineas(servicio.nombre), opciones));
-  const cifra = precio(s, servicio);
-  return { s, pinta: async (f) => { await video(f); mover(f); cifra(f); } };
+  const mover = animarTitulo(s, titulo(s, enLineas(servicio.nombre, 2), { ...DATOS_TITULO, ...opciones }));
+  const cifra = precio(s, servicio, mundo);
+  return {
+    s,
+    async pinta(f) {
+      await pinta(reloj(f));
+      const a = muelle(f + 6, 1.9, 0.62);
+      // Un acercamiento lento mantiene viva la toma.
+      c.style.transform = `translateY(${mezcla(560, 0, a)}px) scale(${mezcla(0.6, 1, a) * (1 + 0.06 * tramo(f, 0, 74))}) rotate(${mezcla(14, 0, a)}deg)`;
+      mover(f);
+      cifra(f);
+    },
+  };
 }
 
 /** Páginas Web: el titular se estira como un sitio que pasa del celular al computador. */
-const web = escenaServicio("web", "sol", (f) => Math.max(0, f - 11), (s, { t }) => {
+const web = escenaServicio("web", "amarillo", (f) => Math.max(0, f - 11), (s, { t, lineas }) => {
+  const hasta = lineas.map((l) => parseFloat(l.style.fontStretch));
   const tirador = el("tirador", "", s);
   return (f) => {
     const a = muelle(f - 9, 1.9, 0.5);
-    t.style.fontStretch = `${mezcla(62, 112, a)}%`;
+    lineas.forEach((l, i) => (l.style.fontStretch = `${mezcla(50, hasta[i], a)}%`));
     t.style.transform = `translateY(${mezcla(170, 0, muelle(f + 4, 2.3, 0.7))}px)`;
     t.style.opacity = tramo(f, -4, 1);
     const alto = t.offsetHeight;
-    Object.assign(tirador.style, { left: `${84 + t.offsetWidth + 22}px`, top: `${214 + alto * 0.16}px`, height: `${alto * 0.72}px`, opacity: tramo(f, 1, 5) * (1 - tramo(f, 34, 42)), transform: `scaleY(${mezcla(0.3, 1, muelle(f - 1, 2.6, 0.6))})` });
+    Object.assign(tirador.style, { left: `${84 + Math.max(...lineas.map((l) => l.offsetWidth)) + 22}px`, top: `${226 + alto * 0.1}px`, height: `${alto * 0.8}px`, opacity: tramo(f, 1, 5) * (1 - tramo(f, 34, 42)), transform: `scaleY(${mezcla(0.3, 1, muelle(f - 1, 2.6, 0.6))})` });
   };
-}, { estira: 112, ancho: 880 });
+}, { ancho: 860 });
 
 /** Bots de Discord: el nombre se escribe como un comando. */
-const bots = escenaServicio("bots", "tinta", (f) => Math.max(0, f - 4), (s, { letras }) => {
+const bots = escenaServicio("bots", "azul", (f) => Math.max(0, f - 4), (s, t) => {
+  const { letras } = porLetras(t);
   const cursor = el("tirador", "", s);
-  cursor.style.background = "var(--sol)";
+  cursor.style.background = COLORES.amarillo;
   return (f) => {
     const van = Math.floor(tramo(f, -3, 19) * letras.length);
     letras.forEach((l, i) => {
@@ -274,57 +127,64 @@ const bots = escenaServicio("bots", "tinta", (f) => Math.max(0, f - 4), (s, { le
       l.style.opacity = i < van ? 1 : 0;
       l.style.transform = `scale(${mezcla(0.6, 1, a)})`;
     });
-    const u = letras[Math.min(van, letras.length - 1)].getBoundingClientRect();
     const fin = van >= letras.length;
-    Object.assign(cursor.style, { left: `${(fin ? u.right : u.left) + 14}px`, top: `${u.top + u.height * 0.1}px`, height: `${u.height * 0.78}px`, width: "22px", borderRadius: "6px", opacity: fin && f % 16 >= 8 ? 0 : 1 });
+    const u = letras[Math.min(van, letras.length - 1)];
+    const linea = u.parentElement;
+    Object.assign(cursor.style, { left: `${84 + u.offsetLeft + (fin ? u.offsetWidth : 0) + 14}px`, top: `${226 + linea.offsetTop + linea.offsetHeight * 0.1}px`, height: `${linea.offsetHeight * 0.8}px`, width: "24px", borderRadius: "7px", opacity: fin && f % 16 >= 8 ? 0 : 1 });
   };
-}, { talla: 0.95, sube: 34 });
+}, { ancho: 880 });
 
 /** Reels: el nombre pasa de abajo arriba, como los videos. */
-const reels = escenaServicio("reels", "crema", (f) => f + 46, (s, { t }) => {
+const reels = escenaServicio("reels", "rojo", (f) => f + 46, (s, { t }) => {
   const alto = t.offsetHeight;
   const paso = alto * 1.4;
-  Object.assign(t.style, { height: `${alto * 1.06}px`, overflow: "hidden", width: "990px" });
+  const linea = t.firstElementChild.outerHTML;
+  Object.assign(t.style, { height: `${alto * 1.08}px`, overflow: "hidden", width: "990px" });
   const pista = document.createElement("div");
-  pista.innerHTML = `<span style="display:block;height:${paso}px">${porId.reels.nombre}</span>`.repeat(3);
+  pista.innerHTML = `<div style="height:${paso}px">${linea}</div>`.repeat(3);
   t.replaceChildren(pista);
   return (f) => {
     const v = muelle(f + 3, 2.1, 0.66) + muelle(f - 27, 2.1, 0.66);
     pista.style.transform = `translateY(${-v * paso}px)`;
   };
-}, { tope: 400, talla: 0.93, sube: -14 });
+}, { alto: 270 });
 
 /** Videos para YouTube: el cabezal va dejando el nombre renderizado. */
-const video = escenaServicio("video", "tinta", (f) => f + 10, (s, { t }) => {
+const video = escenaServicio("video", "verde", (f) => f + 10, (s, { t }) => {
   const lleno = t.cloneNode(true);
   s.append(lleno);
-  t.style.opacity = 0.22;
+  t.style.opacity = 0.24;
   const barra = el("tirador", "", s);
-  barra.style.background = "var(--sol)";
+  barra.style.background = COLORES.rojo;
   return (f) => {
     const p = mezcla(-0.04, 1.04, suave(tramo(f, 2, 40)));
     lleno.style.clipPath = `inset(-10% ${100 - p * 100}% -10% 0)`;
-    Object.assign(barra.style, { left: `${84 + p * t.offsetWidth - 5}px`, top: "206px", height: `${t.offsetHeight + 22}px`, width: "10px", opacity: tramo(f, 2, 6) * (1 - tramo(f, 40, 46)) });
+    Object.assign(barra.style, { left: `${84 + p * t.offsetWidth - 6}px`, top: "216px", height: `${t.offsetHeight + 24}px`, width: "13px", opacity: tramo(f, 2, 6) * (1 - tramo(f, 40, 46)) });
   };
-}, { talla: 0.84, sube: 66 });
+});
 
 /** Proyecto a medida: cada letra llega con su talla y todas terminan calzando. */
-const medida = escenaServicio("medida", "sol", (f) => f + 4, (s, { letras }) => {
-  const tallas = [118, 62, 125, 70, 110, 62, 96, 125, 80, 62, 122, 66, 125, 74, 116, 62, 104];
+const medida = escenaServicio("medida", "naranja", (f) => f + 4, (s, t) => {
+  const hasta = t.lineas.map((l) => parseFloat(l.style.fontStretch));
+  const { porLinea } = porLetras(t);
+  const tallas = [140, 52, 150, 62, 128, 50, 104, 150, 74, 52, 146, 58, 150, 70, 134, 50, 118];
   const pesosLetra = [300, 900, 500, 850, 250, 700, 900, 350, 800, 450, 300, 900, 550, 850, 300, 750, 400];
-  return (f) =>
-    letras.forEach((l, i) => {
+  return (f) => {
+    let i = 0;
+    porLinea.forEach((linea, k) => linea.forEach((l) => {
       const a = muelle(f - 20 - (i % 8) * 1.4, 1.9, 0.5), e = muelle(f + 5 - (i % 8) * 1.1, 2.4, 0.62);
-      l.style.fontStretch = `${acota(mezcla(tallas[i % 17], 100, a), 62, 125)}%`;
-      l.style.fontWeight = acota(mezcla(pesosLetra[i % 17], 800, a), 100, 900);
+      l.style.fontStretch = `${acota(mezcla(tallas[i % 17], hasta[k], a), 50, 150)}%`;
+      l.style.fontWeight = acota(mezcla(pesosLetra[i % 17], 900, a), 100, 900);
       l.style.transform = `translateY(${mezcla(i % 2 ? 150 : -150, 0, e)}px)`;
       l.style.opacity = acota(e * 2);
-    });
-}, { ancho: 880, talla: 0.9, sube: -44 });
+      i++;
+    }));
+  };
+});
 
 // ---------- Los proyectos ----------
 const proyectos = (() => {
-  const s = seccion("crema");
+  const s = seccion("celeste");
   const muro = el("muro", "", s);
   const fotos = catalogo.proyectos.flatMap((p) => [p.ancha, ...p.detalles]).concat(catalogo.portada.ancha);
   const moviles = [...catalogo.proyectos.map((p) => p.movil), catalogo.portada.movil];
@@ -346,11 +206,18 @@ const proyectos = (() => {
     return { c, vuelta };
   });
   const velo = el("", "", s);
-  velo.style.cssText = "position:absolute;inset:0;background:linear-gradient(#efeae0 0 29%,#efeae000 46%,#efeae000 74%,#efeae0 96%)";
+  const c = COLORES.celeste;
+  velo.style.cssText = `position:absolute;inset:0;background:linear-gradient(${c} 0 28%,${c}00 45%,${c}00 72%,${c} 92%)`;
   marca(s);
-  const t = titulo(s, ["Proyectos", "reales."]);
+  const t = porLetras(titulo(s, ["Proyectos", "reales."], DATOS_TITULO));
   const { resena } = catalogo.proyectos.find((p) => p.id === "alpaso");
-  const cita = el("cita", `<p>“${resena.texto}”</p><footer><span>${resena.autor}</span><span>${ESTRELLA.repeat(resena.estrellas)}</span></footer>`, s);
+  const cita = losa(s, { x: 60, y: 1290, w: 960, h: 400, fondo: NOCHE, letra: BLANCO, relleno: 56, r: 62, ad: 0, bi: 0, bd: 34, html: `<p>“${resena.texto}”</p><footer><span>${resena.autor}</span><span>${ICONOS.estrella.repeat(resena.estrellas)}</span></footer>` });
+  cita.classList.add("cita");
+  const [p, pie] = cita.children;
+  for (let talla = 92; talla > 34; talla -= 2) {
+    p.style.fontSize = `${talla}px`;
+    if (p.offsetHeight + pie.offsetHeight + 26 < 400 - 84) break;
+  }
   const estrellas = [...cita.querySelectorAll("svg")];
   return {
     s,
@@ -360,82 +227,198 @@ const proyectos = (() => {
       muro.style.transform = `perspective(2200px) rotateX(${mezcla(58, 40, a)}deg) rotateZ(${mezcla(-34, -22, a)}deg) scale(${mezcla(1.5, 0.98, a)})`;
       columnas.forEach(({ c, vuelta }, i) => (c.style.transform = `translateY(${-vuelta * 1.35 + (i === 1 ? 1 : -1) * (f * 5.2 + a * 160)}px)`));
       pasarLineas(t, f, -2);
-      const e = muelle(f - 12, 2, 0.68);
-      cita.style.transform = `translateY(${mezcla(620, 0, e)}px) rotate(${mezcla(5, 0, e)}deg)`;
+      const e = muelle(f - 12, 2, 0.62);
+      cita.style.transform = `translateY(${mezcla(760, 0, e)}px) rotate(${mezcla(9, 0, e)}deg)`;
       estrellas.forEach((x, i) => (x.style.transform = `scale(${muelle(f - 20 - i * 2.4, 2.8, 0.45)})`));
     },
   };
 })();
 
-// ---------- El montaje ----------
-const cabezal = el("cabezal", "", document.body);
-const desenfoque = document.querySelector("#barrido feGaussianBlur");
-const LEJOS = 2300;
-/** Radio de un círculo que crece de `r0` a llenar la pantalla: arranca despacio y acelera. */
-const crece = (f, desde, hasta, r0) => mezcla(r0, LEJOS, tramo(f, desde, hasta) ** 2.6);
+// ---------- La portada: abre de noche, amanece, y al cierre vuelve a anochecer ----------
+const lineal = (h) => [1, 3, 5].map((i) => { const x = parseInt(h.slice(i, i + 2), 16) / 255; return x <= 0.04045 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; });
+function mezclaLuz(a, b, t) {
+  const [x, y] = [lineal(a), lineal(b)];
+  return `rgb(${x.map((v, i) => { const l = mezcla(v, y[i], acota(t)); return Math.round(255 * (l <= 0.0031308 ? l * 12.92 : 1.055 * l ** (1 / 2.4) - 0.055)); }).join(",")})`;
+}
+const portada = seccion("azul");
+const ring = anillo(portada, { y: 520, h: 1400 });
+marca(portada);
+if (catalogo.estudio.titular !== "Tecnología que impulsa tus ideas.") throw new Error("Cambió el titular de la web: revisa cómo se parte en líneas.");
+const [lema, cierre] = [["Tecnología", "que impulsa", "tus ideas."], ["Cotiza tu", "proyecto."]].map((l, i) => porLetras(titulo(portada, l, { ...DATOS_TITULO, alto: i ? 184 : 158 })));
+const sitio = el("sitio", new URL(catalogo.origen).host, portada);
+sitio.style.top = `${cierre.fin + 24}px`;
+const llamada = losa(portada, { x: 84, y: 1548, w: 912, h: 176, fondo: "#25d366", letra: NOCHE, talla: 84, relleno: 30, r: 54, bi: 28, bd: 28, html: `${ICONOS.whatsapp}<span>+${catalogo.estudio.whatsapp.replace(/^(..)(.)(....)(....)$/, "$1 $2 $3 $4")}</span>` });
+llamada.classList.add("llamada");
 
-/** Orden de las escenas y cómo entra cada una sobre la anterior. */
+/** Las líneas de un titular suben una tras otra; `f0` es cuándo entran y `f1` cuándo se van. */
+function pasarLineas({ porLinea }, f, f0, f1 = Infinity) {
+  porLinea.forEach((letras, i) =>
+    letras.forEach((letra, j) => {
+      const a = muelle(f - f0 - i * 2 - j * 0.55, 2.3, 0.62), b = tramo(f, f1 + i + j * 0.25, f1 + 9 + i + j * 0.25) ** 2;
+      letra.style.transform = `translateY(${mezcla(0.75, 0, a) - b * 0.8}em) rotate(${mezcla(9, 0, a)}deg)`;
+      letra.style.opacity = acota(a * 2.2) * (1 - b);
+    }),
+  );
+}
+
+function pintarPortada(n) {
+  // El mismo muelle que mueve la luz en la app (lib/luz.ts).
+  const dia = n < 5 * COMPAS ? acota(muelle(n - 9, 1.2, 0.95)) : 1 - acota(muelle(n - (7 * COMPAS + 15), 1.2, 0.95));
+  // Entre la noche y el día hay un cielo celeste.
+  portada.style.background = dia < 0.5 ? mezclaLuz(NOCHE, CIELO, dia * 2) : mezclaLuz(CIELO, BLANCO, dia * 2 - 1);
+  portada.style.color = mezclaLuz(BLANCO, NOCHE, (dia - 0.18) * 4);
+  // El giro sigue de largo al dar la vuelta: el último cuadro continúa en el primero.
+  const m = n < 5 * COMPAS ? n + TOTAL : n;
+  const giro = (m - 7 * COMPAS) * 0.013 + 0.5;
+  const olas = [7 * COMPAS + 2, 7 * COMPAS + 34, 7 * COMPAS + 64, 7 * COMPAS + 80, 7 * COMPAS + 96, 7 * COMPAS + 112, TOTAL + 9, TOTAL + 32, TOTAL + 48];
+  ring.pinta({
+    x: 540, y: 1130, ancho: 1010 * (1 + 0.05 * tramo(n, 0, COMPAS + 6) * (n < 5 * COMPAS)), giro, dia,
+    altura: 0.62 + 0.2 * (1 - llega(tramo(m, 7 * COMPAS - 4, 7 * COMPAS + 30))),
+    sube(i) {
+      let v = 0;
+      olas.forEach((en, k) => {
+        const u = (m - en - lejos(i, giro, k * 2.1) * 1.25) / 18;
+        if (u > 0 && u < 1) v += Math.sin(u * Math.PI) ** 2 * 0.62;
+      });
+      return v;
+    },
+  });
+  // El lema entra al terminar el cierre.
+  const final = n >= 5 * COMPAS;
+  const f = final ? n - 7 * COMPAS : n + 2 * COMPAS;
+  lema.t.style.visibility = f > 109 ? "inherit" : "hidden";
+  pasarLineas(lema, f, 110);
+  for (const e of [cierre.t, sitio, llamada]) e.style.visibility = final ? "inherit" : "hidden";
+  if (!final) return;
+  pasarLineas(cierre, f, 5, 98);
+  const s = muelle(f - 26, 2.2, 0.7), fuera = tramo(f, 100, 110) ** 2;
+  sitio.style.transform = `translateY(${mezcla(60, 0, s) - fuera * 60}px)`;
+  sitio.style.opacity = tramo(f, 26, 32) * (1 - fuera);
+  // El botón entra, y después se hunde y rebota como los de la app.
+  const toque = 1 - 0.07 * Math.sin(Math.PI * tramo(f, 72, 78)) + 0.05 * Math.sin(Math.PI * tramo(f, 78, 88)) * (1 - tramo(f, 78, 92));
+  const e = muelle(f - 34, 2.2, 0.55);
+  llamada.style.transform = `translateY(${mezcla(560, 0, e) + fuera * 560}px) scale(${toque})`;
+}
+
+// ---------- Cómo se pasa de una escena a otra: siempre con gajos ----------
+const TAPA = (i) => COLORES[FILA[i % FILA.length]];
+const nuevaCortina = () => {
+  const c = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  c.classList.add("cortina");
+  c.setAttribute("viewBox", "0 0 1080 1920");
+  document.body.append(c);
+  return c;
+};
+const pieza = (padre, color) => {
+  const p = document.createElementNS("http://www.w3.org/2000/svg", "path");
+  p.setAttribute("fill", color);
+  p.setAttribute("stroke", color);
+  p.setAttribute("stroke-width", "2");
+  padre.append(p);
+  return p;
+};
+const LEJOS = 2300;
+/** Los gajos salen disparados del centro, dando la vuelta; por el mismo centro se abre la escena nueva. */
+const rayos = (() => {
+  const CUANTOS = 16;
+  const caja = nuevaCortina();
+  const ps = Array.from({ length: CUANTOS }, (_, i) => pieza(caja, TAPA(i * 3)));
+  return { caja, pinta(f, { x, y, r = 0 }) {
+    ps.forEach((p, i) => {
+      const turno = (Math.min(i, CUANTOS - i) / CUANTOS) * 9;
+      const fuera = mezcla(r, LEJOS, tramo(f, -14 + turno, -4.6 + turno) ** 1.8);
+      const dentro = LEJOS * tramo(f, 0.5 + turno, 11 + turno) ** 1.9;
+      p.setAttribute("transform", `translate(${x} ${y})`);
+      p.setAttribute("d", fuera > dentro + 1 && f > -14 + turno ? sector((i * 360) / CUANTOS + f * 1.2, 180 / CUANTOS, Math.max(1, dentro), fuera, 0) : "");
+    });
+  } };
+})();
+/** Un abanico que se abre desde abajo y sigue de largo. */
+const abanico = (() => {
+  const CUANTOS = 12;
+  const caja = nuevaCortina();
+  const ps = Array.from({ length: CUANTOS }, (_, i) => pieza(caja, TAPA(i * 3 + 1)));
+  return { caja, pinta(f) {
+    ps.forEach((p, i) => {
+      const medio = 90 / CUANTOS;
+      const sitio = -90 + (i * 2 + 1) * medio;
+      // Todos salen de la izquierda: el último es el que más lejos llega.
+      const abre = suave(tramo(f, -14, -1)), sigue = tramo(f, 1 + (CUANTOS - i) * 0.35, 10 + (CUANTOS - i) * 0.35) ** 1.7;
+      p.setAttribute("transform", `translate(540 2020) rotate(${(mezcla(-90 - medio * 2, sitio, abre) + sigue * 200).toFixed(2)})`);
+      p.setAttribute("d", f > -14 && sigue < 1 ? sector(0, medio + 0.6, 1, LEJOS, 0) : "");
+    });
+  } };
+})();
+/** Las losas del público, de abajo, de arriba o de un lado. */
+const losas = publico(document.body);
+const caja = document.querySelector(".publico");
+Object.assign(caja.style, { transformOrigin: "50% 50%" });
+const DE_PIE = 9;
+function cerrarLosas(f, giro, mundoAntes, mundo, alReves) {
+  const acostado = giro % 180 !== 0;
+  caja.style.transform = `rotate(${giro}deg) scale(${acostado ? 1920 / 1080 : 1}, ${acostado ? 1080 / 1920 : 1})`;
+  losas({
+    sube: 0,
+    evita: mundoAntes, evitaDespues: mundo,
+    cubre(i) {
+      const turno = (alReves ? DE_PIE - i : i) * 0.5;
+      return f < 0 ? tramo(f, -15 + turno, -6 + turno) ** 2.1 : 1 - llega(tramo(f, turno, 13 + turno));
+    },
+  });
+}
+
+// ---------- El montaje ----------
+const desenfoque = document.querySelector("#barrido feGaussianBlur");
+/** Orden de las escenas y con qué entra cada una. */
 const orden = [
-  { ...web, entra(f) { const o = dondeSol(DIA); return { clipPath: circulo(o.x, o.y, crece(f, -14, 4, o.r * 0.35)) }; } },
-  { ...bots, entra: (f) => ({ clipPath: circulo(252, 510 + 585, crece(f, -11, 4, 0)) }) },
-  { ...reels, entra(f) { const y = 1920 * (1 - muelle(f + 9, 2.2, 0.82)); return { transform: `translateY(${y}px)`, previa: `translateY(${(y - 1920) * 0.55}px)`, barrido: Math.abs(1920 * (muelle(f + 9.5, 2.2, 0.82) - muelle(f + 8.5, 2.2, 0.82))) }; } },
-  { ...video, entra(f) { const p = suave(tramo(f, -10, 5)); return { clipPath: `inset(0 ${100 - p * 100}% 0 0)`, cabezal: p }; } },
-  { ...medida, entra: (f) => ({ clipPath: circulo(530, 924, crece(f, -13, 4, 0)) }) },
-  { ...proyectos, entra(f) {
-    // Se entra por la puerta de la A: el triángulo entre las patas crece hasta tragarse la pantalla.
-    const k = mezcla(0, 13, tramo(f, -13, 5) ** 2.8), [x, y] = [534, 1240];
-    return { clipPath: `polygon(${x}px ${y - 330 * k}px, ${x + 165 * k}px ${y + 90 * k}px, ${x - 165 * k}px ${y + 90 * k}px)` };
-  } },
+  { ...web, cortina: (f) => rayos.pinta(f, { x: 540, y: 1130, r: 40 }), de: rayos },
+  { ...bots, cortina: (f) => cerrarLosas(f, 0, "amarillo", "azul"), de: { caja } },
+  { ...reels, empuja: true },
+  { ...video, cortina: (f) => cerrarLosas(f, 90, "rojo", "verde"), de: { caja } },
+  { ...medida, cortina: (f) => rayos.pinta(f, { x: 540, y: 960 }), de: rayos },
+  { ...proyectos, cortina: (f) => abanico.pinta(f), de: abanico },
+  { s: portada, pinta: (f) => pintarPortada(f + 7 * COMPAS), cortina: (f) => cerrarLosas(f, 180, "celeste", "azul", true), de: { caja } },
 ];
 
 async function pintar(n) {
   n = ((n % TOTAL) + TOTAL) % TOTAL;
   const visibles = new Set();
-  cabezal.style.visibility = "hidden";
-  for (const { s } of orden) Object.assign(s.style, { clipPath: "", transform: "", filter: "" });
-  // La portada abre y cierra. Al final, los proyectos se encogen hasta convertirse en el sol.
-  if (n < COMPAS + 6 || n >= 7 * COMPAS - 14) {
+  for (const c of document.querySelectorAll(".cortina, .publico")) c.style.visibility = "hidden";
+  for (const { s } of orden) Object.assign(s.style, { transform: "", filter: "" });
+  if (n < COMPAS) {
     visibles.add(portada);
     pintarPortada(n);
   }
-  portada.style.zIndex = 0;
   for (let i = 0; i < orden.length; i++) {
+    const { s, pinta, cortina, de, empuja } = orden[i];
     const f = n - (i + 1) * COMPAS;
-    const { s, pinta, entra } = orden[i];
-    if (f < -14 || f >= COMPAS + 8) continue;
+    const sigue = orden[i + 1];
+    const dura = i === orden.length - 1 ? 2 * COMPAS : COMPAS;
+    if (cortina && f > -16 && f < 22) {
+      de.caja.style.visibility = "visible";
+      cortina(f);
+    }
+    if (f < (empuja ? -10 : 0) || f >= dura + (sigue?.empuja ? 24 : 0)) continue;
     visibles.add(s);
     s.style.zIndex = i + 1;
     await pinta(f);
-    if (f < 34) {
-      const e = entra(f);
-      if (e.clipPath) s.style.clipPath = e.clipPath;
-      if (e.transform) s.style.transform = e.transform;
-      if (e.previa && i) orden[i - 1].s.style.transform = e.previa;
-      if (e.barrido > 24) {
-        desenfoque.setAttribute("stdDeviation", `0 ${e.barrido * 0.22}`);
+    if (empuja && f < 26) {
+      // Un deslizamiento: la escena nueva empuja a la anterior hacia arriba.
+      const y = (x) => 1920 * (1 - muelle(x + 9, 2.2, 0.82));
+      s.style.transform = `translateY(${y(f)}px)`;
+      s.style.boxShadow = `0 300px 0 ${COLORES.rojo}`;
+      orden[i - 1].s.style.transform = `translateY(${y(f) - 1920}px)`;
+      const rapidez = Math.abs(y(f + 0.5) - y(f - 0.5));
+      if (rapidez > 24) {
+        desenfoque.setAttribute("stdDeviation", `0 ${rapidez * 0.22}`);
         s.style.filter = orden[i - 1].s.style.filter = "url(#barrido)";
       }
-      if (e.cabezal > 0 && e.cabezal < 1) Object.assign(cabezal.style, { visibility: "visible", left: `${e.cabezal * 1080}px`, zIndex: 50 });
     }
-    // De vuelta a la portada: el iris se cierra sobre el sol.
-    if (i === orden.length - 1 && f > COMPAS - 14) {
-      const o = dondeSol(DIA), t = tramo(f, COMPAS - 13, COMPAS + 6);
-      s.style.clipPath = circulo(o.x, o.y, mezcla(o.r * 0.98, LEJOS, (1 - t) ** 2.8));
-      velar(t);
-      if (t >= 1) visibles.delete(s);
-    } else if (i === orden.length - 1) velar(0);
   }
   for (const s of document.querySelectorAll("section")) s.style.visibility = visibles.has(s) ? "visible" : "hidden";
 }
-const amarillo = el("", "", proyectos.s);
-amarillo.style.cssText = "position:absolute;inset:0;background:var(--sol);opacity:0";
-const velar = (t) => (amarillo.style.opacity = suave(tramo(t, 0.25, 0.8)));
 
-const lamina = new Image();
-lamina.src = "/public/media/puerta.webp";
-await Promise.all([lamina.decode(), proyectos.listo()]);
-pintarPuerta = prepararLienzo(lienzo, lamina);
-if (!pintarPuerta) throw new Error("Este navegador no tiene WebGL 2.");
+await proyectos.listo();
 Object.assign(window, { pintar, TOTAL, listo: true });
 await pintar(Number(location.hash.slice(1)) || 0);
 </script>
