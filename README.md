@@ -61,6 +61,17 @@ MODELOS=/ruta/a/los/modelos PYTHON=/ruta/a/python npm run anuncio -- anuncio.mp4
 
 Los precios salen de `data/catalogo.json`, pero también los dice la voz: si cambian, hay que cambiarlos en el guion.
 
+La portada es una escena en 3D con la app. Sus textos («Próximamente», «Nuestra app»…) están al final de `scripts/3d/portada.py`.
+Demora unos tres minutos; con `BOCETO=1` sale chica y en segundos, para probar. Usa la filmación del anuncio, así que
+las dos órdenes tienen que compartir la carpeta `TALLER`.
+
+```bash
+TALLER=/ruta/al/taller PYTHON=/ruta/a/python npm run portada -- portada.png
+PYTHON=/ruta/a/python node scripts/video/con-portada.mjs portada.png anuncio.mp4 anuncio-con-portada.mp4
+```
+
+La segunda la pone al comienzo del video, durante un segundo, para que salga de miniatura donde no se puede subir una imagen.
+
 ## Términos, privacidad y cookies
 
 Se leen dentro de la app, sin salir a la web, y también sin conexión. `npm run importar` los copia de aurorastudios.shop
@@ -131,6 +142,7 @@ Todo está hecho con código, sin bancos de imágenes. Solo hace falta volver a 
 | `npm run proceso` | El video con voz de «Cómo trabajamos» | Playwright, ffmpeg y Python con numpy, scipy, soundfile y sherpa-onnx |
 | `npm run promo` | El video promocional, con su música | Playwright, ffmpeg y Python con numpy |
 | `npm run anuncio` | El video publicitario a dos voces | Lo mismo que `proceso`, y la app compilada en `out/` |
+| `npm run portada` | La portada del video publicitario | El anuncio ya hecho, Playwright y Python con Blender (`bpy`), fontTools, brotli y skia-pathops |
 | `npm run logos` | Los logos en todos sus formatos | Playwright y ffmpeg |
 | `scripts/3d/servicios.sh` | Las animaciones 3D de los servicios | Blender como módulo (`bpy` 5.3, Python 3.13), ffmpeg y la letra Anybody en `.ttf` |
 

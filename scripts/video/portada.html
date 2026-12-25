@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<title>Portada del anuncio</title>
+<link rel="stylesheet" href="/scripts/video/estilo.css">
+<style>
+  .fondo { position: absolute; inset: 0; width: 1080px; height: 1920px; }
+  .firma { left: 0; right: 0; top: 1740px; justify-content: center; gap: 18px; font-size: 51px; color: #fff; }
+  .firma svg { width: 88px; height: 88px; }
+
+  /* La pantalla del teléfono: la app con la hora y la cámara encima. 2,5 px por punto. */
+  .pantalla { position: absolute; left: 0; top: 0; width: 975px; height: 2110px; }
+  .pantalla img { width: 100%; height: 100%; display: block; }
+  .estado { position: absolute; inset: 0 0 auto; height: 105px; display: flex; justify-content: space-between; align-items: center; padding: 8px 68px 0; font: 700 39px Rubik; color: #0b1046; }
+  .estado svg { height: 33px; }
+  .ojal { position: absolute; left: 50%; top: 34px; width: 42px; height: 42px; margin-left: -21px; border-radius: 50%; background: #0b1046; }
+</style>
+</head>
+<body>
+<script type="module">
+import { TAPA, anillo } from "/lib/telon.ts";
+import { COLORES, el, letras, LOGO, SENALES, suave } from "/scripts/video/piezas.js";
+
+await letras();
+if (location.search === "?pantalla") {
+  document.body.style.cssText = "width: 975px; height: 2110px";
+  el("pantalla", `<img src="/app.jpg" alt=""><div class="estado"><span>10:24</span>${SENALES}</div><div class="ojal"></div>`, document.body);
+} else if (location.search === "?video") {
+  // La entrada del video: la portada quieta y, encima, el anillo de gajos que la tapa con el azul de la primera escena.
+  const [TOTAL, LISTO, K, x, y] = [30, 10, 2.7, 540, 1390];
+  const imagen = el("", `<img class="fondo" src="/portada.png" alt="">`, document.body).firstChild;
+  const lienzo = Object.assign(document.createElement("canvas"), { width: 1080, height: 1920 });
+  document.body.append(lienzo);
+  const c = lienzo.getContext("2d");
+  c.scale(K, K);
+  imagen.style.transformOrigin = `${x}px ${y}px`;
+  window.TOTAL = TOTAL;
+  window.pintar = (n) => {
+    imagen.style.transform = `scale(${1 + 0.05 * suave(n / TOTAL)})`;
+    c.clearRect(0, 0, 1080, 1920);
+    const p = (n - TOTAL + LISTO + 0.5) / LISTO;
+    if (p > 0) anillo(c, p * TAPA, { x: x / K, y: y / K }, COLORES.azul, 1080 / K, 1920 / K);
+  };
+} else {
+  const marca = new URL((await (await fetch("/data/catalogo.json")).json()).origen).host;
+  document.body.innerHTML = `<img class="fondo" src="/fondo.png" alt=""><div class="marca firma">${LOGO}<span>${marca.replace("aurora", "<b>aurora</b>")}</span></div>`;
+}
+await Promise.all([...document.images].map((i) => i.decode()));
+window.listo = true;
+</script>
+</body>
+</html>

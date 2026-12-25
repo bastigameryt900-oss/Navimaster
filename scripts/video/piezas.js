@@ -83,6 +83,9 @@ export function losa(padre, { x, y, w, h, fondo, letra, html = "", talla = 60, r
 export const sector = (angulo, medio, dentro, fuera, rendija) => gajoDeAnillo(angulo, medio, dentro, fuera, rendija, [0, 0]);
 export const LOGO = `<svg viewBox="0 0 100 100"><circle cx="50" cy="50" r="51" fill="#fff"/>${logo(COLORES, NOCHE)}</svg>`;
 const trazo = (d, extra = "") => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${d.map((x) => `<path pathLength="1" d="${x}"/>`).join("")}${extra}</svg>`;
+/** Las señales de la barra de estado de un teléfono: cobertura, wifi y batería. */
+export const SENALES = `<svg viewBox="0 0 92 26" fill="currentColor"><path d="M0 17h5v9H0zM8 12h5v14H8zM16 6h5v20h-5zM24 0h5v26h-5z"/><path d="M49 4c5 0 9.6 2 13 5.2l-3 3.3A14.5 14.5 0 0 0 49 8.5c-3.9 0-7.4 1.5-10 4l-3-3.3A18.9 18.9 0 0 1 49 4zm0 8.7c2.8 0 5.3 1.1 7.2 2.9L49 23.5l-7.2-7.9a10.4 10.4 0 0 1 7.2-2.9z"/><path d="M71 5h17a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H71a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zm1 3.5v10h11v-10z" fill-rule="evenodd"/></svg>`;
+
 export const ICONOS = {
   whatsapp: trazo(["M3.4 20.6l1.3-4.4A8.8 8.8 0 1 1 8 19.4z"], '<path d="M9 8.6c0 3.4 3 6.4 6.4 6.4.7 0 1.3-.6 1.3-1.3l-2-1-1 1a6 6 0 0 1-3.4-3.4l1-1-1-2C9.6 7.3 9 7.9 9 8.6z" fill="currentColor" stroke="none"/>'),
   formulario: trazo(["M7 3.5h10a2.5 2.5 0 0 1 2.5 2.5v12a2.5 2.5 0 0 1-2.5 2.5H7A2.5 2.5 0 0 1 4.5 18V6A2.5 2.5 0 0 1 7 3.5Z", "M8.3 8.6h7.4", "M8.3 12.3h7.4", "M8.3 16h3.6"]),

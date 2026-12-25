@@ -63,7 +63,7 @@ import filmado from "/app/toques.json" with { type: "json" };
 import { gajo as gajoSvg } from "/lib/logo.ts";
 import { SUBE, TAPA, TURNOS, anillo as anilloQueTapa } from "/lib/telon.ts";
 import {
-  BLANCO, COLORES, FILA, ICONOS, MUNDOS, NOCHE, acota, anillo, botes, bucle, el, gajo, lejos, letras, llega, mezcla, muelle, papelitos, publico, seccion, segundo, suave, titulo, tramo,
+  BLANCO, COLORES, FILA, ICONOS, MUNDOS, NOCHE, SENALES, acota, anillo, botes, bucle, el, gajo, lejos, letras, llega, mezcla, muelle, papelitos, publico, seccion, segundo, suave, titulo, tramo,
 } from "/scripts/video/piezas.js";
 
 /*
@@ -520,7 +520,6 @@ async function pantalla(n) {
   }
   return pantallas.get(k);
 }
-const SENALES = `<svg viewBox="0 0 92 26" fill="currentColor"><path d="M0 17h5v9H0zM8 12h5v14H8zM16 6h5v20h-5zM24 0h5v26h-5z"/><path d="M49 4c5 0 9.6 2 13 5.2l-3 3.3A14.5 14.5 0 0 0 49 8.5c-3.9 0-7.4 1.5-10 4l-3-3.3A18.9 18.9 0 0 1 49 4zm0 8.7c2.8 0 5.3 1.1 7.2 2.9L49 23.5l-7.2-7.9a10.4 10.4 0 0 1 7.2-2.9z"/><path d="M71 5h17a3 3 0 0 1 3 3v11a3 3 0 0 1-3 3H71a3 3 0 0 1-3-3V8a3 3 0 0 1 3-3zm1 3.5v10h11v-10z" fill-rule="evenodd"/></svg>`;
 function telefono(padre) {
   const t = el("telefono", "", padre);
   for (let i = 1; i < 26; i++) el("canto", "", t).style.transform = `translateZ(${-i * 2}px)`;

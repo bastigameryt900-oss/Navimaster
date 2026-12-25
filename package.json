@@ -12,6 +12,7 @@
     "logos": "node --experimental-strip-types --no-warnings scripts/logos/logos.mjs",
     "proceso": "node scripts/video/proceso.mjs",
     "anuncio": "node scripts/video/anuncio.mjs",
+    "portada": "node scripts/video/portada.mjs",
     "promo": "node scripts/video/promo.mjs"
   },
   "dependencies": {
