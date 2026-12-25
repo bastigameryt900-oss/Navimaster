@@ -32,9 +32,9 @@ const enPantalla = (el: Element) => {
   const r = el.getBoundingClientRect();
   return r.width > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
 };
-/** La tarjeta de un servicio, si está a la vista. */
+/** Donde se ve un servicio fuera de su ficha: su tarjeta o, en Cotizar, su miniatura. */
 const tarjetaDe = (id: string, dentro: ParentNode = document) =>
-  [...dentro.querySelectorAll(`[data-escena="${CSS.escape(id)}"]`)].map((e) => e.closest<HTMLElement>(".servicio")).find((t) => t && enPantalla(t));
+  [...dentro.querySelectorAll(`[data-escena="${CSS.escape(id)}"]`)].map((e) => e.closest<HTMLElement>(".servicio, .grupo-foto")).find((t) => t && enPantalla(t));
 
 /** Hacia dónde se mueve la pantalla nueva respecto a la anterior. */
 function sentido(de: Ruta, a: Ruta) {
@@ -68,8 +68,10 @@ export function ProveedorNavegacion({ inicial, children }: { inicial: Ruta; chil
     const raiz = document.documentElement;
     const nombrar = (tarjeta: HTMLElement | null | undefined) => {
       if (!tarjeta) return;
+      const { backgroundColor, borderTopLeftRadius } = getComputedStyle(tarjeta);
       tarjeta.style.viewTransitionName = ESCENA;
-      raiz.style.setProperty("--viaje-mundo", getComputedStyle(tarjeta).backgroundColor);
+      raiz.style.setProperty("--viaje-mundo", backgroundColor);
+      raiz.style.setProperty("--viaje-radio", borderTopLeftRadius);
     };
     const saliente = tipo === "abrir" && a.pantalla === "servicio" ? tarjetaDe(a.id, origen ?? document) : undefined;
     let entrante: HTMLElement | null | undefined;
@@ -79,7 +81,7 @@ export function ProveedorNavegacion({ inicial, children }: { inicial: Ruta; chil
     nombrar(saliente);
     const viaje = document.startViewTransition(() => {
       if (saliente) saliente.style.viewTransitionName = "";
-      if (enCurso.current === viaje) raiz.dataset.llega = "";
+      if (enCurso.current === viaje) raiz.dataset.llega = a.pantalla;
       aplicar();
       if (tipo === "cerrar" && de.pantalla === "servicio") nombrar((entrante = tarjetaDe(de.id)));
     });

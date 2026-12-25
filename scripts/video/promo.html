@@ -215,6 +215,10 @@ function pintarPortada(n) {
   const dia = claridad(z);
   const quieto = Math.sin((n / TOTAL) * 2 * Math.PI * 8) * 0.09 * (1 - tramo(Math.abs(z), 0, 0.05));
   pintarPuerta(Math.min(0.79, z), dia, quieto, CAJA);
+  // Como en los servicios, un acercamiento lento mantiene viva la toma. Va hacia el sol, de donde nace la escena siguiente.
+  const o = dondeSol(DIA);
+  lienzo.style.transformOrigin = `${o.x}px ${o.y}px`;
+  lienzo.style.transform = `scale(${1 + 0.07 * tramo(n, 0, COMPAS + 6) * (n < 5 * COMPAS)})`;
   portada.style.setProperty("--letra", mezclaLuz("#fdfcf9", "#15141b", acota((dia - 0.3) * 4)));
   // El lema entra al terminar el cierre: el último cuadro continúa en el primero.
   const final = n >= 5 * COMPAS;

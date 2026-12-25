@@ -106,7 +106,8 @@ function Ficha({ servicio }: { servicio: Datos }) {
                 </span>
               ) : (
                 <span className="entra" key="fuera">
-                  {cambia && !volando ? "Cambiar en mi cotización" : "Agregar a mi cotización"}
+                  {/* Al lado de la cantidad no cabe la frase entera. */}
+                  {porUnidad(servicio) ? "Agregar" : cambia && !volando ? "Cambiar en mi cotización" : "Agregar a mi cotización"}
                   {opcion && <Rodillo texto={pesos(opcion.precio * cantidad)} />}
                 </span>
               )}

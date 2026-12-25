@@ -673,7 +673,17 @@ details[open] summary .i-mas {
 ::view-transition-new(escena-servicio) {
   animation: vt-aparece 0.16s both;
 }
-::view-transition-old(escena-servicio):only-child {
+/* Al ir a Cotizar la escena se encoge hasta su miniatura en la lista, que solo la releva al final. */
+:root[data-llega="cotizar"]::view-transition-old(escena-servicio) {
+  block-size: 100%;
+  object-fit: cover;
+  animation: none;
+}
+:root[data-llega="cotizar"]::view-transition-new(escena-servicio) {
+  animation: vt-aparece 0.18s 0.36s both;
+}
+/* Si no hay adonde encogerse, se desvanece. */
+:root::view-transition-old(escena-servicio):only-child {
   animation: vt-sale 0.18s ease-in both;
 }
 ::view-transition-new(ficha-datos) {
@@ -701,12 +711,12 @@ details[open] summary .i-mas {
 }
 @keyframes vt-esquinas {
   from {
-    border-radius: 28px;
+    border-radius: var(--viaje-radio);
   }
 }
 @keyframes vt-redondea {
   to {
-    border-radius: 28px;
+    border-radius: var(--viaje-radio);
   }
 }
 @keyframes vt-hoja {

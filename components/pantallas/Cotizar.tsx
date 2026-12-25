@@ -43,7 +43,7 @@ function Grupo({ servicio, elegidas, abierto, alAbrir }: { servicio: Servicio; e
   const marcado = elegidas.length > 0;
   const cabeza = (
     <>
-      <span className="grupo-foto" data-mundo={mundo(servicio)}>
+      <span className="grupo-foto" data-escena={servicio.id} data-mundo={mundo(servicio)}>
         <img src={recurso(`/media/${servicio.id}.webp`)} alt="" width={720} height={720} loading="lazy" decoding="async" draggable={false} />
       </span>
       <span className="grupo-texto">
