@@ -50,8 +50,12 @@ export function VideoProceso() {
   useEffect(() => {
     if (!abierto) return;
     let cuadro = 0;
+    let antes = -1;
     const mirar = () => {
       const t = video.current!.currentTime;
+      // Safari avisa de que espera, pero no siempre de que volvió a andar: lo dice el tiempo.
+      if (t !== antes) setEspera(false);
+      antes = t;
       let actual = 0;
       capitulos.forEach((c, i) => {
         if (t >= c.desde - 0.02) actual = i;
@@ -144,7 +148,6 @@ export function VideoProceso() {
           onPlay={() => setEnMarcha(true)}
           onPause={() => setEnMarcha(false)}
           onWaiting={() => setEspera(true)}
-          onPlaying={() => setEspera(false)}
           onEnded={() => setTermino(true)}
           onError={() => {
             setEspera(false);
