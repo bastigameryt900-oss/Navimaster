@@ -528,12 +528,12 @@ main:has(> div:not([hidden]) .contacto) {
   object-fit: cover;
 }
 
-/* El video no da exactamente el mismo amarillo que la página: arriba y abajo se funde con ella. */
+/* El video no da exactamente el mismo amarillo que la tarjeta: donde se tocan, se funde con ella. */
 .escena::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(var(--mundo), transparent 10%, transparent 88%, var(--mundo));
+  background: linear-gradient(var(--mundo), transparent 10%);
   pointer-events: none;
 }
 
@@ -1191,6 +1191,10 @@ input:checked ~ .ventanita i {
 
 .ficha-escena .escena {
   max-height: 58svh;
+}
+
+.ficha-escena .escena::after {
+  background: linear-gradient(var(--mundo), transparent 10%, transparent 88%, var(--mundo));
 }
 
 .ficha:not([data-ancha]) .ficha-escena {

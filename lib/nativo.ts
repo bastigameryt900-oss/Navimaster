@@ -54,27 +54,27 @@ export function abrirApp(url: string) {
   else Object.assign(document.createElement("a"), { href: url, target: "_blank", rel: "noopener" }).click();
 }
 
-/** Devuelve "copiado" si hubo que recurrir al portapapeles. */
-export async function compartir(datos: { titulo: string; url: string }): Promise<"compartido" | "copiado" | "nada"> {
+/** Abre el menú de compartir; donde no lo hay, copia el enlace. Devuelve lo que haya que decirle a la persona. */
+export async function compartir(datos: { titulo: string; url: string }): Promise<string | undefined> {
   const { titulo: title, url } = datos;
   try {
     if (esNativa()) {
       const { Share } = await import("@capacitor/share");
       await Share.share({ title, url });
-      return "compartido";
+      return;
     }
     if (navigator.share) {
       await navigator.share({ title, url });
-      return "compartido";
+      return;
     }
-  } catch {
-    return "nada"; // Cerró el menú de compartir.
+  } catch (e) {
+    if (esNativa() || (e as Error).name === "AbortError") return; // Cerró el menú sin compartir.
   }
   try {
     await navigator.clipboard.writeText(url);
-    return "copiado";
+    return "Enlace copiado";
   } catch {
-    return "nada";
+    return "No se pudo copiar el enlace";
   }
 }
 

@@ -60,7 +60,8 @@ function Ficha({ servicio }: { servicio: Datos }) {
 
   async function mandar() {
     const url = `${marca.web}/#svc-${servicio.id === "medida" ? "custom" : servicio.id}`;
-    if ((await compartir({ titulo: `${servicio.nombre} · ${marca.nombre}`, url })) === "copiado") avisar("Enlace copiado");
+    const aviso = await compartir({ titulo: `${servicio.nombre} · ${marca.nombre}`, url });
+    if (aviso) avisar(aviso);
   }
 
   const [web] = proyectos;

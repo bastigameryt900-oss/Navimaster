@@ -351,8 +351,9 @@ def video():
         cortes.append((pieza(ancho - 0.06, 0.6, 0.26, 0.12, mat, pista, (x + ancho / 2, -0.04, 0), 0.05), x + ancho / 2, ancho))
         x += ancho + 0.055
     cabezal = grupo((0, 0, 0), pista)
-    pieza(0.07, 1.16, 0.12, 0.035, luz, cabezal, (0, -0.22, 0), 0.02)
-    bola(0.13, luz, cabezal, (0, -0.22, 0.62))
+    # Por delante de los clips, también del que se levanta a su paso.
+    pieza(0.07, 1.16, 0.1, 0.035, luz, cabezal, (0, -0.4, 0), 0.02)
+    bola(0.13, luz, cabezal, (0, -0.4, 0.62))
 
     def posar(t):
         x = min(1.0, max(0.0, (t - 0.08) / 0.78))
