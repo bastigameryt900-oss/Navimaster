@@ -2,39 +2,45 @@
 
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { flushSync } from "react-dom";
-import { sinMovimiento } from "@/lib/movimiento";
+import { dondeSeToco, sinMovimiento } from "@/lib/movimiento";
 import { alPulsarAtras } from "@/lib/nativo";
-import { PESTANAS, RUTAS_EN_ANCLA, aUrl, desdeUrl, type Ruta } from "@/lib/rutas";
+import { PESTANAS, RUTAS_EN_ANCLA, aUrl, desdeUrl, mundoDe, type Ruta } from "@/lib/rutas";
+import { viajar, type Punto } from "@/lib/telon";
 
 type Opciones = {
   /** Contiene la imagen que crece hasta la ficha. */
   origen?: Element | null;
-  /** Al llegar, baja hasta el elemento con este id. */
-  hasta?: string;
+  /** Ocupa el lugar de la pantalla actual: volver lleva a la anterior. */
+  reemplaza?: boolean;
 };
 
 type Navegacion = {
   ruta: Ruta;
+  /** Cómo apareció la pantalla que se ve: al abrir la app, detrás del telón o de otra forma. */
+  llegada?: "abre" | "telon";
   ir: (a: Ruta, opciones?: Opciones) => void;
   volver: () => void;
 };
 
 const Contexto = createContext<Navegacion | null>(null);
+const Destino = createContext<Ruta>({ pantalla: "inicio" });
 
 export function useNavegacion() {
   const n = useContext(Contexto);
   if (!n) throw new Error("useNavegacion necesita <ProveedorNavegacion>");
   return n;
 }
+/** Adónde se va, desde el mismo toque: `ruta` cambia cuando la pantalla ya está tapada. */
+export const useDestino = () => useContext(Destino);
 
 const ESCENA = "escena-servicio";
 const enPantalla = (el: Element) => {
   const r = el.getBoundingClientRect();
   return r.width > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
 };
-/** Donde se ve un servicio fuera de su ficha: su tarjeta o, en Cotizar, su miniatura. */
+/** La tarjeta de un servicio que se está viendo. */
 const tarjetaDe = (id: string, dentro: ParentNode = document) =>
-  [...dentro.querySelectorAll(`[data-escena="${CSS.escape(id)}"]`)].map((e) => e.closest<HTMLElement>(".servicio, .grupo-foto")).find((t) => t && enPantalla(t));
+  [...dentro.querySelectorAll(`[data-escena="${CSS.escape(id)}"]`)].map((e) => e.closest<HTMLElement>(".servicio")).find((t) => t && enPantalla(t));
 
 /** Volver atrás cierra primero lo que esté abierto por encima: el video o las instrucciones para instalar. */
 function cerrarVentana() {
@@ -43,91 +49,107 @@ function cerrarVentana() {
   return !!abierta;
 }
 
-/** Hacia dónde se mueve la pantalla nueva respecto a la anterior. */
-function sentido(de: Ruta, a: Ruta) {
-  if (a.pantalla === "servicio") return "abrir";
-  if (de.pantalla === "servicio") return "cerrar";
-  const orden = (r: Ruta) => PESTANAS.indexOf(r.pantalla as (typeof PESTANAS)[number]);
-  if (orden(a) === orden(de)) return "misma";
-  return orden(a) > orden(de) ? "derecha" : "izquierda";
+const esPestana = (r: Ruta) => (PESTANAS as readonly string[]).includes(r.pantalla);
+
+/**
+ * De la tarjeta de un servicio a su ficha, y de vuelta: una se convierte en la otra
+ * (animaciones.css). Comparten nombre solo durante el viaje.
+ */
+function crecer(de: Ruta, a: Ruta, origen: Element | null | undefined, llegar: () => void) {
+  const raiz = document.documentElement;
+  const nombrar = (tarjeta?: HTMLElement | null) => {
+    if (!tarjeta) return;
+    const estilo = getComputedStyle(tarjeta);
+    tarjeta.style.viewTransitionName = ESCENA;
+    raiz.style.setProperty("--viaje-mundo", estilo.backgroundColor);
+    raiz.style.setProperty("--viaje-radio", estilo.getPropertyValue("--r"));
+  };
+  const saliente = a.pantalla === "servicio" ? tarjetaDe(a.id, origen ?? document) : undefined;
+  let entrante: HTMLElement | null | undefined;
+  raiz.dataset.viaje = a.pantalla === "servicio" ? "abrir" : "cerrar";
+  delete raiz.dataset.llega;
+  raiz.style.removeProperty("--viaje-mundo");
+  nombrar(saliente);
+  const viaje = document.startViewTransition(() => {
+    if (saliente) saliente.style.viewTransitionName = "";
+    raiz.dataset.llega = "";
+    llegar();
+    if (a.pantalla !== "servicio" && de.pantalla === "servicio") nombrar((entrante = tarjetaDe(de.id)));
+  });
+  let interrumpido = false;
+  viaje.ready.catch(() => {}); // La interrumpió otra: la pantalla ya está bien.
+  viaje.finished
+    .catch(() => {})
+    .finally(() => {
+      if (entrante) entrante.style.viewTransitionName = "";
+      if (interrumpido) return;
+      delete raiz.dataset.viaje;
+      delete raiz.dataset.llega;
+    });
+  return () => {
+    interrumpido = true;
+    delete raiz.dataset.viaje;
+    delete raiz.dataset.llega;
+    viaje.skipTransition();
+  };
 }
 
 export function ProveedorNavegacion({ inicial, children }: { inicial: Ruta; children: ReactNode }) {
-  const [ruta, setRuta] = useState(inicial);
+  const [{ ruta, llegada }, setVista] = useState<Pick<Navegacion, "ruta" | "llegada">>({ ruta: inicial, llegada: "abre" });
+  const [destino, setDestino] = useState(inicial);
+  /** Adónde se va y qué se ve: solo se diferencian mientras dura un viaje. */
   const actual = useRef(inicial);
+  const vista = useRef(inicial);
   const alturas = useRef(new Map<string, number>());
-  const profundidad = useRef(0);
-  const enCurso = useRef<ViewTransition>(null);
+  /** Dónde se tocó para salir de cada pantalla anterior. */
+  const salidas = useRef<Punto[]>([]);
+  const interrumpir = useRef<() => void>(null);
 
-  /** Cambia de pantalla con View Transitions; donde no existen, el cambio es inmediato. */
-  const cambiar = useCallback((a: Ruta, { arriba, origen, animar = true }: { arriba: boolean; origen?: Element | null; animar?: boolean }) => {
-    const de = actual.current;
-    const tipo = sentido(de, a);
-    alturas.current.set(aUrl(de), scrollY);
-    const aplicar = () => {
+  const cambiar = useCallback(
+    (a: Ruta, { arriba, origen, desde, regreso = false, animar = true }: { arriba: boolean; origen?: Element | null; desde?: Punto; regreso?: boolean; animar?: boolean }) => {
+      interrumpir.current?.();
+      interrumpir.current = null;
+      const de = vista.current;
+      alturas.current.set(aUrl(de), scrollY);
       actual.current = a;
-      flushSync(() => setRuta(a));
-      scrollTo({ top: arriba ? 0 : (alturas.current.get(aUrl(a)) ?? 0), behavior: "instant" });
-    };
-    if (!animar || !document.startViewTransition || sinMovimiento() || document.hidden) return aplicar();
-
-    // La tarjeta y la escena de la ficha comparten nombre solo durante el viaje: una se convierte en la otra.
-    const raiz = document.documentElement;
-    const nombrar = (tarjeta: HTMLElement | null | undefined) => {
-      if (!tarjeta) return;
-      const estilo = getComputedStyle(tarjeta);
-      tarjeta.style.viewTransitionName = ESCENA;
-      raiz.style.setProperty("--viaje-mundo", estilo.backgroundColor);
-      raiz.style.setProperty("--viaje-radio", estilo.getPropertyValue("--r"));
-    };
-    const saliente = tipo === "abrir" && a.pantalla === "servicio" ? tarjetaDe(a.id, origen ?? document) : undefined;
-    let entrante: HTMLElement | null | undefined;
-    raiz.dataset.viaje = tipo;
-    delete raiz.dataset.llega;
-    raiz.style.removeProperty("--viaje-mundo");
-    nombrar(saliente);
-    const viaje = document.startViewTransition(() => {
-      if (saliente) saliente.style.viewTransitionName = "";
-      if (enCurso.current === viaje) raiz.dataset.llega = a.pantalla;
-      aplicar();
-      if (tipo === "cerrar" && de.pantalla === "servicio") nombrar((entrante = tarjetaDe(de.id)));
-    });
-    enCurso.current = viaje;
-    viaje.ready.catch(() => {}); // Otra navegación la interrumpió: la pantalla ya está bien.
-    viaje.finished
-      .catch(() => {})
-      .finally(() => {
-        if (entrante) entrante.style.viewTransitionName = "";
-        if (enCurso.current !== viaje) return;
-        delete raiz.dataset.viaje;
-        delete raiz.dataset.llega;
-      });
-  }, []);
+      const llegar = (llegada?: "telon") => {
+        if (actual.current !== a) return; // Se tocó otra cosa a medio camino.
+        vista.current = a;
+        flushSync(() => {
+          setDestino(a);
+          setVista({ ruta: a, llegada });
+        });
+        scrollTo({ top: arriba ? 0 : (alturas.current.get(aUrl(a)) ?? 0), behavior: "instant" });
+      };
+      if (!animar || sinMovimiento() || document.hidden) return llegar();
+      flushSync(() => setDestino(a));
+      const ficha = a.pantalla === "servicio" || (de.pantalla === "servicio" && a.pantalla === "servicios");
+      interrumpir.current =
+        ficha && "startViewTransition" in document
+          ? crecer(de, a, origen, llegar)
+          : viajar({ desde: desde ?? { x: innerWidth / 2, y: innerHeight }, mundo: mundoDe(regreso ? de : a), regreso, llegar: () => llegar("telon") });
+    },
+    [],
+  );
 
   const ir = useCallback(
-    (a: Ruta, { origen, hasta }: Opciones = {}) => {
-      const suave = sinMovimiento() ? "instant" : "smooth";
-      const bajar = () => hasta && document.getElementById(hasta)?.scrollIntoView({ behavior: suave, block: "start" });
-      if (aUrl(a) === aUrl(actual.current)) {
-        if (hasta) bajar();
-        else scrollTo({ top: 0, behavior: suave });
-        return;
-      }
-      profundidad.current += 1;
-      // Volver a una pestaña ya visitada la deja donde estaba; una ficha empieza arriba.
-      cambiar(a, { arriba: a.pantalla === "servicio", origen });
+    (a: Ruta, { origen, reemplaza }: Opciones = {}) => {
+      if (aUrl(a) === aUrl(actual.current)) return scrollTo({ top: 0, behavior: sinMovimiento() ? "instant" : "smooth" });
+      const desde = dondeSeToco();
+      // Volver a una pestaña ya visitada la deja donde estaba; lo demás empieza arriba.
+      cambiar(a, { arriba: !esPestana(a), origen, desde });
+      if (reemplaza) return history.replaceState(null, "", aUrl(a));
+      salidas.current.push(desde);
       history.pushState(null, "", aUrl(a));
-      if (hasta) setTimeout(bajar, 480);
     },
     [cambiar],
   );
 
   const volver = useCallback(() => {
-    if (profundidad.current > 0) history.back();
-    else {
-      cambiar({ pantalla: "servicios" }, { arriba: true });
-      history.replaceState(null, "", aUrl({ pantalla: "servicios" }));
-    }
+    if (salidas.current.length) return history.back();
+    const a: Ruta = { pantalla: actual.current.pantalla === "servicio" ? "servicios" : "inicio" };
+    cambiar(a, { arriba: true, regreso: true });
+    history.replaceState(null, "", aUrl(a));
   }, [cambiar]);
 
   useEffect(() => {
@@ -139,9 +161,9 @@ export function ProveedorNavegacion({ inicial, children }: { inicial: Ruta; chil
       cerrarVentana();
       const a = desdeUrl(location);
       if (aUrl(a) === aUrl(actual.current)) return;
-      profundidad.current = Math.max(0, profundidad.current - 1);
+      const desde = salidas.current.pop();
       // Si el gesto del navegador ya animó la vuelta, no se repite.
-      cambiar(a, { arriba: false, animar: !(e as PopStateEvent & { hasUAVisualTransition?: boolean }).hasUAVisualTransition });
+      cambiar(a, { arriba: false, regreso: true, desde, animar: !(e as PopStateEvent & { hasUAVisualTransition?: boolean }).hasUAVisualTransition });
     };
     const alCambiarAncla = () => {
       const a = desdeUrl(location);
@@ -151,9 +173,9 @@ export function ProveedorNavegacion({ inicial, children }: { inicial: Ruta; chil
     if (RUTAS_EN_ANCLA) addEventListener("hashchange", alCambiarAncla);
     const quitarAtras = alPulsarAtras(() => {
       if (cerrarVentana()) return true;
-      if (profundidad.current > 0) return history.back(), true;
+      if (salidas.current.length) return history.back(), true;
       if (actual.current.pantalla === "inicio") return false;
-      cambiar({ pantalla: "inicio" }, { arriba: false });
+      cambiar({ pantalla: "inicio" }, { arriba: false, regreso: true });
       history.replaceState(null, "", aUrl({ pantalla: "inicio" }));
       return true;
     });
@@ -164,8 +186,12 @@ export function ProveedorNavegacion({ inicial, children }: { inicial: Ruta; chil
     };
   }, [cambiar]);
 
-  const valor = useMemo(() => ({ ruta, ir, volver }), [ruta, ir, volver]);
-  return <Contexto value={valor}>{children}</Contexto>;
+  const valor = useMemo(() => ({ ruta, llegada, ir, volver }), [ruta, llegada, ir, volver]);
+  return (
+    <Contexto value={valor}>
+      <Destino value={destino}>{children}</Destino>
+    </Contexto>
+  );
 }
 
 /** Enlace de verdad (se puede abrir en otra pestaña o copiar) que navega sin recargar. */
@@ -173,8 +199,9 @@ export function Enlace({
   a,
   children,
   alIr,
+  reemplaza,
   ...p
-}: { a: Ruta; children: ReactNode; alIr?: (e: React.MouseEvent<HTMLAnchorElement>) => Opciones | void } & Omit<
+}: { a: Ruta; children: ReactNode; reemplaza?: boolean; alIr?: (e: React.MouseEvent<HTMLAnchorElement>) => Opciones | void } & Omit<
   React.ComponentProps<"a">,
   "href"
 >) {
@@ -186,7 +213,7 @@ export function Enlace({
       onClick={(e) => {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
         e.preventDefault();
-        ir(a, alIr?.(e) ?? {});
+        ir(a, { reemplaza, ...alIr?.(e) });
       }}
     >
       {children}

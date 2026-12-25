@@ -3,6 +3,7 @@
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { estudio } from "@/lib/catalogo";
+import { enRueda } from "@/lib/logo";
 import { sinMovimiento } from "@/lib/movimiento";
 import type { Mundo } from "@/lib/paleta";
 import { recurso } from "@/lib/recursos";
@@ -49,7 +50,7 @@ export function Proceso() {
               type="button"
               className="gajo ola"
               data-mundo={TONOS[i]}
-              style={{ "--n": i } as CSSProperties}
+              style={enRueda((i - 1.5) * 10) as CSSProperties}
               aria-current={i === paso ? "step" : undefined}
               aria-label={`Paso ${i + 1}: ${p.titulo}`}
               onClick={() => pista.current!.scrollTo({ left: pista.current!.clientWidth * i, behavior: sinMovimiento() ? "instant" : "smooth" })}

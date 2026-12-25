@@ -54,6 +54,12 @@ main {
   padding-bottom: calc(var(--sobre-pestanas) + 24px);
 }
 
+/* Lo que entra de lado no ensancha la página: si lo hace, el teléfono corre lo que está fijo.
+   Donde hay un carrusel no, porque el navegador dejaría de adelantar la carga de sus imágenes. */
+main > :not(:has(.carrusel)) {
+  overflow-x: clip;
+}
+
 main:has(> div:not([hidden]) .contacto) {
   padding-bottom: 0;
 }
@@ -105,6 +111,12 @@ main::after {
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
+}
+
+.letras > span,
+.letras i {
+  display: inline-block;
+  font-style: normal;
 }
 
 /* ---------- La grada: gajos en el borde de una sección ----------
@@ -411,7 +423,7 @@ main::after {
 }
 
 /* ---------- Pestañas: cuatro gajos de un anillo enorme ----------
-   Todas están en el mismo sitio y giran alrededor de un centro que queda muy abajo. */
+   El centro queda muy abajo; el sitio de cada uno lo calcula enRueda (lib/logo.ts). */
 .pestanas {
   --radio: var(--radio-pestanas);
   position: fixed;
@@ -425,12 +437,12 @@ main::after {
 }
 
 .pestana {
-  --g: calc((var(--n) - 1.5) * 6deg);
+  --brazo: calc(var(--radio) - 31px);
   --r: 17px;
   --m: 3.6px;
   position: absolute;
-  top: 0;
-  left: 50%;
+  top: calc(var(--brazo) * var(--baja));
+  left: calc(50% + var(--brazo) * var(--corre));
   width: calc(var(--radio) * 0.1047 - 5px);
   height: 62px;
   margin-left: calc(var(--radio) * -0.05235 + 2.5px);
@@ -444,7 +456,6 @@ main::after {
   font-weight: 600;
   line-height: 1;
   transform: rotate(var(--g)) translateY(var(--sube));
-  transform-origin: 50% var(--radio);
   --sube: 0px;
   transition: transform 0.6s var(--muelle);
 }
@@ -576,12 +587,6 @@ main::after {
   letter-spacing: -0.03em;
 }
 
-.portada h1 > span,
-.portada h1 i {
-  display: inline-block;
-  white-space: pre;
-  font-style: normal;
-}
 
 .portada-texto p {
   max-width: 34ch;
@@ -1170,12 +1175,12 @@ main::after {
 }
 
 .rueda-pasos button {
-  --g: calc((var(--n) - 1.5) * 10deg);
+  --brazo: calc(var(--radio) - var(--w) * 0.1175);
   --r: 17px;
   --m: calc(var(--w) * 0.021);
   position: absolute;
-  top: 16px;
-  left: 50%;
+  top: calc(16px + var(--brazo) * var(--baja));
+  left: calc(50% + var(--brazo) * var(--corre));
   display: grid;
   place-items: center;
   width: calc(var(--radio) * 0.1743 - 6px);
@@ -1189,7 +1194,6 @@ main::after {
   font-stretch: 125%;
   line-height: 1;
   transform: rotate(var(--g)) translateY(var(--sube));
-  transform-origin: 50% var(--radio);
   --sube: 0px;
   transition: transform 0.6s var(--muelle);
 }
@@ -1416,53 +1420,77 @@ html:has(dialog[open]) {
   }
 }
 
-/* ---------- Preguntas ---------- */
-.preguntas > div {
+/* ---------- Cajones: preguntas y textos legales ----------
+   El título queda a la vista; al abrirlo se llena de su color y lo de dentro se despliega. */
+.cajones {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 8px;
-  margin-top: 20px;
 }
 
-.preguntas details {
+.cajon {
   --r: 20px;
   --m: 0px;
   background: var(--superficie);
 }
 
-.preguntas details:nth-child(odd) {
+.cajon:nth-child(odd) {
   --bd: 12px;
 }
 
-.preguntas details:nth-child(even) {
+.cajon:nth-child(even) {
   --ad: 12px;
 }
 
-.preguntas summary {
+.cajon > :is(h2, h3) {
+  font: inherit;
+  letter-spacing: normal;
+}
+
+.cajon-cabeza {
   display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 16px;
+  gap: 14px;
+  width: 100%;
   min-height: 66px;
   padding: 10px 24px 10px 20px;
+  /* El color entra de lado, con el canto inclinado del gajo. */
+  background: linear-gradient(101deg, var(--mundo) 49.8%, transparent 50%) 100% 0 / 230% 100%;
   font-weight: 600;
   font-size: 1.08rem;
   line-height: 1.3;
-  cursor: pointer;
-  list-style: none;
-  user-select: none;
-  -webkit-user-select: none;
+  text-align: left;
+  transition:
+    background-position 0.55s var(--salida),
+    color 0.2s;
 }
 
-.preguntas summary:focus-visible {
+.cajon[data-abierto="true"] .cajon-cabeza {
+  background-position: 0 0;
+  color: var(--sobre-mundo);
+}
+
+.cajon-cabeza:focus-visible {
+  outline-color: currentColor;
   outline-offset: -6px;
   border-radius: 18px;
 }
 
-.preguntas summary::-webkit-details-marker {
-  display: none;
+.cajon-numero {
+  flex: none;
+  min-width: 1.5em;
+  font-family: var(--font-anybody);
+  font-size: 1.3rem;
+  font-weight: 900;
+  font-stretch: 112%;
 }
 
-.preguntas summary > span {
+.cajon-titulo {
+  flex: 1;
+  text-wrap: balance;
+}
+
+.cajon-abre {
   display: grid;
   place-items: center;
   flex: none;
@@ -1473,12 +1501,183 @@ html:has(dialog[open]) {
   background: var(--mundo);
   color: var(--sobre-mundo);
   font-size: 0.92rem;
+  transition:
+    background-color 0.3s 0.1s,
+    color 0.3s 0.1s;
 }
 
-.preguntas details p {
+.cajon[data-abierto="true"] .cajon-abre {
+  background: var(--sobre-mundo);
+  color: var(--mundo);
+}
+
+.pliegue {
+  display: grid;
+  grid-template-rows: 0fr;
+}
+
+.pliegue[data-abierto="true"] {
+  grid-template-rows: 1fr;
+}
+
+.pliegue > div {
+  min-height: 0;
+  overflow: hidden;
+}
+
+.cajon .pliegue > div {
+  padding-inline: 20px 28px;
+}
+
+/* El aire va en los renglones: en la caja, el cajón cerrado no llegaría a cero. */
+.cajon .pliegue > div > :first-child {
+  margin-top: 16px;
+}
+.cajon .pliegue > div > * {
+  margin-bottom: 16px;
+}
+
+.cajon .pliegue :is(p, ul, dl) {
   max-width: 62ch;
-  padding: 0 28px 16px 20px;
   color: var(--suave);
+}
+
+.preguntas .cajones {
+  margin-top: 20px;
+}
+
+/* ---------- Términos, privacidad y cookies ---------- */
+.documento-cuerpo {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 28px;
+}
+
+.documento-cuales {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin-top: 20px;
+}
+
+.documento-cuales a {
+  --r: 13px;
+  --m: 5px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  padding-inline: 15px;
+  /* Ni el fondo ni el anillo que pasa por detrás. */
+  background: color-mix(in srgb, var(--sobre-mundo) 16%, var(--mundo));
+  font-weight: 600;
+}
+
+.documento-cuales a[aria-current="page"] {
+  background: var(--sobre-mundo);
+  color: var(--mundo);
+}
+
+.documento-entrada {
+  display: grid;
+  align-content: start;
+  gap: 24px;
+}
+
+.documento-entrada > p {
+  max-width: 54ch;
+  font-size: 1.12rem;
+}
+
+.documento-app {
+  --r: 24px;
+  --bi: 0px;
+  --bd: 14px;
+  padding: 22px 28px 24px 22px;
+  background: var(--superficie);
+}
+
+.documento h2 {
+  font-size: calc(1.5rem * var(--tope));
+}
+
+.documento-app .incluye {
+  margin-top: 16px;
+}
+
+.documento-app .incluye li {
+  align-items: flex-start;
+  line-height: 1.45;
+}
+
+.documento .cajones + .boton {
+  margin-top: 12px;
+}
+
+.documento .pliegue ul {
+  display: grid;
+  gap: 10px;
+}
+
+.documento .pliegue li {
+  position: relative;
+  padding-left: 22px;
+}
+
+.documento .pliegue li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.5em;
+  width: 11px;
+  height: 11px;
+  background: var(--mundo);
+  clip-path: polygon(0 0, 100% 0, 82% 100%, 18% 100%);
+}
+
+.documento .pliegue dl {
+  display: grid;
+  gap: 14px;
+}
+
+.documento .pliegue dt {
+  color: var(--texto);
+  font-weight: 650;
+  overflow-wrap: anywhere;
+}
+
+.documento .pliegue a {
+  color: var(--texto);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.documento-dudas {
+  display: grid;
+  gap: 16px;
+  padding-block: 20px 12px;
+}
+
+.cabecera-volver {
+  --r: 13px;
+  --m: 5px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 46px;
+  margin-right: auto;
+  padding: 0 20px 0 14px;
+  background: var(--superficie-2);
+  font-family: var(--font-anybody);
+  font-size: calc(1rem * var(--tope));
+  font-weight: 800;
+  font-stretch: 96%;
+  line-height: 1.1;
+}
+
+.cabecera-volver > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
 }
 
 /* ---------- Contacto: un abanico de gajos que se abre ---------- */
@@ -2206,19 +2405,8 @@ label.grupo-cabeza:has(input:focus-visible) {
   font-size: 0.92rem;
 }
 
-.grupo-cuerpo {
-  display: grid;
-  grid-template-rows: 0fr;
-}
-
 .grupo-cuerpo > div {
-  min-height: 0;
-  overflow: hidden;
   padding-inline: 10px 20px;
-}
-
-.grupo[data-abierto="true"] .grupo-cuerpo {
-  grid-template-rows: 1fr;
 }
 
 .grupo-opcion {
@@ -2483,7 +2671,8 @@ label.grupo-cabeza:has(input:focus-visible) {
 
 @media (max-width: 639px), (max-width: 899px) and (min-height: 480.02px) {
   /* La ficha tiene su propia barra: volver y compartir. */
-  .cabecera[data-ficha] {
+  .cabecera[data-ficha],
+  .cabecera-volver ~ .logo {
     display: none;
   }
   /* Y su botón de agregar, que los avisos no tapan. */
@@ -2709,8 +2898,18 @@ label.grupo-cabeza:has(input:focus-visible) {
     grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
     gap: 72px;
   }
-  .preguntas > div {
+  .preguntas .cajones {
     margin-top: 0;
+  }
+  .documento-cuerpo {
+    grid-template-columns: minmax(0, 0.7fr) minmax(0, 1fr);
+    column-gap: 72px;
+  }
+  .documento-dudas {
+    grid-column: 2;
+  }
+  .cabecera-volver {
+    margin-right: 6px;
   }
   .pila {
     grid-template-columns: repeat(6, 1fr);

@@ -15,16 +15,34 @@ function muelle(curva: string) {
   return CSS.supports("transition-timing-function", "linear(0, 1)") ? curva : "cubic-bezier(.34, 1.56, .64, 1)";
 }
 
-const INTERACTIVO = 'button, a[href], summary, .pulsa';
+const INTERACTIVO = "button, a[href], .pulsa";
 
-/** Los gajos que pasan por detrás de un texto oscuro y los que pasan por detrás de uno claro: siempre se puede leer. */
-const CLAROS: Color[] = ["amarillo", "celeste", "naranja", "verde", "amarilloClaro", "celesteClaro", "naranjaClaro"];
-const HONDOS: Color[] = ["rojo", "azulHondo", "rojoHondo", "azul", "verdeHondo"];
-const esClaro = (color: string) => {
-  const [r, g, b] = color.match(/[\d.]+/g)?.map(Number) ?? [0, 0, 0];
-  return 0.3 * r + 0.59 * g + 0.11 * b > 140;
-};
+let dedo = { x: 0, y: 0, cuando: -Infinity };
+/** De dónde sale lo que empieza con un toque: del dedo o, con teclado, del botón que tiene el foco. */
+export function dondeSeToco() {
+  if (performance.now() - dedo.cuando < 1500) return { x: dedo.x, y: dedo.y };
+  const r = document.activeElement?.closest(INTERACTIVO)?.getBoundingClientRect();
+  return r ? { x: r.left + r.width / 2, y: r.top + r.height / 2 } : { x: innerWidth / 2, y: innerHeight };
+}
+
 const aRgb = (c: Color) => `rgb(${[1, 3, 5].map((i) => parseInt(COLORES[c].slice(i, i + 2), 16)).join(", ")})`;
+/** Luminosidad de un color, como la mide WCAG. */
+function luminosidad(rgb: string) {
+  const [r, g, b] = (rgb.match(/[\d.]+/g) ?? []).map((v) => (+v <= 10 ? +v / 3295 : ((+v / 255 + 0.055) / 1.055) ** 2.4));
+  return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+}
+/** Los gajos que pueden pasar por detrás de un texto sin que deje de leerse: al menos los tres mejores. */
+function gajosPara(texto: string, fondo: string) {
+  const t = luminosidad(texto);
+  return FILA.filter((c, i) => FILA.indexOf(c) === i && aRgb(c) !== fondo)
+    .map((c) => {
+      const l = luminosidad(aRgb(c));
+      return { c, contraste: (Math.max(l, t) + 0.05) / (Math.min(l, t) + 0.05) };
+    })
+    .sort((a, b) => b.contraste - a.contraste)
+    .filter(({ contraste }, i) => i < 3 || contraste > 4.2)
+    .map(({ c }) => COLORES[c]);
+}
 
 /**
  * La ola: dentro del botón se levantan gajos de colores, primero donde está el dedo y
@@ -34,7 +52,7 @@ function ola(el: HTMLElement, x: number) {
   const r = el.getBoundingClientRect();
   const n = Math.min(9, Math.max(3, Math.round(r.width / 30)));
   const estilo = getComputedStyle(el);
-  const colores = (esClaro(estilo.color) ? HONDOS : CLAROS).filter((c) => aRgb(c) !== estilo.backgroundColor);
+  const colores = gajosPara(estilo.color, estilo.backgroundColor);
   const capa = el.ownerDocument.createElement("span");
   capa.className = "ola-dentro";
   capa.ariaHidden = "true";
@@ -44,7 +62,7 @@ function ola(el: HTMLElement, x: number) {
   for (let i = 0; i < n; i++) {
     const gajo = el.ownerDocument.createElement("i");
     const inclina = n > 1 ? (0.5 - i / (n - 1)) * 26 : 0;
-    Object.assign(gajo.style, { left: `${(i / n) * 100}%`, width: `calc(${100 / n}% + 1px)`, background: COLORES[colores[(primero + i) % colores.length]] });
+    Object.assign(gajo.style, { left: `${(i / n) * 100}%`, width: `calc(${100 / n}% + 1px)`, background: colores[(primero + i) % colores.length] });
     capa.append(gajo);
     const paso = gajo.animate(
       sinMovimiento()
@@ -100,6 +118,7 @@ export function instalarPulsacion(doc: Document) {
 
   function pulsar(e: PointerEvent) {
     if (e.button !== 0) return;
+    dedo = { x: e.clientX, y: e.clientY, cuando: performance.now() };
     const el = (e.target as Element | null)?.closest<HTMLElement>(INTERACTIVO);
     if (!el || el.matches(':disabled, [aria-disabled="true"], [data-quieto]')) return;
     soltar();
@@ -113,6 +132,12 @@ export function instalarPulsacion(doc: Document) {
     const escala = 1 - Math.min(0.15, Math.max(0.022, 9 / Math.max(width, height)));
     const anim = cuerpo.animate({ scale: escala }, { duration: 110, easing: "ease-out", fill: "forwards" });
     hundido = { el: cuerpo, anim, escala };
+  }
+
+  function clic(e: MouseEvent) {
+    const boton = (e.target as Element | null)?.closest(".boton");
+    if (boton && !sinMovimiento()) chispas(boton);
+    teclado(e);
   }
 
   /** Con teclado no hay puntero: la ola sale del centro. */
@@ -144,15 +169,48 @@ export function instalarPulsacion(doc: Document) {
   doc.addEventListener("pointerdown", pulsar);
   doc.addEventListener("pointerup", soltar);
   doc.addEventListener("pointercancel", soltar);
-  doc.addEventListener("click", teclado);
+  doc.addEventListener("click", clic);
   doc.addEventListener("pointermove", atraer, { passive: true });
   return () => {
     doc.removeEventListener("pointerdown", pulsar);
     doc.removeEventListener("pointerup", soltar);
     doc.removeEventListener("pointercancel", soltar);
-    doc.removeEventListener("click", teclado);
+    doc.removeEventListener("click", clic);
     doc.removeEventListener("pointermove", atraer);
   };
+}
+
+/** Al soltar un botón, unos gajos saltan de su borde hacia fuera. */
+function chispas(el: Element) {
+  const r = el.getBoundingClientRect();
+  const capa = document.createElement("div");
+  capa.className = "confeti chispas";
+  capa.ariaHidden = "true";
+  Object.assign(capa.style, { left: `${r.left + r.width / 2}px`, top: `${r.top + r.height / 2}px` });
+  const cuantos = Math.min(14, Math.max(8, Math.round(r.width / 22)));
+  for (let i = 0; i < cuantos; i++) {
+    const rumbo = ((i + 0.5) / cuantos) * Math.PI * 2;
+    // Del borde del botón, que es un rectángulo, y no de un círculo.
+    const [dx, dy] = [Math.sin(rumbo), -Math.cos(rumbo)];
+    const borde = Math.min(r.width / 2 / Math.max(0.001, Math.abs(dx)), r.height / 2 / Math.max(0.001, Math.abs(dy)));
+    const lejos = 20 + Math.random() * 26;
+    const giro = (Math.atan2(dx * r.height, -dy * r.width) * 180) / Math.PI;
+    const gajo = document.createElement("i");
+    gajo.style.background = COLORES[FILA[(i * 5) % FILA.length]];
+    capa.append(gajo);
+    const vuelta = Math.random() < 0.5 ? -1 : 1;
+    const en = (d: number, cae: number, g: number) => `translate(${dx * (borde + d)}px, ${dy * (borde + d) + cae}px) rotate(${giro + g * vuelta}deg)`;
+    gajo.animate(
+      [
+        { transform: `${en(-8, 0, 0)} scale(.3)`, easing: "cubic-bezier(.15,.6,.45,1)" },
+        { transform: `${en(lejos, 0, 40)} scale(1)`, offset: 0.45, easing: "cubic-bezier(.45,0,.9,.6)" },
+        { transform: `${en(lejos + 8, 16, 150)} scale(0)` },
+      ],
+      { duration: 480 + Math.random() * 160, fill: "both" },
+    );
+  }
+  document.body.append(capa);
+  setTimeout(() => capa.remove(), 660);
 }
 
 /** Confeti de gajos: salen de un punto, giran y caen. */

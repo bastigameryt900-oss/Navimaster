@@ -129,7 +129,7 @@ function Ficha({ servicio }: { servicio: Datos }) {
 
           <div className="dock">
             {opcion && porUnidad(servicio) && !dentro && <Cantidad valor={cantidad} de={`${servicio.nombre} (${opcion.nombre})`} alCambiar={setCantidad} />}
-            <Boton className="ancho" onClick={sumar}>
+            <Boton className="ancho reluce" onClick={sumar}>
               {dentro && !volando ? (
                 <span className="entra" key="dentro">
                   Ver mi cotización <Adelante />

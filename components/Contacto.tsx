@@ -1,12 +1,12 @@
 "use client";
 
 import { estudio, servicios } from "@/lib/catalogo";
+import { documentos } from "@/lib/legal";
 import { marca } from "@/lib/marca";
 import { haciaApp } from "@/lib/nativo";
 import { enlaceWhatsApp } from "@/lib/whatsapp";
 import { Instalar } from "./Instalar";
-import { useNavegacion } from "./Navegacion";
-import { EnlaceWeb } from "./Proyecto";
+import { Enlace, useNavegacion } from "./Navegacion";
 import { Abanico } from "./ui/Abanico";
 import { Boton, BotonEnlace } from "./ui/Boton";
 import { Instagram, WhatsApp } from "./ui/Iconos";
@@ -19,8 +19,6 @@ export function BotonWhatsApp({ mensaje, children, className }: { mensaje?: stri
     </BotonEnlace>
   );
 }
-
-const LEGAL = { terminos: "Términos y condiciones", privacidad: "Política de privacidad", cookies: "Política de cookies" };
 
 /** Cierre de la portada: se abre el abanico y están todas las formas de hablar con el estudio. */
 export function Contacto() {
@@ -59,10 +57,10 @@ export function Contacto() {
         </dl>
         <Instalar />
         <p className="legal">
-          {Object.entries(LEGAL).map(([k, nombre]) => (
-            <EnlaceWeb key={k} url={estudio.legal[k as keyof typeof LEGAL]}>
-              {nombre}
-            </EnlaceWeb>
+          {documentos.map((d) => (
+            <Enlace key={d.id} a={{ pantalla: "legal", id: d.id }}>
+              {d.titulo}
+            </Enlace>
           ))}
         </p>
         <p className="derechos">

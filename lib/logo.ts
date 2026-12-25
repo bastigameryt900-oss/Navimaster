@@ -20,6 +20,15 @@ export function gajo(angulo: number, medio: number, dentro: number, fuera: numbe
   return `M${punto(dentro, -1)}L${punto(fuera, -1)}L${punto(fuera, 1)}L${punto(dentro, 1)}Z`;
 }
 
+/**
+ * El sitio de un gajo en un anillo enorme, del que solo se ve la parte de arriba: su giro y, por cada
+ * unidad de radio, cuánto se corre y cuánto baja. Así gira sobre su propio centro, y al apretarlo se hunde en su sitio.
+ */
+export function enRueda(grados: number) {
+  const a = (grados * Math.PI) / 180;
+  return { "--g": `${grados}deg`, "--corre": Math.sin(a).toFixed(5), "--baja": (1 - Math.cos(a)).toFixed(5) };
+}
+
 const VUELTA: Color[] = ["azul", "amarillo", "rojo", "celeste", "naranja", "verde"];
 /** Los doce gajos entre dos radios. Llevan un trazo de su mismo color, que les redondea las puntas. */
 export const gajosDelLogo = (dentro = 35.5, fuera = 46.5, rendija = 3) => Array.from({ length: 12 }, (_, i) => ({ color: VUELTA[i % 6], d: gajo(i * 30, 15, dentro, fuera, rendija) }));

@@ -1,6 +1,7 @@
 /**
  * Lee aurorastudios.shop y deja en data/catalogo.json los servicios, precios,
- * proyectos y textos que muestra la app. Se vuelve a ejecutar cuando cambia la web:
+ * proyectos y textos que muestra la app, y en data/legal.json los términos y las
+ * políticas, palabra por palabra. Se vuelve a ejecutar cuando cambia la web:
  *
  *   npm run importar
  *
@@ -144,10 +145,36 @@ const estudio = {
   whatsappVisible: texto(varios(doc, "#contacto dd")[0]),
   instagram,
   ubicacion: texto(varios(doc, "#contacto dd").at(-1)),
-  legal: Object.fromEntries(doc.querySelectorAll('nav[aria-label="Legal"] a').map((l) => [l.getAttribute("href").replaceAll("/", ""), new URL(l.getAttribute("href"), WEB).href])),
 };
+
+// ---------- Términos y políticas ----------
+/** Las piezas de un punto, en su orden: párrafos, listas y tablas. */
+const bloques = (nodo) =>
+  nodo.childNodes
+    .filter((n) => n.nodeType === 1 && n.rawTagName !== "h2")
+    .flatMap((n) => {
+      if (n.rawTagName === "div") return bloques(n);
+      if (n.rawTagName === "p") return { parrafo: texto(n) };
+      if (n.rawTagName === "ul") return { lista: varios(n, "li").map((li) => texto(li)) };
+      if (n.rawTagName === "table") return { columnas: varios(n, "th").map((c) => texto(c)), filas: varios(n, "tbody tr").map((f) => varios(f, "td").map((c) => texto(c))) };
+      return falta(`cómo mostrar <${n.rawTagName}> en los textos legales`);
+    });
+async function documento(id) {
+  const pagina = parse(await (await pedir(`/${id}/`)).text());
+  const titulo = unico(pagina, "main h1");
+  const [fecha, ...entrada] = varios(titulo.parentNode, "p").map((p) => texto(p));
+  const secciones = varios(pagina, "main article section").map((s) => {
+    const nodos = bloques(s);
+    if (!nodos.length) falta(`el texto de ${texto(unico(s, "h2"))}`);
+    return { titulo: texto(varios(s, "h2 span").at(-1)), bloques: nodos };
+  });
+  return { id, titulo: texto(titulo), fecha: /^Última actualización: (.+)\.$/.exec(fecha)?.[1] ?? falta(`la fecha de ${id}`), entrada, secciones };
+}
+const documentos = desdeArchivo ? [] : await Promise.all(["terminos", "privacidad", "cookies"].map(documento));
 
 const salida = { actualizado: new Date().toISOString().slice(0, 10), origen: WEB, servicios, proyectos, portada: { ancha: portada[0], movil: portada[1] }, estudio };
 await mkdir(path.join(RAIZ, "data"), { recursive: true });
 await writeFile(path.join(RAIZ, "data", "catalogo.json"), JSON.stringify(salida, null, 2) + "\n");
+if (documentos.length) await writeFile(path.join(RAIZ, "data", "legal.json"), JSON.stringify(documentos, null, 2) + "\n");
+console.log(documentos.map((d) => `${d.titulo} (${d.fecha}): ${d.secciones.length} puntos.`).join("\n"));
 console.log(`${servicios.length} servicios, ${servicios.flatMap((s) => s.opciones).length} precios, ${proyectos.length} proyectos, ${estudio.preguntas.length} preguntas.`);

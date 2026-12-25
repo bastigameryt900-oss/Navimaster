@@ -1,18 +1,18 @@
 "use client";
 
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useState } from "react";
 import { cerrarAviso, useAviso } from "@/lib/avisos";
 import { despertarLuz } from "@/lib/luz";
 import { instalarPulsacion } from "@/lib/movimiento";
 import { esNativa, ocultarPantallaDeCarga } from "@/lib/nativo";
-import { MUNDOS } from "@/lib/paleta";
 import { ponerPreciosAlDia, usePreciosAlDia } from "@/lib/precios";
 import { RUTAS_EN_ANCLA, type Pantalla, type Ruta } from "@/lib/rutas";
 import { BarraPestanas, Cabecera } from "./Barras";
 import { ProveedorNavegacion, useNavegacion } from "./Navegacion";
 import { Cotizar } from "./pantallas/Cotizar";
 import { Inicio } from "./pantallas/Inicio";
+import { Legal } from "./pantallas/Legal";
 import { Proyectos } from "./pantallas/Proyectos";
 import { Servicio } from "./pantallas/Servicio";
 import { Servicios } from "./pantallas/Servicios";
@@ -40,7 +40,6 @@ export function App({ inicial }: { inicial: Ruta }) {
         <Cabecera />
         <Pantallas />
         <BarraPestanas />
-        <Franja />
         <Avisos />
         <VideoProceso />
       </ProveedorNavegacion>
@@ -48,20 +47,9 @@ export function App({ inicial }: { inicial: Ruta }) {
   );
 }
 
-/** Los gajos que cruzan la pantalla al cambiar de pestaña: solo existen durante el viaje (animaciones.css). */
-const Franja = () => (
-  <div className="franja" aria-hidden="true">
-    {Object.keys(MUNDOS)
-      .slice(0, 4)
-      .map((m, i) => (
-        <i key={m} style={{ "--c": `var(--${m})`, "--i": i } as CSSProperties} />
-      ))}
-  </div>
-);
-
 /** Las pestañas visitadas siguen montadas al salir: conservan el giro del anillo y lo escrito en el formulario. */
 function Pantallas() {
-  const { ruta } = useNavegacion();
+  const { ruta, llegada } = useNavegacion();
   const { pantalla } = ruta;
   const [vistas, setVistas] = useState<Pantalla[]>([pantalla]);
   if (!vistas.includes(pantalla)) setVistas([...vistas, pantalla]);
@@ -72,7 +60,7 @@ function Pantallas() {
     ["cotizar", <Cotizar key="c" />],
   ] as const;
   return (
-    <main>
+    <main data-llegada={llegada}>
       {pestanas.map(
         ([p, vista]) =>
           vistas.includes(p) && (
@@ -82,6 +70,7 @@ function Pantallas() {
           ),
       )}
       {pantalla === "servicio" && <Servicio id={ruta.id} />}
+      {pantalla === "legal" && <Legal id={ruta.id} />}
     </main>
   );
 }

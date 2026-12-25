@@ -32,7 +32,9 @@ export function Servicios() {
           ))}
         </ul>
         <div className="fila-botones">
-          <Boton onClick={() => ir({ pantalla: "cotizar" })}>Armar mi cotización</Boton>
+          <Boton className="reluce" onClick={() => ir({ pantalla: "cotizar" })}>
+            Armar mi cotización
+          </Boton>
           <ComoTrabajamos aspecto="suave" />
         </div>
       </div>

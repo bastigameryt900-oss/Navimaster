@@ -5,6 +5,7 @@ import { gajo } from "@/lib/logo";
 import { ponerBorde } from "@/lib/luz";
 import type { Mundo } from "@/lib/paleta";
 import { Grada } from "./Grada";
+import { Letras } from "./Letras";
 
 /** Mientras el elemento pasa por detrás de la cabecera, ella y la hora del teléfono toman su color. */
 function useCabeceraDeColor<T extends HTMLElement>(mundo: Mundo) {
@@ -40,7 +41,9 @@ export function Cabeza({ mundo, titulo, children, desde = 0 }: { mundo: Mundo; t
         </svg>
       </div>
       <div className="contenido">
-        <h1>{titulo}</h1>
+        <h1 className="letras" aria-label={titulo}>
+          <Letras texto={titulo} />
+        </h1>
         {children}
       </div>
       <Grada cuelga desde={desde} />

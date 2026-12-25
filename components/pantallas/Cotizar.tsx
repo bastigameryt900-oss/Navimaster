@@ -2,16 +2,17 @@
 "use client";
 
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
-import { estudio, mundo, pesos, porUnidad, servicios, type Servicio } from "@/lib/catalogo";
+import { mundo, pesos, porUnidad, servicios, type Servicio } from "@/lib/catalogo";
 import { agregar, cambiarCantidad, quitar, useCotizacion, vaciar, type Linea } from "@/lib/cotizacion";
 import { confeti, sinMovimiento } from "@/lib/movimiento";
 import { abrirApp, haciaApp, vibrar } from "@/lib/nativo";
 import { recurso } from "@/lib/recursos";
 import { enlaceWhatsApp, mensajeCotizacion } from "@/lib/whatsapp";
-import { EnlaceWeb } from "../Proyecto";
+import { Enlace } from "../Navegacion";
 import { PrecioDesde } from "../TarjetaServicio";
 import { Boton, BotonEnlace } from "../ui/Boton";
 import { Cabeza } from "../ui/Bloque";
+import { Pliegue, turno } from "../ui/Cajon";
 import { Cantidad } from "../ui/Cantidad";
 import { Fichas } from "../ui/Fichas";
 import { Casilla, FilaPrecio } from "../ui/FilaPrecio";
@@ -79,31 +80,29 @@ function Grupo({ servicio, elegidas, abierto, alAbrir }: { servicio: Servicio; e
           <Mas />
         </span>
       </button>
-      <div id={`opciones-${servicio.id}`} className="grupo-cuerpo" inert={!abierto}>
-        <div>
-          {opciones.map((o) => {
-            const linea = elegidas.find((l) => l.id === o.id);
-            return (
-              <div key={o.id} className="grupo-opcion">
-                <FilaPrecio
-                  tipo="checkbox"
-                  grupo={servicio.id}
-                  nombre={o.nombre}
-                  precio={o.precio}
-                  elegida={!!linea}
-                  alCambiar={() => (linea ? quitar(o.id) : agregar(o.id))}
-                />
-                {linea && porUnidad(servicio) && (
-                  <div className="grupo-cantidad entra">
-                    <span>¿Cuántos?</span>
-                    <Cantidad valor={linea.cantidad} de={`${servicio.nombre} (${o.nombre})`} alCambiar={(n) => cambiarCantidad(o.id, n)} alQuitar={() => quitar(o.id)} />
-                  </div>
-                )}
-              </div>
-            );
-          })}
-        </div>
-      </div>
+      <Pliegue id={`opciones-${servicio.id}`} className="grupo-cuerpo" abierto={abierto}>
+        {opciones.map((o, i) => {
+          const linea = elegidas.find((l) => l.id === o.id);
+          return (
+            <div key={o.id} className="grupo-opcion dobla" style={turno(i)}>
+              <FilaPrecio
+                tipo="checkbox"
+                grupo={servicio.id}
+                nombre={o.nombre}
+                precio={o.precio}
+                elegida={!!linea}
+                alCambiar={() => (linea ? quitar(o.id) : agregar(o.id))}
+              />
+              {linea && porUnidad(servicio) && (
+                <div className="grupo-cantidad entra">
+                  <span>¿Cuántos?</span>
+                  <Cantidad valor={linea.cantidad} de={`${servicio.nombre} (${o.nombre})`} alCambiar={(n) => cambiarCantidad(o.id, n)} alQuitar={() => quitar(o.id)} />
+                </div>
+              )}
+            </div>
+          );
+        })}
+      </Pliegue>
     </li>
   );
 }
@@ -275,13 +274,13 @@ export function Cotizar() {
               <span>Acepto que Aurora Studios use estos datos solo para responder mi solicitud.</span>
             </label>
             <p id="acepta-nota" className="campo-nota" role={errores.acepta ? "alert" : undefined}>
-              {errores.acepta ?? <EnlaceWeb url={estudio.legal.privacidad}>Política de privacidad</EnlaceWeb>}
+              {errores.acepta ?? <Enlace a={{ pantalla: "legal", id: "privacidad" }}>Política de privacidad</Enlace>}
             </p>
           </div>
-          <Boton key={`enviar-${Object.keys(errores).length ? intentos : 0}`} type="submit" className="ancho" antes={<WhatsApp />} data-falla={Object.keys(errores).length > 0}>
+          <Boton key={`enviar-${Object.keys(errores).length ? intentos : 0}`} type="submit" className="ancho reluce" antes={<WhatsApp />} data-falla={Object.keys(errores).length > 0}>
             Solicitar cotización
           </Boton>
-          <p className="campo-nota">Se abre WhatsApp con tu solicitud escrita. La app no guarda ni envía tus datos a ningún servidor.</p>
+          <p className="campo-nota">Se abre WhatsApp con tu solicitud escrita. La app no guarda tus datos: nos llegan solo si envías el mensaje.</p>
         </section>
       </form>
     </>

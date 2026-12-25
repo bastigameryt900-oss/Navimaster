@@ -1,3 +1,30 @@
+/* Cuánto se mete cada esquina de un gajo (componentes.css): con esto se puede animar su forma. */
+@property --ai {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --ad {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --bi {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --bd {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+html[data-cambia] .cabecera,
+html[data-cambia] .cabecera * {
+  transition: none !important;
+}
+
 /* ---------- Pestañas ----------
    Al cambiar, la ola recorre los cuatro gajos desde el que estaba hasta el nuevo. */
 .pestanas[data-ola="0"] .pestana {
@@ -38,7 +65,7 @@
   }
 }
 
-/* La etiqueta rueda al pasar el ratón. */
+/* La etiqueta rueda al pasar el ratón y, con el dedo, al tocar. */
 .rueda {
   position: relative;
   display: inline-block;
@@ -55,6 +82,42 @@
   position: absolute;
   inset: 0;
   translate: 0 110%;
+}
+
+@media (hover: none) {
+  .boton[data-tocado] .rueda > span {
+    animation: rueda 0.6s var(--muelle-suave) both;
+    --hasta: 0 -110%;
+  }
+  .boton[data-tocado] .rueda::after {
+    animation: rueda 0.6s var(--muelle-suave) both;
+    --hasta: 0 0;
+  }
+}
+@keyframes rueda {
+  to {
+    translate: var(--hasta);
+  }
+}
+
+/* Cada tanto, un reflejo cruza el botón principal. */
+.reluce::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(104deg, transparent 38%, #ffffff4d 38.4% 46%, transparent 46.4% 49%, #ffffff4d 49.4% 52%, transparent 52.4%);
+  translate: -100% 0;
+  animation: reluce 5.5s 1.6s ease-in-out infinite;
+}
+@keyframes reluce {
+  0%,
+  76% {
+    translate: -100% 0;
+  }
+  100% {
+    translate: 100% 0;
+  }
 }
 
 .entra {
@@ -304,13 +367,11 @@
 }
 
 /* Los «más» que abren algo giran hasta ser una equis. */
-.grupo-abre .i-mas,
-summary .i-mas {
-  transition: rotate 0.55s var(--muelle-suave);
+:is(.grupo-abre, .cajon-abre) .i-mas {
+  transition: rotate 0.65s var(--muelle);
   animation: none !important;
 }
-.grupo[data-abierto="true"] .grupo-abre .i-mas,
-details[open] summary .i-mas {
+[data-abierto="true"] :is(.grupo-abre, .cajon-abre) .i-mas {
   rotate: 135deg;
 }
 
@@ -378,7 +439,7 @@ input:checked ~ .casilla {
     transform: translateY(0.7em) scaleY(0.3);
   }
 }
-.portada h1 i {
+.letras i {
   transform-origin: 50% 100%;
 }
 :root:not([data-abre]) .portada-texto p {
@@ -448,7 +509,7 @@ input:checked ~ .casilla {
       }
     }
 
-    .cabeza-rueda svg {
+    .cabeza-rueda {
       animation: cabeza-rueda linear both;
       animation-timeline: scroll();
       animation-range: 0 600px;
@@ -459,9 +520,37 @@ input:checked ~ .casilla {
       }
     }
 
+    /* Los títulos de sección se enderezan, y los videos y los botones crecen hasta su sitio. */
+    :is(.seccion, .banda, .contacto) h2 {
+      transform-origin: 0 100%;
+      animation: endereza linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 24%;
+    }
+    @keyframes endereza {
+      from {
+        transform: translateY(44px) rotate(-5deg);
+      }
+    }
+    .promo,
+    .afiche,
+    :is(.banda, .contacto, .seccion) .boton {
+      animation: acerca linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 26%;
+    }
+    :is(.banda, .contacto, .seccion) .boton {
+      animation-range: entry 0% cover 14%;
+    }
+    @keyframes acerca {
+      from {
+        transform: scale(0.8);
+      }
+    }
+
     /* La rueda del carrusel: cada tarjeta gira alrededor de un centro que queda muy abajo. */
     .carrusel:not(.detalles) > li {
-      animation: rueda linear both;
+      animation: carrusel linear both;
       animation-timeline: view(inline);
     }
 
@@ -482,12 +571,12 @@ input:checked ~ .casilla {
 
     /* Los compromisos entran cada uno desde su lado. */
     .compromisos li,
-    .preguntas details {
+    .preguntas .cajon {
       animation: de-lado linear both;
       animation-timeline: view();
       animation-range: entry 0% entry 90%;
     }
-    :is(.compromisos li, .preguntas details):nth-child(even) {
+    :is(.compromisos li, .preguntas .cajon):nth-child(even) {
       --viene: 34px;
     }
     @keyframes de-lado {
@@ -509,7 +598,7 @@ input:checked ~ .casilla {
     }
   }
 }
-@keyframes rueda {
+@keyframes carrusel {
   0% {
     transform: translateY(22px) rotate(7deg);
   }
@@ -528,6 +617,114 @@ input:checked ~ .casilla {
 }
 .abanico-gajo {
   transform-origin: 50% 100%;
+}
+
+/* ---------- Al llegar a una pantalla ----------
+   Cada pieza entra en su turno y a su manera. `data-llegada` lo pone components/App.tsx: "abre" al
+   abrir la app, "telon" al cambiar de sección (las piezas esperan a que el telón las descubra) y
+   nada si la pantalla llega de otra forma, como una ficha que vuelve a ser tarjeta. */
+main[data-llegada="telon"] {
+  --tras: 0.13s;
+}
+main[data-llegada] {
+  .cabeza .letras i {
+    animation: letra 0.7s calc(var(--tras, 0s) * 0.3 + var(--i) * 17ms) var(--muelle-suave) backwards;
+  }
+  .cabeza p {
+    animation: entra 0.6s calc(var(--tras, 0s) + 0.12s) var(--salida) backwards;
+  }
+  .cabeza-rueda svg {
+    animation: rueda-llega 1.1s var(--muelle-suave) backwards;
+  }
+  .cabeza :is(.boton, nav > *),
+  .contenido > .fila-botones > .boton {
+    animation: abre 0.75s calc(var(--tras, 0s) + 0.2s + var(--i, 0) * 0.07s) var(--muelle-suave) backwards;
+  }
+  /* Como cartas: cada una desde abajo y con su giro. */
+  .pila > li,
+  .grupos > li,
+  .documento .cajon,
+  .cotizar-datos > *,
+  .documento-entrada > * {
+    animation: reparte 0.8s calc(var(--tras, 0s) + var(--i, 0) * 0.07s) var(--muelle-suave) backwards;
+  }
+  .pila > li {
+    --cae: 150px;
+    --gira: 9deg;
+  }
+  .pila > :nth-child(even) {
+    --gira: -9deg;
+  }
+  .grupos > li,
+  .documento .cajon {
+    --lado: -60px;
+    --cae: 34px;
+    --gira: -4deg;
+  }
+  :is(.grupos, .cajones) > :nth-child(even) {
+    --lado: 60px;
+    --gira: 4deg;
+  }
+  .cotizar :is(h2, .total) {
+    animation: entra 0.6s calc(var(--tras, 0s) + 0.05s) var(--salida) backwards;
+  }
+  /* El computador entra por la izquierda y el celular sale de él. */
+  .proyecto .computador {
+    animation: reparte 0.9s var(--tras, 0s) var(--muelle-suave) backwards;
+    --lado: -90px;
+    --cae: 60px;
+    --gira: -7deg;
+  }
+  .proyecto .celular {
+    animation: reparte 0.9s calc(var(--tras, 0s) + 0.16s) var(--muelle-suave) backwards;
+    --lado: -84px;
+    --cae: 46px;
+    --gira: -15deg;
+  }
+  .proyecto-texto > * {
+    animation: entra 0.6s calc(var(--tras, 0s) + 0.14s + var(--i, 0) * 0.07s) var(--salida) backwards;
+  }
+  .portada .carrusel > li {
+    animation: reparte 0.8s calc(var(--tras, 0s) + var(--i, 0) * 0.07s) var(--muelle-suave) backwards;
+  }
+  :is(.pila, .grupos, .cajones, .fila-botones, .proyecto-texto, .documento-cuales, .cotizar-datos, .documento-entrada) > :nth-child(2) {
+    --i: 1;
+  }
+  :is(.pila, .grupos, .cajones, .proyecto-texto, .documento-cuales, .cotizar-datos, .documento-entrada) > :nth-child(3) {
+    --i: 2;
+  }
+  :is(.pila, .grupos, .cajones, .proyecto-texto, .cotizar-datos) > :nth-child(4) {
+    --i: 3;
+  }
+  :is(.pila, .grupos, .cajones, .cotizar-datos) > :nth-child(n + 5) {
+    --i: 4;
+  }
+}
+@keyframes reparte {
+  from {
+    opacity: 0;
+    translate: var(--lado, 0) var(--cae, 70px);
+    rotate: var(--gira, 3deg);
+    scale: 0.92;
+  }
+}
+@keyframes rueda-llega {
+  from {
+    opacity: 0;
+    rotate: 100deg;
+    scale: 0.6;
+  }
+}
+/* Un gajo que se abre desde su centro hasta su forma. */
+@keyframes abre {
+  from {
+    --ai: 36%;
+    --ad: 36%;
+    --bi: 36%;
+    --bd: 36%;
+    opacity: 0;
+    scale: 0.86;
+  }
 }
 
 /* ---------- Afiche del video ---------- */
@@ -623,17 +820,39 @@ input:checked ~ .casilla {
   }
 }
 
-/* ---------- Cajones que se abren ---------- */
-.grupo-cuerpo {
+/* Al abrir un servicio en Cotizar, su foto se asoma. */
+.grupo-foto {
+  transition: rotate 0.6s var(--muelle), scale 0.6s var(--muelle);
+}
+.grupo[data-abierto="true"] .grupo-foto {
+  rotate: -6deg;
+  scale: 1.09;
+}
+
+/* ---------- Lo que se despliega ----------
+   El sitio se abre y cada renglón baja sobre su canto de arriba, uno detrás de otro,
+   como una hoja plegada. Al cerrar se recoge todo junto y más rápido. */
+.pliegue {
   transition: grid-template-rows 0.5s var(--salida);
 }
-.preguntas details::details-content {
-  height: 0;
-  overflow: clip;
-  transition: height 0.5s var(--salida), content-visibility 0.5s allow-discrete;
+.dobla {
+  transform-origin: 50% 0;
+  transform: perspective(640px) rotateX(-80deg);
+  opacity: 0;
+  transition:
+    transform 0.3s ease-in,
+    opacity 0.2s 0.1s;
 }
-.preguntas details[open]::details-content {
-  height: auto;
+.pliegue[data-abierto="true"] .dobla {
+  transform: none;
+  opacity: 1;
+  transition:
+    transform 0.7s calc(var(--i) * 0.06s) var(--muelle-suave),
+    opacity 0.16s calc(var(--i) * 0.06s);
+}
+/* «Abrir todo» en un texto largo: veinte pliegues a la vez son demasiado para un teléfono. */
+.cajones[data-de-golpe="true"] :is(.pliegue, .dobla) {
+  transition: opacity 0.35s;
 }
 
 /* ---------- Solicitud enviada ---------- */
@@ -665,6 +884,10 @@ input:checked ~ .casilla {
   width: 0;
   height: 0;
   pointer-events: none;
+}
+/* Por debajo del telón: si el botón cambia de sección, los tapa. */
+.chispas {
+  z-index: 34;
 }
 .confeti i {
   position: absolute;
@@ -700,6 +923,15 @@ input:checked ~ .casilla {
     translate: 0 100%;
   }
 }
+.hoja[open] li {
+  animation: brota 0.7s 0.18s var(--muelle-suave) backwards;
+}
+.hoja[open] li + li {
+  animation-delay: 0.26s;
+}
+.hoja[open] li + li + li {
+  animation-delay: 0.34s;
+}
 .hoja::backdrop {
   opacity: 0;
   transition: opacity 0.35s, overlay 0.35s allow-discrete, display 0.35s allow-discrete;
@@ -713,8 +945,18 @@ input:checked ~ .casilla {
   }
 }
 
-/* ---------- Cambio de pantalla (View Transitions) ----------
-   Entre pestañas, una franja de gajos cruza la pantalla y detrás viene la nueva. */
+/* ---------- Cambio de sección ---------- */
+/* El anillo que sale del dedo y el telón (lib/telon.ts): por encima de la página y por debajo de las pestañas. */
+.telon {
+  position: fixed;
+  z-index: 35;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+/* ---------- De la tarjeta a la ficha (View Transitions) ---------- */
 ::view-transition-group(*) {
   animation-duration: 0.46s;
   animation-timing-function: cubic-bezier(0.25, 0.9, 0.3, 1);
@@ -763,92 +1005,6 @@ input:checked ~ .casilla {
   from {
     opacity: 0;
     translate: var(--vt-entra, 0 0);
-  }
-}
-
-.franja {
-  display: none;
-}
-:root:is([data-viaje="derecha"], [data-viaje="izquierda"]) {
-  .franja {
-    position: fixed;
-    z-index: 35;
-    inset: 0;
-    display: block;
-    overflow: hidden;
-    pointer-events: none;
-    view-transition-name: franja;
-  }
-  .franja i {
-    position: absolute;
-    inset-block: -2px;
-    left: 0;
-    width: 15vw;
-    background: var(--c);
-    transform: translateX(-40vw) skewX(-12deg);
-  }
-  &::view-transition-old(root) {
-    animation: vt-espera 0.5s both;
-  }
-  &::view-transition-new(root) {
-    animation: vt-barre 0.46s cubic-bezier(0.45, 0.1, 0.2, 1) both;
-  }
-  &::view-transition-group(franja) {
-    z-index: 5;
-    animation: none;
-  }
-  &::view-transition-old(franja) {
-    display: none;
-  }
-  &::view-transition-new(franja) {
-    animation: none;
-  }
-}
-:root[data-viaje="derecha"][data-llega] .franja i {
-  animation: franja 0.46s cubic-bezier(0.45, 0.1, 0.2, 1) both;
-}
-:root[data-viaje="izquierda"][data-llega] .franja i {
-  animation: franja-vuelve 0.46s cubic-bezier(0.45, 0.1, 0.2, 1) both;
-}
-@keyframes vt-espera {
-  to {
-    opacity: 1;
-  }
-}
-/* El canto de la pantalla nueva va inclinado como los gajos y pegado a la franja. */
-@keyframes vt-barre {
-  from {
-    clip-path: polygon(calc(118vw + 21vh) 0, 260vw 0, 260vw 100%, 118vw 100%);
-  }
-  to {
-    clip-path: polygon(calc(-24vw + 21vh - 21vh) 0, 260vw 0, 260vw 100%, calc(-24vw - 21vh) 100%);
-  }
-}
-:root[data-viaje="izquierda"]::view-transition-new(root) {
-  animation-name: vt-barre-vuelve;
-}
-@keyframes vt-barre-vuelve {
-  from {
-    clip-path: polygon(-160vw 0, calc(-18vw + 0vh) 0, calc(-18vw - 21vh) 100%, -160vw 100%);
-  }
-  to {
-    clip-path: polygon(-160vw 0, calc(124vw + 21vh) 0, 124vw 100%, -160vw 100%);
-  }
-}
-@keyframes franja {
-  from {
-    transform: translateX(calc(118vw + 10.5vh + var(--i) * 12vw - 48vw)) skewX(-12deg);
-  }
-  to {
-    transform: translateX(calc(-24vw - 10.5vh + var(--i) * 12vw - 48vw)) skewX(-12deg);
-  }
-}
-@keyframes franja-vuelve {
-  from {
-    transform: translateX(calc(-18vw - 10.5vh + var(--i) * 12vw - 12vw)) skewX(-12deg);
-  }
-  to {
-    transform: translateX(calc(124vw + 10.5vh + var(--i) * 12vw - 12vw)) skewX(-12deg);
   }
 }
 
@@ -907,15 +1063,6 @@ input:checked ~ .casilla {
 }
 ::view-transition-new(escena-servicio) {
   animation: vt-aparece 0.16s both;
-}
-/* Al ir a Cotizar la escena se encoge hasta su miniatura en la lista, que solo la releva al final. */
-:root[data-llega="cotizar"]::view-transition-old(escena-servicio) {
-  block-size: 100%;
-  object-fit: cover;
-  animation: none;
-}
-:root[data-llega="cotizar"]::view-transition-new(escena-servicio) {
-  animation: vt-aparece 0.18s 0.36s both;
 }
 /* Si no hay adonde encogerse, se desvanece. */
 :root::view-transition-old(escena-servicio):only-child {
@@ -1023,14 +1170,14 @@ input:checked ~ .casilla {
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
-  *::after,
-  ::details-content {
+  *::after {
     animation-duration: 0.01ms !important;
     animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-property: opacity, color, background-color, box-shadow, visibility !important;
   }
-  .anillo-pista {
+  .anillo-pista,
+  .reluce::after {
     animation: none;
   }
   ::view-transition-group(*),

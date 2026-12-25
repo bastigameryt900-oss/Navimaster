@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef, type CSSProperties } from "react";
+import { useRef, useState } from "react";
 import { estudio, proyectos, servicios } from "@/lib/catalogo";
 import type { Mundo } from "@/lib/paleta";
 import { Anillo } from "../Anillo";
@@ -12,33 +12,18 @@ import { Dispositivos, Resena } from "../Proyecto";
 import { TarjetaServicio } from "../TarjetaServicio";
 import { Banda } from "../ui/Bloque";
 import { Boton } from "../ui/Boton";
-import { Adelante, Mas } from "../ui/Iconos";
+import { Cajon, turno } from "../ui/Cajon";
+import { Adelante } from "../ui/Iconos";
+import { Letras } from "../ui/Letras";
 import { VideoPromo } from "../VideoPromo";
 
 const COMPROMISOS: Mundo[] = ["amarillo", "rojo", "celeste", "verde"];
 const PREGUNTAS: Mundo[] = ["azul", "naranja", "rojo", "verde", "amarillo"];
 
-/** El titular de la web: cada letra se levanta en su turno. */
-function Titular({ texto }: { texto: string }) {
-  let n = 0;
-  return (
-    <h1 aria-label={texto}>
-      {texto.split(" ").map((palabra, i) => (
-        <span key={i} aria-hidden="true">
-          {[...palabra].map((letra) => (
-            <i key={n} style={{ "--i": n++ } as CSSProperties}>
-              {letra}
-            </i>
-          ))}{" "}
-        </span>
-      ))}
-    </h1>
-  );
-}
-
 export function Inicio({ activa }: { activa: boolean }) {
   const { ir } = useNavegacion();
   const hueco = useRef<HTMLDivElement>(null);
+  const [pregunta, setPregunta] = useState<number>();
   const [destacado] = proyectos;
   return (
     <>
@@ -46,11 +31,15 @@ export function Inicio({ activa }: { activa: boolean }) {
         <Anillo activa={activa} hueco={hueco} />
         <div ref={hueco} className="portada-hueco" />
         <div className="contenido portada-texto">
-          <Titular texto={estudio.titular} />
+          <h1 className="letras" aria-label={estudio.titular}>
+            <Letras texto={estudio.titular} />
+          </h1>
           <p>{estudio.entrada.split(". ")[0]}.</p>
         </div>
         <div className="contenido portada-pie">
-          <Boton onClick={() => ir({ pantalla: "cotizar" })}>Cotizar proyecto</Boton>
+          <Boton className="reluce" onClick={() => ir({ pantalla: "cotizar" })}>
+            Cotizar proyecto
+          </Boton>
           <BotonWhatsApp>WhatsApp</BotonWhatsApp>
         </div>
       </section>
@@ -101,19 +90,22 @@ export function Inicio({ activa }: { activa: boolean }) {
 
       <section className="contenido seccion preguntas" id="preguntas">
         <h2>Preguntas frecuentes</h2>
-        <div>
+        <div className="cajones">
           {estudio.preguntas.map((q, i) => (
-            <details key={q.pregunta} name="preguntas" className="gajo" data-mundo={PREGUNTAS[i % PREGUNTAS.length]}>
-              <summary>
-                {q.pregunta}
-                <span className="gajo" aria-hidden="true">
-                  <Mas />
-                </span>
-              </summary>
-              {q.respuesta.map((r) => (
-                <p key={r}>{r}</p>
+            <Cajon
+              key={q.pregunta}
+              id={`respuesta-${i + 1}`}
+              mundo={PREGUNTAS[i % PREGUNTAS.length]}
+              titulo={q.pregunta}
+              abierto={pregunta === i}
+              alTocar={() => setPregunta(pregunta === i ? undefined : i)}
+            >
+              {q.respuesta.map((r, n) => (
+                <p key={r} className="dobla" style={turno(n)}>
+                  {r}
+                </p>
               ))}
-            </details>
+            </Cajon>
           ))}
         </div>
       </section>

@@ -1,0 +1,580 @@
+[
+  {
+    "id": "terminos",
+    "titulo": "Términos y condiciones",
+    "fecha": "25 de octubre de 2026",
+    "entrada": [
+      "Bienvenido a Aurora Studios AI Development. Al contratar cualquiera de nuestros servicios, el cliente acepta los siguientes términos y condiciones. Nuestro objetivo es ofrecer servicios digitales de calidad, con transparencia, responsabilidad y una comunicación clara."
+    ],
+    "secciones": [
+      {
+        "titulo": "Servicios ofrecidos",
+        "bloques": [
+          {
+            "parrafo": "Aurora Studios ofrece servicios digitales, que pueden incluir:"
+          },
+          {
+            "lista": [
+              "Desarrollo y personalización de bots para Discord.",
+              "Diseño y desarrollo de páginas web.",
+              "Edición de videos y contenido promocional.",
+              "Otros servicios digitales previamente acordados con el cliente."
+            ]
+          },
+          {
+            "parrafo": "Las características, funcionalidades, plazos y precios se definirán antes de confirmar cada pedido."
+          }
+        ]
+      },
+      {
+        "titulo": "Pagos y precios",
+        "bloques": [
+          {
+            "lista": [
+              "Todos los precios se expresan en pesos chilenos (CLP), salvo que se indique lo contrario.",
+              "El precio acordado deberá confirmarse antes de iniciar el trabajo.",
+              "Cualquier función adicional, modificación importante o solicitud fuera del acuerdo inicial podrá tener un costo extra, que deberá ser informado y aceptado previamente.",
+              "Los gastos de terceros, como dominios, servicios externos, licencias o plataformas de pago, se informarán cuando correspondan.",
+              "No se realizarán cobros adicionales sin informar previamente al cliente."
+            ]
+          }
+        ]
+      },
+      {
+        "titulo": "Desarrollo y entrega",
+        "bloques": [
+          {
+            "lista": [
+              "Los plazos de entrega serán estimados y dependerán de la complejidad del proyecto.",
+              "El cliente deberá proporcionar oportunamente los recursos, textos, imágenes y demás información necesaria.",
+              "Si se producen retrasos relevantes, se informará al cliente cuando corresponda.",
+              "La entrega incluirá las características expresamente acordadas al contratar el servicio."
+            ]
+          }
+        ]
+      },
+      {
+        "titulo": "Modificaciones y revisiones",
+        "bloques": [
+          {
+            "lista": [
+              "Las revisiones incluidas se definirán al momento de contratar el servicio.",
+              "Los cambios menores podrán realizarse dentro del alcance acordado.",
+              "Las nuevas funcionalidades, rediseños completos o modificaciones que cambien considerablemente el proyecto original podrán cotizarse por separado.",
+              "Ningún trabajo adicional se cobrará sin la aceptación previa del cliente."
+            ]
+          }
+        ]
+      },
+      {
+        "titulo": "Cancelaciones y reembolsos",
+        "bloques": [
+          {
+            "lista": [
+              "Las solicitudes de cancelación deberán comunicarse por los canales oficiales.",
+              "Si el trabajo todavía no ha comenzado, se evaluará la devolución correspondiente según lo acordado y la normativa aplicable.",
+              "Si el proyecto ya está en desarrollo, cualquier devolución se evaluará considerando el trabajo realizado, los gastos justificados y los derechos legales del consumidor.",
+              "Si Aurora Studios no puede cumplir con el servicio contratado, se buscará una solución adecuada con el cliente.",
+              "Estas condiciones no limitan los derechos irrenunciables que establezca la legislación aplicable."
+            ]
+          }
+        ]
+      },
+      {
+        "titulo": "Bots de Discord",
+        "bloques": [
+          {
+            "lista": [
+              "El cliente es responsable del uso que haga del bot una vez entregado.",
+              "Las funciones estarán limitadas a lo acordado durante la contratación.",
+              "El funcionamiento puede depender de Discord, servicios externos, permisos, servidores y cambios en sus plataformas.",
+              "El alojamiento, mantenimiento y soporte estarán incluidos únicamente cuando se hayan contratado o acordado expresamente.",
+              "No se garantiza disponibilidad permanente cuando existan dependencias de terceros o interrupciones fuera de nuestro control."
+            ]
+          }
+        ]
+      },
+      {
+        "titulo": "Páginas web, dominios y alojamiento",
+        "bloques": [
+          {
+            "lista": [
+              "El dominio, alojamiento y otros servicios externos se incluirán únicamente si aparecen en el acuerdo de compra.",
+              "Los dominios están sujetos a las políticas de sus registradores y a sus períodos de renovación.",
+              "El cliente deberá renovar los servicios que sean de su responsabilidad para evitar interrupciones.",
+              "No se garantiza una posición determinada en Google, una cantidad específica de visitas ni resultados comerciales concretos.",
+              "Las integraciones externas estarán sujetas a la disponibilidad y condiciones de sus respectivos proveedores."
+            ]
+          }
+        ]
+      },
+      {
+        "titulo": "Propiedad intelectual y derechos de uso",
+        "bloques": [
+          {
+            "lista": [
+              "Los derechos de uso y entrega de los archivos del proyecto se definirán en el acuerdo correspondiente.",
+              "El cliente debe contar con autorización para utilizar los logotipos, imágenes, videos, textos y otros materiales que proporcione.",
+              "No se utilizarán deliberadamente materiales de terceros sin la autorización o licencia necesaria.",
+              "Las herramientas, librerías y componentes de terceros conservarán sus respectivas licencias.",
+              "Aurora Studios no reclamará derechos sobre materiales del cliente que este ya posea legítimamente."
+            ]
+          }
+        ]
+      },
+      {
+        "titulo": "Responsabilidades del cliente",
+        "bloques": [
+          {
+            "parrafo": "El cliente se compromete a:"
+          },
+          {
+            "lista": [
+              "Entregar información correcta y suficiente.",
+              "Revisar los detalles del pedido antes de aprobarlo.",
+              "Utilizar los servicios de forma legal y responsable.",
+              "No solicitar funciones destinadas al fraude, robo de información, distribución de malware o vulneración de sistemas.",
+              "Mantener protegidas sus contraseñas, cuentas y credenciales."
+            ]
+          }
+        ]
+      },
+      {
+        "titulo": "Soporte y mantenimiento",
+        "bloques": [
+          {
+            "parrafo": "El soporte posterior a la entrega dependerá del servicio contratado. Las correcciones de errores atribuibles al trabajo entregado se gestionarán según las condiciones acordadas. Las nuevas funciones, cambios solicitados por el cliente y problemas causados por terceros podrán requerir una cotización adicional."
+          }
+        ]
+      },
+      {
+        "titulo": "Privacidad y protección de datos",
+        "bloques": [
+          {
+            "parrafo": "Aurora Studios tratará los datos personales de acuerdo con la legislación aplicable y utilizará la información únicamente para finalidades legítimas relacionadas con la prestación de los servicios, la comunicación y la gestión de pedidos."
+          },
+          {
+            "parrafo": "El cliente no debe compartir contraseñas ni información sensible innecesaria. Cuando sea preciso acceder a una plataforma, se priorizarán los métodos de acceso seguros."
+          }
+        ]
+      },
+      {
+        "titulo": "Modificaciones de los términos",
+        "bloques": [
+          {
+            "parrafo": "Aurora Studios podrá actualizar estos términos cuando sea necesario. Las modificaciones se publicarán por los canales oficiales y no eliminarán derechos adquiridos ni obligaciones que deban respetarse conforme a la legislación aplicable."
+          }
+        ]
+      },
+      {
+        "titulo": "Contacto oficial",
+        "bloques": [
+          {
+            "parrafo": "Para consultas, cotizaciones, solicitudes de soporte o reclamos, el cliente deberá utilizar los canales oficiales de Aurora Studios AI Development."
+          }
+        ]
+      },
+      {
+        "titulo": "Aceptación",
+        "bloques": [
+          {
+            "parrafo": "Al contratar un servicio, el cliente declara haber tenido la oportunidad de leer estos términos y acepta las condiciones aplicables a su pedido, sin perjuicio de los derechos que le correspondan legalmente."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "privacidad",
+    "titulo": "Política de privacidad",
+    "fecha": "23 de noviembre de 2026",
+    "entrada": [
+      "En corto: el sitio no usa cookies ni guarda tus formularios, usamos tus datos solo para responderte y prestar el servicio, y no los vendemos. Puedes pedir ver, corregir o borrar tus datos por WhatsApp o Instagram, sin costo. Nuestro WhatsApp puede responderte primero con un asistente automático."
+    ],
+    "secciones": [
+      {
+        "titulo": "Quién es responsable de tus datos",
+        "bloques": [
+          {
+            "parrafo": "Aurora Studios AI Development (en adelante, “Aurora Studios”), estudio digital de la Región de Valparaíso, Chile, con sitio en aurorastudios.shop."
+          },
+          {
+            "parrafo": "Para cualquier tema de privacidad, escríbenos por WhatsApp al +56 9 2099 9516 o por Instagram a @aurorastudioscl."
+          }
+        ]
+      },
+      {
+        "titulo": "A quién se aplica esta política",
+        "bloques": [
+          {
+            "parrafo": "Se aplica a:"
+          },
+          {
+            "lista": [
+              "Las personas que visitan aurorastudios.shop.",
+              "Las personas que nos piden una cotización o nos escriben por WhatsApp o Instagram.",
+              "Nuestros clientes y, cuando corresponda, sus representantes o adultos responsables.",
+              "Las personas cuyos datos tratamos por encargo de nuestros clientes."
+            ]
+          }
+        ]
+      },
+      {
+        "titulo": "Leyes que aplicamos",
+        "bloques": [
+          {
+            "parrafo": "Tratamos los datos personales conforme a la Ley N° 19.628 sobre Protección de la Vida Privada y, desde su entrada en vigencia, a la Ley N° 21.719, que crea la Agencia de Protección de Datos Personales. Cuando corresponda, también aplicamos la Ley N° 19.496 sobre Protección de los Derechos de los Consumidores."
+          },
+          {
+            "parrafo": "Esta política complementa nuestros Términos y condiciones. En lo que se refiere a datos personales, se aplica esta política."
+          }
+        ]
+      },
+      {
+        "titulo": "Qué datos recopilamos",
+        "bloques": [
+          {
+            "lista": [
+              "Al navegar el sitio: solo las preferencias que eliges, guardadas en tu navegador. El servicio que aloja el sitio registra datos técnicos, como tu dirección IP, para entregar las páginas y protegerlas.",
+              "Al pedir una cotización: tu nombre, correo, WhatsApp, el servicio de interés, el presupuesto aproximado, el idioma de comunicación y la descripción del proyecto. El formulario no los guarda: nos llegan solo si envías el mensaje de WhatsApp que arma el sitio.",
+              "Al conversar con nosotros: tu número de WhatsApp o tu usuario de Instagram, tu nombre de perfil y los mensajes, imágenes y archivos que nos envíes.",
+              "Al contratar: tu nombre o razón social, RUT o documento, datos de contacto, datos del proyecto y tu aceptación. Si eres menor de 18 años, los datos de tu adulto responsable.",
+              "Al pagar o recibir un reembolso: los comprobantes de pago, los datos tributarios si pides factura y la cuenta para devolverte dinero.",
+              "Al prestar el servicio: los accesos que nos compartas, el material que nos entregas (logos, fotos, videos, voces) y los datos técnicos del proyecto, como los identificadores de tu servidor de Discord."
+            ]
+          },
+          {
+            "parrafo": "No te pedimos datos sensibles, como datos de salud, creencias o datos biométricos. Si un proyecto los necesita, lo conversaremos antes y solo los trataremos con tu consentimiento expreso."
+          }
+        ]
+      },
+      {
+        "titulo": "Para qué usamos tus datos",
+        "bloques": [
+          {
+            "lista": [
+              "Responder tus consultas y preparar cotizaciones, porque tú nos lo pides.",
+              "Prestar, entregar y dar soporte a los servicios que contrataste.",
+              "Cobrar los servicios, enviarte recordatorios de pago y avisos de atraso, emitir documentos tributarios y hacer reembolsos.",
+              "Verificar pagos y prevenir fraudes y suplantaciones.",
+              "Cumplir obligaciones legales y defender nuestros derechos.",
+              "Mostrar trabajos terminados o reseñas, solo con tu autorización.",
+              "Enviarte novedades y promociones, solo si lo aceptas.",
+              "Responderte por WhatsApp con un asistente automático, para que tengas información aunque no estemos conectados."
+            ]
+          },
+          {
+            "parrafo": "No usamos tus datos para otras finalidades sin avisarte antes y, cuando la ley lo exija, sin pedir tu consentimiento."
+          }
+        ]
+      },
+      {
+        "titulo": "Lo que no hacemos con tus datos",
+        "bloques": [
+          {
+            "lista": [
+              "No vendemos ni arrendamos datos personales.",
+              "No los entregamos a terceros para que te hagan publicidad.",
+              "No usamos cookies de publicidad, de analítica ni de seguimiento.",
+              "No tomamos decisiones sobre ti basadas solo en procesos automatizados.",
+              "No te pedimos la contraseña de tu correo principal ni de tu banco, ni tus códigos de verificación."
+            ]
+          }
+        ]
+      },
+      {
+        "titulo": "Asistente automático de WhatsApp",
+        "bloques": [
+          {
+            "parrafo": "Cuando escribes a nuestro WhatsApp, puede responderte primero un asistente automático con un menú, botones y respuestas escritas de antemano por Aurora Studios."
+          },
+          {
+            "parrafo": "Para elegir qué respuesta mandar, el texto de tu mensaje pasa por un modelo de inteligencia artificial de Cloudflare. La IA solo elige entre respuestas aprobadas: no redacta lo que te llega ni toma decisiones sobre ti."
+          },
+          {
+            "lista": [
+              "Las cotizaciones, los pagos, los reclamos y las consultas que no sabe responder los revisa una persona.",
+              "Puedes pedir hablar con una persona en cualquier momento: responde 3, toca «Hablar con asistente» o pídelo por escrito.",
+              "El asistente no guarda tus mensajes, tu nombre ni tu número: recuerda cada conversación con un código cifrado que se borra tras 30 días sin actividad.",
+              "Kapso, nuestro proveedor de conexión con WhatsApp, guarda las conversaciones. Desactivamos que las use para mejorar sus modelos y las borramos dentro de los plazos de esta política.",
+              "Cloudflare no usa ese contenido para entrenar sus modelos ni lo guarda después de responder."
+            ]
+          }
+        ]
+      },
+      {
+        "titulo": "Con quién compartimos tus datos",
+        "bloques": [
+          {
+            "parrafo": "Usamos servicios de terceros y solo compartimos lo necesario para cada finalidad:"
+          },
+          {
+            "lista": [
+              "WhatsApp e Instagram, de Meta, para conversar contigo y coordinar los servicios.",
+              "Netlify, que aloja este sitio y registra datos técnicos de las visitas.",
+              "Kapso, que conecta nuestro WhatsApp con el asistente automático y guarda las conversaciones.",
+              "Cloudflare, que aloja el asistente automático y procesa el texto de los mensajes para elegir la respuesta.",
+              "Discord, para que funcionen los bots de nuestros clientes.",
+              "Proveedores de alojamiento y almacenamiento en la nube, para publicar sitios, alojar bots y aplicaciones y guardar archivos y respaldos.",
+              "Registradores de dominios, como NIC Chile, para registrar y renovar dominios.",
+              "Bancos y medios de pago, para recibir pagos y hacer reembolsos.",
+              "Herramientas de software, incluidas herramientas de inteligencia artificial, para apoyar el diseño, la programación, los textos, las imágenes y las voces. En ellas ingresamos solo lo necesario para cada trabajo."
+            ]
+          },
+          {
+            "parrafo": "También podemos entregar datos a una autoridad cuando una ley o una orden judicial lo exija."
+          }
+        ]
+      },
+      {
+        "titulo": "Datos fuera de Chile",
+        "bloques": [
+          {
+            "parrafo": "Varios de estos proveedores tienen servidores en el extranjero, principalmente en Estados Unidos, por lo que algunos de tus datos pueden guardarse o procesarse fuera de Chile. Elegimos proveedores reconocidos con medidas de seguridad adecuadas y, cuando la ley lo exija, aplicaremos las garantías que correspondan."
+          }
+        ]
+      },
+      {
+        "titulo": "Datos que tratamos por encargo de nuestros clientes",
+        "bloques": [
+          {
+            "parrafo": "A veces tratamos datos de personas que se relacionan con nuestros clientes: los miembros de un servidor de Discord, quienes escriben o compran en el sitio de un cliente, los usuarios de una aplicación o las personas que aparecen en un video. En esos casos, el cliente es el responsable de esos datos y nosotros actuamos por su encargo:"
+          },
+          {
+            "lista": [
+              "Usamos esos datos solo para el servicio contratado y según las instrucciones del cliente.",
+              "Los mantenemos en reserva y con medidas de seguridad razonables.",
+              "No los usamos para nuestros propios fines.",
+              "Al terminar el servicio, los devolvemos al cliente o los eliminamos, según lo acordado."
+            ]
+          },
+          {
+            "parrafo": "Si tus datos están en el bot, el sitio o la aplicación de uno de nuestros clientes, puedes ejercer tus derechos ante ese cliente. Si nos escribes a nosotros, lo ayudaremos a responderte."
+          }
+        ]
+      },
+      {
+        "titulo": "Cuánto tiempo guardamos tus datos",
+        "bloques": [
+          {
+            "lista": [
+              "Conversaciones de cotización que no terminaron en un contrato: hasta 12 meses desde el último contacto.",
+              "Datos de clientes y contratos: mientras dure el servicio y luego el tiempo necesario para atender garantías, reclamos y acciones legales.",
+              "Comprobantes de pago y documentos tributarios: el plazo que exige la ley tributaria.",
+              "Archivos de los proyectos: al menos 30 días después de la entrega final.",
+              "Datos de un servicio mensual terminado: 30 días, para entregártelos o reactivar el servicio.",
+              "Accesos y contraseñas que nos compartas: solo mientras los necesitamos.",
+              "Registro del asistente automático: un código por conversación, sin el contenido de los mensajes, que se borra tras 30 días sin actividad."
+            ]
+          },
+          {
+            "parrafo": "Cuando ya no necesitamos los datos, los eliminamos de forma segura o los anonimizamos."
+          }
+        ]
+      },
+      {
+        "titulo": "Cómo protegemos tus datos",
+        "bloques": [
+          {
+            "lista": [
+              "Pedimos solo los accesos necesarios y preferimos invitaciones como colaborador o accesos temporales.",
+              "Usamos contraseñas seguras y verificación en dos pasos.",
+              "Este sitio funciona con conexión cifrada (HTTPS).",
+              "Guardamos archivos y accesos en cuentas protegidas y no los compartimos con personas ajenas al servicio.",
+              "Revocamos los accesos que ya no necesitamos al terminar cada proyecto."
+            ]
+          }
+        ]
+      },
+      {
+        "titulo": "Si ocurre un problema de seguridad",
+        "bloques": [
+          {
+            "parrafo": "Si una vulneración de seguridad afecta tus datos, tomaremos medidas de inmediato para contenerla, te avisaremos cuando pueda afectarte y, cuando la ley lo exija, informaremos a la Agencia de Protección de Datos Personales."
+          }
+        ]
+      },
+      {
+        "titulo": "Este sitio y tu navegador",
+        "bloques": [
+          {
+            "parrafo": "Este sitio no usa cookies. Solo guarda en tu navegador, con almacenamiento local, las preferencias que eliges: idioma, modo de color y personalización. Esos datos no salen de tu dispositivo y puedes borrarlos cuando quieras. El detalle está en la Política de cookies."
+          },
+          {
+            "parrafo": "Si haces clic en WhatsApp, Instagram o en el sitio de un cliente, sales de este sitio y se aplican las políticas de esas plataformas."
+          }
+        ]
+      },
+      {
+        "titulo": "Tus derechos",
+        "bloques": [
+          {
+            "lista": [
+              "Acceso: saber qué datos tuyos tenemos, para qué los usamos y con quién los compartimos.",
+              "Rectificación: corregir datos inexactos o incompletos.",
+              "Supresión: pedir que eliminemos tus datos cuando ya no sean necesarios.",
+              "Oposición: pedir que no usemos tus datos para una finalidad, como las promociones.",
+              "Portabilidad: recibir tus datos en un formato de uso común, cuando la ley lo permita.",
+              "Bloqueo: pedir que suspendamos temporalmente su uso mientras revisamos una solicitud.",
+              "Retirar tu consentimiento cuando quieras, sin afectar lo hecho antes."
+            ]
+          },
+          {
+            "parrafo": "Estos derechos se ejercen sin costo, en los términos y con las excepciones que establece la ley."
+          }
+        ]
+      },
+      {
+        "titulo": "Cómo ejercer tus derechos",
+        "bloques": [
+          {
+            "lista": [
+              "Escríbenos por WhatsApp al +56 9 2099 9516 o por Instagram a @aurorastudioscl e indica qué derecho quieres ejercer.",
+              "Podemos pedirte que confirmes tu identidad, por ejemplo escribiéndonos desde el mismo número o cuenta con que te comunicaste antes.",
+              "Te responderemos dentro de los plazos que fija la ley.",
+              "Si no estás conforme, puedes acudir a la Agencia de Protección de Datos Personales, cuando esté en funciones, o a los tribunales. Si eres consumidor, también al SERNAC."
+            ]
+          },
+          {
+            "parrafo": "Puedes escribir algo así: “Hola, Aurora Studios. Quiero ejercer mi derecho de acceso (o el que corresponda) sobre mis datos. Mi nombre es …, y me comuniqué con ustedes desde …”."
+          }
+        ]
+      },
+      {
+        "titulo": "Personas menores de edad",
+        "bloques": [
+          {
+            "parrafo": "Nuestros servicios se contratan con personas mayores de 18 años o con la autorización de su madre, padre o representante legal. Tratamos los datos de menores solo con esa autorización y con especial cuidado. Si descubrimos que recibimos datos de un menor sin autorización, los eliminaremos."
+          }
+        ]
+      },
+      {
+        "titulo": "Comunicaciones comerciales",
+        "bloques": [
+          {
+            "parrafo": "Solo te enviaremos novedades o promociones si lo aceptas, y puedes dejar de recibirlas cuando quieras con un mensaje simple. Los recordatorios de pago y los avisos sobre tu servicio no son publicidad: forman parte del servicio."
+          }
+        ]
+      },
+      {
+        "titulo": "Cambios en esta política",
+        "bloques": [
+          {
+            "parrafo": "Podemos actualizar esta política por cambios legales, nuevos servicios o nuevas herramientas, en especial con la entrada en vigencia de la Ley N° 21.719. Cada cambio se publica en esta página con su fecha. Si un cambio requiere tu consentimiento, te lo pediremos antes de aplicarlo."
+          }
+        ]
+      },
+      {
+        "titulo": "Contacto",
+        "bloques": [
+          {
+            "parrafo": "Si tienes dudas sobre tus datos o esta política, escríbenos por WhatsApp al +56 9 2099 9516 o por Instagram a @aurorastudioscl."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cookies",
+    "titulo": "Política de cookies",
+    "fecha": "11 de noviembre de 2026",
+    "entrada": [
+      "En corto: este sitio no usa cookies de publicidad, de analítica ni de seguimiento. Solo guarda en tu navegador las preferencias que eliges, para recordarlas en tu próxima visita."
+    ],
+    "secciones": [
+      {
+        "titulo": "Qué son las cookies",
+        "bloques": [
+          {
+            "parrafo": "Las cookies son pequeños archivos que un sitio web guarda en tu navegador. Existen tecnologías parecidas, como el almacenamiento local (localStorage), que también guardan datos en tu dispositivo."
+          }
+        ]
+      },
+      {
+        "titulo": "Qué usamos en este sitio",
+        "bloques": [
+          {
+            "parrafo": "No usamos cookies. Usamos el almacenamiento local de tu navegador solo para estas preferencias:"
+          },
+          {
+            "columnas": [
+              "Nombre",
+              "Para qué sirve",
+              "Duración"
+            ],
+            "filas": [
+              [
+                "aurora-lang",
+                "Recordar el idioma que elegiste.",
+                "Hasta que lo borres"
+              ],
+              [
+                "aurora-theme",
+                "Recordar el modo de color: claro, oscuro o daltónico.",
+                "Hasta que lo borres"
+              ],
+              [
+                "aurora-prefs",
+                "Recordar tu personalización: color de acento, movimiento y tamaño del texto.",
+                "Hasta que lo borres"
+              ],
+              [
+                "aurora-lang-suggest-dismissed",
+                "No volver a sugerirte otro idioma si ya dijiste que no.",
+                "Hasta que lo borres"
+              ],
+              [
+                "aurora-cookies-ok",
+                "No volver a mostrarte el aviso de cookies.",
+                "Hasta que lo borres"
+              ]
+            ]
+          },
+          {
+            "parrafo": "Estos datos se quedan en tu navegador: no se envían a Aurora Studios ni a terceros, y no sirven para identificarte."
+          }
+        ]
+      },
+      {
+        "titulo": "Servicios de terceros",
+        "bloques": [
+          {
+            "lista": [
+              "Las fuentes y las imágenes se sirven desde este mismo sitio: no cargamos Google Fonts ni otros servicios externos al navegar.",
+              "Si haces clic en WhatsApp o Instagram, sales de este sitio y se aplican las políticas de esas plataformas.",
+              "El servicio que aloja el sitio puede registrar datos técnicos, como la dirección IP, para entregar las páginas y protegerlas."
+            ]
+          }
+        ]
+      },
+      {
+        "titulo": "Cómo borrar o bloquear estos datos",
+        "bloques": [
+          {
+            "lista": [
+              "Desde la configuración de tu navegador puedes borrar los datos de este sitio cuando quieras.",
+              "El botón Restablecer de Personalizar vuelve el diseño a su forma original.",
+              "Si bloqueas el almacenamiento, el sitio funciona igual, pero no recordará tus preferencias."
+            ]
+          }
+        ]
+      },
+      {
+        "titulo": "Cambios en esta política",
+        "bloques": [
+          {
+            "parrafo": "Si cambia lo que el sitio guarda en tu navegador, actualizaremos esta página y su fecha."
+          }
+        ]
+      },
+      {
+        "titulo": "Contacto",
+        "bloques": [
+          {
+            "parrafo": "Si tienes dudas sobre esta política, escríbenos por los canales oficiales de Aurora Studios AI Development."
+          }
+        ]
+      }
+    ]
+  }
+]

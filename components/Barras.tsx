@@ -4,23 +4,23 @@ import { useEffect, useRef, useState, type ComponentType, type CSSProperties, ty
 import { mundo, servicioPorId } from "@/lib/catalogo";
 import { useCotizacion } from "@/lib/cotizacion";
 import { cambiarLuz, useArriba, useLuz } from "@/lib/luz";
+import { enRueda } from "@/lib/logo";
 import { marca } from "@/lib/marca";
 import { haciaApp } from "@/lib/nativo";
-import type { Mundo } from "@/lib/paleta";
-import { PESTANAS, type Pantalla } from "@/lib/rutas";
+import { PESTANAS, mundoDe, type Pantalla } from "@/lib/rutas";
 import { enlaceWhatsApp } from "@/lib/whatsapp";
-import { Enlace, useNavegacion } from "./Navegacion";
-import { Etiqueta, Globo, Inicial, Luz, Marca, Ventana, WhatsApp } from "./ui/Iconos";
+import { Enlace, useDestino, useNavegacion } from "./Navegacion";
+import { Atras, Etiqueta, Globo, Inicial, Luz, Marca, Ventana, WhatsApp } from "./ui/Iconos";
 
-const DATOS: Record<(typeof PESTANAS)[number], { nombre: string; mundo: Mundo; Icono: ComponentType<SVGProps<SVGSVGElement>> }> = {
-  inicio: { nombre: "Inicio", mundo: "azul", Icono: Inicial },
-  servicios: { nombre: "Servicios", mundo: "rojo", Icono: Etiqueta },
-  proyectos: { nombre: "Proyectos", mundo: "verde", Icono: Ventana },
-  cotizar: { nombre: "Cotizar", mundo: "amarillo", Icono: Globo },
+const DATOS: Record<(typeof PESTANAS)[number], { nombre: string; Icono: ComponentType<SVGProps<SVGSVGElement>> }> = {
+  inicio: { nombre: "Inicio", Icono: Inicial },
+  servicios: { nombre: "Servicios", Icono: Etiqueta },
+  proyectos: { nombre: "Proyectos", Icono: Ventana },
+  cotizar: { nombre: "Cotizar", Icono: Globo },
 };
 
-/** Una ficha abierta pertenece a Servicios. */
-const pestanaDe = (p: Pantalla) => (p === "servicio" ? "servicios" : p);
+/** Una ficha abierta pertenece a Servicios; un texto legal, a la pestaña desde la que se abrió. */
+const pestanaDe = (p: Pantalla) => (p === "servicio" ? "servicios" : p === "legal" ? undefined : p);
 
 function Contador({ n }: { n: number }) {
   if (!n) return null;
@@ -36,23 +36,26 @@ function Contador({ n }: { n: number }) {
  * la pantalla actual está levantado; al cambiar, la ola va del que estaba al nuevo.
  */
 export function BarraPestanas() {
-  const { ruta } = useNavegacion();
+  const suya = pestanaDe(useDestino().pantalla);
   const { unidades } = useCotizacion();
-  const i = PESTANAS.indexOf(pestanaDe(ruta.pantalla));
-  const [ola, setOla] = useState({ i, desde: i, vez: -1 });
+  const [ola, setOla] = useState(() => {
+    const i = suya ? PESTANAS.indexOf(suya) : 0;
+    return { i, desde: i, vez: -1 };
+  });
+  const i = suya ? PESTANAS.indexOf(suya) : ola.i;
   if (ola.i !== i) setOla({ i, desde: ola.i, vez: ola.vez + 1 });
 
   return (
     <nav className="pestanas" aria-label="Secciones" data-ola={ola.vez < 0 ? undefined : ola.vez % 2}>
       {PESTANAS.map((p, n) => {
-        const { nombre, mundo, Icono } = DATOS[p];
+        const { nombre, Icono } = DATOS[p];
         return (
           <Enlace
             key={p}
             a={{ pantalla: p }}
             className="pestana gajo ola"
-            data-mundo={mundo}
-            style={{ "--n": n, "--lejos": Math.abs(n - ola.desde) } as CSSProperties}
+            data-mundo={mundoDe({ pantalla: p })}
+            style={{ ...enRueda((n - 1.5) * 6), "--lejos": Math.abs(n - ola.desde) } as CSSProperties}
             aria-current={n === i ? "page" : undefined}
             aria-label={p === "cotizar" && unidades ? `Cotizar, ${unidades} en tu cotización` : nombre}
           >
@@ -87,7 +90,7 @@ function BotonLuz() {
 }
 
 export function Cabecera() {
-  const { ruta } = useNavegacion();
+  const { ruta, volver } = useNavegacion();
   const { unidades } = useCotizacion();
   const arriba = useArriba();
   const centinela = useRef<HTMLDivElement>(null);
@@ -108,6 +111,13 @@ export function Cabecera() {
       <div ref={centinela} className="centinela" />
       <header className={color && !abierto ? "cabecera color" : "cabecera"} data-pegada={pegada} data-mundo={color} data-ficha={abierto ? "" : undefined}>
         <div className="contenido cabecera-fila">
+          {ruta.pantalla === "legal" && (
+            <button type="button" className="cabecera-volver gajo ola" onClick={volver}>
+              <span>
+                <Atras /> Volver
+              </span>
+            </button>
+          )}
           <Enlace a={{ pantalla: "inicio" }} className="logo" aria-label={`${marca.nombre}, inicio`}>
             <Marca />
             <span aria-hidden="true">
