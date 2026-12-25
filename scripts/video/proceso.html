@@ -51,7 +51,7 @@ const SUELO = 1332;
 const [IZQ, DER] = [132, 948];
 const ANCHO = DER - IZQ;
 const pelar = (t) => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]/g, "");
-const mayuscula = (t) => t[0].toUpperCase() + t.slice(1);
+const mayuscula = (t) => t.replace(/\p{L}/u, (l) => l.toUpperCase());
 const limpia = (t) => t.replace(/[.,;:]+$/, "");
 
 /** Cuánto suena la voz, con una caída suave después de cada golpe. */
@@ -121,11 +121,14 @@ const DIBUJOS = {
           ? [BLANCO, NOCHE, ICONOS.formulario, texto]
           : /^(qu[eé]|para qu[eé]|c[oó]mo|cu[aá]nt|cu[aá]ndo|d[oó]nde)/i.test(texto)
             ? [i % 2 ? COLORES.rojo : COLORES.azul, BLANCO, "", `¿${texto}?`]
-            : [COLORES[TONOS[e.mundo][i % 4]], MUNDOS[TONOS[e.mundo][i % 4]], "", texto];
+            : [COLORES[TONOS[e.mundo][i % 4]], MUNDOS[TONOS[e.mundo][i % 4]], /instagram/i.test(texto) ? ICONOS.instagram : /correo|e-?mail/i.test(texto) ? ICONOS.correo : /llam|tel[eé]fono/i.test(texto) ? ICONOS.llamada : "", texto];
       const html = `${icono}<span>${dice}</span>`;
-      const w = mide(html, "losa globo", { paddingInline: "50px" })[0] + 8;
+      let talla = 58;
+      let w;
+      do w = mide(html, "losa globo", { paddingInline: "50px", fontSize: `${talla}px` })[0] + 8;
+      while (w > ANCHO && (talla -= 2) > 34);
       const izq = i % 2 === 0;
-      const g = losa(s, { x: izq ? IZQ : DER - w, y: y0 + i * (alto + 14), w, h: alto, fondo, letra, html, talla: 58, relleno: 50, r: 46, bi: izq ? 0 : 26, bd: izq ? 26 : 0 });
+      const g = losa(s, { x: izq ? IZQ : DER - w, y: y0 + i * (alto + 14), w, h: alto, fondo, letra, html, talla, relleno: 50, r: 46, bi: izq ? 0 : 26, bd: izq ? 26 : 0 });
       g.classList.add("globo");
       g.style.transformOrigin = izq ? "0 100%" : "100% 100%";
       return { g, en: m.en - e.desde, izq };
@@ -193,7 +196,7 @@ const DIBUJOS = {
   /** Los servicios de verdad, en 3D, pasando como cartas. */
   productos(s, e, y0) {
     const [w, h] = [520, SUELO - y0 + 8];
-    const cual = (t) => (/bot|discord/i.test(t) ? "bots" : /sitio|web|p[aá]gina|tienda/i.test(t) ? "web" : /video|reel|youtube/i.test(t) ? "reels" : "medida");
+    const cual = (t) => (/bot|discord/i.test(t) ? "bots" : /sitio|web|p[aá]gina|tienda/i.test(t) ? "web" : /youtube|canal/i.test(t) ? "video" : /video|reel/i.test(t) ? "reels" : "medida");
     const mundoDe = { bots: "azul", web: "amarillo", reels: "rojo", video: "verde", medida: "naranja" };
     const fichas = e.marcas.map((m) => {
       const id = cual(m.t);
@@ -201,7 +204,10 @@ const DIBUJOS = {
       const c = el("ficha", "", s);
       Object.assign(c.style, { left: `${540 - w / 2}px`, top: `${y0}px`, width: `${w}px`, height: `${h}px`, background: COLORES[mundo], color: MUNDOS[mundo], clipPath: gajo(w, h, { r: 54, bi: 30, bd: 30 }) });
       const video = bucle(c, id, 600);
-      el("", `<b>${mayuscula(m.t)}</b>`, c);
+      const nombre = el("", `<b>${mayuscula(m.t)}</b>`, c).firstChild;
+      // Un nombre largo va en dos líneas, del tamaño que quepa.
+      if (nombre.offsetWidth > w - 76 && m.t.includes(" ")) nombre.innerHTML = enLineas(mayuscula(m.t), 2).join("<br>");
+      for (let t = 80; t > 40 && nombre.offsetWidth > w - 76; t -= 2) nombre.style.fontSize = `${t}px`;
       return { c, video, en: m.en - e.desde };
     });
     const fin = e.calla - e.desde;
@@ -347,7 +353,7 @@ function saludo(s, e) {
   const corte = e.marcas[0].palabra;
   const partes = [{ palabra: 0, cuantas: corte, t: limpia(e.palabras.slice(0, corte).map((p) => p.t).join(" ")), en: primera.en }, ...e.marcas];
   const titulos = partes.map((m) => {
-    const t = titulo(s, enLineas(m.t, m.t.length > 9 ? 2 : 1), { x: IZQ, ancho: ANCHO, y: 344, alto: 164, tope: 150 });
+    const t = titulo(s, enLineas(mayuscula(m.t), m.t.length > 9 ? 2 : 1), { x: IZQ, ancho: ANCHO, y: 344, alto: 164, tope: 150 });
     // Uno solo y corto, al centro del hueco.
     if (t.lineas.length < 2) t.t.style.top = "392px";
     return { ...t, horas: t.palabras.map((_, i) => e.palabras[m.palabra + i].en - e.desde), en: m.en - e.desde };
@@ -374,9 +380,10 @@ function saludo(s, e) {
 }
 
 function despedida(s, e) {
-  const pintaAnillo = conAnillo(s, { y: 900, ancho: 800 });
   const [m] = e.marcas;
-  const t = titulo(s, enLineas(m.t, 1), { x: IZQ, ancho: ANCHO, y: 344, alto: 168, tope: 150 });
+  const largo = m.t.length > 13;
+  const pintaAnillo = conAnillo(s, largo ? { y: 950, ancho: 640 } : { y: 900, ancho: 800 });
+  const t = titulo(s, enLineas(mayuscula(m.t), largo ? 2 : 1), { x: IZQ, ancho: ANCHO, y: largo ? 324 : 344, alto: largo ? 142 : 168, tope: 150 });
   const horas = t.palabras.map((_, i) => e.palabras[m.palabra + i].en - e.desde);
   const sigue = e.palabras.find((p) => p.frase > e.palabras[m.palabra].frase)?.en ?? m.en + 30;
   const llama = sigue - e.desde;

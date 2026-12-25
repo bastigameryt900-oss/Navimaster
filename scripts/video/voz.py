@@ -191,6 +191,16 @@ def compas(cuadros):
     return -(-cuadros // (2 * PULSO)) * 2 * PULSO
 
 
+DIBUJOS = ["hola", "charla", "piezas", "productos", "entrega", "compromisos", "cierre"]
+MUNDOS = ["azul", "amarillo", "rojo", "verde", "naranja", "celeste"]
+for e in GUION["escenas"]:
+    if e.get("escena") not in DIBUJOS:
+        sys.exit(f"«{e['capitulo']}»: la escena tiene que ser una de estas: {', '.join(DIBUJOS)}.")
+    if e.get("mundo") not in MUNDOS:
+        sys.exit(f"«{e['capitulo']}»: el mundo tiene que ser uno de estos colores: {', '.join(MUNDOS)}.")
+    if not re.search(r"\[[^\]]*\w[^\]]*\]", e["dice"]):
+        sys.exit(f"«{e['capitulo']}»: falta marcar entre [corchetes] lo que se dibuja.")
+
 salida = Path(sys.argv[1])
 FRASES = salida / "frases"
 FRASES.mkdir(parents=True, exist_ok=True)
