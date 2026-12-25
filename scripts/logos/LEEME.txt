@@ -1,0 +1,23 @@
+LOGOS DE AURORA STUDIOS
+
+Cada carpeta es un logo. La 0 es el que ya está en la app; de la 1 a la 6 son los nuevos.
+
+QUÉ ARCHIVO USAR
+  horizontal                    la web, la firma del correo, una cotización
+  vertical                      afiches, camisetas, el final de un video
+  simbolo                       donde hay poco espacio
+  perfil-claro, perfil-oscuro   la foto de Instagram, WhatsApp o YouTube
+  icono-app                     el icono de la app en las tiendas
+  favicon                       la pestaña del navegador
+  animado-fondo-…               intro o cierre de un video (sin sonido)
+
+VERSIONES
+  sin apellido                  para fondos claros
+  …-para-fondo-oscuro           para fondos oscuros
+  …-negro y …-blanco            una sola tinta: timbres, grabados, bordados
+
+FORMATOS
+  .svg   se agranda sin perder calidad: imprenta, Illustrator, Canva, Figma, la web
+  .png   sin fondo: redes, documentos, videos
+
+Las letras van convertidas en trazos: no hace falta instalar ninguna fuente.

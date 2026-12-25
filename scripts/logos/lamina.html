@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8" />
+<title>Lámina de logos</title>
+<link rel="stylesheet" href="/scripts/video/estilo.css" />
+<style>
+  body { width: 1200px; height: auto; overflow: visible; background: #fff; color: #0b1046; zoom: 1.5; }
+  header { position: relative; padding: 64px 60px 58px; background: #0b1046; color: #fff; overflow: hidden; }
+  h1 { font: 900 108px/1.06 Anybody; font-stretch: 125%; letter-spacing: -0.03em; }
+  header p { margin-top: 22px; font-size: 33px; line-height: 1.35; max-width: 820px; }
+  header svg { position: absolute; right: -90px; top: -60px; width: 420px; }
+  section { position: static; visibility: visible; overflow: visible; background: none; color: inherit; padding: 40px 60px 44px; border-top: 2px solid #e3e6f5; }
+  section.nuevo:first-of-type { border: 0; }
+  .titulo-fila { display: flex; align-items: center; gap: 26px; }
+  .cifra { flex: none; display: grid; place-content: center; width: 92px; height: 92px; border-radius: 24px; font: 900 62px/1 Anybody; background: var(--fondo); color: var(--letra); }
+  .cifra.larga { width: auto; padding: 0 26px; font-size: 36px; }
+  h2 { font: 800 50px/1 Anybody; letter-spacing: -0.02em; }
+  .titulo-fila p { margin-top: 9px; font-size: 28px; line-height: 1.25; }
+  .muestras { display: grid; grid-template-columns: 1fr 1fr 132px; gap: 18px; margin-top: 28px; }
+  .muestras > div { display: grid; place-content: center; height: 282px; border-radius: 28px; }
+  .claro { box-shadow: inset 0 0 0 2px #dde1f3; }
+  .oscuro { background: #0b1046; }
+  .muestras > .chicos { display: flex; flex-direction: column; gap: 18px; }
+  .chicos svg { display: block; width: 132px; height: 132px; }
+  .chicos svg:first-child { border-radius: 32px; }
+  .chicos svg:last-child { border-radius: 50%; box-shadow: inset 0 0 0 2px #dde1f3; }
+  footer { padding: 38px 60px 48px; background: #ffc91f; font-size: 31px; line-height: 1.4; }
+</style>
+<body></body>
+<script type="module">
+  import { BLANCO, COLORES, NOCHE } from "/lib/paleta.ts";
+  import { componer, LOGOS, numero, perfil } from "/scripts/logos/componer.mjs";
+  import { SIMBOLOS } from "/scripts/logos/simbolos.mjs";
+
+  const letras = await (await fetch("/scripts/logos/letras.json")).json();
+  await Promise.all(["900 60px Anybody", "800 60px Anybody", "400 30px Rubik"].map((f) => document.fonts.load(f)));
+  const tonos = [["azul", BLANCO], ["amarillo", NOCHE], ["rojo", BLANCO], ["verdeHondo", BLANCO], ["naranja", NOCHE], ["celeste", NOCHE]];
+  /** Mete un SVG en una caja, tan grande como quepa. */
+  const cabe = (svg, ancho, alto) => {
+    const [, w, h] = svg.match(/width="([\d.]+)" height="([\d.]+)"/).map(Number);
+    const k = Math.min(ancho / w, alto / h);
+    return svg.replace(/width="[\d.]+" height="[\d.]+"/, `width="${w * k}" height="${h * k}"`);
+  };
+  const fila = (logo) => {
+    const n = numero(logo);
+    const forma = logo.id === "ojo" ? "vertical" : "horizontal"; // En una sola línea, el lente se vería muy chico.
+    const [fondo, letra] = n ? tonos[n - 1] : [null, NOCHE];
+    return `<section class="${n ? "nuevo" : ""}"><div class="titulo-fila">
+      <div class="cifra ${n ? "" : "larga"}" style="--fondo:${fondo ? COLORES[fondo] : "#e3e6f5"};--letra:${letra}">${n || "Ahora"}</div>
+      <div><h2>${logo.nombre}</h2><p>${logo.idea}</p></div></div>
+      <div class="muestras"><div class="claro">${cabe(componer(letras, logo, forma, { aire: 0 }), 396, 196)}</div>
+      <div class="oscuro">${cabe(componer(letras, logo, forma, { aire: 0, tinta: BLANCO }), 396, 196)}</div>
+      <div class="chicos">${perfil(logo, NOCHE, BLANCO)}${perfil(logo, BLANCO, NOCHE)}</div></div></section>`;
+  };
+  const rueda = SIMBOLOS.ojo((k) => (k === "amarillo" ? COLORES.amarillo : COLORES[k === "azulHondo" ? "celesteClaro" : k]));
+  document.body.innerHTML = `<header><svg viewBox="0 0 100 100">${rueda}</svg><h1>Elige<br>tu logo</h1><p>Seis propuestas nuevas para Aurora Studios, más el que está ahora. Dime el número y lo pongo en la app.</p></header>
+    ${LOGOS.map(fila).join("")}
+    <footer>Cada uno viene a color, para fondo oscuro, en negro y en blanco; acostado, parado y solo el símbolo; en SVG, en PNG sin fondo y animado.</footer>`;
+  window.datos = { alto: Math.ceil(document.body.getBoundingClientRect().height) };
+  window.pintar = () => {};
+  window.listo = true;
+</script>
+</html>

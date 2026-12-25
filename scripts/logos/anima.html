@@ -1,0 +1,187 @@
+<!doctype html>
+<meta charset="utf-8" />
+<title>Los logos en movimiento</title>
+<style>
+  html, body { margin: 0; }
+  body { width: 1080px; height: 1080px; overflow: hidden; }
+  main { position: absolute; inset: 0; display: grid; place-content: center; }
+  svg { overflow: visible; }
+</style>
+<body></body>
+<script type="module">
+  import { BLANCO, NOCHE } from "/lib/paleta.ts";
+  import { componer, LOGOS } from "/scripts/logos/componer.mjs";
+
+  /* Cada logo se arma en 3,2 segundos. Los cuadros van seguidos: primero todos para fondo oscuro y después para fondo claro. */
+  const CUADROS = 96;
+  const letras = await (await fetch("/scripts/logos/letras.json")).json();
+  const TINTAS = [BLANCO, NOCHE];
+
+  const corta = (x) => Math.max(0, Math.min(1, x));
+  const suave = (x) => 1 - (1 - corta(x)) ** 3;
+  const vaiven = (x) => ((x = corta(x)) < 0.5 ? 4 * x ** 3 : 1 - (2 - 2 * x) ** 3 / 2);
+  /** Un resorte: se pasa un poco y vuelve. */
+  const salta = (x) => (x <= 0 ? 0 : 1 - Math.exp(-6.5 * x) * Math.cos(9.5 * x));
+  /** Una caída que rebota dos veces. */
+  const cae = (x) => ((x = corta(x)) < 0.5 ? 4 * x * x : x < 0.8 ? 1 - 0.16 * (1 - ((x - 0.65) / 0.15) ** 2) : 1 - 0.04 * (1 - ((x - 0.9) / 0.1) ** 2));
+
+  /** Coloca una pieza: se corre, gira y se escala alrededor de un punto. */
+  function pon(pieza, { x = 0, y = 0, giro = 0, sx = 1, sy = sx, en = pieza.centro } = {}) {
+    pieza.setAttribute("transform", `translate(${en[0] + x} ${en[1] + y}) rotate(${giro}) scale(${Math.max(0, sx)} ${Math.max(0, sy)}) translate(${-en[0]} ${-en[1]})`);
+    pieza.style.visibility = sx > 0.001 && sy > 0.001 ? "visible" : "hidden";
+  }
+  const muestra = (pieza, si) => (pieza.style.visibility = si ? "visible" : "hidden");
+  const NS = "http://www.w3.org/2000/svg";
+  /** Mete la pieza detrás de una ventana, que se queda quieta aunque la pieza se mueva. */
+  let ventanas = 0;
+  function ventana(pieza) {
+    const recorte = document.createElementNS(NS, "clipPath");
+    recorte.id = `ventana-${++ventanas}`;
+    const marco = recorte.appendChild(document.createElementNS(NS, "rect"));
+    const grupo = document.createElementNS(NS, "g");
+    grupo.setAttribute("clip-path", `url(#${recorte.id})`);
+    pieza.replaceWith(recorte, grupo);
+    grupo.append(pieza);
+    return (x, y, ancho, alto) => Object.entries({ x, y, width: ancho, height: Math.max(0, alto) }).forEach(([k, v]) => marco.setAttribute(k, v));
+  }
+
+  /** Cómo se arma cada símbolo. Recibe sus piezas y entrega lo que hay que hacer en el segundo t. */
+  const ARMAR = {
+    grada(p) {
+      const turno = [0.62, 0.44, 0.24, 0.3, 0.02, 0.08];
+      return (t) => {
+        turno.forEach((t0, i) => {
+          pon(p[i], { y: -125 * (1 - cae((t - t0) / 0.75)) });
+          muestra(p[i], t > t0);
+        });
+        const q = corta((t - 1) / 0.8);
+        pon(p[6], { x: 75 * (1 - suave(q)), y: -26 * Math.abs(Math.cos(q * Math.PI * 1.5)) * (1 - q) });
+        muestra(p[6], q > 0);
+      };
+    },
+    amanecer(p) {
+      const [rayos, sol, mar] = [p.slice(0, 7), p[7], p.slice(8)];
+      ventana(sol)(0, -60, 100, 60 + 63.5);
+      return (t) => {
+        mar.forEach((barra, i) => pon(barra, { sx: salta((t - i * 0.09) / 0.9), sy: 1, x: Math.sin(t * 2.4 + i * 1.3) * 2.2 * Math.exp(-t * 0.9) }));
+        pon(sol, { y: 26 * (1 - salta((t - 0.3) / 1.1)) });
+        rayos.forEach((rayo, i) => {
+          const q = salta((t - 0.7 - i * 0.055) / 0.9);
+          pon(rayo, { sx: q, giro: -50 * (1 - q), en: [50, 62] });
+        });
+      };
+    },
+    cortina(p) {
+      const marcos = p.slice(0, 5).map(ventana);
+      marcos.forEach((marco) => marco(-20, -30, 140, 128.6));
+      return (t) => {
+        const brinco = -5 * Math.sin(Math.PI * corta((t - 1.35) / 0.4));
+        p.slice(0, 5).forEach((barra, i) => pon(barra, { y: 100 * (1 - salta((t - Math.abs(i - 2) * 0.13) / 1.15)) + brinco * (1 - Math.abs(i - 2) * 0.22) }));
+        const q = salta((t - 0.85) / 0.8);
+        pon(p[5], { sx: q, sy: q * (1 - 0.18 * Math.sin(Math.PI * corta((t - 1.3) / 0.3))) });
+      };
+    },
+    play(p) {
+      const [izquierda, derecha, doblez] = p.slice(0, 3).map(ventana);
+      return (t) => {
+        const [a, b] = [vaiven(t / 0.6), vaiven((t - 0.45) / 0.6)];
+        izquierda(-10, 100 - 100 * a, 120, 110);
+        derecha(-10, -10, 120, 110 * b);
+        doblez(-10, -10, 120, 60 * vaiven((t - 0.45) / 0.35));
+        const q = salta((t - 0.95) / 0.9);
+        const toque = 1 - 0.2 * Math.sin(Math.PI * corta((t - 1.95) / 0.3));
+        pon(p[3], { sx: q * toque, giro: -180 * (1 - q) });
+      };
+    },
+    ojo(p, svg) {
+      const sitio = svg.parentNode;
+      const base = sitio.getAttribute("transform");
+      const lado = Number(svg.getAttribute("width")) / 2;
+      const [x] = base.match(/[\d.]+/g).map(Number);
+      const corre = svg.ownerSVGElement.viewBox.baseVal.width / 2 - 10 - x - lado;
+      return (t) => {
+        p.slice(0, 8).forEach((g, i) => {
+          const q = salta((t - i * 0.045) / 0.9);
+          pon(g, { sx: q, giro: -200 * (1 - suave((t - i * 0.03) / 1.1)), en: [50, 50] });
+        });
+        pon(p[8], { sx: salta((t - 0.3) / 0.8) * (1 - 0.35 * Math.sin(Math.PI * corta((t - 2) / 0.35))) });
+        const q = vaiven((t - 0.75) / 0.6);
+        const k = 5.2 - 4.2 * q;
+        sitio.setAttribute("transform", `${base} translate(${corre * (1 - q) + lado} ${lado + 22 * (1 - q)}) rotate(${360 * q}) scale(${k}) translate(${-lado} ${-lado})`);
+      };
+    },
+    mosaico(p) {
+      const turno = [0.42, 0.3, 0.48, 0.24, 0, 0.36, 0.6, 1.05, 0.54];
+      return (t) => {
+        p.forEach((pieza, i) => {
+          const q = salta((t - turno[i]) / 0.85);
+          if (i === 7) return pon(pieza, { sx: 1, sy: suave((t - turno[i]) / 0.3) * (1 - 0.35 * Math.sin(Math.PI * corta((t - 2.3) / 0.3))), en: [50, pieza.caja.y] });
+          const parpadeo = i === 4 ? 1 - 0.92 * Math.sin(Math.PI * corta((t - 1.75) / 0.2)) : 1;
+          pon(pieza, { sx: q, sy: q * parpadeo, giro: i === 4 ? 0 : -110 * (1 - q) });
+        });
+      };
+    },
+    anillo(p) {
+      const [gajos, a, bola] = [p.slice(0, 12), p[12], p[13]];
+      const largo = a.getTotalLength();
+      a.setAttribute("stroke-dasharray", `${largo} ${largo + 20}`);
+      return (t) => {
+        gajos.forEach((g, i) => {
+          const q = salta((t - i * 0.04) / 0.95);
+          pon(g, { sx: q, giro: -150 * (1 - suave((t - i * 0.03) / 1.1)), en: [50, 50] });
+        });
+        const q = vaiven((t - 0.55) / 0.55);
+        a.setAttribute("stroke-dashoffset", largo * (1 - q));
+        muestra(a, q > 0);
+        pon(bola, { y: -75 * (1 - cae((t - 1) / 0.75)) });
+        muestra(bola, t > 1);
+      };
+    },
+  };
+  /** Cuándo empieza a salir el nombre de cada uno. */
+  const NOMBRE = { grada: 0.95, amanecer: 0.95, cortina: 0.75, play: 1, ojo: 1.15, mosaico: 0.95, anillo: 0.95 };
+
+  const escenas = TINTAS.flatMap((tinta) =>
+    LOGOS.map((logo) => {
+      const hoja = document.body.appendChild(document.createElement("main"));
+      hoja.innerHTML = componer(letras, logo, "vertical", { tinta });
+      const svg = hoja.firstElementChild;
+      const { width, height } = svg.viewBox.baseVal;
+      const k = Math.min(780 / width, 780 / height);
+      svg.setAttribute("width", width * k);
+      svg.setAttribute("height", height * k);
+      const simbolo = svg.querySelector(".simbolo");
+      const piezas = [...simbolo.querySelectorAll("path, circle, rect")].filter((e) => !e.closest("clipPath, mask"));
+      for (const pieza of piezas) {
+        const c = (pieza.caja = pieza.getBBox());
+        pieza.centro = [c.x + c.width / 2, c.y + c.height / 2];
+      }
+      const mueve = ARMAR[logo.id](piezas, simbolo);
+      const nombre = [...svg.querySelectorAll(".palabra path")].map((letra) => ({ letra, medio: letra.getBBox().x + letra.getBBox().width / 2 }));
+      hoja.style.display = "none"; // Ya está medida.
+      return { hoja, tinta, pinta(t) {
+        mueve(t);
+        nombre.forEach(({ letra, medio }, i) => {
+          const q = salta((t - NOMBRE[logo.id] - i * 0.035) / 0.7);
+          letra.setAttribute("transform", `translate(${medio} 0) scale(${0.6 + 0.4 * q} ${Math.max(0, q)}) translate(${-medio} 0)`);
+          muestra(letra, q > 0.001);
+        });
+      } };
+    }),
+  );
+
+  window.TOTAL = escenas.length * CUADROS;
+  window.datos = { cuadros: CUADROS, logos: LOGOS.map(({ nombre }) => nombre) };
+  let puesta;
+  window.pintar = (n, conFondo = true) => {
+    const escena = escenas[Math.floor(n / CUADROS)];
+    if (puesta !== escena) {
+      if (puesta) puesta.hoja.style.display = "none";
+      escena.hoja.style.display = "";
+      puesta = escena;
+    }
+    document.body.style.background = conFondo ? (escena.tinta === BLANCO ? NOCHE : BLANCO) : "transparent";
+    escena.pinta((n % CUADROS) / 30);
+  };
+  window.listo = true;
+</script>

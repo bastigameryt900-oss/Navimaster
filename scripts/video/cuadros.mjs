@@ -34,12 +34,12 @@ export function bucles(trabajo) {
   };
 }
 
-export async function dibujante(pagina, desviar) {
+export async function dibujante(pagina, desviar, { ancho = 1080, alto = 1920 } = {}) {
   const servidor = await servir(desviar);
   const { chromium } = createRequire(import.meta.url)("playwright");
   const navegador = await chromium.launch();
   const abrir = async () => {
-    const p = await navegador.newPage({ viewport: { width: 1080, height: 1920 } });
+    const p = await navegador.newPage({ viewport: { width: ancho, height: alto } });
     p.on("pageerror", (e) => console.error(e.stack));
     p.on("console", (m) => m.type() === "error" && console.error(m.text(), m.location().url));
     await p.goto(`${servidor.url}${pagina}`);
@@ -49,18 +49,18 @@ export async function dibujante(pagina, desviar) {
   const obreros = Number(process.env.OBREROS) || Math.max(1, Math.min(3, cpus().length - 1));
   const paginas = await Promise.all(Array.from({ length: obreros }, abrir));
   const [primera] = paginas;
-  const guardar = (p, archivo) => p.screenshot({ path: archivo, ...(archivo.endsWith("png") ? { type: "png" } : { type: "jpeg", quality: 100 }) });
+  const guardar = (p, archivo) => p.screenshot({ path: archivo, ...(archivo.endsWith("png") ? { type: "png", omitBackground: true } : { type: "jpeg", quality: 100 }) });
   return {
     total: await primera.evaluate(() => window.TOTAL),
     datos: await primera.evaluate(() => window.datos),
-    /** Guarda los cuadros de la lista como 0000.jpg, 0001.jpg… Cada página toma un tramo seguido. */
-    async cuadros(lista, carpeta) {
+    /** Guarda los cuadros de la lista como 0000.jpg, 0001.jpg… Cada página toma un tramo seguido. En png salen sin fondo, si la página no lo pinta. */
+    async cuadros(lista, carpeta, tipo = "jpg") {
       const t0 = Date.now();
       const parte = Math.ceil(lista.length / obreros);
       await Promise.all(paginas.map(async (p, k) => {
         for (let i = k * parte; i < Math.min(lista.length, (k + 1) * parte); i++) {
           await p.evaluate((x) => window.pintar(x), lista[i]);
-          await guardar(p, join(carpeta, `${String(i).padStart(4, "0")}.jpg`));
+          await guardar(p, join(carpeta, `${String(i).padStart(4, "0")}.${tipo}`));
         }
       }));
       console.log(`${lista.length} cuadros en ${((Date.now() - t0) / 1000).toFixed(1)} s`);
