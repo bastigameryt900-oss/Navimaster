@@ -25,6 +25,8 @@ export function VideoProceso() {
   const [suena, setSuena] = useState(true);
   const [capitulo, setCapitulo] = useState(0);
   const [termino, setTermino] = useState(false);
+  const [espera, setEspera] = useState(false);
+  const [falla, setFalla] = useState(false);
 
   useEffect(
     () =>
@@ -33,8 +35,10 @@ export function VideoProceso() {
         hoja.current!.showModal();
         setAbierto(true);
         setTermino(false);
+        setFalla(false);
         setSuena(true);
         el.muted = false;
+        if (el.error) el.load();
         el.currentTime = 0;
         // Si el teléfono no lo deja partir con sonido, queda el botón de reproducir.
         el.play().catch(() => {});
@@ -75,6 +79,7 @@ export function VideoProceso() {
   }, []);
 
   const saltar = (i: number) => {
+    if (falla) return;
     const el = video.current!;
     setTermino(false);
     el.currentTime = capitulos[Math.max(0, Math.min(capitulos.length - 1, i))].desde;
@@ -85,6 +90,15 @@ export function VideoProceso() {
     if (termino) saltar(0);
     else if (el.paused) el.play().catch(() => {});
     else el.pause();
+  };
+  /** Se cortó la conexión: vuelve a pedirlo y sigue donde iba. */
+  const reintentar = () => {
+    const el = video.current!;
+    const t = el.currentTime;
+    setFalla(false);
+    el.load();
+    if (t) el.addEventListener("loadedmetadata", () => void (el.currentTime = t), { once: true });
+    el.play().catch(() => {});
   };
   const cerrar = () => hoja.current!.close();
 
@@ -120,7 +134,7 @@ export function VideoProceso() {
         e.preventDefault();
       }}
     >
-      <div className="relato-caja">
+      <div className="relato-caja" data-espera={espera ? "" : undefined}>
         <video
           ref={video}
           src={recurso("/media/proceso.mp4")}
@@ -129,11 +143,17 @@ export function VideoProceso() {
           preload="none"
           onPlay={() => setEnMarcha(true)}
           onPause={() => setEnMarcha(false)}
+          onWaiting={() => setEspera(true)}
+          onPlaying={() => setEspera(false)}
           onEnded={() => setTermino(true)}
+          onError={() => {
+            setEspera(false);
+            setFalla(true);
+          }}
         >
           <track kind="captions" src={recurso("/media/proceso.vtt")} srcLang="es" label="Español" />
         </video>
-        {!termino && (
+        {!termino && !falla && (
           <div
             className="relato-toque"
             aria-hidden="true"
@@ -154,7 +174,7 @@ export function VideoProceso() {
           />
         )}
         <div className="relato-arriba">
-          <div ref={barras} className="relato-capitulos" role="group" aria-label="Capítulos">
+          <div ref={barras} className="relato-capitulos" role="group" aria-label="Capítulos" hidden={falla}>
             {capitulos.map((c, i) => (
               <button
                 key={c.nombre}
@@ -162,7 +182,7 @@ export function VideoProceso() {
                 data-quieto=""
                 aria-label={c.nombre}
                 aria-current={i === capitulo ? "step" : undefined}
-                style={{ "--v": 0, flexGrow: fin(i) - c.desde } as CSSProperties}
+                style={{ "--v": 0, "--i": i, flexGrow: fin(i) - c.desde } as CSSProperties}
                 onClick={() => saltar(i)}
               >
                 <i />
@@ -170,24 +190,39 @@ export function VideoProceso() {
             ))}
           </div>
           <div className="relato-botones">
-            <BotonIcono nombre={termino ? "Ver de nuevo" : enMarcha ? "Pausar" : "Reproducir"} onClick={alternar}>
-              {termino ? <Repetir /> : enMarcha ? <Pausa key="p" /> : <Reproducir key="r" />}
-            </BotonIcono>
-            <BotonIcono
-              nombre={suena ? "Silenciar" : "Activar sonido"}
-              onClick={() => {
-                video.current!.muted = suena;
-                setSuena(!suena);
-              }}
-            >
-              <Sonido key={String(suena)} activo={suena} />
-            </BotonIcono>
+            {!falla && (
+              <>
+                <BotonIcono nombre={termino ? "Ver de nuevo" : enMarcha ? "Pausar" : "Reproducir"} onClick={alternar}>
+                  {termino ? <Repetir /> : enMarcha ? <Pausa key="p" /> : <Reproducir key="r" />}
+                </BotonIcono>
+                <BotonIcono
+                  nombre={suena ? "Silenciar" : "Activar sonido"}
+                  onClick={() => {
+                    video.current!.muted = suena;
+                    setSuena(!suena);
+                  }}
+                >
+                  <Sonido key={String(suena)} activo={suena} />
+                </BotonIcono>
+              </>
+            )}
             <BotonIcono nombre="Cerrar" onClick={cerrar}>
               <Cerrar />
             </BotonIcono>
           </div>
         </div>
-        {termino && (
+        {falla && (
+          <div className="relato-fin" role="alert">
+            <Marca data-ola="" />
+            <h2>El video no cargó</h2>
+            <p>Revisa tu conexión y prueba otra vez.</p>
+            <Boton className="ancho" antes={<Repetir />} onClick={reintentar}>
+              Reintentar
+            </Boton>
+            <BotonWhatsApp className="ancho">Escríbenos por WhatsApp</BotonWhatsApp>
+          </div>
+        )}
+        {termino && !falla && (
           <div className="relato-fin">
             <Marca data-ola="" />
             <h2>Cuéntanos tu idea</h2>

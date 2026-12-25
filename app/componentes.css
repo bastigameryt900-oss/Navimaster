@@ -172,7 +172,7 @@ main::after {
 }
 
 .cabeza h1 {
-  max-width: 11em;
+  max-width: calc(11em * var(--letra));
   font-size: calc(clamp(2.35rem, 11.2vw, 5.4rem) / var(--letra));
   line-height: 0.95;
 }
@@ -569,7 +569,7 @@ main::after {
 }
 
 .portada h1 {
-  max-width: 8.4em;
+  max-width: calc(8.4em * var(--letra));
   font-size: calc(clamp(2.2rem, 11.8vw, 6.4rem) / var(--letra));
   font-stretch: 107%;
   line-height: 0.93;
@@ -1284,6 +1284,10 @@ html:has(dialog[open]) {
   gap: 2px;
 }
 
+.relato-capitulos[hidden] {
+  display: none;
+}
+
 .relato-capitulos button {
   flex: 1 1 24px;
   height: 34px;
@@ -1341,6 +1345,10 @@ html:has(dialog[open]) {
 .relato-fin h2 {
   margin-block: 14px 16px;
   font-size: calc(2.3rem / var(--letra));
+}
+
+.relato-fin p {
+  margin-bottom: 18px;
 }
 
 .relato-fin .boton {
@@ -1502,7 +1510,7 @@ html:has(dialog[open]) {
 }
 
 .contacto h2 {
-  max-width: 10em;
+  max-width: calc(10em * var(--letra));
   margin-bottom: 24px;
   font-size: calc(clamp(2.35rem, 11vw, 5.4rem) / var(--letra));
   line-height: 0.95;
@@ -2384,7 +2392,7 @@ label.grupo-cabeza:has(input:focus-visible) {
 }
 
 .enviada h1 {
-  max-width: 11em;
+  max-width: calc(11em * var(--letra));
   font-size: calc(clamp(2rem, 8.8vw, 3.4rem) / var(--letra));
   outline: none;
 }

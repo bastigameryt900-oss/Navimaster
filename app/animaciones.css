@@ -554,6 +554,18 @@ input:checked ~ .casilla {
     clip-path: circle(0 at 50% 118%);
   }
 }
+/* Mientras llega el video, los capítulos hacen la ola. */
+.relato-caja[data-espera] .relato-capitulos i {
+  animation: espera 1.3s calc(0.45s + var(--i) * 0.09s) ease-in-out infinite;
+}
+@keyframes espera {
+  28% {
+    transform: translateY(-5px) scaleY(1.7);
+  }
+  56% {
+    transform: none;
+  }
+}
 .relato-fin {
   animation: vt-aparece 0.25s;
 }
