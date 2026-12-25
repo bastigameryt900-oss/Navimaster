@@ -32,8 +32,9 @@ const enPantalla = (el: Element) => {
   const r = el.getBoundingClientRect();
   return r.width > 0 && r.bottom > 0 && r.top < innerHeight && r.right > 0 && r.left < innerWidth;
 };
-const escenaDe = (id: string, dentro: ParentNode = document) =>
-  [...dentro.querySelectorAll<HTMLElement>(`[data-escena="${CSS.escape(id)}"]`)].find(enPantalla);
+/** La tarjeta de un servicio, si está a la vista. */
+const tarjetaDe = (id: string, dentro: ParentNode = document) =>
+  [...dentro.querySelectorAll(`[data-escena="${CSS.escape(id)}"]`)].map((e) => e.closest<HTMLElement>(".servicio")).find((t) => t && enPantalla(t));
 
 /** Hacia dónde se mueve la pantalla nueva respecto a la anterior. */
 function sentido(de: Ruta, a: Ruta) {
@@ -49,6 +50,7 @@ export function ProveedorNavegacion({ inicial, children }: { inicial: Ruta; chil
   const actual = useRef(inicial);
   const alturas = useRef(new Map<string, number>());
   const profundidad = useRef(0);
+  const enCurso = useRef<ViewTransition>(null);
 
   /** Cambia de pantalla con View Transitions; donde no existen, el cambio es inmediato. */
   const cambiar = useCallback((a: Ruta, { arriba, origen, animar = true }: { arriba: boolean; origen?: Element | null; animar?: boolean }) => {
@@ -62,25 +64,34 @@ export function ProveedorNavegacion({ inicial, children }: { inicial: Ruta; chil
     };
     if (!animar || !document.startViewTransition || sinMovimiento() || document.hidden) return aplicar();
 
-    // La escena de la tarjeta y la de la ficha comparten nombre solo durante el viaje.
-    const saliente = tipo === "abrir" && a.pantalla === "servicio" ? escenaDe(a.id, origen ?? document) : undefined;
-    if (saliente && de.pantalla !== "servicio") saliente.style.viewTransitionName = ESCENA;
-    let entrante: HTMLElement | undefined;
-    document.documentElement.dataset.viaje = tipo;
+    // La tarjeta y la escena de la ficha comparten nombre solo durante el viaje: una se convierte en la otra.
+    const raiz = document.documentElement;
+    const nombrar = (tarjeta: HTMLElement | null | undefined) => {
+      if (!tarjeta) return;
+      tarjeta.style.viewTransitionName = ESCENA;
+      raiz.style.setProperty("--viaje-mundo", getComputedStyle(tarjeta).backgroundColor);
+    };
+    const saliente = tipo === "abrir" && a.pantalla === "servicio" ? tarjetaDe(a.id, origen ?? document) : undefined;
+    let entrante: HTMLElement | null | undefined;
+    raiz.dataset.viaje = tipo;
+    delete raiz.dataset.llega;
+    raiz.style.removeProperty("--viaje-mundo");
+    nombrar(saliente);
     const viaje = document.startViewTransition(() => {
       if (saliente) saliente.style.viewTransitionName = "";
+      if (enCurso.current === viaje) raiz.dataset.llega = "";
       aplicar();
-      if (tipo === "cerrar" && de.pantalla === "servicio") {
-        entrante = escenaDe(de.id);
-        if (entrante) entrante.style.viewTransitionName = ESCENA;
-      }
+      if (tipo === "cerrar" && de.pantalla === "servicio") nombrar((entrante = tarjetaDe(de.id)));
     });
+    enCurso.current = viaje;
     viaje.ready.catch(() => {}); // Otra navegación la interrumpió: la pantalla ya está bien.
     viaje.finished
       .catch(() => {})
       .finally(() => {
         if (entrante) entrante.style.viewTransitionName = "";
-        if (document.documentElement.dataset.viaje === tipo) delete document.documentElement.dataset.viaje;
+        if (enCurso.current !== viaje) return;
+        delete raiz.dataset.viaje;
+        delete raiz.dataset.llega;
       });
   }, []);
 

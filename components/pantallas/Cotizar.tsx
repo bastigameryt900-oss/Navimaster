@@ -4,7 +4,7 @@
 import { useEffect, useRef, useState, type FormEvent, type ReactNode } from "react";
 import { estudio, mundo, pesos, porUnidad, servicios, type Servicio } from "@/lib/catalogo";
 import { agregar, cambiarCantidad, quitar, useCotizacion, vaciar, type Linea } from "@/lib/cotizacion";
-import { chispas } from "@/lib/movimiento";
+import { chispas, sinMovimiento } from "@/lib/movimiento";
 import { abrirApp, haciaApp, vibrar } from "@/lib/nativo";
 import { recurso } from "@/lib/recursos";
 import { enlaceWhatsApp, mensajeCotizacion } from "@/lib/whatsapp";
@@ -139,7 +139,9 @@ export function Cotizar() {
     if (falla) {
       vibrar("medio");
       const nombre = falla === "servicios" ? servicios[0].id : falla;
-      formulario.current?.querySelector<HTMLElement>(`[name="${nombre}"]`)?.focus();
+      const campo = formulario.current?.querySelector<HTMLElement>(`[name="${nombre}"]`);
+      campo?.focus({ preventScroll: true });
+      campo?.scrollIntoView({ block: "center", behavior: sinMovimiento() ? "instant" : "smooth" });
       return;
     }
     const url = enlaceWhatsApp(mensajeCotizacion({ ...datos, presupuesto: aMedida ? datos.presupuesto : undefined }, lineas, total));

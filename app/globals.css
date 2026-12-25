@@ -96,6 +96,13 @@ html {
   interpolate-size: allow-keywords;
 }
 
+/* Lo que recibe el foco no queda detrás de la barra de pestañas. */
+@media (max-width: 899px) {
+  html {
+    scroll-padding-bottom: calc(var(--sobre-pestanas) + 16px);
+  }
+}
+
 html[data-luz="noche"] {
   color-scheme: dark;
 }

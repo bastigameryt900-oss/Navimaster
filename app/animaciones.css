@@ -575,6 +575,14 @@ details[open] summary .i-mas {
 ::view-transition-new(pestanas) {
   animation: none;
 }
+/* En el celular la ficha no lleva cabecera: se desvanece al abrirla y vuelve al cerrarla. */
+::view-transition-old(cabecera):only-child {
+  display: block;
+  animation: vt-aparece 0.16s reverse both;
+}
+::view-transition-new(cabecera):only-child {
+  animation: vt-aparece 0.24s 0.08s both;
+}
 ::view-transition-old(root) {
   animation: vt-sale 0.18s ease-in both;
 }
@@ -609,20 +617,123 @@ details[open] summary .i-mas {
     translate: var(--vt-entra, 0 0);
   }
 }
-/* La escena crece desde la tarjeta hasta la ficha con un leve rebote. */
+/*
+ * De la tarjeta a la ficha: la tarjeta tocada crece hasta ser la escena, los datos suben
+ * por delante como una hoja y la barra y el botón llegan al final. Al volver, al revés.
+ * La ficha solo tiene estos nombres cuando llega (abrir) o cuando se va (cerrar).
+ */
+:root[data-viaje="abrir"][data-llega] .ficha-escena,
+:root[data-viaje="cerrar"]:not([data-llega]) .ficha-escena {
+  view-transition-name: escena-servicio;
+}
+:root[data-viaje="abrir"][data-llega] .ficha-datos,
+:root[data-viaje="cerrar"]:not([data-llega]) .ficha-datos {
+  view-transition-name: ficha-datos;
+}
+:root[data-viaje="abrir"][data-llega] .ficha-barra,
+:root[data-viaje="cerrar"]:not([data-llega]) .ficha-barra {
+  view-transition-name: ficha-barra;
+}
+:root[data-viaje="abrir"][data-llega] .dock,
+:root[data-viaje="cerrar"]:not([data-llega]) .dock {
+  view-transition-name: ficha-dock;
+}
 ::view-transition-group(escena-servicio) {
-  animation-duration: 0.62s;
+  animation-duration: 0.6s;
   animation-timing-function: var(--muelle-suave);
   z-index: 5;
 }
+::view-transition-group(ficha-datos) {
+  z-index: 6;
+}
+::view-transition-group(ficha-barra) {
+  z-index: 7;
+}
+::view-transition-group(ficha-dock) {
+  z-index: 8;
+}
 ::view-transition-image-pair(escena-servicio) {
   overflow: clip;
+  background: var(--viaje-mundo);
+  animation: vt-esquinas 0.6s var(--salida) both;
 }
+:root[data-viaje="cerrar"]::view-transition-image-pair(escena-servicio) {
+  animation-name: vt-redondea;
+}
+/* En la tarjeta y en la ficha la escena está abajo: ahí se encuentran. */
 ::view-transition-old(escena-servicio),
 ::view-transition-new(escena-servicio) {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  inset-block: auto 0;
+  mix-blend-mode: normal;
+}
+/* La que se va espera debajo a que la otra la tape: así nunca se transparentan. */
+::view-transition-old(escena-servicio) {
+  animation: vt-aparece 0.14s 0.16s reverse both;
+}
+::view-transition-new(escena-servicio) {
+  animation: vt-aparece 0.16s both;
+}
+::view-transition-old(escena-servicio):only-child {
+  animation: vt-sale 0.18s ease-in both;
+}
+::view-transition-new(ficha-datos) {
+  animation: vt-hoja 0.6s var(--muelle-suave) both;
+}
+::view-transition-old(ficha-datos) {
+  animation: vt-hoja 0.34s cubic-bezier(0.5, 0, 0.9, 0.5) reverse both, vt-aparece 0.34s ease-out reverse both;
+}
+::view-transition-new(ficha-barra) {
+  animation: vt-aparece 0.3s 0.24s both;
+}
+::view-transition-old(ficha-barra) {
+  animation: vt-aparece 0.14s reverse both;
+}
+::view-transition-new(ficha-dock) {
+  animation: vt-dock 0.5s 0.16s var(--muelle-suave) both;
+}
+::view-transition-old(ficha-dock) {
+  animation: vt-dock 0.2s ease-in reverse both;
+}
+@keyframes vt-aparece {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes vt-esquinas {
+  from {
+    border-radius: 28px;
+  }
+}
+@keyframes vt-redondea {
+  to {
+    border-radius: 28px;
+  }
+}
+@keyframes vt-hoja {
+  from {
+    translate: 0 46vh;
+  }
+}
+@keyframes vt-dock {
+  from {
+    opacity: 0;
+    translate: 0 90px;
+  }
+}
+@media (min-width: 900px) {
+  :root[data-viaje] .dock {
+    view-transition-name: none;
+  }
+  ::view-transition-old(ficha-datos) {
+    animation-duration: 0.16s;
+  }
+  /* A lo ancho los datos van al lado de la escena, no encima. */
+  @keyframes vt-hoja {
+    from {
+      opacity: 0;
+      translate: 0 46px;
+    }
+  }
 }
 
 /* ---------- Con ratón ---------- */

@@ -68,7 +68,7 @@ function Ficha({ servicio }: { servicio: Datos }) {
   return (
     <>
       <div className="ficha" ref={caja} data-mundo={mundo(servicio)}>
-        <div className="ficha-escena" style={{ viewTransitionName: "escena-servicio" }}>
+        <div className="ficha-escena">
           <Escena servicio={servicio} prioridad />
         </div>
         <div className="ficha-barra">
