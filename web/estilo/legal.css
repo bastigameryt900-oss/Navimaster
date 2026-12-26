@@ -114,6 +114,8 @@
     gap: 6px;
   }
   .indice a {
+    display: flex;
+    align-items: center;
     min-height: 40px;
     background: var(--superficie);
     font-size: 0.95rem;
@@ -242,6 +244,9 @@
   text-decoration: none;
   color: var(--suave);
 }
+.pie .plano {
+  text-align: left;
+}
 .pie li .icono {
   flex: none;
   width: 20px;
@@ -280,9 +285,13 @@
   color: var(--suave);
   font-size: 0.95rem;
 }
-@media (min-width: 560px) {
+@media (min-width: 340px) and (max-width: 999px) {
   .pie-dentro {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 18px;
+  }
+  .pie-marca {
+    grid-column: 1 / -1;
   }
 }
 @media (min-width: 1000px) {

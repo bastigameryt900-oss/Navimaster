@@ -77,6 +77,10 @@ html[data-theme="daltonic"] .bucle {
 .panel .titulo {
   font-size: clamp(2.45rem, 1.1rem + 5.4vw, 5.8rem);
 }
+/* «Aplicaciones» es la palabra más larga: se angosta para caber en su columna. */
+.panel[data-mundo="celeste"] .titulo {
+  font-stretch: 100%;
+}
 .panel-que {
   max-width: 34em;
 }

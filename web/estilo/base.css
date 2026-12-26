@@ -219,6 +219,10 @@ body {
   overflow-x: clip;
   overflow-wrap: break-word;
 }
+/* Una imagen que todavía no se pide se vería como un marco vacío. */
+img:not([src]) {
+  opacity: 0;
+}
 /* Lo que entra desde un lado no puede ensanchar la página: en un teléfono la achicaría entera. */
 main,
 main > section,

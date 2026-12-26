@@ -245,6 +245,15 @@
   inset: 0;
   width: 100%;
   height: 100%;
+  /* La luz del piso se apaga antes de llegar al borde. */
+  -webkit-mask:
+    linear-gradient(90deg, #0000, #000 18% 82%, #0000),
+    linear-gradient(#000 82%, #0000);
+  -webkit-mask-composite: source-in;
+  mask:
+    linear-gradient(90deg, #0000, #000 18% 82%, #0000),
+    linear-gradient(#000 82%, #0000);
+  mask-composite: intersect;
 }
 .escena-fija {
   position: absolute;
@@ -448,10 +457,11 @@
 
 /* ---------- Este sitio también es nuestro ---------- */
 .propio {
+  position: relative;
   display: grid;
   justify-items: center;
   gap: 24px;
-  padding-block: clamp(70px, 9vw, 130px) clamp(130px, 17vw, 240px);
+  padding: clamp(70px, 9vw, 130px) var(--margen) clamp(130px, 17vw, 240px);
   text-align: center;
 }
 .propio-texto {

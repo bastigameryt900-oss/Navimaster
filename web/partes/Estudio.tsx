@@ -74,7 +74,7 @@ export function Proceso({ idioma }: { idioma: Idioma }) {
           <video controls width={1080} height={1920} preload="none" playsInline poster={recurso("media/proceso.webp")} aria-label={extra.video.title}>
             <source src={recurso("media/proceso.mp4")} type="video/mp4" />
             {(["es", "en", "pt"] as const).map((l) => (
-              <track key={l} kind={l === "es" ? "captions" : "subtitles"} src={recurso(`media/proceso${l === "es" ? "" : `-${l}`}.vtt`)} srcLang={l} label={{ es: "Español", en: "English", pt: "Português" }[l]} default={l === idioma} />
+              <track key={l} kind={l === "es" ? "captions" : "subtitles"} src={recurso(`media/proceso${l === "es" ? "" : `-${l}`}.vtt`)} srcLang={l} label={{ es: "Español", en: "English", pt: "Português" }[l]} default={l === idioma && l !== "es"} />
             ))}
           </video>
           <button type="button" className="cine-play" data-quieto="">
@@ -134,6 +134,7 @@ export function ProximaApp({ idioma }: { idioma: Idioma }) {
   const { app: t } = TEXTOS[idioma].extra;
   return (
     <section id="app" className="app color" data-mundo="azul" aria-labelledby="app-title">
+      <Grada desde={3} />
       <div className="app-fija">
         <span className="rayos" aria-hidden="true" />
         <div className="app-escena" data-escena="telefono" role="img" aria-label={t.alt}>

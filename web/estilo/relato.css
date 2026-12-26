@@ -48,6 +48,11 @@
   min-height: 74px;
   padding: 9px 28px 9px 11px;
   border-radius: 25px;
+  background: var(--principal);
+  color: var(--sobre-principal);
+}
+.explica.entera small {
+  color: color-mix(in srgb, currentColor 78%, transparent);
 }
 .explica.entera .explica-bola {
   width: 56px;

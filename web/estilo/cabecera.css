@@ -19,7 +19,7 @@
     background-color 0.3s,
     box-shadow 0.3s;
 }
-html[data-bajado] .cabecera-dentro {
+html:is([data-bajado], [data-pagina="terminos"], [data-pagina="privacidad"], [data-pagina="cookies"]) .cabecera-dentro {
   background: var(--pagina);
   box-shadow: 0 14px 34px -16px #0b10468c;
 }
@@ -498,6 +498,9 @@ html:not([data-lejos]) .subir {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(84px, 1fr));
   gap: 8px;
+}
+.opciones:has(> :nth-child(4)) {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 .opcion {
   position: relative;

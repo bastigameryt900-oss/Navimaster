@@ -266,6 +266,24 @@
     opacity 0.25s,
     scale 0.35s ease-in;
 }
+/* En una sola columna, el video va antes que la lista de sus partes. */
+@media (max-width: 899px) {
+  .cine {
+    gap: 18px;
+    justify-items: start;
+  }
+  .cine-texto {
+    display: contents;
+  }
+  .cine-pantalla {
+    order: 1;
+    margin-block: 12px 14px;
+  }
+  .cine-partes,
+  .cine-texto > .acciones {
+    order: 2;
+  }
+}
 @media (min-width: 900px) {
   .cine {
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
@@ -275,6 +293,12 @@
 /* ---------- Por qué nosotros ---------- */
 .nosotros {
   position: relative;
+}
+@media (max-width: 599px) {
+  .nosotros .titulo {
+    font-size: clamp(1.8rem, 9.6vw, 3rem);
+    font-stretch: 84%;
+  }
 }
 .nosotros > .ancho {
   display: grid;
@@ -399,12 +423,14 @@
   position: relative;
   z-index: 1;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   justify-items: start;
   gap: 16px;
   padding-top: clamp(54px, 11vh, 120px);
 }
 .app .titulo {
-  font-size: clamp(2.3rem, 1.3rem + 3.9vw, 4.9rem);
+  font-size: clamp(1.7rem, 9.3vw, 3.6rem);
+  font-stretch: 108%;
 }
 .app-puntos {
   display: none;
@@ -444,6 +470,10 @@
   }
 }
 @media (min-width: 900px) {
+  .app .titulo {
+    font-size: clamp(2.3rem, 1.3rem + 3.9vw, 4.9rem);
+    font-stretch: 118%;
+  }
   .app-fija {
     justify-content: center;
   }

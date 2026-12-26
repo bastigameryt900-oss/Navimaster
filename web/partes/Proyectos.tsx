@@ -170,7 +170,8 @@ export function RobotEnVivo({ idioma }: { idioma: Idioma }) {
 export function Propio({ idioma }: { idioma: Idioma }) {
   const { projects, prefs } = TEXTOS[idioma];
   return (
-    <section className="propio ancho" aria-label={prefs.title}>
+    <section className="propio" aria-label={prefs.title}>
+      <Grada desde={1} />
       <div className="propio-muestras" role="group" aria-label={prefs.palette.label}>
         {Object.entries(prefs.palette.names).map(([valor, nombre], i) => (
           <button key={valor} type="button" className="muestra" data-pone={`palette:${valor}`} data-muestra={`palette-${valor}`} aria-label={`${prefs.palette.label}: ${nombre}`} style={v({ "--i": i })}>

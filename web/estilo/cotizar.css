@@ -57,6 +57,12 @@
   background: #fff;
   color: #0b1046;
 }
+/* Es muy alta: si creciera desde el centro, antes de entrar dejaría un hueco arriba. */
+.js .cotizar-tarjeta:not(.visto) {
+  scale: 0.88;
+  rotate: -2deg;
+  transform-origin: 50% 0;
+}
 .cotizar-tarjeta form {
   display: grid;
   gap: 24px 20px;
