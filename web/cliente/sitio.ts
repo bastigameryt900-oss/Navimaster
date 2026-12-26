@@ -2,13 +2,12 @@ import { instalarPulsacion } from "@/lib/movimiento";
 import { ajustes, seguidor } from "./ajustes";
 import { avisos } from "./avisos";
 import { cabecera, enlaces } from "./cabecera";
-import { $, $$, alVer, mientrasSeVe, probar, raiz } from "./comun";
+import { $$, alVer, mientrasSeVe, probar } from "./comun";
 import { letras } from "./letras";
 import { levantar } from "./telon";
 
 /** Lo que tienen todas las páginas: cabecera, menú, modos de color, botones vivos, titulares y telón. */
 probar(
-  noExiste,
   ajustes,
   () => void instalarPulsacion(document),
   cabecera,
@@ -21,16 +20,6 @@ probar(
   avisos,
   seguidor,
 );
-
-/** La 404 es una sola para los tres idiomas: se ve la que corresponde a la dirección. */
-function noExiste() {
-  if (raiz.dataset.pagina !== "404") return;
-  const l = /^\/(en|pt)(\/|$)/.exec(location.pathname)?.[1];
-  if (!l) return;
-  for (const d of $$("[data-lengua]")) d.hidden = d.dataset.lengua !== l;
-  raiz.lang = $(`[data-lengua="${l}"]`)!.lang;
-  document.title = `${$(`[data-lengua="${l}"] h1`)!.textContent} | Aurora Studios`;
-}
 
 /** En los documentos legales, el índice marca por dónde va la lectura. */
 function indice() {

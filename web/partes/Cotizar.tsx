@@ -71,7 +71,7 @@ export function Cotizar({ idioma }: { idioma: Idioma }) {
               <div className="servicio-opciones">
                 {juguetes(idioma).map((j) => (
                   <label key={j.cual} className="servicio-opcion pulsa" data-mundo={j.mundo}>
-                    <input type="radio" name="service" value={j.cual === "medida" ? "otro" : j.cual} data-nombre={j.nombre} aria-describedby={describe("service")} />
+                    <input id={`quote-service-${j.cual}`} type="radio" name="service" value={j.cual === "medida" ? "otro" : j.cual} data-nombre={j.nombre} aria-describedby={describe("service")} />
                     <span className="servicio-foto">
                       <Imagen nombre={`img/servicio-${j.cual}.webp`} ancho={j.foto[0]} alto={j.foto[1]} />
                     </span>
@@ -100,7 +100,7 @@ export function Cotizar({ idioma }: { idioma: Idioma }) {
               <div className="fichas">
                 {Object.entries(t.budgets).map(([valor, nombre]) => (
                   <label key={valor} className="ficha pulsa">
-                    <input type="radio" name="budget" value={valor} data-nombre={nombre} aria-describedby={describe("budget")} />
+                    <input id={`quote-budget-${valor}`} type="radio" name="budget" value={valor} data-nombre={nombre} aria-describedby={describe("budget")} />
                     <span>{nombre}</span>
                   </label>
                 ))}
@@ -112,7 +112,7 @@ export function Cotizar({ idioma }: { idioma: Idioma }) {
               <div className="fichas">
                 {LENGUAS.map((l) => (
                   <label key={l} className="ficha pulsa">
-                    <input type="radio" name="language" value={l} data-nombre={t.languages[l]} defaultChecked={l === idioma} lang={IDIOMAS[l].html} />
+                    <input id={`quote-language-${l}`} type="radio" name="language" value={l} data-nombre={t.languages[l]} defaultChecked={l === idioma} lang={IDIOMAS[l].html} />
                     <span>{t.languages[l]}</span>
                   </label>
                 ))}

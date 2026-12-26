@@ -24,7 +24,8 @@ export const servidor = createServer((q, r) => {
     archivo = path.join(archivo, "index.html");
   }
   const falta = !existsSync(archivo);
-  if (falta) archivo = path.join(carpeta, "404.html");
+  // Cada idioma tiene su 404, como dice _redirects.
+  if (falta) archivo = path.join(carpeta, /^\/(en|pt)\//.exec(ruta)?.[1] ?? "", "404.html");
   if (!existsSync(archivo)) return void r.writeHead(404).end();
   const { size } = statSync(archivo);
   for (const x of reglas) if (x.ruta.test(ruta)) for (const [k, v] of x.l) r.setHeader(k, v);

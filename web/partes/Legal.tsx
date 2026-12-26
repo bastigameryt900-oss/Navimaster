@@ -64,7 +64,7 @@ export function Legal({ idioma, pagina }: { idioma: Idioma; pagina: "terminos" |
               ))}
               {doc.table && i === 1 && (
                 <div className="tabla" tabIndex={0} role="region" aria-label={s.title}>
-                  <table>
+                  <table role="table">
                     <caption className="sr-only">{doc.table.caption}</caption>
                     <thead>
                       <tr>
@@ -73,14 +73,16 @@ export function Legal({ idioma, pagina }: { idioma: Idioma; pagina: "terminos" |
                         <th scope="col">{doc.table.duration}</th>
                       </tr>
                     </thead>
-                    <tbody>
+                    <tbody role="rowgroup">
                       {doc.table.rows.map((f, k) => (
-                        <tr key={f}>
-                          <td>
+                        <tr key={f} role="row">
+                          <td role="cell">
                             <code>{GUARDADO[k]}</code>
                           </td>
-                          <td>{f}</td>
-                          <td>{doc.table!.until}</td>
+                          <td role="cell">{f}</td>
+                          <td role="cell" data-dura={doc.table!.duration}>
+                            {doc.table!.until}
+                          </td>
                         </tr>
                       ))}
                     </tbody>

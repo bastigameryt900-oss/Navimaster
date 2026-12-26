@@ -127,14 +127,16 @@ const NADA = `#version 300 es
 precision mediump float;
 void main() {}`;
 
+/** Lo decide web/construir.mjs. */
+declare const VISTA_PREVIA: boolean;
 let cofre: Promise<Cofre> | undefined;
 
 /** Baja las formas una sola vez. Falla si el navegador no sabe descomprimir: ahí quedan las imágenes. */
 export const abrirCofre = (carpeta: string) =>
   (cofre ??= Promise.all([
     fetch(`${carpeta}juguetes.json`).then((r) => r.json() as Promise<{ bytesV: number; juguetes: Cofre["fichas"] }>),
-    fetch(`${carpeta}juguetes.bin.gz`).then(async (r) => {
-      const crudo = await r.arrayBuffer();
+    fetch(`${carpeta}juguetes.${VISTA_PREVIA ? "txt" : "bin.gz"}`).then(async (r) => {
+      const crudo = VISTA_PREVIA ? Uint8Array.from(atob(await r.text()), (c) => c.charCodeAt(0)).buffer : await r.arrayBuffer();
       // Algunos servidores ya lo entregan descomprimido.
       if (new Uint8Array(crudo, 0, 2)[0] !== 0x1f) return crudo;
       return new Response(new Blob([crudo]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();

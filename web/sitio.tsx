@@ -46,15 +46,16 @@ export function paginas(ajustes: Partial<typeof AJUSTES>) {
           <Legal idioma={l} pagina={pagina} />
         </Documento>,
       );
+    // La 404 de cada idioma la reparte el servidor (_redirects); en la vista previa no hay quien la muestre.
+    if (!AJUSTES.vistaPrevia)
+      salida.push({
+        archivo: `${RUTAS.inicio[l].slice(1)}404.html`,
+        html: html(
+          <Documento idioma={l} pagina="404" titulo={`${t.notFound.title} | Aurora Studios`} descripcion={t.notFound.text}>
+            <NoExiste idioma={l} />
+          </Documento>,
+        ),
+      });
   }
-  const t = TEXTOS.es.notFound;
-  salida.push({
-    archivo: "404.html",
-    html: html(
-      <Documento idioma="es" pagina="404" titulo={`${t.title} | Aurora Studios`} descripcion={t.text}>
-        <NoExiste />
-      </Documento>,
-    ),
-  });
   return salida;
 }

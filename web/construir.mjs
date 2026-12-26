@@ -3,8 +3,12 @@
  *
  *   npm run web             la deja en web/sitio, lista para subir
  *   npm run web -- --vista  la deja en web/vista: todo en una carpeta y con direcciones relativas
+ *
+ * El visor de la vista previa no entrega archivos .gz ni .vtt: ahí los juguetes van como texto
+ * y los subtítulos, dentro de la página.
  */
 import { createHash } from "node:crypto";
+import { existsSync, readFileSync } from "node:fs";
 import { cp, mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -23,7 +27,7 @@ await mkdir(SALIDA, { recursive: true });
 // ---------- Estilo y guiones ----------
 /** Lo que en la app habla con el teléfono, en la web no hace nada. */
 const sinTelefono = { name: "sin-telefono", setup: (b) => b.onResolve({ filter: /\/nativo$/ }, () => ({ path: path.join(WEB, "cliente/nativo.ts") })) };
-const comun = { bundle: true, minify: true, logLevel: "warning", target: ["chrome111", "safari16.4", "firefox115"], outdir: SALIDA, metafile: true, alias: { "@": RAIZ } };
+const comun = { bundle: true, minify: true, logLevel: "warning", target: ["chrome111", "safari16.4", "firefox115"], outdir: SALIDA, metafile: true, alias: { "@": RAIZ }, define: { VISTA_PREVIA: String(vistaPrevia) } };
 const [guiones, estilo] = await Promise.all([
   build({ ...comun, entryPoints: ["sitio", "casa"].map((n) => path.join(WEB, `cliente/${n}.ts`)), format: "esm", splitting: true, entryNames: "[name]-[hash]", chunkNames: "parte-[hash]", plugins: [sinTelefono] }),
   build({ ...comun, entryPoints: [path.join(WEB, "estilo/sitio.css")], entryNames: "[name]-[hash]", external: ["./fuentes/*"] }),
@@ -39,10 +43,16 @@ await build({ entryPoints: [path.join(WEB, "sitio.tsx")], bundle: true, platform
 const { paginas, logo, COLORES, NOCHE, ESTUDIO, FECHAS, IDIOMAS, LENGUAS, RUTAS, TEXTOS, WEB: DIRECCION } = await import(pathToFileURL(molde).href);
 await rm(molde);
 const hechas = paginas({ vistaPrevia, piezas });
+if (vistaPrevia) {
+  const restaura = readFileSync(path.join(WEB, "vista-previa.html"), "utf8");
+  const enTexto = (_, f) => `"data:text/vtt;base64,${readFileSync([`web/publico/${f}`, `public/${f}`].map((x) => path.join(RAIZ, x)).find(existsSync), "base64")}"`;
+  for (const p of hechas) p.html = p.html.replace(/"\.\/(media\/[\w-]+\.vtt)"/g, enTexto).replace("</body>", () => `${p.html.includes("<textarea") ? restaura : ""}</body>`);
+  await poner("3d/juguetes.txt", readFileSync(path.join(WEB, "publico/3d/juguetes.bin.gz"), "base64"));
+}
 await Promise.all(hechas.map((p) => poner(p.archivo, p.html)));
 
 // ---------- Imágenes, letras y videos ----------
-const copiar = (de, a) => cp(path.join(RAIZ, de), path.join(SALIDA, a), { recursive: true });
+const copiar = (de, a) => cp(path.join(RAIZ, de), path.join(SALIDA, a), { recursive: true, filter: (f) => !vistaPrevia || !/\.(gz|vtt)$/.test(f) });
 const MEDIOS = ["anillo-dia.webp", "anillo-noche.webp", "proceso.mp4", "proceso.webp", "proceso.vtt", "servicios.mp4", "servicios.webp", "servicios-en.vtt", "servicios-pt.vtt", ...["bots", "web", "apps", "reels", "video", "medida"].flatMap((n) => [`${n}.mp4`, `${n}.webp`])];
 await copiar("web/publico", ".");
 await Promise.all([copiar("app/fonts", "fuentes"), copiar("public/proyectos", "proyectos"), ...MEDIOS.map((n) => copiar(`public/media/${n}`, `media/${n}`))]);
@@ -62,6 +72,8 @@ if (!vistaPrevia) {
   const alternas = (r) => [...LENGUAS.map((l) => [IDIOMAS[l].hreflang, r[l]]), ["x-default", r.es]].map(([h, u]) => `    <xhtml:link rel="alternate" hreflang="${h}" href="${DIRECCION}${u}" />`).join("\n");
   const entradas = Object.entries(RUTAS).flatMap(([p, r]) => LENGUAS.map((l) => `  <url>\n    <loc>${DIRECCION}${r[l]}</loc>\n    <lastmod>${FECHAS[p] ?? hoy}</lastmod>\n    <changefreq>monthly</changefreq>\n    <priority>${p === "inicio" ? (l === "es" ? "1.0" : "0.8") : "0.3"}</priority>\n${alternas(r)}\n  </url>`));
   await poner("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${entradas.join("\n")}\n</urlset>\n`);
+
+  await poner("_redirects", LENGUAS.filter((l) => l !== "es").map((l) => `/${l}/*  /${l}/404.html  404\n`).join(""));
 
   // Solo pueden correr los guiones del sitio: los de la cabecera se reconocen por su huella.
   const huellas = new Set(hechas.flatMap((p) => [...p.html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => `'sha256-${createHash("sha256").update(m[1]).digest("base64")}'`)));
