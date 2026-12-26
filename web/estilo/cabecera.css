@@ -221,6 +221,15 @@ html[data-esconde] .cabecera:not(:focus-within) {
     display: inline-flex;
   }
 }
+/* Sin JavaScript no hay menú que abrir: ahí quedan los idiomas. */
+html:not(.js) .cabecera .idiomas {
+  display: flex;
+}
+@media (max-width: 379px) {
+  html:not(.js) .tira {
+    display: none;
+  }
+}
 @media (min-width: 1180px) {
   .banderines {
     display: flex;

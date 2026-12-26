@@ -16,6 +16,7 @@
   background: #fff var(--grano);
   color: var(--noche);
   font-weight: 650;
+  text-wrap: balance;
   box-shadow: var(--sombra-1);
   rotate: -0.8deg;
 }
@@ -272,6 +273,9 @@ html[data-theme="dark"] .legal article li::marker {
   to {
     offset-distance: 100%;
   }
+}
+.perdida .titulo {
+  line-height: 0.98;
 }
 .perdida-codigo {
   font-weight: 700;

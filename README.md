@@ -29,21 +29,36 @@ npm run web:ver    # lo abre en http://localhost:4300, con las mismas reglas que
 Para publicarlo, arrastra la carpeta `web/sitio` a *Deploys* en el proyecto de Netlify donde está aurorastudios.shop.
 Son páginas ya escritas en HTML: cargan sin esperar a los guiones, y los buscadores las leen enteras.
 
+Tiene un diseño propio, distinto del de la app: un mundo de papel. Valparaíso se despliega como un libro al abrir la
+página, cada servicio se arma desde una hoja plana y el formulario es una carta. Comparten los colores (`lib/paleta.ts`),
+el logo y los precios.
+
 - `web/textos/` tiene todos los textos, un archivo por idioma. Lo que va entre `*asteriscos*` sale destacado en el título.
 - `web/partes/` son las secciones, `web/estilo/` su aspecto y `web/cliente/` lo que se mueve.
-- El anillo, el robot y el teléfono son 3D en vivo (WebGL). Si el equipo no puede con ellos, quedan imágenes fijas.
+- `web/cliente/papel/` es el papel: cada figura es un molde con pliegues que se dobla y da sombra en vivo (WebGL). Si el
+  equipo no puede con ellas, quedan imágenes fijas.
+- `web/videos/` son los dos videos con voz, dibujados con las mismas figuras.
 - Con el movimiento reducido en el teléfono o el computador, la página se queda quieta y se lee igual.
+
+Las imágenes y los videos se rehacen con estas órdenes, que usan los navegadores de Playwright y, los videos, `ffmpeg`:
+
+```bash
+npm run web:fotos      # las imágenes fijas de cada figura
+npm run web:videos     # los dos videos con voz (con `-- proceso` o `-- servicios`, solo uno)
+```
 
 ## Cambiar precios, servicios y proyectos
 
 1. Cambia el número en `data/catalogo.json`, y la fecha de `actualizado`.
-2. `npm run explicacion` rehace el video que explica los servicios: la voz dice los precios nuevos. `npm run promo`
-   rehace el video promocional de la app.
+2. `npm run explicacion` rehace el video que explica los servicios en la app: la voz dice los precios nuevos. Después,
+   `npm run web:videos -- servicios` pone esa voz en el del sitio y acomoda los dibujos. `npm run promo` rehace el video
+   promocional de la app.
 3. `npm run web` para el sitio y `npm run build` para la app.
 
 Las apps instaladas consultan los precios del sitio cada vez que se abren, así que un cambio de precio se ve sin publicar
 una versión nueva, siempre que la opción se siga llamando igual. Un servicio nuevo sí necesita una versión nueva, y además
-sus textos en `web/textos/`, su color en `web/datos.ts` y `lib/catalogo.ts`, y su animación (`scripts/3d/servicios.py`).
+sus textos en `web/textos/`, su color en `web/datos.ts` y `lib/catalogo.ts`, su animación en la app (`scripts/3d/servicios.py`)
+y su figura de papel en el sitio (`web/cliente/papel/modelos.ts`).
 
 ## Cambiar lo que dicen los videos con voz
 
@@ -58,6 +73,7 @@ npm run explicacion    # la explicación de los servicios
 
 Con eso se graba otra vez la voz, y la música, los dibujos, los subtítulos y los capítulos se acomodan solos a lo
 que dura cada frase. Cada uno tarda unos cinco minutos. Con `COPIA=video.mp4` guarda además uno de 1080 × 1920, para publicarlo.
+El sitio usa la misma voz con sus propios dibujos: al terminar, corre `npm run web:videos`.
 
 - Lo que va entre `[corchetes]` aparece dibujado justo cuando la voz lo dice. Si el dibujo debe decir otra cosa, va
   después de una barra: `[todo funcione|todo funciona]`.
@@ -163,6 +179,8 @@ Todo está hecho con código, sin bancos de imágenes. Solo hace falta volver a 
 | `npm run laminas` | El anillo de la portada en imagen fija y la imagen para compartir | Playwright |
 | `npm run proceso` | El video con voz de «Cómo trabajamos» | Playwright, ffmpeg y Python con numpy, scipy, soundfile y sherpa-onnx |
 | `npm run explicacion` | El video con voz que explica cada servicio y sus precios | Lo mismo que `proceso` |
+| `npm run web:fotos` | Las imágenes fijas de las figuras de papel del sitio y las que salen al compartirlo (`-- compartir`) | Playwright |
+| `npm run web:videos` | Los dos videos con voz del sitio, con la voz de los de la app | Playwright y ffmpeg |
 | `npm run promo` | El video promocional, con su música | Playwright, ffmpeg y Python con numpy |
 | `npm run anuncio` | El video publicitario a dos voces | Lo mismo que `proceso`, y la app compilada en `out/` |
 | `npm run portada` | La portada del video publicitario | El anuncio ya hecho, Playwright y Python con Blender (`bpy`), fontTools, brotli y skia-pathops |
@@ -178,5 +196,5 @@ Todo está hecho con código, sin bancos de imágenes. Solo hace falta volver a 
 - `lib/luz.ts`: el día y la noche. Los mueve la variable `--dia`, y de ella salen los colores de cada página.
 - `lib/movimiento.ts`: cómo se hunden los botones y la ola de colores que los recorre.
 - `lib/escena/`: el anillo 3D de la portada, en WebGL.
-- `web/`: el sitio aurorastudios.shop. Usa los colores, el logo, el anillo y los datos de arriba.
+- `web/`: el sitio aurorastudios.shop. De lo de arriba usa solo los colores, el logo y los datos.
 - `public/licencias/`: licencias de las tipografías Anybody y Rubik.

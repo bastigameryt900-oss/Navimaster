@@ -58,9 +58,9 @@ export function Legal({ idioma, pagina }: { idioma: Idioma; pagina: "terminos" |
         </nav>
         <article>
           {doc.sections.map((s, i) => (
-            <section key={s.title} id={`s${i + 1}`} data-entra="sube">
+            <section key={s.title} id={`s${i + 1}`}>
               <h2 style={v({ "--i": i })}>
-                <span aria-hidden="true" data-mundo={COLOR_DE[i % 6]}>
+                <span aria-hidden="true" data-mundo={COLOR_DE[i % 6]} data-entra="cae">
                   {i + 1}
                 </span>{" "}
                 <span>{s.title}</span>

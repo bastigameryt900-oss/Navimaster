@@ -50,6 +50,8 @@
   width: 100%;
   height: 100%;
   object-fit: contain;
+  -webkit-mask: linear-gradient(#000 86%, #0000);
+  mask: linear-gradient(#000 86%, #0000);
 }
 
 /* En el teléfono la mesa se queda arriba y los textos pasan por debajo de ella. */

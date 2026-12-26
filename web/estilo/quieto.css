@@ -48,23 +48,36 @@ html[data-theme="daltonic"] :is(p, dd, li) a:not(.boton, .boton-2, .idiomas a) {
     background: Highlight;
   }
 }
-/* En papel de verdad: solo lo que se lee. */
+/* En papel de verdad: solo lo que se lee, en negro. */
 @media print {
+  .saltar,
   .cabecera,
   .flotantes,
   .avisos,
   .borde,
+  .cielo,
+  .estrellas,
   .escena,
-  .servicio-mesa,
-  .taller-mesa,
+  .lenguetas,
+  .acciones,
+  [data-relato],
+  .portada-baja,
+  .bot,
   .cine,
   .guirnalda,
+  .muneco,
+  .maqueta,
+  .cordel,
+  .propio,
+  .trato-sello,
   .signo,
   .avance,
   .previa,
   .cotizar form,
   .enviado,
-  .pie-firma {
+  .qr,
+  .pie-firma,
+  .legal .indice {
     display: none !important;
   }
   *,
@@ -76,17 +89,46 @@ html[data-theme="daltonic"] :is(p, dd, li) a:not(.boton, .boton-2, .idiomas a) {
     transform: none !important;
     rotate: none !important;
     translate: none !important;
-    text-shadow: none !important;
-  }
-  :root,
-  .hoja,
-  .color,
-  .blanca {
-    --texto: #000 !important;
-    --suave: #222 !important;
-    --recorte: #000 !important;
+    filter: none !important;
     background: none !important;
     box-shadow: none !important;
     color: #000 !important;
+    text-shadow: none !important;
+  }
+  .ficha::before,
+  .etiqueta::after {
+    display: none !important;
+  }
+  :is(.portada, .portada-texto, .servicio, .paso, .proyecto, .trato, .contacto, .app) {
+    position: static !important;
+    display: block !important;
+    min-height: 0 !important;
+    height: auto !important;
+    margin: 0 !important;
+    padding: 0 0 14px !important;
+    text-align: start !important;
+  }
+  :is(.servicios, .proyectos, .proceso, .nosotros, .preguntas, .cotizar) {
+    padding-block: 18px !important;
+  }
+  .ficha {
+    position: static !important;
+    width: auto !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+  .titulo {
+    font-size: 26pt !important;
+  }
+  :is(.ficha, .precio, .paso, .trato, .resena, .pregunta, .postal, tr, li) {
+    break-inside: avoid;
+  }
+  :is(h1, h2, h3, summary) {
+    break-after: avoid;
+  }
+  details::details-content {
+    display: block !important;
+    height: auto !important;
+    content-visibility: visible !important;
   }
 }

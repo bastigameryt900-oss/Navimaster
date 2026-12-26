@@ -6,15 +6,16 @@
  *   npm run web:videos -- servicios --mira 0,120,300  una hoja con esos cuadros, para revisar
  *   npm run web:videos -- servicios --tramo 160-735   solo dibuja de nuevo ese tramo, sobre los cuadros que ya están en CARPETA
  *
- * La voz y la música son las mismas de los videos de la app (public/media): aquí solo cambia lo que se ve, con los
- * tiempos de web/videos/tiempos.json. Se dibuja a una vez y media y después se reduce: así las letras quedan limpias.
- * Necesita ffmpeg. En OBREROS va cuántos navegadores dibujan a la vez, en TRABAJO dónde guardar los cuadros y en SALIDA
- * dónde dejar el resultado.
+ * La voz y la música son las mismas de los videos de la app (public/media): aquí solo cambia lo que se ve. Los dibujos
+ * están puestos con los tiempos de web/videos/tiempos.json; si la voz es otra, toma los que dejó `npm run explicacion` o
+ * `npm run proceso` en su TALLER y los acomoda. Se dibuja a una vez y media y después se reduce: así las letras quedan
+ * limpias. Necesita ffmpeg. En OBREROS va cuántos navegadores dibujan a la vez, en TRABAJO dónde guardar los cuadros y en
+ * SALIDA dónde dejar el resultado.
  */
-import { mkdirSync, readFileSync } from "node:fs";
+import { existsSync, mkdirSync, readFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { createRequire } from "node:module";
-import { cpus } from "node:os";
+import { cpus, tmpdir } from "node:os";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { build } from "esbuild";
@@ -33,18 +34,41 @@ const SALIDA = process.env.SALIDA ?? path.join(WEB, "publico/media");
 const PORTADA = { servicios: 150, proceso: 196 };
 const PORTATILES = { ".woff2": "font/woff2", ".png": "image/png", ".webp": "image/webp" };
 
+const leer = (...x) => JSON.parse(readFileSync(path.join(...x), "utf8"));
+/** Los tiempos de cada palabra, si no son los de tiempos.json. Se sabe por los subtítulos y los capítulos del video. */
+function otraVoz(cual) {
+  const { capitulos } = leer(RAIZ, `data/video-${cual}.json`);
+  const dice = readFileSync(path.join(RAIZ, `public/media/${cual}.vtt`), "utf8").split("\n").filter((x) => x && !/^WEBVTT|-->/.test(x)).join(" ");
+  const calza = (v) => v.escenas.every((e, i) => Math.abs(e.desde / 30 - capitulos[i].desde) < 0.02) && v.escenas.flatMap((e) => e.frases.flat().filter((x) => typeof x === "string")).join(" ") === dice;
+  const taller = path.join(process.env.TALLER ?? path.join(tmpdir(), `video-${cual}`), "tiempos.json");
+  if (existsSync(taller)) {
+    const v = leer(taller);
+    const nueva = {
+      cuadros: v.cuadros,
+      escenas: v.escenas.map((e) => ({
+        desde: e.desde, dura: e.dura, calla: e.calla - e.desde, mundo: e.mundo, servicio: e.servicio,
+        frases: [...new Set(e.palabras.map((p) => p.frase))].map((n) => e.palabras.filter((p) => p.frase === n).flatMap((p) => [p.en - e.desde, p.t])),
+      })),
+    };
+    if (calza(nueva)) return nueva;
+  }
+  if (calza(leer(AQUI, "tiempos.json")[cual])) return null;
+  throw new Error(`La voz de public/media/${cual}.mp4 cambió y faltan sus tiempos: indica en TALLER la carpeta donde se grabó.`);
+}
+
 const { outputFiles } = await build({
   entryPoints: [path.join(AQUI, "pelicula.ts"), path.join(AQUI, "pelicula.css")],
   bundle: true, write: false, outdir: "/", format: "esm", target: "chrome130", jsx: "automatic", logLevel: "warning",
   alias: { "@": RAIZ }, define: { "process.env.NODE_ENV": '"production"', VISTA_PREVIA: "false" }, external: ["./fuentes/*", "./img/*"],
 });
 const [guion, estilo] = [".js", ".css"].map((x) => outputFiles.find((f) => f.path.endsWith(x)).text);
-let hojas = "";
+let [hojas, voz] = ["", null];
 const servidor = createServer((q, r) => {
   const ruta = new URL(q.url, "http://x").pathname;
   const da = (tipo, que) => r.writeHead(200, { "content-type": tipo, "cache-control": "max-age=600" }).end(que);
   if (ruta === "/") return da("text/html; charset=utf-8", '<!doctype html><html lang="es-CL" data-theme="light"><link rel="stylesheet" href="/pelicula.css"><body><script type="module" src="/pelicula.js"></script>');
   if (ruta === "/pelicula.js") return da("text/javascript", guion);
+  if (ruta === "/voz.json") return da("application/json", JSON.stringify(voz));
   if (ruta === "/pelicula.css") return da("text/css", estilo);
   const archivo = ruta.startsWith("/hojas/") ? path.join(hojas, path.basename(ruta)) : ruta.startsWith("/fuentes/") ? path.join(WEB, ruta) : path.join(WEB, "publico", ruta);
   try {
@@ -71,6 +95,7 @@ async function abrir(cual) {
 const foto = (p, archivo) => p.screenshot({ path: archivo, ...(archivo.endsWith("png") ? { type: "png" } : { type: "jpeg", quality: 100 }) });
 
 for (const cual of cuales) {
+  voz = otraVoz(cual);
   const carpeta = (rango && process.env.CARPETA) || path.join(TRABAJO, `${cual}-${Date.now()}`);
   hojas = path.join(carpeta, "hojas");
   for (const c of [hojas, path.join(carpeta, "cuadros"), SALIDA]) mkdirSync(c, { recursive: true });
