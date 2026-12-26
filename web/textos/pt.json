@@ -296,7 +296,7 @@
       },
       {
         "title": "Criamos e desenvolvemos",
-        "text": "Construímos seu bot, seu site ou seu vídeo e ajustamos os detalhes com você."
+        "text": "Construímos seu bot, seu site, seu app ou seu vídeo e ajustamos os detalhes com você."
       },
       {
         "title": "Testamos e entregamos",
@@ -436,7 +436,7 @@
     }
   },
   "contact": {
-    "title": "Vamos conversar sobre seu *próximo projeto.*",
+    "title": "Vamos conversar sobre seu próximo *projeto.*",
     "greeting": "Olá, Aurora Studios! Quero conversar sobre um projeto.",
     "whatsapp": "WhatsApp",
     "quoteCta": "Pedir orçamento agora",
@@ -965,6 +965,24 @@
         "O que sempre cumprimos",
         "Vamos começar?"
       ]
+    },
+    "explain": {
+      "title": "Nossos serviços, explicados um por um",
+      "all": "Ver tudo explicado",
+      "one": "Ver explicação",
+      "note": "com legendas em português",
+      "chapters": "Partes do vídeo",
+      "hello": "Olá",
+      "last": "Qual você precisa?",
+      "play": "Reproduzir",
+      "pause": "Pausar",
+      "again": "Ver de novo",
+      "mute": "Silenciar",
+      "unmute": "Ativar som",
+      "next": "Próximo: {n}",
+      "failed": "O vídeo não carregou",
+      "failedText": "Verifique sua conexão e tente outra vez.",
+      "retry": "Tentar de novo"
     },
     "app": {
       "title": "Em breve, *nosso app.*",

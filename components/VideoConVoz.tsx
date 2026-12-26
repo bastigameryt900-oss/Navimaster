@@ -1,22 +1,27 @@
 "use client";
 
 import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { servicioPorId } from "@/lib/catalogo";
 import { ponerBorde } from "@/lib/luz";
 import { recurso } from "@/lib/recursos";
-import { alAbrirVideo, capitulos, duracion } from "@/lib/video";
+import { alAbrirVideo, videos, type CualVideo } from "@/lib/video";
+import { preguntaPor } from "@/lib/whatsapp";
 import { BotonWhatsApp } from "./Contacto";
 import { useNavegacion } from "./Navegacion";
 import { Boton, BotonIcono } from "./ui/Boton";
-import { Cerrar, Marca, Pausa, Repetir, Reproducir, Sonido } from "./ui/Iconos";
+import { Adelante, Cerrar, Marca, Pausa, Repetir, Reproducir, Sonido } from "./ui/Iconos";
 
-const fin = (i: number) => capitulos[i + 1]?.desde ?? duracion;
+/** Un respiro antes de que los gajos del final de cada parte tapen los precios. */
+const AIRE = 0.46;
 
 /**
- * «Cómo trabajamos», contado a pantalla completa y con voz. Arriba, un gajo por capítulo.
- * Tocar a la derecha pasa al siguiente, a la izquierda vuelve, y mantener apretado lo detiene.
+ * Un video con voz, a pantalla completa. Arriba, un gajo por capítulo. Tocar a la derecha pasa al siguiente,
+ * a la izquierda vuelve, y mantener apretado lo detiene. Si se pidió un servicio, muestra solo esa parte y,
+ * al terminar, deja sus precios a la vista con lo que se puede hacer.
  */
-export function VideoProceso() {
-  const { ir } = useNavegacion();
+export function VideoConVoz({ cual }: { cual: CualVideo }) {
+  const { titulo, capitulos, duracion } = videos[cual];
+  const { ruta, ir } = useNavegacion();
   const hoja = useRef<HTMLDialogElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const barras = useRef<HTMLDivElement>(null);
@@ -24,26 +29,34 @@ export function VideoProceso() {
   const [enMarcha, setEnMarcha] = useState(false);
   const [suena, setSuena] = useState(true);
   const [capitulo, setCapitulo] = useState(0);
+  const [solo, setSolo] = useState(false);
   const [termino, setTermino] = useState(false);
   const [espera, setEspera] = useState(false);
   const [falla, setFalla] = useState(false);
+  const fin = (i: number) => capitulos[i + 1]?.desde ?? duracion;
 
   useEffect(
     () =>
-      alAbrirVideo(() => {
+      alAbrirVideo(cual, (servicio) => {
         const el = video.current!;
+        const i = Math.max(0, servicio ? capitulos.findIndex((c) => c.servicio === servicio) : 0);
         hoja.current!.showModal();
         setAbierto(true);
+        setSolo(i > 0);
+        setCapitulo(i);
         setTermino(false);
         setFalla(false);
         setSuena(true);
         el.muted = false;
         if (el.error) el.load();
-        el.currentTime = 0;
+        const partir = () => void (el.currentTime = i ? capitulos[i].desde + 0.02 : 0);
+        // Antes de saber cuánto dura no se puede saltar.
+        if (el.readyState) partir();
+        else el.addEventListener("loadedmetadata", partir, { once: true });
         // Si el teléfono no lo deja partir con sonido, queda el botón de reproducir.
         el.play().catch(() => {});
       }),
-    [],
+    [cual, capitulos],
   );
 
   // El avance se dibuja cuadro a cuadro, sin pasar por React.
@@ -52,24 +65,30 @@ export function VideoProceso() {
     let cuadro = 0;
     let antes = -1;
     const mirar = () => {
-      const t = video.current!.currentTime;
-      // Safari avisa de que espera, pero no siempre de que volvió a andar: lo dice el tiempo.
-      if (t !== antes) setEspera(false);
+      cuadro = requestAnimationFrame(mirar);
+      const el = video.current!;
+      const t = el.currentTime;
+      if (t === antes) return;
       antes = t;
-      let actual = 0;
+      // Safari avisa de que espera, pero no siempre de que volvió a andar: lo dice el tiempo.
+      setEspera(false);
+      const actual = solo ? capitulo : Math.max(0, capitulos.findLastIndex((c) => t >= c.desde - 0.02));
       capitulos.forEach((c, i) => {
-        if (t >= c.desde - 0.02) actual = i;
-        const v = Math.min(1, Math.max(0, (t - c.desde) / (fin(i) - c.desde)));
-        (barras.current!.children[i] as HTMLElement).style.setProperty("--v", v.toFixed(4));
+        const v = solo && i !== actual ? 0 : (t - c.desde) / ((capitulos[i + 1]?.desde ?? duracion) - (solo ? AIRE : 0) - c.desde);
+        (barras.current!.children[i] as HTMLElement).style.setProperty("--v", Math.min(1, Math.max(0, v)).toFixed(4));
       });
       setCapitulo(actual);
-      cuadro = requestAnimationFrame(mirar);
+      const hasta = capitulos[actual + 1]?.desde;
+      if (solo && hasta && !el.seeking && t >= hasta - AIRE) {
+        el.pause();
+        setTermino(true);
+      }
     };
     cuadro = requestAnimationFrame(mirar);
     return () => cancelAnimationFrame(cuadro);
-  }, [abierto]);
+  }, [abierto, solo, capitulo, capitulos, duracion]);
 
-  const { mundo } = capitulos[capitulo];
+  const { mundo, servicio: id } = capitulos[capitulo];
   useEffect(() => {
     const el = hoja.current!;
     for (const b of ["arriba", "abajo"] as const) ponerBorde(b, el, abierto ? mundo : undefined);
@@ -85,20 +104,23 @@ export function VideoProceso() {
   const saltar = (i: number) => {
     if (falla) return;
     const el = video.current!;
+    const a = Math.max(0, Math.min(capitulos.length - 1, i));
     setTermino(false);
-    el.currentTime = capitulos[Math.max(0, Math.min(capitulos.length - 1, i))].desde;
+    setCapitulo(a);
+    el.currentTime = capitulos[a].desde + (a ? 0.02 : 0);
     el.play().catch(() => {});
   };
+  const denuevo = () => saltar(solo ? capitulo : 0);
   const alternar = () => {
     const el = video.current!;
-    if (termino) saltar(0);
+    if (termino) denuevo();
     else if (el.paused) el.play().catch(() => {});
     else el.pause();
   };
   /** Se cortó la conexión: vuelve a pedirlo y sigue donde iba. */
   const reintentar = () => {
     const el = video.current!;
-    const t = el.currentTime;
+    const t = el.currentTime || capitulos[capitulo].desde;
     setFalla(false);
     el.load();
     if (t) el.addEventListener("loadedmetadata", () => void (el.currentTime = t), { once: true });
@@ -121,12 +143,14 @@ export function VideoProceso() {
     else el.currentTime = duracion;
   };
 
+  const servicio = solo && id ? servicioPorId(id) : undefined;
+  const siguiente = servicio && capitulos[capitulo + 1]?.servicio ? capitulos[capitulo + 1] : undefined;
   return (
     <dialog
       ref={hoja}
       className="relato color"
       data-mundo={mundo}
-      aria-label="Video: cómo trabajamos"
+      aria-label={`Video: ${titulo}`}
       onClose={() => {
         video.current!.pause();
         setAbierto(false);
@@ -141,8 +165,8 @@ export function VideoProceso() {
       <div className="relato-caja" data-espera={espera ? "" : undefined}>
         <video
           ref={video}
-          src={recurso("/media/proceso.mp4")}
-          poster={recurso("/media/proceso.webp")}
+          src={recurso(`/media/${cual}.mp4`)}
+          poster={recurso(`/media/${cual}.webp`)}
           playsInline
           preload="none"
           onPlay={() => setEnMarcha(true)}
@@ -154,7 +178,7 @@ export function VideoProceso() {
             setFalla(true);
           }}
         >
-          <track kind="captions" src={recurso("/media/proceso.vtt")} srcLang="es" label="Español" />
+          <track kind="captions" src={recurso(`/media/${cual}.vtt`)} srcLang="es" label="Español" />
         </video>
         {!termino && !falla && (
           <div
@@ -225,7 +249,32 @@ export function VideoProceso() {
             <BotonWhatsApp className="ancho">Escríbenos por WhatsApp</BotonWhatsApp>
           </div>
         )}
-        {termino && !falla && (
+        {termino && !falla && servicio && (
+          <div className="relato-fin de-servicio">
+            <Boton
+              className="ancho"
+              onClick={() => {
+                cerrar();
+                if (ruta.pantalla !== "servicio" || ruta.id !== servicio.id) ir({ pantalla: "servicio", id: servicio.id });
+              }}
+            >
+              Cotizar este servicio
+            </Boton>
+            <BotonWhatsApp className="ancho" mensaje={preguntaPor(servicio)}>
+              Preguntar por WhatsApp
+            </BotonWhatsApp>
+            {siguiente ? (
+              <Boton aspecto="suave" className="ancho" icono={<Adelante />} onClick={() => saltar(capitulo + 1)}>
+                {`Siguiente: ${siguiente.nombre}`}
+              </Boton>
+            ) : (
+              <Boton aspecto="suave" className="ancho" antes={<Repetir />} onClick={denuevo}>
+                Ver de nuevo
+              </Boton>
+            )}
+          </div>
+        )}
+        {termino && !falla && !servicio && (
           <div className="relato-fin">
             <Marca data-ola="" />
             <h2>Cuéntanos tu idea</h2>
@@ -239,7 +288,7 @@ export function VideoProceso() {
             >
               Armar mi cotización
             </Boton>
-            <Boton aspecto="suave" className="ancho" antes={<Repetir />} onClick={() => saltar(0)}>
+            <Boton aspecto="suave" className="ancho" antes={<Repetir />} onClick={denuevo}>
               Ver de nuevo
             </Boton>
           </div>

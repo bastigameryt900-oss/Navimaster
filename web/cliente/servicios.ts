@@ -1,4 +1,5 @@
 import { $, $$, alBajar, entre, medir, quieto } from "./comun";
+import { alturaDe } from "./telon";
 
 /** Los servicios son cartas: cada una se queda quieta al terminar de verse y la siguiente le sube por encima. */
 export function servicios() {
@@ -18,7 +19,7 @@ export function servicios() {
 
   let actual = -2;
   const tapas = paneles.map(() => -1);
-  alBajar(({ y: _, alto }) => {
+  alBajar(({ alto }) => {
     pila.classList.toggle("apila", !quieto());
     const caja = pila.getBoundingClientRect();
     const cerca = caja.top < alto * 1.5 && caja.bottom > -alto * 0.5;
@@ -43,6 +44,17 @@ export function servicios() {
     gajos.forEach((g, i) => g.toggleAttribute("data-activo", i === aqui));
     numero.textContent = String(aqui + 1);
     numero.animate([{ transform: "scale(1.7) rotate(-14deg)" }, { transform: "none" }], { duration: quieto() ? 0 : 420, easing: "cubic-bezier(.2,1.4,.4,1)" });
+  });
+
+  // Con el teclado se puede volver a una carta que ya quedó tapada: la página la trae de vuelta.
+  pila.addEventListener("focusin", (e) => {
+    const el = e.target as HTMLElement;
+    const i = paneles.findIndex((p) => p.contains(el));
+    if (i < 0 || !paneles[i + 1] || !el.matches(":focus-visible")) return;
+    const abajo = el.getBoundingClientRect().bottom + 110;
+    if (paneles[i + 1].getBoundingClientRect().top > abajo) return;
+    const falta = abajo + 20 - paneles[i].getBoundingClientRect().top - innerHeight;
+    scrollTo({ top: alturaDe(paneles[i]) + Math.max(0, falta), behavior: quieto() ? "instant" : "smooth" });
   });
 
   // Cada cifra es una columna de números que rueda hasta el suyo. El precio sigue entero para quien no la ve.

@@ -73,6 +73,7 @@ export function portada() {
   const raton = { x: 0, y: 0, sx: perseguir(0, 40, 11), sy: perseguir(0, 40, 11), cx: 0, cy: 0 };
   const gajos = gajosQuietos();
   let encaje: Encaje = { x: 0, y: 0, ancho: 1 };
+  let puesto = encaje;
   let orbita = ORBITA.ancha;
   let propia = 0;
   let tocado = false;
@@ -82,7 +83,7 @@ export function portada() {
     const angosta = w < 620;
     orbita = angosta ? ORBITA.angosta : ORBITA.ancha;
     const ancho = angosta ? Math.min(w * 0.8, h / 1.02) : Math.min(w * 0.5, h * 0.62, 740);
-    encaje = { x: w * (angosta ? 0.5 : 0.6), y: h * (angosta ? 0.58 : 0.56), ancho };
+    puesto = encaje = { x: w * (angosta ? 0.5 : 0.6), y: h * (angosta ? 0.58 : 0.56), ancho };
     caja.style.setProperty("--x", `${encaje.x}px`);
     caja.style.setProperty("--y", `${encaje.y}px`);
     caja.style.setProperty("--w", `${ancho}px`);
@@ -118,6 +119,8 @@ export function portada() {
       const llega = mezcla(ALTURA.inicio, ALTURA.reposo, 1 - (1 - Math.min(1, t / 1.6)) ** 3);
       const [rx, ry] = [raton.sx(raton.x, dt), raton.sy(raton.y, dt)];
       e.altura = mezcla(llega - ry * 0.07, ALTURA.arriba, baja);
+      // Desde arriba el carrusel es más alto: en un teléfono se achica lo justo para caber entero.
+      puesto = caja.clientWidth < 620 ? { x: encaje.x, y: mezcla(encaje.y, caja.clientHeight * 0.5, baja), ancho: encaje.ancho * mezcla(1, 0.84, baja) } : encaje;
 
       gajosEn(gajos, e.giro, e.olas, ahora, (i) => muelle(t - 0.1 - Math.abs(((i + 12) % 24) - 12) * 0.042, 12, 0.56));
 
@@ -148,7 +151,7 @@ export function portada() {
       const calma = !e.agarrado && !e.olas.length && t > 4 && Math.abs(e.v - DERIVA) < 0.04 && e.mira < 0 && Math.abs(raton.x - rx) < 0.01;
       return {
         momento: { giro: e.giro, gajos, a: muelle(t - 0.55, 9, 0.46), bola: botes(t - 0.85, 2.6), altura: e.altura, lado: rx * 0.13 },
-        encaje,
+        encaje: puesto,
         poses,
         tranquilo: calma,
       };
@@ -246,7 +249,7 @@ export function portada() {
   asa.addEventListener("click", (ev) => {
     if (!ev.detail) return lanzar(0); // Con teclado.
     const r = caja.getBoundingClientRect();
-    lanzar(apuntar(ev.clientX - r.left, ev.clientY - r.top, encaje, e.altura).angulo);
+    lanzar(apuntar(ev.clientX - r.left, ev.clientY - r.top, puesto, e.altura).angulo);
   });
   asa.addEventListener("keydown", (ev) => {
     const d = { ArrowLeft: -1, ArrowRight: 1 }[ev.key];

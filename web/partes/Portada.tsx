@@ -9,7 +9,7 @@ export const plural = (n: number, t: { uno: string; varios: string }) => (n === 
 export const juguetes = (idioma: Idioma) => {
   const t = TEXTOS[idioma];
   return [
-    ...SERVICIOS.map((s) => ({ cual: s.id as string, hacia: `#svc-${s.id}`, mundo: s.mundo, nombre: t.services.items[s.id].name, precio: precioDesde(idioma, s), foto: { bots: [560, 395], web: [560, 420], apps: [400, 560], reels: [304, 523], video: [560, 459] }[s.id] })),
+    ...SERVICIOS.map((s) => ({ cual: s.id as string, hacia: `#svc-${s.id}`, mundo: s.mundo, nombre: t.services.items[s.id].name, precio: precioDesde(idioma, s), foto: { bots: [560, 395], web: [560, 420], apps: [361, 446], reels: [304, 523], video: [560, 459] }[s.id] })),
     { cual: "medida", hacia: "#svc-custom", mundo: "naranja" as const, nombre: t.services.custom.name, precio: t.services.custom.price, foto: [549, 507] },
   ];
 };

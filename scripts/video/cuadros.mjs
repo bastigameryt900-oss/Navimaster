@@ -94,9 +94,9 @@ export function hoja(carpeta, cuantos, salida) {
  * De una carpeta de cuadros y un sonido, el video final. `claves` son los segundos a los que se salta: ahí parte un cuadro completo.
  * El nivel 4.0 (con 4 cuadros de referencia) es el que reproducen también los teléfonos con años encima.
  */
-export function montar(carpeta, sonido, salida, { calidad = 20, claves = [], mas = [] } = {}) {
+export function montar(carpeta, sonido, salida, { calidad = 20, claves = [], ancho, mas = [] } = {}) {
   ffmpeg("-framerate", "30", "-i", join(carpeta, "%04d.jpg"), ...(sonido ? ["-i", sonido] : []),
-    "-vf", "scale=in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p", "-c:v", "libx264", "-profile:v", "high", "-preset", "slow", "-tune", "animation", "-crf", String(calidad), "-g", "90",
+    "-vf", `scale=${ancho ? `${ancho}:-2:flags=lanczos:` : ""}in_range=pc:out_range=tv:out_color_matrix=bt709,format=yuv420p`, "-c:v", "libx264", "-profile:v", "high", "-preset", "slow", "-tune", "animation", "-crf", String(calidad), "-g", "90",
     "-level:v", "4.0", "-refs", "4", "-maxrate", "16M", "-bufsize", "20M",
     ...(claves.length ? ["-force_key_frames", claves.join(",")] : []), ...mas,
     "-colorspace", "bt709", "-color_primaries", "bt709", "-color_trc", "bt709", ...(sonido ? ["-c:a", "aac", "-b:a", "160k", "-shortest"] : []), "-movflags", "+faststart", salida);

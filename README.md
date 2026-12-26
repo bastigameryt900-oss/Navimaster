@@ -37,29 +37,35 @@ Son páginas ya escritas en HTML: cargan sin esperar a los guiones, y los buscad
 ## Cambiar precios, servicios y proyectos
 
 1. Cambia el número en `data/catalogo.json`, y la fecha de `actualizado`.
-2. `npm run web` para el sitio y `npm run build` para la app.
-3. `npm run promo` rehace el video promocional de la app con los precios nuevos.
+2. `npm run explicacion` rehace el video que explica los servicios: la voz dice los precios nuevos. `npm run promo`
+   rehace el video promocional de la app.
+3. `npm run web` para el sitio y `npm run build` para la app.
 
 Las apps instaladas consultan los precios del sitio cada vez que se abren, así que un cambio de precio se ve sin publicar
 una versión nueva, siempre que la opción se siga llamando igual. Un servicio nuevo sí necesita una versión nueva, y además
 sus textos en `web/textos/`, su color en `web/datos.ts` y `lib/catalogo.ts`, y su animación (`scripts/3d/servicios.py`).
 
-## Cambiar el texto del video «Cómo trabajamos»
+## Cambiar lo que dicen los videos con voz
 
-Lo que dice la voz está en `data/guion-proceso.json`, escena por escena. Cambia el texto y corre:
+Son dos: «Cómo trabajamos» y la explicación de cada servicio, que en el sitio y en la app se abre con «Ver explicación».
+Lo que dice la voz está en `data/guion-proceso.json` y `data/guion-servicios.json`, escena por escena. Cambia el texto y corre:
 
 ```bash
-MODELOS=/ruta/a/los/modelos PYTHON=/ruta/a/python npm run proceso
+export MODELOS=/ruta/a/los/modelos PYTHON=/ruta/a/python
+npm run proceso        # «Cómo trabajamos»
+npm run explicacion    # la explicación de los servicios
 ```
 
 Con eso se graba otra vez la voz, y la música, los dibujos, los subtítulos y los capítulos se acomodan solos a lo
-que dura cada frase. Tarda unos cinco minutos.
+que dura cada frase. Cada uno tarda unos cinco minutos. Con `COPIA=video.mp4` guarda además uno de 1080 × 1920, para publicarlo.
 
 - Lo que va entre `[corchetes]` aparece dibujado justo cuando la voz lo dice. Si el dibujo debe decir otra cosa, va
   después de una barra: `[todo funcione|todo funciona]`.
+- `{web-1}` es el precio de esa opción en `data/catalogo.json`: la voz lo dice y el video lo muestra.
 - `se_lee` corrige cómo se pronuncia algo: «V Región» se dice «Quinta Región».
 - `voz.quien` elige la voz: de 0 a 4 son de mujer y de 5 a 9, de hombre. `voz.ritmo` es la velocidad.
-- `escena` elige el dibujo: `hola`, `charla`, `piezas`, `productos`, `entrega`, `compromisos` o `cierre`.
+- `escena` elige el dibujo: `hola`, `charla`, `piezas`, `productos`, `entrega`, `compromisos`, `servicio` o `cierre`.
+- En la explicación, `en` y `pt` son los subtítulos para el sitio en inglés y portugués: una línea por cada frase.
 
 La voz es sintética y se graba sin internet, con dos modelos abiertos. Al principio de `scripts/video/voz.py` dice
 cuáles son y de dónde se bajan.
@@ -74,7 +80,7 @@ npm run build      # el teléfono del anuncio muestra esta app, filmada cuadro a
 MODELOS=/ruta/a/los/modelos PYTHON=/ruta/a/python npm run anuncio -- anuncio.mp4
 ```
 
-Los precios salen de `data/catalogo.json`, pero también los dice la voz: si cambian, hay que cambiarlos en el guion.
+Aquí los precios van escritos en el guion y en `scripts/video/anuncio.html`: si cambian, hay que cambiarlos en los dos.
 
 La portada es una escena en 3D con la app. Sus textos («Próximamente», «Nuestra app»…) están al final de `scripts/3d/portada.py`.
 Demora unos tres minutos; con `BOCETO=1` sale chica y en segundos, para probar. Usa la filmación del anuncio, así que
@@ -156,6 +162,7 @@ Todo está hecho con código, sin bancos de imágenes. Solo hace falta volver a 
 | `npm run iconos` | Los iconos y la pantalla de carga de la web, iPhone y Android | — |
 | `npm run laminas` | El anillo de la portada en imagen fija y la imagen para compartir | Playwright |
 | `npm run proceso` | El video con voz de «Cómo trabajamos» | Playwright, ffmpeg y Python con numpy, scipy, soundfile y sherpa-onnx |
+| `npm run explicacion` | El video con voz que explica cada servicio y sus precios | Lo mismo que `proceso` |
 | `npm run promo` | El video promocional, con su música | Playwright, ffmpeg y Python con numpy |
 | `npm run anuncio` | El video publicitario a dos voces | Lo mismo que `proceso`, y la app compilada en `out/` |
 | `npm run portada` | La portada del video publicitario | El anuncio ya hecho, Playwright y Python con Blender (`bpy`), fontTools, brotli y skia-pathops |

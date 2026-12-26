@@ -11,7 +11,8 @@
     "iconos": "node scripts/generar-iconos.mjs",
     "laminas": "node scripts/generar-laminas.mjs",
     "logos": "node --experimental-strip-types --no-warnings scripts/logos/logos.mjs",
-    "proceso": "node scripts/video/proceso.mjs",
+    "proceso": "node scripts/video/relato.mjs proceso",
+    "explicacion": "node scripts/video/relato.mjs servicios",
     "anuncio": "node scripts/video/anuncio.mjs",
     "portada": "node scripts/video/portada.mjs",
     "promo": "node scripts/video/promo.mjs"

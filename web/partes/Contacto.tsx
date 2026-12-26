@@ -9,7 +9,6 @@ const ALTO = 1040;
 const Capa = ({ cual }: { cual: "lejos" | "cerca" }) => (
   <div className="capa" data-capa={cual}>
     {(["", "-noche"] as const).map((n) => (
-      // eslint-disable-next-line @next/next/no-img-element -- Es HTML estático, sin Next.
       <img key={n} className={n ? "de-noche" : "de-dia"} data-fuente={recurso(`img/ciudad-${cual}${n}`)} width={2400} height={ALTO} alt="" decoding="async" draggable={false} />
     ))}
   </div>
@@ -33,7 +32,6 @@ export function Contacto({ idioma }: { idioma: Idioma }) {
         <span className="estrellas-cielo" />
         <Capa cual="lejos" />
         <Capa cual="cerca" />
-        {/* eslint-disable @next/next/no-img-element -- Es HTML estático, sin Next. */}
         <span className="ascensor">
           <img data-fuente={recurso("img/ciudad-ascensor")} width={284} height={293} alt="" decoding="async" />
         </span>
@@ -46,7 +44,6 @@ export function Contacto({ idioma }: { idioma: Idioma }) {
           <img data-fuente={recurso("img/ciudad-bote")} width={300} height={228} alt="" decoding="async" />
         </span>
         <Ola n={3} />
-        {/* eslint-enable @next/next/no-img-element */}
       </div>
       <div className="contacto-dentro ancho">
         <Titulo id="contacto-title" texto={t.title} cinta="rojo" />

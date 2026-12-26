@@ -1,0 +1,92 @@
+{
+  "voces": { "ella": { "quien": 0, "ritmo": 1.02 }, "el": { "quien": 5, "ritmo": 1.02 } },
+  "ritmo": { "antes": 11, "despues": 26 },
+  "musica": { "tono": -2, "dibujo": 1 },
+  "se_lee": { "Reels": "Rils", "YouTube": "Yutúb", "hosting": "jósting", "iPhone": "Aifon", "SEO": "seo", "punto cl": "punto ceéle" },
+  "escenas": [
+    {
+      "capitulo": "Hola",
+      "voz": "ella",
+      "mundo": "azul",
+      "escena": "hola",
+      "dice": "Hola, somos [Aurora Studios]. [Te explicamos lo que hacemos].",
+      "en": ["Hi, we're Aurora Studios.", "Let us explain what we do."],
+      "pt": ["Olá, somos a Aurora Studios.", "Vamos explicar o que fazemos."]
+    },
+    {
+      "capitulo": "Bots de Discord",
+      "servicio": "bots",
+      "voz": "el",
+      "mundo": "azul",
+      "escena": "servicio",
+      "titulo": "Bots de Discord",
+      "dice": "Bots de Discord. Un bot es un asistente que trabaja en tu servidor, incluso cuando no estás. Le hacemos [comandos y funciones a medida], y se encarga de [moderación, roles y bienvenidas]. [Sin hosting], {bots-1} pesos. [Con hosting], para que funcione a toda hora, {bots-2}.",
+      "en": ["Discord bots.", "A bot is an assistant that works on your server, even when you're away.", "We build custom commands and features, and it handles moderation, roles and welcomes.", "Without hosting, {bots-1}.", "With hosting, so it runs around the clock, {bots-2}."],
+      "pt": ["Bots de Discord.", "Um bot é um assistente que trabalha no seu servidor, mesmo quando você não está.", "Fazemos comandos e funções sob medida, e ele cuida de moderação, cargos e boas-vindas.", "Sem hospedagem, {bots-1}.", "Com hospedagem, para funcionar o tempo todo, {bots-2}."]
+    },
+    {
+      "capitulo": "Páginas web",
+      "servicio": "web",
+      "voz": "ella",
+      "mundo": "amarillo",
+      "escena": "servicio",
+      "titulo": "Páginas web",
+      "dice": "Páginas web. Un sitio moderno y rápido, para que tus clientes te encuentren. Incluye [diseño adaptado a celulares], [contacto directo por WhatsApp] y [SEO técnico básico]. [Con dominio], {web-1} pesos. [Con dominio punto cl|Con dominio .cl], {web-2}.",
+      "en": ["Websites.", "A modern, fast site, so your customers can find you.", "It includes mobile-friendly design, direct contact on WhatsApp and basic technical SEO.", "With a domain, {web-1}.", "With a .cl domain, {web-2}."],
+      "pt": ["Sites.", "Um site moderno e rápido, para seus clientes encontrarem você.", "Inclui design adaptado a celulares, contato direto por WhatsApp e SEO técnico básico.", "Com domínio, {web-1}.", "Com domínio .cl, {web-2}."]
+    },
+    {
+      "capitulo": "Aplicaciones móviles",
+      "servicio": "apps",
+      "voz": "el",
+      "mundo": "celeste",
+      "escena": "servicio",
+      "titulo": "Aplicaciones móviles",
+      "dice": "Aplicaciones móviles. La app de tu negocio o de tu idea, en el teléfono de tus clientes. La hacemos [con tu marca], con [pantallas y funciones a medida], y para [Android, iPhone o ambos]. El precio también es [a medida|=A medida], según lo que tenga que hacer.",
+      "en": ["Mobile apps.", "The app for your business or your idea, on your customers' phones.", "We build it with your brand, with custom screens and features, for Android, iPhone or both.", "The price is made to measure too, depending on what it has to do."],
+      "pt": ["Aplicativos móveis.", "O app do seu negócio ou da sua ideia, no celular dos seus clientes.", "Fazemos com a sua marca, com telas e funções sob medida, para Android, iPhone ou ambos.", "O preço também é sob medida, conforme o que ele precisa fazer."]
+    },
+    {
+      "capitulo": "Reels",
+      "servicio": "reels",
+      "voz": "ella",
+      "mundo": "rojo",
+      "escena": "servicio",
+      "titulo": "Reels",
+      "dice": "Reels. Videos cortos y verticales, listos para publicar. Si ya grabaste, [editamos tu material|Edición] por {reels-1} pesos. Y si prefieres, [creamos el video completo|Creación] por {reels-2}.",
+      "en": ["Reels.", "Short, vertical videos, ready to post.", "If you've already filmed, we edit your footage for {reels-1}.", "Or, if you prefer, we create the whole video for {reels-2}."],
+      "pt": ["Reels.", "Vídeos curtos e verticais, prontos para publicar.", "Se você já gravou, editamos o seu material por {reels-1}.", "E, se preferir, criamos o vídeo completo por {reels-2}."]
+    },
+    {
+      "capitulo": "Videos para YouTube",
+      "servicio": "video",
+      "voz": "el",
+      "mundo": "verde",
+      "escena": "servicio",
+      "titulo": "Videos para YouTube",
+      "dice": "Videos para YouTube. Videos largos para tu canal, con terminación profesional. [Editamos lo que ya grabaste|Edición] por {video-1} pesos. O [creamos el video completo|Creación] por {video-2}.",
+      "en": ["YouTube videos.", "Long videos for your channel, with a professional finish.", "We edit what you've already filmed for {video-1}.", "Or we create the whole video for {video-2}."],
+      "pt": ["Vídeos para YouTube.", "Vídeos longos para o seu canal, com acabamento profissional.", "Editamos o que você já gravou por {video-1}.", "Ou criamos o vídeo completo por {video-2}."]
+    },
+    {
+      "capitulo": "Proyecto a medida",
+      "servicio": "medida",
+      "voz": "ella",
+      "mundo": "naranja",
+      "escena": "servicio",
+      "titulo": "¿Tienes una idea distinta?",
+      "dice": "¿Tienes una idea distinta? También hacemos [integraciones], [automatizaciones] y [cosas que no están en la lista]. Nos cuentas, y lo cotizamos [a medida|=A medida].",
+      "en": ["Got a different idea?", "We also build integrations, automations and things that aren't on the list.", "Tell us about it, and we'll quote it to measure."],
+      "pt": ["Tem uma ideia diferente?", "Também fazemos integrações, automações e coisas que não estão na lista.", "Você nos conta, e fazemos um orçamento sob medida."]
+    },
+    {
+      "capitulo": "¿Cuál necesitas?",
+      "voz": "el",
+      "mundo": "azul",
+      "escena": "cierre",
+      "dice": "[¿Cuál necesitas?] Escríbenos por WhatsApp.",
+      "en": ["Which one do you need?", "Write to us on WhatsApp."],
+      "pt": ["Qual você precisa?", "Escreva para nós no WhatsApp."]
+    }
+  ]
+}

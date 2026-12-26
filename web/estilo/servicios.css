@@ -182,7 +182,7 @@ html[data-theme="daltonic"] .bucle {
 }
 @media (max-width: 899px) {
   .panel-escena {
-    margin-block: 8px -18px;
+    margin-block: 4px 18px;
   }
   .panel .acciones .boton,
   .panel .acciones .boton-2 {

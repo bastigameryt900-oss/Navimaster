@@ -9,6 +9,7 @@ import { marca } from "@/lib/marca";
 import { volarACotizar } from "@/lib/movimiento";
 import { compartir } from "@/lib/nativo";
 import { recurso } from "@/lib/recursos";
+import { abrirVideo } from "@/lib/video";
 import { preguntaPor } from "@/lib/whatsapp";
 import { BotDemo } from "../BotDemo";
 import { Carrusel } from "../Carrusel";
@@ -22,7 +23,7 @@ import { Cantidad } from "../ui/Cantidad";
 import { Escena } from "../ui/Escena";
 import { FilaPrecio } from "../ui/FilaPrecio";
 import { Grada } from "../ui/Grada";
-import { Adelante, Atras, Compartir, Listo } from "../ui/Iconos";
+import { Adelante, Atras, Compartir, Listo, Reproducir } from "../ui/Iconos";
 import { Rodillo } from "../ui/Rodillo";
 
 export function Servicio({ id }: { id: string }) {
@@ -113,6 +114,9 @@ function Ficha({ servicio }: { servicio: Datos }) {
           <h1>{servicio.nombre}</h1>
           {servicio.gancho && <p className="ficha-gancho">{servicio.gancho}</p>}
           <p className="ficha-descripcion">{servicio.descripcion}</p>
+          <Boton aspecto="suave" antes={<Reproducir />} onClick={() => abrirVideo("servicios", servicio.id)}>
+            Ver explicación
+          </Boton>
 
           {opciones.length > 0 ? (
             <fieldset className="filas-precio">

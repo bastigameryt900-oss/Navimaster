@@ -2,7 +2,7 @@
 <html lang="es-CL">
 <head>
 <meta charset="utf-8" />
-<title>Cómo trabajamos</title>
+<title>Videos con voz</title>
 <link rel="stylesheet" href="/scripts/video/estilo.css" />
 <style>
   .paso { position: absolute; left: 132px; top: 286px; display: flex; align-items: center; gap: 22px; font: 900 72px/1 Anybody; font-stretch: 112%; letter-spacing: -0.02em; transform-origin: 0 0; }
@@ -27,6 +27,31 @@
   .llamada { white-space: nowrap; justify-content: center; gap: 28px; }
   .llamada svg { width: 100px; height: 100px; }
   .sitio { position: absolute; left: 0; right: 0; text-align: center; font: 700 60px Rubik; letter-spacing: -0.02em; }
+
+  /* Los bordes del bucle se funden con el color de la escena. */
+  .juguete { left: 0; top: 0; transform-origin: 0 0; mask: linear-gradient(90deg, #0000, #000 9% 91%, #0000), linear-gradient(#0000, #000 4% 91%, #0000); mask-composite: intersect; }
+  .noche { position: absolute; inset: 0; background: radial-gradient(circle at 50% 47%, #8e97d8 60px, #2f3886 250px, #0b1046 470px); mix-blend-mode: multiply; }
+  .estrella { position: absolute; border-radius: 50%; }
+  .dicho { gap: 22px; white-space: nowrap; font-stretch: 102%; }
+  .dicho svg { width: 1.16em; height: 1.16em; }
+  .promesa svg path { stroke-width: 3.2; stroke-dasharray: 1 2; }
+  .busca span { white-space: pre; }
+  .busca u { width: 7px; height: 74px; margin-left: -14px; border-radius: 4px; background: #e8193a; }
+  .encuadre { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; fill: none; stroke: #fff; stroke-width: 17; stroke-linecap: round; stroke-linejoin: round; }
+  .minutos { position: absolute; left: 40px; width: 180px; font: 900 62px/1 Anybody; font-stretch: 84%; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .pista { position: absolute; top: 72px; height: 20px; border-radius: 10px; background: #39408a; overflow: hidden; }
+  .pista i { display: block; height: 100%; background: #e8193a; }
+  .perilla { position: absolute; left: 0; top: 0; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; background: #ffc91f; }
+  .minutos ~ .casilla { position: absolute; right: 36px; top: 39px; }
+  .minutos ~ .casilla path { stroke-width: 3.2; stroke-dasharray: 1 2; }
+  .tablero { justify-content: space-between; transform-origin: 50% 60%; }
+  .tablero p { font: 600 56px/1.02 Rubik; letter-spacing: -0.02em; white-space: nowrap; }
+  .tablero strong { display: flex; font-size: 126px; font-stretch: 82%; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .cifra { display: inline-block; height: 1em; overflow: hidden; }
+  .cifra span { display: block; height: 1em; }
+  .a-medida { flex-direction: column; justify-content: center; align-items: flex-start; gap: 6px; }
+  .a-medida div { white-space: nowrap; font: 900 148px/1 Anybody; letter-spacing: -0.02em; }
+  .a-medida div i { display: inline-block; white-space: pre; transform-origin: 50% 80%; }
 </style>
 </head>
 <body>
@@ -38,8 +63,8 @@ import {
 } from "/scripts/video/piezas.js";
 
 /*
- * El video de «Cómo trabajamos». Las escenas, las palabras y su hora vienen de voz.py;
- * aquí se decide cómo se ve cada una. `pintar(n)` deja la página como va en el cuadro n.
+ * Los videos con voz: «Cómo trabajamos» y la explicación de cada servicio. Las escenas, las palabras y
+ * su hora vienen de voz.py; aquí se decide cómo se ve cada una. `pintar(n)` deja la página como va en el cuadro n.
  */
 await letras();
 const TOTAL = guion.cuadros;
@@ -52,6 +77,9 @@ const ANCHO = DER - IZQ;
 const pelar = (t) => t.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]/g, "");
 const mayuscula = (t) => t.replace(/\p{L}/u, (l) => l.toUpperCase());
 const limpia = (t) => t.replace(/[.,;:]+$/, "");
+/** Lo que se oye además de la voz, para musica-relato.py: en qué cuadro, qué, y de qué lado. */
+const golpes = [];
+const suena = (n, que, lado = 0) => golpes.push({ n: +n.toFixed(2), que, lado });
 
 /** Cuánto suena la voz, con una caída suave después de cada golpe. */
 const voz = (n) => {
@@ -195,8 +223,8 @@ const DIBUJOS = {
   /** Los servicios de verdad, en 3D, pasando como cartas. */
   productos(s, e, y0) {
     const [w, h] = [520, SUELO - y0 + 8];
-    const cual = (t) => (/bot|discord/i.test(t) ? "bots" : /sitio|web|p[aá]gina|tienda/i.test(t) ? "web" : /youtube|canal/i.test(t) ? "video" : /video|reel/i.test(t) ? "reels" : "medida");
-    const mundoDe = { bots: "azul", web: "amarillo", reels: "rojo", video: "verde", medida: "naranja" };
+    const cual = (t) => (/bot|discord/i.test(t) ? "bots" : /\bapp|aplicaci/i.test(t) ? "apps" : /sitio|web|p[aá]gina|tienda/i.test(t) ? "web" : /youtube|canal/i.test(t) ? "video" : /video|reel/i.test(t) ? "reels" : "medida");
+    const mundoDe = { bots: "azul", web: "amarillo", apps: "celeste", reels: "rojo", video: "verde", medida: "naranja" };
     const fichas = e.marcas.map((m) => {
       const id = cual(m.t);
       const mundo = mundoDe[id];
@@ -210,6 +238,8 @@ const DIBUJOS = {
       return { c, video, en: m.en - e.desde };
     });
     const fin = e.calla - e.desde;
+    // En abanico tienen que caber todas a lo ancho.
+    const [junto, chica] = fichas.length > 3 ? [172, 0.66] : [222, 0.74];
     return async (f, n) => {
       // Cuál va al frente; al final se abren en abanico y se ven todas.
       let frente = -1;
@@ -219,11 +249,11 @@ const DIBUJOS = {
       const actual = mezcla(frente, medio, abre);
       for (const [j, { c, video, en }] of fichas.entries()) {
         const p = j - actual;
-        const paso = mezcla(560, 222, abre);
+        const paso = mezcla(560, junto, abre);
         const ajuste = abre * Math.sin((f - j * 5) * 0.21) * tramo(f, fin - 60, fin - 40) * 2.2;
         c.style.zIndex = 10 + j;
         c.style.opacity = f < en - 6 ? 0 : 1;
-        c.style.transform = `translate(${p * paso}px, ${Math.abs(p) * 34}px) rotate(${p * mezcla(16, 9, abre) + ajuste}deg) scale(${mezcla(1 - Math.min(0.3, Math.abs(p) * 0.12), 0.74, abre)})`;
+        c.style.transform = `translate(${p * paso}px, ${Math.abs(p) * 34}px) rotate(${p * mezcla(16, 9, abre) + ajuste}deg) scale(${mezcla(1 - Math.min(0.3, Math.abs(p) * 0.12), chica, abre)})`;
         if (f >= en - 6) await video.pinta((n - e.desde) * 0.8 + j * 20 + 20);
       }
     };
@@ -411,6 +441,307 @@ function despedida(s, e) {
   };
 }
 
+// ---------- Un servicio explicado: cómo se llama, qué es, qué incluye y cuánto cuesta ----------
+const MAS = {
+  luna: `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.6 14.6A9 9 0 1 1 9.4 3.4a7.4 7.4 0 0 0 11.2 11.2z"/></svg>`,
+  lupa: `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round"><circle cx="10.5" cy="10.5" r="6.4"/><path d="m15.4 15.4 5 5"/></svg>`,
+};
+/** Una losa del ancho de lo que lleva escrito, pegada a un lado. */
+function dicho(s, { y, h = 124, html, mundo, lado = -1, talla = 58, x }) {
+  const [fondo, letra] = mundo ? [COLORES[mundo], MUNDOS[mundo]] : [BLANCO, NOCHE];
+  const w = mide(html, "losa dicho", { paddingInline: "46px", fontSize: `${talla}px` })[0] + 6;
+  const g = losa(s, { x: x ?? (lado < 0 ? IZQ - 24 : DER + 24 - w), y, w, h, fondo, letra, html, talla, relleno: 46, r: 42, bi: lado < 0 ? 0 : 24, bd: lado < 0 ? 24 : 0 });
+  g.classList.add("dicho");
+  g.style.transformOrigin = lado < 0 ? "0 100%" : "100% 100%";
+  return { g, w, h, x: parseFloat(g.style.left), y };
+}
+/** Entra creciendo desde su esquina en el cuadro `en`, y se va cuando `sale` llega a 1. */
+function asomar({ g }, f, en, sale, lado = -1) {
+  const a = muelle(f - en + 3, 2.4, 0.5);
+  g.style.opacity = tramo(f, en - 3, en) * (1 - sale);
+  g.style.transform = `translate(${lado * mezcla(120, 0, a)}px, ${70 * sale ** 2}px) rotate(${lado * mezcla(9, 0, a)}deg) scale(${mezcla(0.3, 1, a) * (1 - 0.4 * sale)})`;
+}
+
+/**
+ * Lo que pasa alrededor del juguete 3D mientras se dice qué es el servicio. `cuando` da la hora de una palabra,
+ * `sale` va de 0 a 1 al terminar la frase y `sitio` dice dónde está el juguete en ese cuadro.
+ */
+const GESTOS = {
+  /** Pregunta y respuesta; después anochece, y el bot sigue ahí. */
+  bots(s, { cuando, desde, capa }) {
+    const [pide, responde, noche] = [cuando("asistente", 74), cuando("trabaja", 93), cuando("incluso", 138)];
+    const velo = el("noche", "", capa);
+    const estrellas = Array.from({ length: 16 }, (_, i) => {
+      const e = el("estrella", "", capa);
+      const r = 9 + ((i * 7) % 5) * 3;
+      Object.assign(e.style, { left: `${60 + ((i * 397) % 960)}px`, top: `${560 + ((i * 263) % 330)}px`, width: `${r}px`, height: `${r}px`, background: i % 3 ? BLANCO : COLORES.amarillo });
+      return e;
+    });
+    const a = dicho(s, { y: 1086, html: "<span>/ayuda</span>" });
+    const b = dicho(s, { y: 1222, html: "<span>¡Hola! ¿Qué necesitas?</span>", mundo: "verde", lado: 1 });
+    const c = dicho(s, { y: 1086, html: `${MAS.luna}<span>3:00 a. m.</span>`, mundo: "celeste", lado: 1 });
+    suena(desde + pide, "burbuja", -0.4), suena(desde + responde, "burbuja", 0.4), suena(desde + noche, "noche");
+    return (f, sale) => {
+      const oscuro = suave(tramo(f, noche - 6, noche + 12)) * (1 - sale);
+      velo.style.opacity = 0.86 * oscuro;
+      estrellas.forEach((e, i) => (e.style.transform = `scale(${Math.max(0, muelle(f - noche - (i % 8) * 1.3, 2.4, 0.5) * (1 - sale) * (0.8 + 0.3 * Math.sin(f * 0.2 + i * 2)))})`));
+      asomar(a, f, pide, sale);
+      asomar(b, f, responde, sale, 1);
+      asomar(c, f, noche + 4, sale, 1);
+    };
+  },
+
+  /** Alguien busca el negocio, y lo encuentra. */
+  web(s, { cuando, desde }) {
+    const [busca, encuentra] = [cuando("tus", 114), cuando("encuentren", 140)];
+    const texto = "tu negocio";
+    const caja = losa(s, { x: IZQ - 14, y: 1070, w: ANCHO + 28, h: 138, fondo: BLANCO, letra: NOCHE, talla: 66, relleno: 44, r: 48, ai: 0, bi: 20, bd: 20, html: `${MAS.lupa}<span></span><u></u>` });
+    caja.classList.add("dicho", "busca");
+    const [, escrito, cursor] = caja.children;
+    const halla = dicho(s, { y: 1228, h: 132, talla: 62, mundo: "azul", x: IZQ + 60, html: `${ICONOS.listo}<span>¡Aquí está!</span>` });
+    const teclea = busca - 14;
+    suena(desde + teclea - 8, "abre");
+    [...texto].forEach((_, i) => suena(desde + teclea + i * 2.4, "tecla"));
+    suena(desde + encuentra + 4, "listo", 0.2);
+    return (f, sale) => {
+      asomar({ g: caja }, f, teclea - 6, sale);
+      const van = Math.floor(acota((f - teclea) / 2.4, 0, texto.length));
+      escrito.textContent = texto.slice(0, van);
+      cursor.style.opacity = van === texto.length && f % 16 >= 8 ? 0 : 1;
+      asomar(halla, f, encuentra + 4, sale);
+    };
+  },
+
+  /** El negocio y la idea se meten en el teléfono justo cuando se instala su ícono. */
+  apps(s, { cuando, desde }) {
+    const [negocio, idea, entra] = [cuando("negocio", 85), cuando("idea", 112), cuando("teléfono", 136)];
+    const a = dicho(s, { y: 1130, talla: 70, h: 138, html: "<span>Tu negocio</span>", mundo: "amarillo" });
+    const b = dicho(s, { y: 1200, talla: 70, h: 138, html: "<span>Tu idea</span>", mundo: "verde", lado: 1 });
+    suena(desde + negocio, "burbuja", -0.4), suena(desde + idea, "burbuja", 0.4), suena(desde + entra - 9, "vuela"), suena(desde + entra + 2, "listo");
+    return (f, sale, { x, y, w }) => {
+      for (const [losa, en, lado, turno] of [[a, negocio, -1, 0], [b, idea, 1, 4]]) {
+        const v = tramo(f, entra - 12 + turno, entra + 1 + turno) ** 1.7;
+        asomar(losa, f, en, 0, lado);
+        if (!v) continue;
+        // La pantalla del teléfono, dentro del bucle.
+        const [mx, my] = [x + w * -0.06 - losa.x - (lado < 0 ? 0 : losa.w), y + w * -0.1 - losa.y - losa.h];
+        losa.g.style.opacity = v < 1 ? 1 : 0;
+        losa.g.style.transform = `translate(${mx * v}px, ${my * v - 260 * v * (1 - v)}px) rotate(${lado * 24 * v}deg) scale(${1 - 0.86 * v})`;
+      }
+    };
+  },
+
+  /** El cuadro pasa de acostado a parado, y el video queda publicado. */
+  reels(s, { cuando, desde }) {
+    const [corto, vertical, publica] = [cuando("cortos", 58), cuando("verticales", 72), cuando("publicar", 118)];
+    const marco = el("", `<svg class="encuadre" viewBox="0 0 1080 1920"><path/></svg>`, s).firstChild;
+    const d = marco.firstChild;
+    const boton = dicho(s, { y: 1236, talla: 72, h: 148, html: `<span>Publicar</span>`, mundo: "celeste", x: 0 });
+    const listo = dicho(s, { y: 1236, talla: 72, h: 148, html: `${ICONOS.listo}<span>Publicado</span>`, mundo: "verde", x: 0 });
+    for (const b of [boton, listo]) Object.assign(b.g.style, { left: `${540 - b.w / 2}px`, transformOrigin: "50% 50%" });
+    const toca = publica + 7;
+    suena(desde + corto - 3, "clic"), suena(desde + vertical, "vuela"), suena(desde + publica - 16, "burbuja"), suena(desde + toca, "toca"), suena(desde + toca + 3, "listo");
+    return (f, sale, { y, w }) => {
+      const a = muelle(f - corto + 5, 2.4, 0.6), v = muelle(f - vertical + 2, 1.9, 0.56);
+      const [mw, mh] = [mezcla(w * 0.42, w * 0.21, v) * a, mezcla(w * 0.25, w * 0.32, v) * a];
+      const [cx, cy, l] = [540, y - w * 0.07, 66];
+      d.setAttribute("d", [[-1, -1], [1, -1], [1, 1], [-1, 1]].map(([i, j]) => `M${cx + i * mw} ${cy + j * mh - j * l}v${j * l}h${-i * l}`).join(""));
+      marco.style.opacity = tramo(f, corto - 5, corto - 2) * (1 - tramo(f, publica - 14, publica - 6));
+      const e = muelle(f - publica + 16, 2.3, 0.52);
+      const golpe = f > toca ? 0.16 * Math.exp(-(f - toca) * 0.2) * Math.cos((f - toca) * 0.75) : 0.1 * tramo(f, toca - 4, toca);
+      const cambio = f >= toca;
+      boton.g.style.opacity = cambio ? 0 : tramo(f, publica - 16, publica - 13) * (1 - sale);
+      listo.g.style.opacity = cambio ? 1 - sale : 0;
+      for (const b of [boton, listo]) b.g.style.transform = `translateY(${mezcla(240, 0, e) + 70 * sale ** 2}px) scale(${mezcla(0.4, 1, e) - golpe})`;
+    };
+  },
+
+  /** Un video largo: la barra avanza, los minutos corren y al final queda listo. */
+  video(s, { cuando, desde }) {
+    const [largo, listo] = [cuando("largos", 72), cuando("profesional", 149)];
+    const [w, h] = [ANCHO + 28, 164];
+    const caja = losa(s, { x: IZQ - 14, y: 1180, w, h, fondo: NOCHE, letra: BLANCO, relleno: 0, r: 50, bi: 22, bd: 22, html: `<b class="minutos">0:00</b><i class="pista"><i></i></i><i class="perilla"></i><i class="casilla" style="background:${COLORES.amarillo};color:${NOCHE};clip-path:${gajo(92, 86, { r: 24, bi: 10, bd: 10 })}">${ICONOS.listo}</i>` });
+    const [reloj, pista, perilla, casilla] = caja.children;
+    const [x0, x1] = [232, w - 168];
+    Object.assign(pista.style, { left: `${x0}px`, width: `${x1 - x0}px` });
+    const tick = casilla.querySelector("path");
+    suena(desde + largo - 12, "abre");
+    for (let i = 0; i < 12; i++) suena(desde + largo + i * ((listo - largo) / 12), "tecla");
+    suena(desde + listo + 1, "listo", 0.4);
+    return (f, sale) => {
+      const a = muelle(f - largo + 12, 2, 0.62);
+      caja.style.opacity = tramo(f, largo - 12, largo - 9) * (1 - sale);
+      caja.style.transform = `translateY(${mezcla(280, 0, a) + 70 * sale ** 2}px) rotate(${mezcla(-7, 0, a)}deg) scale(${1 - 0.3 * sale})`;
+      const p = suave(tramo(f, largo - 2, listo));
+      const segundos = Math.round(p * 1104);
+      reloj.textContent = `${Math.floor(segundos / 60)}:${String(segundos % 60).padStart(2, "0")}`;
+      pista.firstChild.style.width = `${p * 100}%`;
+      const g = muelle(f - listo, 2.6, 0.4);
+      perilla.style.transform = `translate(${mezcla(x0, x1, p)}px, ${h / 2}px) scale(${mezcla(1, 0.7, g)})`;
+      casilla.style.transform = `scale(${Math.max(0.001, g)}) rotate(${mezcla(-40, 0, g)}deg)`;
+      tick.style.strokeDashoffset = 1 - llega(tramo(f, listo + 1, listo + 11));
+    };
+  },
+};
+
+/** El precio: el nombre de la opción a un lado, y las cifras que ruedan hasta parar cuando se dice. */
+function tablero(s, mundo, { nombre, texto, en, cifra }, y, h, desde) {
+  const [fondo, letra] = [MUNDOS[mundo], COLORES[mundo]];
+  const digitos = [...texto].map((c) => (/\d/.test(c) ? `<span class="cifra" data-n="${c}">${[..."01234567890123456789"].map((d) => `<span>${d}</span>`).join("")}</span>` : `<span>${c}</span>`)).join("");
+  const l = losa(s, { x: IZQ - 14, y, w: ANCHO + 28, h, fondo, letra, relleno: 46, r: 52, bi: 24, bd: 24, html: `<p>${enLineas(nombre, 2).join("<br>")}</p><strong>${digitos}</strong>` });
+  l.classList.add("tablero");
+  const [letrero, numero] = l.children;
+  // El precio es lo más grande; el nombre se ajusta a lo que queda.
+  for (let x = nombre.includes(" ") ? 58 : 72; x > 36 && letrero.offsetWidth + numero.offsetWidth > ANCHO + 28 - 92 - 34; x -= 2) letrero.style.fontSize = `${x}px`;
+  const cifras = [...l.querySelectorAll(".cifra")];
+  suena(desde + en - 4, "tablero"), suena(desde + en + 4, "cifras"), suena(desde + cifra + 8, "precio");
+  return (f, sigue) => {
+    const a = muelle(f - en + 5, 2.1, 0.58);
+    const golpe = f > cifra + 8 ? 0.07 * Math.exp(-(f - cifra - 8) * 0.16) * Math.cos((f - cifra - 8) * 0.7) : 0;
+    l.style.opacity = tramo(f, en - 5, en - 3);
+    // Al llegar el siguiente, este se hace a un lado.
+    l.style.transform = `translateY(${mezcla(420, 0, a)}px) rotate(${mezcla(-9, 0, a)}deg) scale(${mezcla(0.7, 1, a) + golpe - 0.04 * sigue})`;
+    cifras.forEach((c, i) => {
+      const p = 1 - (1 - tramo(f, en, cifra + 5 + i * 1.4)) ** 2.2;
+      c.firstChild.style.marginTop = `${-(10 + Number(c.dataset.n)) * p}em`;
+    });
+  };
+}
+/** Lo que no tiene precio fijo: cada letra llega con su talla, y todas terminan calzando. */
+function tableroAMedida(s, mundo, { texto, en }, y, h, desde) {
+  const [fondo, letra] = [MUNDOS[mundo], COLORES[mundo]];
+  const l = losa(s, { x: IZQ - 14, y, w: ANCHO + 28, h, fondo, letra, relleno: 50, r: 56, bi: 26, bd: 26, html: `<div>${[...texto].map((c) => `<i>${c}</i>`).join("")}</div>` });
+  l.classList.add("tablero", "a-medida");
+  const linea = l.firstChild;
+  const letras = [...linea.children];
+  // El ancho de letra con que la línea llena el tablero.
+  let [a, b] = [50, 150];
+  for (let i = 0; i < 12; i++) {
+    linea.style.fontStretch = `${(a + b) / 2}%`;
+    if (linea.offsetWidth > ANCHO - 72) b = (a + b) / 2;
+    else a = (a + b) / 2;
+  }
+  linea.style.fontStretch = "";
+  linea.style.width = `${ANCHO - 72}px`;
+  const TALLAS = [140, 60, 150, 58, 130, 52, 146, 64], PESOS = [300, 900, 420, 850, 250, 800, 380, 900];
+  suena(desde + en - 4, "tablero"), suena(desde + en + 16, "resorte"), suena(desde + en + 30, "precio");
+  return (f) => {
+    const e = muelle(f - en + 5, 2.1, 0.58), calza = muelle(f - en - 14, 1.9, 0.5);
+    l.style.opacity = tramo(f, en - 5, en - 3);
+    l.style.transform = `translateY(${mezcla(420, 0, e)}px) rotate(${mezcla(-9, 0, e)}deg) scale(${mezcla(0.7, 1, e)})`;
+    letras.forEach((x, i) => {
+      x.style.fontStretch = `${acota(mezcla(TALLAS[i % 8], a, calza), 50, 150)}%`;
+      x.style.fontWeight = acota(mezcla(PESOS[i % 8], 900, calza), 100, 900);
+      x.style.transform = `translateY(${(1 - muelle(f - en - i * 1.2, 2.4, 0.6)) * (i % 2 ? 130 : -130)}px)`;
+    });
+  };
+}
+
+/** Con qué cuadro parte cada bucle 3D, contando desde que empieza la escena. */
+const PARTE = { bots: -4, web: -11, apps: 9, reels: 46, video: 10, medida: 4 };
+/** En qué cuadro del bucle queda instalada la app: tiene que caer justo cuando se dice «teléfono». */
+const INSTALA = 32;
+
+function servicio(s, e) {
+  const { opciones } = catalogo.servicios.find((x) => x.id === e.servicio);
+  const hora = (m) => m.en - e.desde;
+  const cuando = (palabra, si) => {
+    const p = e.palabras.find((p) => pelar(p.t) === pelar(palabra));
+    return p ? hora(p) : si;
+  };
+  const cortas = e.titulo.length < 8;
+  const t = titularDicho(s, e, e.titulo, { y: 292, alto: cortas ? 214 : 158, lineas: e.titulo.length > 11 ? 2 : 1, tope: 150 });
+
+  // De las marcas: lo que incluye, y cada opción con su precio.
+  const incluye = [], precios = [];
+  e.marcas.forEach((m, i) => {
+    const sigue = e.marcas[i + 1];
+    if (m.t.startsWith("=")) precios.push({ texto: m.t.slice(1), en: hora(m) });
+    else if (sigue?.t.startsWith("$")) precios.push({ nombre: m.t, texto: sigue.t, en: hora(m), cifra: hora(sigue) });
+    else if (!m.t.startsWith("$")) incluye.push({ texto: mayuscula(m.t), en: hora(m), fin: hora(e.palabras[m.palabra + m.cuantas - 1]) });
+  });
+  for (const { nombre, texto } of precios)
+    if (nombre && !opciones.some((o) => o.nombre === nombre && o.precio === Number(texto.replace(/\D/g, "")))) throw new Error(`«${e.capitulo}»: ${nombre} a ${texto} no está en el catálogo.`);
+
+  // El juguete manda mientras se cuenta qué es; después sube y se achica, para dejar sitio.
+  // Las piezas de «a medida» se abren hacia arriba y necesitan más aire.
+  const arriba = t.fin - (e.servicio === "medida" ? -14 : 26);
+  const [grande, medio, chico] = [
+    { w: Math.min(900, (1400 - arriba) * 1.08) },
+    { w: Math.min(760, (1026 - arriba) / 0.7) },
+    { w: Math.min(640, (962 - arriba) / 0.7) },
+  ];
+  grande.y = mezcla(arriba, 1400, 0.49);
+  for (const m of [medio, chico]) m.y = arriba + m.w / 2 - m.w * 0.05;
+  const capa = el("", "", s);
+  s.prepend(capa);
+  const juguete = bucle(capa, e.servicio, 1080);
+  juguete.c.className = "juguete";
+  const parte = e.servicio === "apps" ? INSTALA - cuando("teléfono", 136) : PARTE[e.servicio];
+
+  const [uno, dos] = [incluye[0]?.en - 9, precios[0].en - 10];
+  const primero = Math.min(uno || Infinity, dos);
+  const gesto = GESTOS[e.servicio]?.(s, { cuando, desde: e.desde, capa });
+
+  const alto = incluye.length > 2 ? 120 : 168;
+  const base = 1384 - incluye.length * (alto + 13) + 13;
+  const filas = incluye.map(({ texto, en, fin }, i) => {
+    const c = TONOS[e.mundo][i % 4];
+    const par = i % 2;
+    const l = losa(s, { x: IZQ - 14, y: base + i * (alto + 13), w: ANCHO + 28, h: alto, fondo: COLORES[c], letra: MUNDOS[c], relleno: 42, r: 42, ad: par ? 28 : 0, bd: par ? 0 : 28, html: `<span></span><span class="casilla" style="background:${MUNDOS[c]};color:${COLORES[c]};clip-path:${gajo(92, 86, { r: 24, bi: 10, bd: 10 })};margin-right:20px">${ICONOS.listo}</span>` });
+    l.classList.add("promesa");
+    const dentro = l.firstChild;
+    dentro.style.whiteSpace = "nowrap";
+    // En una línea si se lee bien; si no, en dos.
+    let mejor = { talla: 0 };
+    for (const n of [1, 2]) {
+      dentro.innerHTML = enLineas(texto, n).join("<br>");
+      let talla = 78;
+      for (; talla > 30; talla -= 2) {
+        l.style.fontSize = `${talla}px`;
+        if (dentro.offsetWidth < 640 && dentro.offsetHeight < alto - 24) break;
+      }
+      if (talla > mejor.talla * (n > 1 ? 1.12 : 1)) mejor = { talla, html: dentro.innerHTML };
+    }
+    dentro.innerHTML = mejor.html;
+    l.style.fontSize = `${mejor.talla}px`;
+    suena(e.desde + en - 7, "desliza", par ? 0.4 : -0.4), suena(e.desde + fin + 1, `listo${i}`, par ? 0.3 : -0.3);
+    return { l, en, fin, par, listo: l.querySelector("path"), casilla: l.querySelector(".casilla") };
+  });
+
+  const hp = precios.length > 1 ? 206 : 262;
+  const yp = 1384 - precios.length * (hp + 14) + 14;
+  const tableros = precios.map((p, i) => (p.nombre ? tablero : tableroAMedida)(s, e.mundo, p, yp + i * (hp + 14), hp, e.desde));
+
+  return {
+    titulos: [t],
+    usadas: t.usadas,
+    async pinta(f, n) {
+      const [a, b] = [muelle(f - uno, 1.7, 0.72) || 0, muelle(f - dos, 1.7, 0.72)];
+      const llegada = muelle(f + 3, 1.9, 0.6);
+      const w = mezcla(mezcla(grande.w, medio.w, a), chico.w, b) * (1 + 0.012 * Math.sin(n * 0.09));
+      const y = mezcla(mezcla(grande.y, medio.y, a), chico.y, b);
+      const z = (w / 1080) * mezcla(0.5, 1, llegada);
+      juguete.c.style.transform = `translate(540px, ${y + mezcla(500, 0, llegada)}px) rotate(${mezcla(13, 0, llegada)}deg) scale(${z}) translate(-540px, -540px)`;
+      await juguete.pinta(f + parte);
+      t.pinta(f);
+      gesto?.(f, tramo(f, primero - 4, primero + 5), { x: 540, y, w });
+      filas.forEach(({ l, en, fin, par, listo, casilla }, i) => {
+        const lado = par ? 1 : -1;
+        const c = muelle(f - en + 4, 2, 0.64);
+        // Se van de a una, cada una para su lado, cuando toca hablar del precio.
+        const sale = tramo(f, dos - 4 + i * 2, dos + 6 + i * 2) ** 2;
+        l.style.opacity = f < en - 4 || sale === 1 ? 0 : tramo(f, en - 4, en - 2);
+        l.style.transform = `translateX(${lado * (mezcla(1040, 0, c) + 1100 * sale)}px) rotate(${lado * (mezcla(7, 0, c) + 9 * sale)}deg)`;
+        listo.style.strokeDashoffset = 1 - llega(tramo(f, fin, fin + 10));
+        const g = muelle(f - fin, 2.8, 0.4);
+        casilla.style.transform = `scale(${mezcla(0.7, 1, g)}) rotate(${mezcla(-24, 0, g)}deg)`;
+      });
+      tableros.forEach((p, i) => p(f, precios[i + 1] ? suave(tramo(f, precios[i + 1].en - 5, precios[i + 1].en + 6)) : 0));
+    },
+  };
+}
+
 // ---------- Subtítulos, con la bola saltando de palabra en palabra ----------
 const LINEA = 27;
 /** Parte una frase en trozos de una línea: corta donde respira, y nunca por dentro de una marca ni dejando un «de» colgando. */
@@ -526,6 +857,7 @@ const escenas = guion.escenas.map((e) => {
   let titulos, usadas, pinta;
   if (e.escena === "hola") ({ titulos, usadas, pinta } = saludo(s, e));
   else if (e.escena === "cierre") ({ titulos, usadas, pinta } = despedida(s, e));
+  else if (e.escena === "servicio") ({ titulos, usadas, pinta } = servicio(s, e));
   else {
     // Sin número de paso, el titular es lo que se dice antes de la primera marca.
     const texto = e.paso ? e.capitulo : e.titulo ?? limpia(e.palabras.slice(0, Math.max(1, e.marcas[0]?.palabra ?? 3)).map((p) => p.t).join(" "));
@@ -551,13 +883,30 @@ await new Promise((f) => requestAnimationFrame(f));
 for (const e of escenas) e.picos = saltos(e.titulos, e.trozos);
 
 // ---------- El afiche: la imagen del botón, con sitio para él en medio ----------
-const cartel = seccion(guion.escenas[0].mundo);
+const enRonda = guion.escenas.map((e) => e.servicio).filter(Boolean);
+const cartel = seccion(enRonda.length ? "amarillo" : guion.escenas[0].mundo);
 let pintaCartel;
-function pintarCartel() {
-  pintaCartel ??= anillo(cartel, { w: 1080, h: 1920 });
+async function pintarCartel() {
   for (const x of escenas) x.s.style.visibility = "hidden";
   document.querySelector(".publico").style.visibility = bola.style.visibility = "hidden";
   cartel.style.visibility = "visible";
+  if (enRonda.length) {
+    // Los servicios en ronda, sobre un anillo tono sobre tono.
+    rueda(cartel, "amarillo")(200, 0);
+    const caja = cartel.querySelector(".rueda");
+    Object.assign(caja.style, { top: "960px", transform: "scale(1.5, 1.95)", opacity: 0.8 });
+    await Promise.all(enRonda.map(async (id, i) => {
+      const im = new Image();
+      im.src = `/web/publico/img/servicio-${id}.webp`;
+      await im.decode();
+      const a = (i / enRonda.length) * Math.PI * 2;
+      const z = 390 / Math.max(im.width, im.height);
+      im.style.cssText = `position:absolute;left:${540 + 306 * Math.sin(a) - (im.width * z) / 2}px;top:${960 - 640 * Math.cos(a) - (im.height * z) / 2}px;width:${im.width * z}px;rotate:${[-5, 7, -6, 5, -7, 6][i % 6]}deg`;
+      cartel.append(im);
+    }));
+    return;
+  }
+  pintaCartel ??= anillo(cartel, { w: 1080, h: 1920 });
   pintaCartel.pinta({ x: 540, y: 985, ancho: 985, giro: 0.12, a: 0, bola: -9, altura: 0.98, sube: (i) => 0.55 * Math.exp(-(((lejos(i, 0.12, 0.6)) / 3.2) ** 2)) });
 }
 
@@ -611,14 +960,20 @@ async function pintar(n) {
   });
 }
 
-const marcaCapitulos = { duracion: TOTAL / 30, capitulos: guion.escenas.map((e) => ({ nombre: e.capitulo, desde: +(e.desde / 30).toFixed(3), mundo: e.mundo })) };
+const marcaCapitulos = { duracion: TOTAL / 30, capitulos: guion.escenas.map((e) => ({ nombre: e.capitulo, desde: +(e.desde / 30).toFixed(3), mundo: e.mundo, ...(e.servicio && { servicio: e.servicio }) })) };
 /** Los subtítulos en texto, para el archivo .vtt. */
 const textos = escenas.flatMap((e) => {
   const dichas = e.palabras.map((p, i) => ({ ...p, i }));
   const frases = [...new Set(dichas.map((p) => p.frase))].map((x) => dichas.filter((p) => p.frase === x));
   return frases.flatMap((g) => trozar(g, e.marcas)).map((ps, i, todos) => ({ desde: ps[0].en / 30, hasta: (todos[i + 1]?.[0].en ?? e.calla + 6) / 30, texto: ps.map((p) => p.t).join(" ") }));
 });
-Object.assign(window, { pintar, pintarCartel, TOTAL, datos: { ...marcaCapitulos, textos }, listo: true });
+/** Cuándo empieza y termina cada frase: con eso se escriben los subtítulos en otros idiomas. */
+const frases = escenas.map((e) => [...new Set(e.palabras.map((p) => p.frase))].map((x, i, todas) => {
+  const [aqui, sigue] = [x, todas[i + 1]].map((y) => e.palabras.find((p) => p.frase === y)?.en);
+  return { desde: aqui / 30, hasta: (sigue ?? e.calla + 6) / 30 };
+}));
+golpes.sort((a, b) => a.n - b.n);
+Object.assign(window, { pintar, pintarCartel, TOTAL, datos: { ...marcaCapitulos, textos, frases, golpes }, listo: true });
 await pintar(Number(location.hash.slice(1)) || 0);
 </script>
 </body>

@@ -1,19 +1,31 @@
-"""La música y los sonidos del video «Cómo trabajamos», hechos a la medida de la voz.
+"""La música y los sonidos de los videos con voz, hechos a la medida de lo que se dice.
 
-    python musica-proceso.py taller/ salida.wav     lee taller/voz.wav y taller/tiempos.json
+    python musica-relato.py taller/ salida.wav     lee voz.wav, tiempos.json y golpes.json
 
 El compás sale de la duración de cada escena, así que calza con cualquier texto. Cuando habla
-la voz, la música se aparta; en cada cambio de escena, los gajos suben con una escala.
+la voz, la música se aparta; en cada cambio de escena, los gajos suben con una escala. El guion
+puede elegir en «musica» el tono (en semitonos) y cuál melodía va; golpes.json lo entrega la página.
 """
 
+import json
 import sys
+from pathlib import Path
 
 import numpy as np
 
-from instrumentos import SR, TAU, azar, banda, barrido, bombo, burbuja, campana, clic, hz, palma, plato, t_, tecla
+import instrumentos
+from instrumentos import SR, TAU, azar, banda, barrido, bombo, burbuja, campana, clic, palma, plato, t_, tecla
 from mezcla import CUADRO, abrir, bombeo, mezclar, pistas, poner
 
 guion, voz = abrir(sys.argv[1])
+suenan = json.loads((Path(sys.argv[1]) / "golpes.json").read_text())
+MUSICA = {"tono": 0, "dibujo": 0, **guion.get("musica", {})}
+
+
+def hz(nota):
+    return instrumentos.hz(nota) * 2 ** (MUSICA["tono"] / 12)
+
+
 PULSO = 16 * CUADRO
 N = guion["cuadros"] * CUADRO
 escenas = guion["escenas"]
@@ -39,7 +51,10 @@ for k, e in enumerate(escenas):
         compases.append(((e["desde"] + p * 16) * CUADRO, dura, nombre, k))
         p += dura
 
-DIBUJO = [0, None, 2, None, 3, None, 1, 4, None, 2, None, 3, 1, None, 4, None]
+DIBUJO = [
+    [0, None, 2, None, 3, None, 1, 4, None, 2, None, 3, 1, None, 4, None],
+    [4, None, None, 2, 3, None, 0, None, 2, None, 4, 3, None, 1, 2, None],
+][MUSICA["dibujo"]]
 for en, pulsos, nombre, k in compases:
     grave, voces = ACORDES[nombre]
     largo = pulsos * PULSO + SR // 3
@@ -124,9 +139,44 @@ for e in escenas:
         elif e["escena"] == "compromisos":
             poner(efectos, barrido(0.3, 900, 3000, 0.6), en - 7 * CUADRO, 0.1, lado)
             listo(e["palabras"][m["palabra"] + m["cuantas"] - 1]["en"] * CUADRO + CUADRO, i)
-        elif e["escena"] not in ("hola", "cierre"):
+        elif e["escena"] not in ("hola", "servicio", "cierre"):
             poner(efectos, madera, en + CUADRO, 0.62, lado * 0.4)
             poner(efectos, tecla(hz(("D4", "F#4", "A4", "D5")[i % 4])), en + CUADRO, 0.16)
+
+# Lo que la página dice que suena: (onda, cuadros de atraso, nivel, lado).
+def golpe_sordo(f=92, dura=0.5, cae=7):
+    t = t_(dura)
+    return np.sin(TAU * np.cumsum(f * np.exp(-t * 9) + 40) / SR) * np.exp(-t * cae)
+
+
+def acorde(notas, cada, nivel, voz_=campana):
+    return [(voz_(hz(v)), i * cada, nivel, -0.4 + 0.8 * i / max(1, len(notas) - 1)) for i, v in enumerate(notas)]
+
+
+t = t_(0.9)
+resorte = np.sin(TAU * np.cumsum(190 + 150 * t + (120 * np.exp(-t * 3)) * np.sin(TAU * 13 * t)) / SR) * np.exp(-t * 4.2) * np.clip(t / 0.004, 0, 1)
+SONIDOS = {
+    "burbuja": lambda k: [(burbuja(440 + 60 * (k % 3), 960 + 120 * (k % 3)), 0, 0.3, 0)],
+    "noche": lambda k: [*acorde(["A5", "E5", "D5", "A4"], 5, 0.07), (barrido(0.8, 2400, 300, 0.4), -4, 0.08, 0)],
+    "abre": lambda k: [(barrido(0.32, 700, 3000, 0.6), 0, 0.11, 0), (madera, 6, 0.4, 0)],
+    "tecla": lambda k: [(clic, 0, 0.3, 0), (tecla(hz(("D6", "F#6", "A6", "E6")[k % 4])), 0, 0.045, 0)],
+    "listo": lambda k: acorde((["A5", "D6"], ["B5", "E6"], ["D6", "F#6"])[k % 3], 2.1, 0.09),
+    "vuela": lambda k: [(barrido(0.42, 500, 3200, 0.55, 1.2), -4, 0.17, 0)],
+    "clic": lambda k: [(clic, 0, 0.45, 0), (clic, 3, 0.35, 0)],
+    "toca": lambda k: [(clic, 0, 0.5, 0), (burbuja(520, 980, 0.1), 0.5, 0.3, 0)],
+    "desliza": lambda k: [(barrido(0.3, 900, 3000, 0.6), 0, 0.1, 0)],
+    "tablero": lambda k: [(barrido(0.3, 500, 2600, 0.65), -3, 0.13, 0), (golpe_sordo(110, 0.4, 9), 5, 0.42, 0), (madera, 5, 0.42, 0)],
+    "cifras": lambda k: [(clic, 26 * (1 - (1 - i / 14) ** 0.6), 0.16 + 0.008 * i, 0.3 * np.sin(i)) for i in range(14)],
+    "precio": lambda k: acorde((["E6", "A6", "D7"], ["F#6", "B6", "D7"])[k % 2], 1.8, 0.11),
+    "resorte": lambda k: [(resorte, 0, 0.24, 0), (burbuja(200, 700, 0.3), 0, 0.16, 0)],
+}
+veces = {}
+for g in suenan:
+    # «listo2» es el tercero de una lista: cada uno suena un poco más alto.
+    que, orden = (g["que"][:-1], int(g["que"][-1])) if g["que"][-1].isdigit() else (g["que"], None)
+    veces[que] = veces.get(que, -1) + 1
+    for onda, atraso, nivel, lado in SONIDOS[que](veces[que] if orden is None else orden):
+        poner(efectos, onda, (g["n"] + atraso) * CUADRO, nivel, np.clip(lado + g["lado"], -0.9, 0.9))
 
 # El público celebra al final: muchas voces y muchas palmas, cada una a su aire.
 final = escenas[-1]["desde"] * CUADRO

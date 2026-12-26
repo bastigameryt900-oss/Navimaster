@@ -766,6 +766,14 @@ main[data-llegada] {
 .relato-fin {
   animation: vt-aparece 0.25s;
 }
+.relato-fin.de-servicio {
+  animation: sube-fin 0.7s var(--muelle-suave);
+}
+@keyframes sube-fin {
+  from {
+    transform: translateY(110%);
+  }
+}
 .relato-fin > * {
   animation: brota 0.7s 0.1s var(--muelle-suave) backwards;
 }

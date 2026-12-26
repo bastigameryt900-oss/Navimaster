@@ -231,7 +231,7 @@
 .pie :is(ul, .plano) + h2 {
   margin-top: 18px;
 }
-.pie li a,
+.pie li a:not(.idiomas a),
 .pie-lugar {
   display: inline-flex;
   align-items: center;

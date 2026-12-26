@@ -10,7 +10,7 @@ import { Reproducir } from "../ui/Iconos";
 
 /** Abre el video con voz que cuenta el proceso completo. */
 const ComoTrabajamos = ({ aspecto }: { aspecto?: Aspecto }) => (
-  <Boton aspecto={aspecto} antes={<Reproducir />} onClick={abrirVideo}>
+  <Boton aspecto={aspecto} antes={<Reproducir />} onClick={() => abrirVideo("proceso")}>
     Cómo trabajamos
   </Boton>
 );
@@ -21,7 +21,12 @@ export function Servicios() {
     <>
       <Cabeza mundo="rojo" titulo="Servicios y precios" desde={2}>
         <p>Bots, sitios web, aplicaciones y videos hechos a tu medida, con precios claros desde el primer mensaje. Todos en pesos chilenos (CLP).</p>
-        <ComoTrabajamos />
+        <div className="fila-botones">
+          <Boton antes={<Reproducir />} onClick={() => abrirVideo("servicios")}>
+            Ver todo explicado
+          </Boton>
+          <ComoTrabajamos aspecto="suave" />
+        </div>
       </Cabeza>
       <div className="contenido">
         <ul className="pila">
@@ -35,7 +40,6 @@ export function Servicios() {
           <Boton className="reluce" onClick={() => ir({ pantalla: "cotizar" })}>
             Armar mi cotización
           </Boton>
-          <ComoTrabajamos aspecto="suave" />
         </div>
       </div>
     </>

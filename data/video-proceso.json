@@ -1,5 +1,5 @@
 {
-  "duracion": 59.733333333333334,
+  "duracion": 60.8,
   "capitulos": [
     {
       "nombre": "Hola",
@@ -23,17 +23,17 @@
     },
     {
       "nombre": "Probamos y entregamos",
-      "desde": 35.2,
+      "desde": 36.267,
       "mundo": "naranja"
     },
     {
       "nombre": "Lo que siempre cumplimos",
-      "desde": 44.8,
+      "desde": 45.867,
       "mundo": "celeste"
     },
     {
       "nombre": "¿Partimos?",
-      "desde": 54.4,
+      "desde": 55.467,
       "mundo": "azul"
     }
   ]

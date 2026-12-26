@@ -1,6 +1,7 @@
 import { con, haciaWhatsapp, pesos, SERVICIOS, TEXTOS, type Idioma } from "../datos";
 import { recurso } from "../sitio";
 import { Anillo, Boton, Grada, Icono, IconoWhatsapp, Titulo, v } from "./piezas";
+import { VerExplicacion } from "./Relato";
 
 /** El bucle 3D de un servicio. Su suelo es del mismo color que la sección: no se le ve el borde. */
 const Bucle = ({ cual }: { cual: string }) => (
@@ -20,6 +21,7 @@ export function Servicios({ idioma }: { idioma: Idioma }) {
         <p className="entrada" data-entra="sube">
           {t.lead} {t.currencyNote}
         </p>
+        <VerExplicacion idioma={idioma} />
       </header>
       <div className="pila">
         <nav className="ruleta" aria-label={extra.servicesNav}>
@@ -45,6 +47,7 @@ export function Servicios({ idioma }: { idioma: Idioma }) {
               <div className="panel-dentro ancho">
                 <div className="panel-escena">
                   <Bucle cual={s.id} />
+                  <VerExplicacion idioma={idioma} servicio={s.id} />
                 </div>
                 <div className="panel-texto">
                   <h3 id={`svc-${s.id}`} className="titulo" data-letras="" tabIndex={-1}>
@@ -102,6 +105,7 @@ export function Servicios({ idioma }: { idioma: Idioma }) {
           <div className="panel-dentro ancho">
             <div className="panel-escena">
               <Bucle cual="medida" />
+              <VerExplicacion idioma={idioma} servicio="medida" />
             </div>
             <div className="panel-texto">
               <h3 id="svc-custom" className="titulo" data-letras="" tabIndex={-1}>

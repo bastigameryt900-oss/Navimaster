@@ -1,6 +1,7 @@
 import catalogo from "../data/catalogo.json";
+import explica from "../data/video-servicios.json";
 import capitulos from "../data/video-proceso.json";
-import { COLORES, NOCHE, BLANCO, type Mundo } from "../lib/paleta";
+import { COLORES, FILA, NOCHE, BLANCO, type Mundo } from "../lib/paleta";
 import en from "./textos/en.json";
 import es from "./textos/es.json";
 import pt from "./textos/pt.json";
@@ -43,7 +44,7 @@ export const SERVICIOS = (Object.keys(COLOR) as Servicio[]).map((id) => ({ id, m
 const FORMATO: Record<Idioma, (n: number) => string> = {
   es: (n) => `$${n.toLocaleString("es-CL")}`,
   en: (n) => `$${n.toLocaleString("en-GB")}`,
-  pt: (n) => `$ ${n.toLocaleString("pt-BR")}`,
+  pt: (n) => `$\u00a0${n.toLocaleString("pt-BR")}`,
 };
 export const pesos = (l: Idioma, n: number) => FORMATO[l](n);
 /** «desde $70.000», o cómo se cobra lo que no tiene precio fijo. */
@@ -61,4 +62,7 @@ export const PROYECTOS: Proyecto[] = catalogo.proyectos.map((p) => ({
   resena: p.id === "kenpo" ? "yahir" : "alpaso",
 }));
 export const CAPITULOS = capitulos.capitulos.map((c) => ({ desde: c.desde, mundo: c.mundo as Mundo }));
-export { COLORES, NOCHE, BLANCO, type Mundo };
+/** Las partes del video que explica los servicios, con su comienzo y su final. */
+export const DURACION = explica.duracion;
+export const EXPLICA = explica.capitulos.map((c, i, todas) => ({ desde: c.desde, hasta: todas[i + 1]?.desde ?? DURACION, mundo: c.mundo as Mundo, servicio: c.servicio as Servicio | "medida" | undefined }));
+export { COLORES, FILA, NOCHE, BLANCO, type Mundo };

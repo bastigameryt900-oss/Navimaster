@@ -1,0 +1,572 @@
+/* ---------- «Ver explicación» ---------- */
+.explica {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  min-height: 62px;
+  padding: 7px 22px 7px 8px;
+  border-radius: 21px;
+  background: var(--noche);
+  color: #fff;
+  line-height: 1.15;
+  text-align: left;
+  text-decoration: none;
+  --foco: var(--texto);
+}
+.explica-bola {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--bola);
+  color: var(--noche);
+}
+.explica-bola .icono {
+  width: 28px;
+  height: 28px;
+  translate: 1px 0;
+}
+.explica-texto {
+  position: relative;
+  display: grid;
+  gap: 2px;
+}
+.explica b {
+  font-family: var(--letra-titular);
+  font-size: 1.08rem;
+  font-weight: 850;
+  font-stretch: 106%;
+}
+.explica small {
+  color: #c5ccf5;
+  font-size: 0.86rem;
+}
+.explica.entera {
+  min-height: 74px;
+  padding: 9px 28px 9px 11px;
+  border-radius: 25px;
+}
+.explica.entera .explica-bola {
+  width: 56px;
+  height: 56px;
+}
+.explica.entera b {
+  font-size: 1.28rem;
+}
+.servicios .cabeza-seccion .explica {
+  justify-self: start;
+  margin-top: 8px;
+}
+/* La bola rebota cuando el botón se puede tocar, y al llegar cae desde arriba. */
+@media (hover: hover) {
+  .explica:hover .explica-bola {
+    animation: bota-chica 0.4s cubic-bezier(0.3, 0, 0.7, 1) infinite alternate;
+  }
+}
+.explica:focus-visible .explica-bola {
+  animation: bota-chica 0.4s cubic-bezier(0.3, 0, 0.7, 1) infinite alternate;
+}
+@keyframes bota-chica {
+  from {
+    transform: translateY(3px) scale(1.12, 0.86);
+  }
+  26% {
+    transform: none;
+  }
+  to {
+    transform: translateY(-15px);
+  }
+}
+.panel-escena .explica {
+  position: absolute;
+  z-index: 1;
+  left: 50%;
+  bottom: 0;
+  width: max-content;
+  translate: -50% 0;
+}
+.js .panel-escena:not(.visto) .explica {
+  transform: translateY(130px) rotate(-14deg) scale(0.4);
+  opacity: 0;
+}
+.panel-escena .explica {
+  transition:
+    transform 0.9s var(--muelle) 0.4s,
+    opacity 0.2s 0.4s;
+}
+
+/* ---------- El reproductor ---------- */
+.relato {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  touch-action: none;
+  transition: background-color 0.45s;
+  /* Lo que se lee sobre la sección que se ve: cada parte tiene además su propio color. */
+  --sobre-color: var(--sobre-mundo);
+}
+.relato[open] {
+  display: grid;
+  place-items: center;
+}
+.relato.cierra {
+  animation: guarda-relato 0.24s ease-in forwards;
+}
+@keyframes guarda-relato {
+  to {
+    transform: translateY(100%);
+  }
+}
+.relato::backdrop {
+  background: none;
+}
+.relato-caja {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.relato-marco {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+}
+.relato video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.relato-toque {
+  position: absolute;
+  inset: 0;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.relato-anillo {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: 106vmax;
+  height: 106vmax;
+  max-width: none;
+  margin: -53vmax;
+  opacity: 0;
+}
+.relato-anillo path {
+  fill: var(--mundo-2);
+  transition: fill 0.45s;
+}
+
+/* Las partes, como barras que se van llenando. */
+.relato-partes {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--arriba) + 4px);
+  left: 50%;
+  display: flex;
+  gap: 2px;
+  width: min(100% - 28px, 9 / 16 * (100svh - 48px));
+  translate: -50% 0;
+}
+.relato-partes li {
+  flex: 1 1 22px;
+}
+.relato-partes button {
+  display: grid;
+  align-items: center;
+  width: 100%;
+  height: 34px;
+  border-radius: 8px;
+  /* Cada barra se pinta para la sección que se ve, no para la suya. */
+  color: inherit;
+}
+.relato-partes i {
+  position: relative;
+  display: block;
+  height: 10px;
+  background: color-mix(in srgb, currentColor 32%, transparent);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 4px) 100%, 4px 100%);
+}
+.relato-partes i::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: currentColor;
+  transform: scaleX(var(--v, 0));
+  transform-origin: 0 50%;
+}
+.relato-partes span:not(.ola-dentro) {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.relato:has([data-espera]) .relato-partes i {
+  animation: espera-relato 1.3s calc(0.4s + var(--k, 0) * 0.09s) ease-in-out infinite;
+}
+.relato-partes li:nth-child(2) {
+  --k: 1;
+}
+.relato-partes li:nth-child(3) {
+  --k: 2;
+}
+.relato-partes li:nth-child(4) {
+  --k: 3;
+}
+.relato-partes li:nth-child(5) {
+  --k: 4;
+}
+.relato-partes li:nth-child(6) {
+  --k: 5;
+}
+.relato-partes li:nth-child(7) {
+  --k: 6;
+}
+.relato-partes li:nth-child(8) {
+  --k: 7;
+}
+@keyframes espera-relato {
+  28% {
+    transform: translateY(-5px) scaleY(1.7);
+  }
+  56% {
+    transform: none;
+  }
+}
+
+.relato-botones {
+  position: absolute;
+  z-index: 2;
+  top: calc(var(--arriba) + 40px);
+  right: 14px;
+  display: flex;
+  flex-direction: row-reverse;
+  gap: 8px;
+}
+.relato-botones .redondo {
+  position: relative;
+  width: 48px;
+  height: 48px;
+  border-radius: 16px;
+  background: var(--sobre-mundo);
+  color: var(--mundo);
+  transition: scale 0.45s var(--muelle);
+}
+html[data-theme="daltonic"] .relato-botones .redondo {
+  color: var(--fondo);
+}
+@media (hover: hover) {
+  .relato-botones .redondo:hover {
+    background: var(--sobre-mundo);
+    scale: 1.1;
+  }
+}
+/* Pausa, reproducir y ver de nuevo son el mismo botón: uno sale girando y entra el otro. */
+[data-hace="pausa"] .icono {
+  grid-area: 1 / 1;
+  scale: 0;
+  rotate: -90deg;
+  transition:
+    scale 0.4s var(--muelle),
+    rotate 0.4s var(--muelle);
+}
+.relato-caja:not([data-estado]) [data-hace="pausa"] .icono-pausa,
+[data-estado="anda"] [data-hace="pausa"] .icono-pausa,
+[data-estado="quieto"] [data-hace="pausa"] .icono-play,
+[data-estado="fin"] [data-hace="pausa"] .icono-otra {
+  scale: 1;
+  rotate: 0deg;
+}
+.icono-sonido path {
+  transition: translate 0.35s var(--muelle);
+}
+.icono-sonido .onda {
+  transition: opacity 0.2s;
+}
+.icono-sonido .tacha {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.25s ease-out;
+}
+[data-mudo] .icono-sonido .onda {
+  opacity: 0;
+}
+[data-mudo] .icono-sonido .tacha {
+  stroke-dashoffset: 0;
+}
+.relato-pausa {
+  position: absolute;
+  left: 50%;
+  top: 46%;
+  width: 92px;
+  height: 92px;
+  margin: -46px;
+  scale: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    scale 0.45s var(--muelle),
+    opacity 0.12s;
+}
+[data-estado="quieto"] .relato-pausa {
+  scale: 1;
+  opacity: 1;
+}
+
+/* Los subtítulos en otro idioma, encima de los que ya trae el video. */
+.relato-texto {
+  position: absolute;
+  inset-inline: 16px;
+  top: 75.8%;
+  display: grid;
+  place-items: center;
+  min-height: 9.2%;
+  padding: 7px 14px;
+  margin-top: -4.6svh;
+  border-radius: 18px;
+  background: var(--noche);
+  color: #fff;
+  font-size: clamp(1rem, 2.35svh, 1.35rem);
+  font-weight: 550;
+  line-height: 1.22;
+  text-align: center;
+  text-wrap: balance;
+  pointer-events: none;
+}
+
+/* Al terminar una parte: los precios siguen a la vista, y abajo, lo que se puede hacer. */
+.relato-fin,
+.relato-falla {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 0;
+  display: grid;
+  gap: 9px;
+  padding: 15px 16px calc(16px + var(--abajo));
+  background: var(--mundo);
+  color: var(--sobre-mundo);
+}
+.relato-fin::before,
+.relato-falla::before {
+  content: "";
+  position: absolute;
+  inset: auto 0 calc(100% - 1px);
+  height: 24px;
+  background: linear-gradient(90deg, var(--rojo) 12.5%, var(--amarillo) 0 25%, var(--celeste) 0 37.5%, var(--verde) 0 50%, var(--naranja) 0 62.5%, var(--azul) 0 75%, var(--amarillo-claro) 0 87.5%, var(--rojo) 0);
+  clip-path: polygon(0 100%, 0 30%, 12% 0, 12.5% 60%, 13% 10%, 24.5% 30%, 25% 70%, 26% 0, 37% 12%, 37.5% 60%, 38% 30%, 49.5% 0, 50% 60%, 51% 14%, 62% 0, 62.5% 60%, 63% 34%, 74.5% 8%, 75% 60%, 76% 0, 87% 20%, 87.5% 60%, 88% 10%, 100% 34%, 100% 100%);
+}
+.relato-fin {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  animation: sube-relato 0.75s var(--muelle-suave);
+}
+.relato-fin > .boton,
+.relato-fin > :has(+ [hidden]) {
+  grid-column: 1 / -1;
+}
+.relato-fin .plano {
+  display: none;
+}
+.relato-falla {
+  inset: 0;
+  align-content: center;
+  justify-items: center;
+  text-align: center;
+}
+.relato-falla::before {
+  display: none;
+}
+.relato-falla b {
+  font-family: var(--letra-titular);
+  font-size: 1.9rem;
+  font-weight: 900;
+}
+.relato-falla p {
+  margin-bottom: 14px;
+}
+@keyframes sube-relato {
+  from {
+    transform: translateY(110%);
+  }
+}
+:is(.relato-fin, .relato-falla) :is(.boton, .boton-2) {
+  width: 100%;
+  min-height: 56px;
+  padding-inline: 12px;
+  font-size: 0.98rem;
+  animation: brota-relato 0.7s 0.12s var(--muelle) backwards;
+}
+.relato-fin .boton-2 {
+  font-stretch: 84%;
+}
+.relato-fin > :nth-child(2) {
+  animation-delay: 0.2s;
+}
+.relato-fin > :nth-child(3) {
+  animation-delay: 0.28s;
+}
+@keyframes brota-relato {
+  from {
+    scale: 0.4;
+    rotate: -7deg;
+    opacity: 0;
+  }
+}
+
+/* En algo más ancho que un teléfono, el video va dentro de su marco. */
+@media (min-aspect-ratio: 13/20) {
+  .relato-caja {
+    width: auto;
+    height: min(100svh - 48px, 1100px);
+    aspect-ratio: 9 / 16;
+  }
+  .relato-marco {
+    border-radius: clamp(16px, 4.2svh, 38px);
+    box-shadow: 0 0 0 clamp(5px, 1svh, 9px) var(--noche);
+  }
+  .relato-anillo {
+    opacity: 0.42;
+    animation: gira 90s linear infinite;
+  }
+  .relato-partes {
+    top: 28px;
+    width: calc(9 / 16 * min(100svh - 48px, 1100px) - 34px);
+  }
+  .relato-botones {
+    top: 42px;
+  }
+}
+/* Si hay sitio al lado, los botones van ahí. */
+@media (min-aspect-ratio: 5/4) {
+  .relato-botones {
+    left: calc(100% + 34px);
+    right: auto;
+    top: 0;
+    flex-direction: row;
+  }
+  .relato-marco {
+    overflow: visible;
+  }
+  .relato video {
+    border-radius: clamp(16px, 4.2svh, 38px);
+  }
+  .relato-falla {
+    border-radius: clamp(16px, 4.2svh, 38px);
+  }
+  .relato-fin {
+    inset: auto auto 50% calc(100% + 34px);
+    grid-template-columns: minmax(0, 1fr);
+    width: min(330px, 50vw - 9 / 32 * min(100svh - 48px, 1100px) - 34px - max(16px, var(--costados)));
+    gap: 12px;
+    padding: 0;
+    background: none;
+    translate: 0 50%;
+    animation: none;
+  }
+  .relato-fin::before {
+    display: none;
+  }
+  .relato-fin .plano {
+    display: inline-flex;
+    justify-self: start;
+    margin-left: 6px;
+  }
+}
+/* Y con más todavía, las partes se leen con su nombre, a la izquierda. */
+@media (min-aspect-ratio: 5/4) and (min-width: 1080px) and (min-height: 600px) {
+  .relato-partes {
+    top: 50%;
+    left: auto;
+    right: calc(50% + 9 / 32 * min(100svh - 48px, 1100px) + 40px);
+    display: grid;
+    justify-items: end;
+    gap: min(10px, 1.1svh);
+    width: auto;
+    max-width: calc(50vw - 9 / 32 * min(100svh - 48px, 1100px) - 60px);
+    translate: 0 -50%;
+  }
+  .relato-partes button {
+    position: relative;
+    justify-items: end;
+    width: auto;
+    height: auto;
+    min-height: 46px;
+    padding: 8px 20px;
+    border-radius: 15px;
+    background: color-mix(in srgb, var(--sobre-color) 14%, transparent);
+    color: var(--sobre-color);
+    overflow: hidden;
+    transform-origin: 100% 50%;
+    transition:
+      scale 0.5s var(--muelle),
+      background-color 0.3s,
+      color 0.3s;
+  }
+  .relato-partes i {
+    position: absolute;
+    inset: 0;
+    height: auto;
+    background: none;
+    clip-path: none;
+  }
+  .relato-partes i::after {
+    background: #ffffff2b;
+  }
+  .relato-partes button:not([aria-current]) i::after {
+    background: color-mix(in srgb, currentColor 20%, transparent);
+  }
+  .relato-partes span:not(.ola-dentro) {
+    position: relative;
+    width: auto;
+    height: auto;
+    clip-path: none;
+    font-weight: 600;
+    text-align: right;
+    white-space: normal;
+  }
+  .relato-partes [aria-current] {
+    background: var(--noche);
+    color: #fff;
+    scale: 1.14;
+  }
+  .relato:has([data-espera]) .relato-partes i {
+    animation: none;
+  }
+  .relato:has([data-espera]) .relato-partes [aria-current] i {
+    background: linear-gradient(90deg, #0000, #ffffff3d, #0000) 0 0 / 60% 100% no-repeat;
+    animation: busca-relato 1s linear infinite;
+  }
+}
+@keyframes busca-relato {
+  from {
+    background-position: -150% 0;
+  }
+  to {
+    background-position: 250% 0;
+  }
+}
+/* Con el teléfono acostado no caben todos los botones: se achican. */
+@media (max-height: 480px) {
+  .relato-fin {
+    gap: 7px;
+  }
+  .relato-fin :is(.boton, .boton-2) {
+    min-height: 46px;
+    font-size: 0.95rem;
+  }
+  .relato-texto {
+    font-size: 0.82rem;
+  }
+}

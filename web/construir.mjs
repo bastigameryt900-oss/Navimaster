@@ -43,7 +43,7 @@ await Promise.all(hechas.map((p) => poner(p.archivo, p.html)));
 
 // ---------- Imágenes, letras y videos ----------
 const copiar = (de, a) => cp(path.join(RAIZ, de), path.join(SALIDA, a), { recursive: true });
-const MEDIOS = ["anillo-dia.webp", "anillo-noche.webp", "proceso.mp4", "proceso.webp", "proceso.vtt", ...["bots", "web", "apps", "reels", "video", "medida"].flatMap((n) => [`${n}.mp4`, `${n}.webp`])];
+const MEDIOS = ["anillo-dia.webp", "anillo-noche.webp", "proceso.mp4", "proceso.webp", "proceso.vtt", "servicios.mp4", "servicios.webp", "servicios-en.vtt", "servicios-pt.vtt", ...["bots", "web", "apps", "reels", "video", "medida"].flatMap((n) => [`${n}.mp4`, `${n}.webp`])];
 await copiar("web/publico", ".");
 await Promise.all([copiar("app/fonts", "fuentes"), copiar("public/proyectos", "proyectos"), ...MEDIOS.map((n) => copiar(`public/media/${n}`, `media/${n}`))]);
 
@@ -65,7 +65,7 @@ if (!vistaPrevia) {
 
   // Solo pueden correr los guiones del sitio: los de la cabecera se reconocen por su huella.
   const huellas = new Set(hechas.flatMap((p) => [...p.html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => `'sha256-${createHash("sha256").update(m[1]).digest("base64")}'`)));
-  const reglas = ["default-src 'self'", `script-src 'self' ${[...huellas].join(" ")}`, "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob:", "media-src 'self'", "connect-src 'self'", "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'self'"].join("; ");
+  const reglas = ["default-src 'self'", `script-src 'self' ${[...huellas].join(" ")}`, "style-src 'self' 'unsafe-inline'", "img-src 'self' data: blob:", "media-src 'self' blob:", "connect-src 'self'", "object-src 'none'", "base-uri 'self'", "form-action 'self'", "frame-ancestors 'self'"].join("; ");
   const parasiempre = "  Cache-Control: public, max-age=31536000, immutable";
   await poner(
     "_headers",

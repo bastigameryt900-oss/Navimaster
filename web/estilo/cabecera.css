@@ -320,6 +320,14 @@ html:not([data-lejos]) .subir {
   opacity: 0;
   visibility: hidden;
 }
+/* En pantallas chicas solo aparece al empezar a subir: así no tapa lo que se está leyendo. */
+@media (max-width: 899px) {
+  html[data-esconde] .subir {
+    scale: 0;
+    opacity: 0;
+    visibility: hidden;
+  }
+}
 .subir svg:first-child {
   position: absolute;
   inset: 0;

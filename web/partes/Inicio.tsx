@@ -4,6 +4,7 @@ import { Cotizar } from "./Cotizar";
 import { Portada } from "./Portada";
 import { Proyectos, RobotEnVivo, Propio } from "./Proyectos";
 import { ProximaApp, Nosotros, Preguntas, Proceso } from "./Estudio";
+import { Relato } from "./Relato";
 import { Servicios } from "./Servicios";
 
 export const Inicio = ({ idioma }: { idioma: Idioma }) => (
@@ -19,5 +20,6 @@ export const Inicio = ({ idioma }: { idioma: Idioma }) => (
     <Preguntas idioma={idioma} />
     <Cotizar idioma={idioma} />
     <Contacto idioma={idioma} />
+    <Relato idioma={idioma} />
   </>
 );

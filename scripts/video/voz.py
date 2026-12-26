@@ -3,6 +3,7 @@
     MODELOS=carpeta python voz.py data/guion-proceso.json salida/     deja salida/voz.wav y salida/tiempos.json
 
 El guion trae una sola voz («voz») o varias («voces»), y en ese caso cada escena dice cuál habla.
+Donde dice {bots-1} va el precio de esa opción en data/catalogo.json: se dice en palabras y se ve en cifras.
 
 Las frases ya dichas quedan guardadas en salida/frases: al cambiar el texto solo se graban las nuevas.
 
@@ -63,7 +64,33 @@ def oido():
 
 
 CIFRAS = {n: str(i) for i, n in enumerate("cero uno dos tres cuatro cinco seis siete ocho nueve diez".split())}
-MILES = {f"{i}0000": f"{n} mil".split() for i, n in enumerate("diez veinte treinta cuarenta cincuenta sesenta setenta ochenta noventa".split(), 1)}
+HASTA_29 = "cero un dos tres cuatro cinco seis siete ocho nueve diez once doce trece catorce quince dieciséis diecisiete dieciocho diecinueve veinte veintiún veintidós veintitrés veinticuatro veinticinco veintiséis veintisiete veintiocho veintinueve".split()
+DECENAS = "treinta cuarenta cincuenta sesenta setenta ochenta noventa".split()
+CIENTOS = "ciento doscientos trescientos cuatrocientos quinientos seiscientos setecientos ochocientos novecientos".split()
+
+
+def en_palabras(precio):
+    """17000 → «diecisiete mil». Los precios del estudio van de mil en mil."""
+    n, resto = divmod(precio, 1000)
+    if resto or not 0 < n < 1000:
+        raise SystemExit(f"No sé decir {precio}: tiene que ser un número redondo de miles, menor que un millón.")
+    if n == 1:
+        return "mil"
+    dicho = ["cien"] if n == 100 else [CIENTOS[n // 100 - 1]] * (n > 100)
+    n %= 100
+    if n >= 30:
+        dicho += [DECENAS[n // 10 - 3]] + ["y", HASTA_29[n % 10]] * (n % 10 > 0)
+    elif n:
+        dicho.append(HASTA_29[n])
+    return " ".join(dicho) + " mil"
+
+
+MILES = {f"{i}000": en_palabras(i * 1000).split() for i in range(2, 1000)}
+PRECIOS = {o["id"]: o["precio"] for x in json.loads((RAIZ / "data/catalogo.json").read_text())["servicios"] for o in x["opciones"]}
+
+
+def con_precios(texto):
+    return re.sub(r"\{([\w-]+)\}", lambda m: f"[{en_palabras(PRECIOS[m[1]])}|${PRECIOS[m[1]]:,}]".replace(",", "."), texto)
 
 
 def pelar(palabra):
@@ -103,8 +130,8 @@ def escuchar(x, sr):
         else:
             oidas[-1][0] += ficha
         oidas[-1][2] = cuando - margen + 0.08
-    # «70.000» son dos palabras dichas.
-    sueltas = [(q, a + (b - a) * i / 2, a + (b - a) * (i + 1) / 2) if pelar(p) in MILES else (q, a, b) for p, a, b in oidas for i, q in enumerate(MILES.get(pelar(p), [p]))]
+    # «70.000» son dos palabras dichas, y «35.000», cuatro.
+    sueltas = [(q, a + (b - a) * i / len(dichas), a + (b - a) * (i + 1) / len(dichas)) for p, a, b in oidas for dichas in [MILES.get(pelar(p), [p])] for i, q in enumerate(dichas)]
     return [(pelar(p), a, b) for p, a, b in sueltas if pelar(p)]
 
 
@@ -203,6 +230,7 @@ def compas(cuadros):
 
 MUNDOS = ["azul", "amarillo", "rojo", "verde", "naranja", "celeste"]
 for e in GUION["escenas"]:
+    e["dice"] = con_precios(e["dice"])
     if e.get("mundo") not in MUNDOS:
         sys.exit(f"«{e['capitulo']}»: el mundo tiene que ser uno de estos colores: {', '.join(MUNDOS)}.")
     if not re.search(r"\[[^\]]*\w[^\]]*\]", e["dice"]):
@@ -270,5 +298,5 @@ cuadros = np.sqrt(np.add.reduceat(voz**2, np.arange(n0) * (SR // CPS)) / (SR // 
 fuerza = np.clip(cuadros / np.percentile(cuadros[cuadros > 0.01], 92), 0, 1) ** 0.8
 
 sf.write(salida / "voz.wav", voz.astype(np.float32), SR)
-(salida / "tiempos.json").write_text(json.dumps({"cuadros": n0, "remate": n0 - COLA, "escenas": escenas, "fuerza": [round(float(f), 3) for f in fuerza]}, ensure_ascii=False))
+(salida / "tiempos.json").write_text(json.dumps({"cuadros": n0, "remate": n0 - COLA, "musica": GUION.get("musica", {}), "escenas": escenas, "fuerza": [round(float(f), 3) for f in fuerza]}, ensure_ascii=False))
 print(f"voz: {n0 / CPS:.1f} s")

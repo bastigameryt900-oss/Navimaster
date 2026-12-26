@@ -7,11 +7,12 @@ import { enRueda } from "@/lib/logo";
 import { sinMovimiento } from "@/lib/movimiento";
 import type { Mundo } from "@/lib/paleta";
 import { recurso } from "@/lib/recursos";
-import { abrirVideo, duracion } from "@/lib/video";
+import { abrirVideo, videos } from "@/lib/video";
 import { Banda } from "./ui/Bloque";
 import { Reproducir } from "./ui/Iconos";
 
 const TONOS: Mundo[] = ["amarillo", "rojo", "celeste", "naranja"];
+const segundos = Math.round(videos.proceso.duracion);
 
 /** Cómo trabajamos: el video con voz y, para quien prefiera leer, los cuatro pasos en una rueda. */
 export function Proceso() {
@@ -36,12 +37,12 @@ export function Proceso() {
           <h2>¿Cómo trabajamos?</h2>
           <p className="entradilla">Un proceso corto y transparente, de tu idea a la entrega. Te lo contamos en un video.</p>
         </div>
-        <button type="button" className="afiche gajo ola" onClick={abrirVideo} aria-label={`Ver el video: cómo trabajamos, ${Math.round(duracion)} segundos`}>
+        <button type="button" className="afiche gajo ola" onClick={() => abrirVideo("proceso")} aria-label={`Ver el video: cómo trabajamos, ${segundos} segundos`}>
           <img src={recurso("/media/proceso.webp")} alt="" width={720} height={1280} loading="lazy" decoding="async" draggable={false} />
           <span className="afiche-boton gajo">
             <Reproducir />
           </span>
-          <span className="afiche-dura gajo">Con voz, {Math.round(duracion)} segundos</span>
+          <span className="afiche-dura gajo">Con voz, {segundos} segundos</span>
         </button>
         <div className="rueda-pasos" role="group" aria-label="Pasos">
           {proceso.map((p, i) => (

@@ -16,7 +16,7 @@ import { Legal } from "./pantallas/Legal";
 import { Proyectos } from "./pantallas/Proyectos";
 import { Servicio } from "./pantallas/Servicio";
 import { Servicios } from "./pantallas/Servicios";
-import { VideoProceso } from "./VideoProceso";
+import { VideoConVoz } from "./VideoConVoz";
 
 export function App({ inicial }: { inicial: Ruta }) {
   usePreciosAlDia();
@@ -41,7 +41,8 @@ export function App({ inicial }: { inicial: Ruta }) {
         <Pantallas />
         <BarraPestanas />
         <Avisos />
-        <VideoProceso />
+        <VideoConVoz cual="proceso" />
+        <VideoConVoz cual="servicios" />
       </ProveedorNavegacion>
     </MotionConfig>
   );

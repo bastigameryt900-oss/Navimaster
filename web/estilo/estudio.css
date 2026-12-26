@@ -490,6 +490,9 @@
   justify-items: start;
   gap: 18px;
 }
+.preguntas .titulo {
+  font-size: clamp(2.35rem, 1rem + 3.5vw, 4.3rem);
+}
 .signo {
   position: relative;
   width: clamp(150px, 20vw, 260px);
@@ -545,6 +548,7 @@
 }
 .lista-preguntas {
   display: grid;
+  align-content: start;
   gap: 12px;
 }
 .pregunta {
@@ -569,6 +573,10 @@
 }
 .pregunta summary::-webkit-details-marker {
   display: none;
+}
+/* La letra de los títulos se apoya un poco alta en su línea. */
+.pregunta summary > span {
+  translate: 0 0.12em;
 }
 .pregunta summary i {
   position: relative;

@@ -1,0 +1,51 @@
+{
+  "duracion": 102.4,
+  "capitulos": [
+    {
+      "nombre": "Hola",
+      "desde": 0,
+      "mundo": "azul"
+    },
+    {
+      "nombre": "Bots de Discord",
+      "desde": 5.333,
+      "mundo": "azul",
+      "servicio": "bots"
+    },
+    {
+      "nombre": "Páginas web",
+      "desde": 24.533,
+      "mundo": "amarillo",
+      "servicio": "web"
+    },
+    {
+      "nombre": "Aplicaciones móviles",
+      "desde": 41.6,
+      "mundo": "celeste",
+      "servicio": "apps"
+    },
+    {
+      "nombre": "Reels",
+      "desde": 58.667,
+      "mundo": "rojo",
+      "servicio": "reels"
+    },
+    {
+      "nombre": "Videos para YouTube",
+      "desde": 71.467,
+      "mundo": "verde",
+      "servicio": "video"
+    },
+    {
+      "nombre": "Proyecto a medida",
+      "desde": 85.333,
+      "mundo": "naranja",
+      "servicio": "medida"
+    },
+    {
+      "nombre": "¿Cuál necesitas?",
+      "desde": 96,
+      "mundo": "azul"
+    }
+  ]
+}
