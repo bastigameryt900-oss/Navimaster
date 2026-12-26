@@ -11,6 +11,74 @@
   font-weight: 300 900;
   font-display: swap;
 }
+/* Mientras llegan las letras del sitio, la del sistema ocupa lo mismo que ellas: al cambiar, nada se corre. */
+@font-face {
+  font-family: "Anybody provisoria";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"), local("Liberation Sans Bold");
+  font-weight: 100 850;
+  font-stretch: 50% 108%;
+  size-adjust: 123%;
+  ascent-override: 64.6%;
+  descent-override: 19.5%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Anybody provisoria";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"), local("Liberation Sans Bold");
+  font-weight: 851 900;
+  font-stretch: 50% 108%;
+  size-adjust: 131%;
+  ascent-override: 60.7%;
+  descent-override: 18.3%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Anybody provisoria";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"), local("Liberation Sans Bold");
+  font-weight: 100 900;
+  font-stretch: 109% 116%;
+  size-adjust: 138%;
+  ascent-override: 57.6%;
+  descent-override: 17.4%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Anybody provisoria";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"), local("Liberation Sans Bold");
+  font-weight: 100 900;
+  font-stretch: 117% 150%;
+  size-adjust: 148.5%;
+  ascent-override: 53.5%;
+  descent-override: 16.2%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Rubik provisoria";
+  src: local("Arial"), local("ArialMT"), local("Roboto"), local("Roboto-Regular"), local("Liberation Sans");
+  font-weight: 300 450;
+  size-adjust: 103.5%;
+  ascent-override: 90.3%;
+  descent-override: 24.2%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Rubik provisoria";
+  src: local("Arial"), local("ArialMT"), local("Roboto"), local("Roboto-Regular"), local("Liberation Sans");
+  font-weight: 451 599;
+  size-adjust: 107.5%;
+  ascent-override: 87.0%;
+  descent-override: 23.3%;
+  line-gap-override: 0%;
+}
+@font-face {
+  font-family: "Rubik provisoria";
+  src: local("Arial Bold"), local("Arial-BoldMT"), local("Roboto Bold"), local("Roboto-Bold"), local("Liberation Sans Bold");
+  font-weight: 600 900;
+  size-adjust: 102.5%;
+  ascent-override: 91.2%;
+  descent-override: 24.4%;
+  line-gap-override: 0%;
+}
 
 /*
  * --dia va de 0 (noche) a 1 (día): cliente/ajustes.ts la mueve cuadro a cuadro y de
@@ -70,7 +138,7 @@
   --muelle: cubic-bezier(0.34, 1.56, 0.64, 1);
   --muelle-suave: cubic-bezier(0.22, 1.1, 0.36, 1);
   --salida: cubic-bezier(0.23, 1, 0.32, 1);
-  --letra-titular: Anybody, "Arial Black", ui-sans-serif, system-ui, sans-serif;
+  --letra-titular: Anybody, "Anybody provisoria", ui-sans-serif, system-ui, sans-serif;
 }
 @supports (transition-timing-function: linear(0, 1)) {
   :root {
@@ -221,7 +289,7 @@ body {
   margin: 0;
   background: var(--fondo);
   color: var(--texto);
-  font: 400 1.0625rem/1.55 Rubik, ui-sans-serif, system-ui, sans-serif;
+  font: 400 1.0625rem/1.55 Rubik, "Rubik provisoria", ui-sans-serif, system-ui, sans-serif;
   overflow-x: clip;
   overflow-wrap: break-word;
 }

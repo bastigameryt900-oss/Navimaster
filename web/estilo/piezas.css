@@ -23,6 +23,9 @@
   display: inline-block;
   white-space: nowrap;
 }
+.juntas {
+  white-space: nowrap;
+}
 .letra {
   display: inline-block;
   transform-origin: 50% 90%;

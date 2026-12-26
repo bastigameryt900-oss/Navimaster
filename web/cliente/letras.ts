@@ -17,9 +17,19 @@ export function letras() {
           continue;
         }
         const trozos = document.createDocumentFragment();
+        // Un espacio duro mantiene dos palabras en la misma línea.
+        let juntas: HTMLElement | undefined;
         for (const palabra of hijo.textContent!.split(/(\s+)/)) {
           if (!palabra.trim()) {
+            if (palabra === "\u00a0") {
+              const previa = trozos.lastChild as HTMLElement;
+              juntas = Object.assign(document.createElement("span"), { className: "juntas" });
+              previa.replaceWith(juntas);
+              juntas.append(previa, " ");
+              continue;
+            }
             trozos.append(palabra && " ");
+            juntas = undefined;
             continue;
           }
           const p = Object.assign(document.createElement("span"), { className: "palabra" });
@@ -29,7 +39,7 @@ export function letras() {
             n++;
             p.append(l);
           }
-          trozos.append(p);
+          (juntas ?? trozos).append(p);
         }
         hijo.replaceWith(trozos);
       }
