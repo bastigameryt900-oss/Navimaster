@@ -353,7 +353,7 @@ export function telefono(t: Taller): Modelo {
       // En la tapa, «arriba» del teléfono es hacia el borde de atrás: está de cabeza.
       const [p, q]: V3[] = [[-f.de[0], D - f.de[1], 0.08], [-f.a[0], D - f.a[1], f.a[2]]];
       const en: V3 = [mezcla(p[0], q[0], l), mezcla(p[1], q[1], l), mezcla(p[2], q[2], l)];
-      pon(f.p, k < 0.56 ? OCULTA : por(m.tapa, mueve(...en), giraZ(Math.PI + vivo * Math.sin(s * 1.3 + f.n) * 0.07), giraY(f.a[0] * 0.16 * sale), giraX(-(f.a[1] - 3) * 0.14 * sale)));
+      pon(f.p, k < 0.56 ? OCULTA : por(m.tapa, mueve(...en), giraZ(Math.PI + vivo * Math.sin(s * 1.3 + f.n) * 0.07), giraY(f.a[0] * 0.16 * sale), giraX(-(f.a[1] - 3) * 0.14 * sale), talla(mezcla(0.58, 1, entre(l)))));
       f.tira(pon, k < 0.74 ? OCULTA : por(m.tapa, hacia(p, en, [1, 0, 0])), Math.max(0.01, Math.hypot(...resta(en, p)) - 0.05));
     }
     const llega = muelle(tramo(k, 0.86, 1.05) * 1.4, 8);

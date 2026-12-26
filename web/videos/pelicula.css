@@ -1,0 +1,381 @@
+/* La película con voz: 720 × 1280 puntos, siempre los mismos. Usa las cartulinas y las letras del sitio. */
+@import "../estilo/base.css";
+@import "../estilo/piezas.css";
+
+html {
+  font-size: 16px;
+}
+body {
+  width: 720px;
+  height: 1280px;
+  overflow: hidden;
+}
+.cuadro {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: var(--mundo) var(--grano);
+  color: var(--sobre-mundo);
+  font-family: Asap, sans-serif;
+}
+.cuadro > *,
+.cuadro > .tres canvas {
+  position: absolute;
+}
+.tres,
+.lamina,
+.vuelta {
+  inset: 0;
+  width: 720px;
+  height: 1280px;
+}
+.vuelta {
+  position: absolute;
+  z-index: 9;
+}
+.lamina {
+  overflow: visible;
+}
+
+/* ---------- El titular ---------- */
+.cuadro .titulo {
+  z-index: 3;
+  margin: 0;
+  line-height: 0.88;
+  white-space: nowrap;
+  text-align: center;
+}
+.cuadro .titulo b {
+  display: block;
+  font-weight: 900;
+}
+.bajada {
+  z-index: 3;
+  left: 40px;
+  width: 640px;
+  font-size: 35px;
+  font-weight: 700;
+  line-height: 1.16;
+  text-align: center;
+}
+.cuadro .numero {
+  position: absolute;
+  z-index: 3;
+  margin: 0;
+  color: var(--mundo);
+  font: 900 268px/0.8 var(--letra-titular);
+  -webkit-text-stroke: 26px #fff;
+  paint-order: stroke fill;
+  filter: drop-shadow(1px 1px 0 #0b104633) drop-shadow(5px 11px 9px #0b10464d);
+}
+
+/* ---------- La banda de abajo, donde caen los papeles y se leen los subtítulos ---------- */
+.banda {
+  z-index: 5;
+}
+.dicho {
+  z-index: 6;
+  left: 40px;
+  width: 640px;
+  top: 1040px;
+  height: 128px;
+  display: grid;
+  place-items: center;
+}
+.dicho p {
+  max-width: 640px;
+  margin: 0;
+  padding: 11px 20px 14px;
+  background: #fff var(--grano);
+  color: var(--noche);
+  font-size: 37px;
+  font-weight: 680;
+  line-height: 1.24;
+  text-align: center;
+  text-wrap: balance;
+  box-shadow: 1px 1px 0 #0b104626, 3px 6px 9px #0b104652;
+}
+.dicho i {
+  position: relative;
+  font-style: normal;
+  background: linear-gradient(var(--marca, var(--amarillo)) 0 0) 0 62% / calc(var(--v, 0) * 100%) 64% no-repeat;
+}
+
+/* ---------- Las cintas con lo que incluye ---------- */
+.cinta {
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  height: 68px;
+  padding: 0 24px 0 11px;
+  background: #fff var(--grano);
+  color: var(--noche);
+  font-size: 33px;
+  font-weight: 720;
+  letter-spacing: -0.005em;
+  white-space: nowrap;
+  box-shadow: 1px 1px 0 #0b104626, 4px 8px 10px #0b10464d;
+}
+.cinta .icono {
+  width: 34px;
+  height: 34px;
+}
+.timbre {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--mundo) var(--grano);
+  color: var(--sobre-mundo);
+  box-shadow: 1px 2px 3px #0b10464d;
+}
+.timbre .icono {
+  stroke-width: 3.6;
+}
+.cinta.de-color {
+  background: var(--mundo) var(--grano);
+  color: var(--sobre-mundo);
+}
+
+/* ---------- Los globos de papel ---------- */
+.globo {
+  z-index: 4;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  height: 82px;
+  padding: 0 28px;
+  background: var(--mundo) var(--grano);
+  color: var(--sobre-mundo);
+  font-size: 36px;
+  font-weight: 750;
+  white-space: nowrap;
+  border-radius: 24px;
+  filter: drop-shadow(1px 1px 0 #0b104633) drop-shadow(4px 8px 7px #0b10464d);
+}
+.globo::after {
+  content: "";
+  position: absolute;
+  top: calc(100% - 22px);
+  left: 34px;
+  width: 42px;
+  height: 40px;
+  background: var(--mundo);
+  clip-path: polygon(0 0, 100% 40%, 14% 100%);
+}
+.globo.de-vuelta::after {
+  left: auto;
+  right: 34px;
+  transform: scaleX(-1);
+}
+.globo.sin-punta::after {
+  display: none;
+}
+.globo .icono {
+  width: 42px;
+  height: 42px;
+}
+
+/* ---------- Las etiquetas con los precios, colgadas de un hilo ---------- */
+.etiqueta {
+  z-index: 4;
+  display: grid;
+  align-content: center;
+  justify-items: center;
+  gap: 3px;
+  width: 306px;
+  height: 172px;
+  padding: 32px 8px 8px;
+  color: var(--sobre-mundo);
+  text-align: center;
+  transform-origin: 50% -14px;
+  filter: drop-shadow(1px 1px 0 #0b104633) drop-shadow(4px 9px 8px #0b10464d);
+}
+.etiqueta::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--mundo) var(--grano);
+  clip-path: polygon(34px 0, calc(100% - 34px) 0, 100% 34px, 100% 100%, 0 100%, 0 34px);
+  -webkit-mask: radial-gradient(circle at 50% 21px, #0000 9px, #000 10px);
+  mask: radial-gradient(circle at 50% 21px, #0000 9px, #000 10px);
+}
+.etiqueta::after {
+  content: "";
+  position: absolute;
+  left: calc(50% - 7px);
+  top: -17px;
+  width: 14px;
+  height: 45px;
+  border: 3.4px solid #fff;
+  border-radius: 9px;
+}
+.etiqueta span {
+  font-size: 32px;
+  font-weight: 750;
+  line-height: 1.1;
+}
+.etiqueta b {
+  display: flex;
+  font: 900 86px/0.94 var(--letra-titular);
+  text-shadow: var(--sombra-letra, 0 0.012em 0 #0b104640, 0.02em 0.045em 0.05em #0b104659);
+}
+.etiqueta b i {
+  display: inline-block;
+  min-width: 0.44em;
+  font-style: normal;
+  text-align: center;
+}
+.etiqueta.grande {
+  width: 430px;
+}
+.etiqueta.grande b {
+  font-size: 96px;
+}
+.papelito {
+  z-index: 4;
+  left: 0;
+  top: 0;
+  width: 20px;
+  height: 22px;
+  background: var(--mundo);
+}
+
+/* ---------- Lo propio de cada parte ---------- */
+.anochece {
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 1100px;
+}
+.buscador {
+  gap: 18px;
+  width: 620px;
+  height: 92px;
+  padding-left: 26px;
+  border-radius: 46px;
+  font-size: 43px;
+}
+.buscador .icono {
+  width: 46px;
+  height: 46px;
+}
+.buscador u {
+  width: 4px;
+  height: 46px;
+  margin-left: -14px;
+  background: var(--azul);
+}
+.montaje {
+  z-index: 4;
+  left: 30px;
+  top: 800px;
+  width: 660px;
+  height: 158px;
+}
+.pasos-grilla {
+  z-index: 4;
+}
+.acuerdo {
+  z-index: 4;
+  width: 314px;
+  height: 326px;
+  perspective: 1300px;
+}
+.acuerdo > * {
+  position: absolute;
+  inset: 0 0 auto;
+  height: 163px;
+  background: #fff var(--grano);
+  color: var(--noche);
+  box-shadow: 1px 1px 0 #0b104626, 4px 9px 12px #0b10464d;
+}
+.acuerdo svg {
+  position: absolute;
+  left: 78px;
+  top: 12px;
+  width: 158px;
+  overflow: visible;
+}
+.acuerdo-abajo {
+  top: 163px;
+  display: grid;
+  place-items: center;
+  padding: 6px 14px 12px;
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+  font: 900 37px/0.98 var(--letra-titular);
+  text-align: center;
+  text-wrap: balance;
+}
+.acuerdo-abajo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#0b10462e, #0b10460d 9px, #0b104600 40px);
+}
+.acuerdo-abajo i {
+  position: absolute;
+  inset: 0;
+  background: var(--mundo) var(--grano);
+  transform: rotateX(180deg) translateZ(1px);
+  backface-visibility: hidden;
+}
+.cartelon {
+  z-index: 7;
+  left: 50px;
+  width: 620px;
+  display: grid;
+  justify-items: center;
+  gap: 4px;
+  padding: 18px 20px 20px;
+  background: var(--mundo) var(--grano);
+  color: var(--sobre-mundo);
+  box-shadow: 1px 1px 0 #0b104633, 5px 11px 14px #0b104659;
+}
+.cartelon p {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 0;
+  font: 900 74px/1 var(--letra-titular);
+  white-space: nowrap;
+}
+.cartelon .icono {
+  width: 66px;
+  height: 66px;
+}
+.cartelon span {
+  font-size: 34px;
+  font-weight: 720;
+}
+.firma {
+  z-index: 8;
+  left: 0;
+  top: 1062px;
+  width: 720px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+}
+.firma .logo {
+  width: 116px;
+  height: 116px;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--noche);
+  filter: drop-shadow(1px 1px 0 #0b104640) drop-shadow(4px 7px 7px #0b10466b);
+}
+.firma b {
+  color: #fff;
+  font: 900 88px/1 var(--letra-titular);
+  text-shadow: 0 0.012em 0 #0b104640, 0.02em 0.045em 0.05em #0b104659;
+}
+.cuadro .icono-whatsapp {
+  color: inherit;
+  opacity: 1;
+}

@@ -92,7 +92,7 @@ const Carpeta = () => (
     <Capa d="M12 46h98l-9 42H21z" c="azul" x={0} y={-2} />
   </>
 );
-const TRATOS = [
+export const TRATOS = [
   { icono: <Precio />, mundo: "verde" },
   { icono: <Boleta />, mundo: "amarillo" },
   { icono: <Calendario />, mundo: "celeste" },

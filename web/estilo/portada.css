@@ -102,6 +102,8 @@
   height: 55%;
   object-fit: cover;
   object-position: 50% 0;
+  -webkit-mask: linear-gradient(#0000, #000 9%);
+  mask: linear-gradient(#0000, #000 9%);
 }
 .portada-baja {
   position: absolute;

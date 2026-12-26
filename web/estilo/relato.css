@@ -291,6 +291,12 @@
 .relato-fin .plano {
   display: none;
 }
+/* Sobre la hoja amarilla, el botón principal es azul. */
+.relato[data-mundo="amarillo"] .boton {
+  --papel-boton: var(--azul);
+  --dorso: var(--celeste);
+  color: #fff;
+}
 .relato-falla {
   inset: 11px 11px 17px;
   align-content: center;

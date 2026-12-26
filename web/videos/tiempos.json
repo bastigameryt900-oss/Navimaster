@@ -1,0 +1,87 @@
+{
+  "servicios": {
+    "cuadros": 3072,
+    "escenas": [
+      { "desde": 0, "dura": 160, "calla": 116.9, "mundo": "azul", "frases": [
+        [11, "Hola,", 15.8, "somos", 27.8, "Aurora", 44.6, "Studios."],
+        [70.2, "Te", 73.2, "explicamos", 91.8, "lo", 96.5, "que", 103.8, "hacemos."]
+      ] },
+      { "desde": 160, "dura": 576, "calla": 542.3, "mundo": "azul", "servicio": "bots", "frases": [
+        [11, "Bots", 20.6, "de", 23, "Discord."],
+        [49.6, "Un", 50.5, "bot", 64, "es", 68.8, "un", 73.6, "asistente", 88, "que", 92.8, "trabaja", 107.2, "en", 109.6, "tu", 116.8, "servidor,", 138.4, "incluso", 155.2, "cuando", 164.8, "no", 174.4, "estás."],
+        [195.3, "Le", 202.5, "hacemos", 216.3, "comandos", 228.9, "y", 233.7, "funciones", 248.1, "a", 255.3, "medida,", 272.1, "y", 277.8, "se", 284.1, "encarga", 296.1, "de", 303.3, "moderación,", 328.5, "roles", 341.7, "y", 346.5, "bienvenidas."],
+        [378, "Sin", 382.9, "hosting,", 404.5, "cuarenta", 414, "mil", 426, "pesos."],
+        [445.2, "Con", 450, "hosting,", 470.7, "para", 474, "que", 478.8, "funcione", 495.3, "a", 498, "toda", 502.8, "hora,", 514.8, "cincuenta", 532.8, "mil."]
+      ] },
+      { "desde": 736, "dura": 512, "calla": 482.5, "mundo": "amarillo", "servicio": "web", "frases": [
+        [11, "Páginas", 27.8, "web."],
+        [46.7, "Un", 51.5, "sitio", 61.1, "moderno", 75.5, "y", 80.3, "rápido,", 105.2, "para", 109.1, "que", 113.9, "tus", 121.1, "clientes", 134.6, "te", 140.3, "encuentren."],
+        [168.4, "Incluye", 182.8, "diseño", 197.2, "adaptado", 211.6, "a", 216.4, "celulares,", 243.1, "contacto", 257.2, "directo", 271.6, "por", 276.4, "WhatsApp", 295.6, "y", 299.5, "SEO", 314.8, "técnico", 329.2, "básico."],
+        [357.6, "Con", 363.3, "dominio,", 377.7, "setenta", 387.3, "mil", 399.3, "pesos."],
+        [422.7, "Con", 426.8, "dominio", 440.4, "punto", 450.6, "cl,", 460.8, "noventa", 471.6, "mil."]
+      ] },
+      { "desde": 1248, "dura": 512, "calla": 475.7, "mundo": "celeste", "servicio": "apps", "frases": [
+        [11, "Aplicaciones", 35, "móviles."],
+        [63.5, "La", 68.3, "app", 75.5, "de", 80.3, "tu", 85.1, "negocio", 97.1, "o", 101.9, "de", 106.1, "tu", 111.5, "idea,", 130.4, "en", 133.1, "el", 135.5, "teléfono", 152.3, "de", 157.1, "tus", 164.3, "clientes."],
+        [190.2, "La", 195, "hacemos", 210.6, "con", 214.2, "tu", 221.4, "marca,", 233.4, "con", 238.2, "pantallas", 255, "y", 259.8, "funciones", 274.2, "a", 279, "medida,", 295.8, "y", 299.1, "para", 307.8, "Android,", 330.3, "iPhone", 343.8, "o", 351, "ambos."],
+        [373.1, "El", 380.6, "precio", 392.3, "también", 399.5, "es", 404.3, "a", 411.5, "medida,", 429.5, "según", 440.3, "lo", 445.1, "que", 449.9, "tenga", 459.5, "que", 475.7, "hacer."]
+      ] },
+      { "desde": 1760, "dura": 384, "calla": 355.7, "mundo": "rojo", "servicio": "reels", "frases": [
+        [11, "Reels."],
+        [45.7, "Videos", 57.7, "cortos", 69.7, "y", 72.1, "verticales,", 95.2, "listos", 109.3, "para", 117.7, "publicar."],
+        [143.3, "Si", 148.1, "ya", 155.3, "grabaste,", 182.6, "editamos", 198.2, "tu", 205.7, "material", 220.1, "por", 222.5, "cinco", 232.1, "mil", 246.5, "pesos."],
+        [269.3, "Y", 271.4, "si", 274.1, "prefieres,", 296.3, "creamos", 307.7, "el", 312.5, "video", 319.7, "completo", 331.7, "por", 336.5, "diez", 349.7, "mil."]
+      ] },
+      { "desde": 2144, "dura": 416, "calla": 362.8, "mundo": "verde", "servicio": "video", "frases": [
+        [11, "Videos", 29, "para", 35, "YouTube."],
+        [57.6, "Videos", 72, "largos", 87.3, "para", 93.6, "tu", 100.8, "canal,", 118.2, "con", 124.8, "terminación", 148.8, "profesional."],
+        [178.5, "Editamos", 192.9, "lo", 197.7, "que", 202.5, "ya", 207.3, "grabaste", 224.1, "por", 228.9, "diecisiete", 240.9, "mil", 255.3, "pesos."],
+        [278.5, "O", 280, "creamos", 297.7, "el", 302.5, "video", 312.1, "completo", 324.1, "por", 331.3, "veintisiete", 349.3, "mil."]
+      ] },
+      { "desde": 2560, "dura": 320, "calla": 290.6, "mundo": "naranja", "servicio": "medida", "frases": [
+        [11, "¿Tienes", 20.6, "una", 25.4, "idea", 38.9, "distinta?"],
+        [61.5, "También", 73.5, "hacemos", 87.9, "integraciones,", 121.5, "automatizaciones", 155.1, "y", 162.3, "cosas", 169.5, "que", 174.3, "no", 183.9, "están", 191.1, "en", 193.5, "la", 206.7, "lista."],
+        [223.7, "Nos", 228.5, "cuentas,", 245.3, "y", 249.8, "lo", 254.9, "cotizamos", 274.1, "a", 278.9, "medida."]
+      ] },
+      { "desde": 2880, "dura": 192, "calla": 90.6, "mundo": "azul", "frases": [
+        [11, "¿Cuál", 20.6, "necesitas?"],
+        [48.5, "Escríbenos", 68, "por", 72.5, "WhatsApp."]
+      ] }
+    ]
+  },
+  "proceso": {
+    "cuadros": 1824,
+    "escenas": [
+      { "desde": 0, "dura": 256, "calla": 230.8, "mundo": "azul", "frases": [
+        [13, "Hola,", 36.4, "somos", 44.2, "Aurora", 61.9, "Studios,", 87.4, "un", 92.2, "estudio", 106.6, "de", 111.4, "tecnología", 130.6, "de", 133, "la", 140.5, "V", 149.8, "Región", 157, "de", 164.2, "Valparaíso."],
+        [201.2, "Así", 210.8, "trabajamos."]
+      ] },
+      { "desde": 256, "dura": 288, "calla": 253.2, "mundo": "amarillo", "frases": [
+        [13, "Paso", 22.6, "uno:", 34, "conversamos", 56.2, "sobre", 61, "tu", 68.2, "idea."],
+        [87.7, "Nos", 94.9, "escribes", 112.9, "por", 118.9, "WhatsApp", 134.5, "o", 138.1, "con", 142.9, "el", 148.9, "formulario,", 179.2, "y", 181.3, "nos", 188.5, "cuentas", 202.6, "qué", 210.1, "necesitas", 232.9, "y", 238.9, "para", 253, "qué."]
+      ] },
+      { "desde": 544, "dura": 256, "calla": 215.7, "mundo": "rojo", "frases": [
+        [13, "Paso", 20.2, "dos:", 32.8, "definimos", 49, "la", 56.2, "solución."],
+        [80.9, "Acordamos", 102.5, "alcance,", 122, "plazos", 140.6, "y", 143.3, "una", 150.5, "cotización", 171.5, "clara", 186.5, "antes", 193.7, "de", 198.5, "empezar."]
+      ] },
+      { "desde": 800, "dura": 288, "calla": 247, "mundo": "verde", "frases": [
+        [13, "Paso", 20.2, "tres:", 35.8, "diseñamos", 53.8, "y", 58.6, "desarrollamos."],
+        [94.4, "Construimos", 116.5, "tu", 120.8, "bot,", 135.5, "tu", 140, "sitio,", 155.2, "tu", 157.4, "app", 166.4, "o", 171.1, "tu", 173.5, "video,", 185.5, "y", 189.5, "ajustamos", 209.5, "los", 214.4, "detalles", 231.2, "contigo."]
+      ] },
+      { "desde": 1088, "dura": 288, "calla": 250.4, "mundo": "naranja", "frases": [
+        [13, "Paso", 23.2, "cuatro:", 37.3, "probamos", 49, "y", 53.8, "entregamos."],
+        [85, "Revisamos", 107.2, "que", 116.2, "todo", 121, "funcione,", 145.8, "lo", 149.8, "publicamos", 166.5, "o", 175.8, "instalamos,", 197.8, "y", 201.3, "te", 207.3, "explicamos", 227.5, "cómo", 236.2, "usarlo."]
+      ] },
+      { "desde": 1376, "dura": 288, "calla": 271.8, "mundo": "celeste", "frases": [
+        [13, "Y", 17.2, "siempre:", 42.7, "precio", 53.8, "confirmado", 70.6, "antes", 77.8, "de", 82.6, "empezar."],
+        [107.8, "Sin", 112.6, "cobros", 127, "sorpresa."],
+        [154.6, "Todo", 164.2, "definido", 183.4, "desde", 190.6, "el", 195.4, "inicio."],
+        [221.3, "Y", 222.2, "tu", 228.5, "material", 240.5, "sigue", 250.2, "siendo", 258.5, "tuyo."]
+      ] },
+      { "desde": 1664, "dura": 160, "calla": 79.3, "mundo": "azul", "frases": [
+        [13, "¿Partimos?"],
+        [40.3, "Escríbenos", 58.9, "por", 64.3, "WhatsApp."]
+      ] }
+    ]
+  }
+}

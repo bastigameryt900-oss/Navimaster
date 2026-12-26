@@ -1,8 +1,8 @@
 import { cerrar } from "./ajustes";
 import { $, $$, entre, MUELLE, quieto } from "./comun";
 
-/** Un respiro antes de que la hoja del final de cada parte tape los precios. */
-const AIRE = 0.46;
+/** Cada parte termina con la hoja que se da vuelta (0,6 s): se detiene justo antes, con los precios a la vista. */
+const AIRE = 0.64;
 
 /**
  * La explicación de los servicios. «Ver explicación» abre la parte de ese servicio y se detiene al terminarla, con
