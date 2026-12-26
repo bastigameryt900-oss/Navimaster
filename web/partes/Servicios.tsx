@@ -23,11 +23,11 @@ export function Servicios({ idioma }: { idioma: Idioma }) {
       </header>
       <div className="pila">
         <nav className="ruleta" aria-label={extra.servicesNav}>
-          <Anillo n={5} colores={["azul", "amarillo", "rojo", "verde", "naranja"]} dentro={25} fuera={45} rendija={3} className="ruleta-anillo" />
+          <Anillo n={nombres.length} colores={nombres.map((s) => s.mundo)} dentro={25} fuera={45} rendija={3} className="ruleta-anillo" />
           <ol>
             {nombres.map((s, i) => (
               <li key={s.id}>
-                <a href={`#svc-${s.id}`} data-directo="" aria-label={s.nombre} data-mundo={s.mundo} style={v({ "--a": `${i * 72}deg` })}>
+                <a href={`#svc-${s.id}`} data-directo="" aria-label={s.nombre} data-mundo={s.mundo} style={v({ "--a": `${(i * 360) / nombres.length}deg` })}>
                   <span aria-hidden="true">{s.nombre}</span>
                 </a>
               </li>
@@ -67,6 +67,12 @@ export function Servicios({ idioma }: { idioma: Idioma }) {
                         <dd data-cifras="">{pesos(idioma, p)}</dd>
                       </div>
                     ))}
+                    {!s.precios.length && (
+                      <div className="precio">
+                        <dt>{suyo.priceNotes[0]}</dt>
+                        <dd>{t.items.apps.price}</dd>
+                      </div>
+                    )}
                   </dl>
                   <p className="acciones">
                     <Boton href="#cotizar" data-servicio={s.id}>
@@ -91,7 +97,7 @@ export function Servicios({ idioma }: { idioma: Idioma }) {
             </article>
           );
         })}
-        <article className="panel color" data-mundo="naranja" aria-labelledby="svc-custom" style={v({ "--i": 4 })}>
+        <article className="panel color" data-mundo="naranja" aria-labelledby="svc-custom" style={v({ "--i": SERVICIOS.length })}>
           <Grada desde={2} />
           <div className="panel-dentro ancho">
             <div className="panel-escena">

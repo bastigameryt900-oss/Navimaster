@@ -1,5 +1,5 @@
 import type { ReactNode } from "react";
-import { con, ESTUDIO, FECHAS, haciaWhatsapp, IDIOMAS, INSTAGRAM, LENGUAS, MUNDO_DE, pesos, RUTAS, SERVICIOS, TEXTOS, WEB, WHATSAPP, type Idioma, type Pagina } from "../datos";
+import { ACTUALIZADO, con, ESTUDIO, FECHAS, haciaWhatsapp, IDIOMAS, INSTAGRAM, LENGUAS, MUNDO_DE, pesos, RUTAS, SERVICIOS, TEXTOS, WEB, WHATSAPP, type Idioma, type Pagina } from "../datos";
 import { AJUSTES, pieza, recurso, ruta } from "../sitio";
 import { Cabecera, Flotantes, Menu } from "./Cabecera";
 import { Pie } from "./Pie";
@@ -21,7 +21,7 @@ try{var n=performance.getEntriesByType("navigation")[0];if(d.dataset.motion==="f
 
 function datosParaBuscadores(idioma: Idioma, descripcion: string) {
   const t = TEXTOS[idioma];
-  const oferta = (nombre: string, precio: number) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: nombre }, price: String(precio), priceCurrency: "CLP" });
+  const oferta = (nombre: string, precio?: number) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name: nombre }, ...(precio && { price: String(precio), priceCurrency: "CLP" }) });
   const todos = SERVICIOS.flatMap((s) => s.precios);
   return {
     "@context": "https://schema.org",
@@ -40,10 +40,10 @@ function datosParaBuscadores(idioma: Idioma, descripcion: string) {
         address: { "@type": "PostalAddress", addressRegion: "Región de Valparaíso", addressCountry: "CL" },
         areaServed: { "@type": "Country", name: "Chile" },
         priceRange: `${pesos("es", Math.min(...todos))} - ${pesos("es", Math.max(...todos))} CLP`,
-        // De aquí lee los precios la app instalada (lib/precios.ts): los nombres no pueden cambiar.
-        hasOfferCatalog: { "@type": "OfferCatalog", name: t.services.title.replace(/\*/g, ""), itemListElement: SERVICIOS.flatMap((s) => s.precios.map((p, i) => oferta(`${t.services.items[s.id].name} (${t.services.items[s.id].priceNotes[i]})`, p))) },
+        // De aquí lee la app instalada los precios, por el nombre de cada uno, y de `dateModified` su fecha (lib/precios.ts).
+        hasOfferCatalog: { "@type": "OfferCatalog", name: t.services.title.replace(/\*/g, ""), itemListElement: SERVICIOS.flatMap((s) => { const { name, priceNotes } = t.services.items[s.id]; return s.precios.length ? s.precios.map((p, i) => oferta(`${name} (${priceNotes[i]})`, p)) : oferta(name); }) },
       },
-      { "@type": "WebSite", "@id": `${WEB}/#website`, url: `${WEB}${RUTAS.inicio[idioma]}`, name: ESTUDIO, inLanguage: IDIOMAS[idioma].html, publisher: { "@id": `${WEB}/#organization` } },
+      { "@type": "WebSite", "@id": `${WEB}/#website`, url: `${WEB}${RUTAS.inicio[idioma]}`, name: ESTUDIO, inLanguage: IDIOMAS[idioma].html, dateModified: ACTUALIZADO, publisher: { "@id": `${WEB}/#organization` } },
     ],
   };
 }

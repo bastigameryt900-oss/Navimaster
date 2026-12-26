@@ -1,7 +1,7 @@
 "use client";
 
 import { useRef, useState } from "react";
-import { estudio, proyectos, servicios } from "@/lib/catalogo";
+import { conPrecios, estudio, proyectos, servicios } from "@/lib/catalogo";
 import type { Mundo } from "@/lib/paleta";
 import { Anillo } from "../Anillo";
 import { Carrusel } from "../Carrusel";
@@ -102,7 +102,7 @@ export function Inicio({ activa }: { activa: boolean }) {
             >
               {q.respuesta.map((r, n) => (
                 <p key={r} className="dobla" style={turno(n)}>
-                  {r}
+                  {conPrecios(r)}
                 </p>
               ))}
             </Cajon>

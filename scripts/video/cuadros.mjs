@@ -15,7 +15,7 @@ export function ffmpeg(...a) {
 }
 
 /** En qué cuadro del bucle empieza cada video (ver scripts/3d/servicios.sh). */
-export const INICIO = { bots: 58, web: 20, reels: 30, video: 73, medida: 58 };
+export const INICIO = { bots: 58, web: 20, apps: 17, reels: 30, video: 73, medida: 58 };
 /** De dónde sale cada cuadro de los bucles 3D: los originales, si se indican en CUADROS, o sacados de sus videos. */
 export function bucles(trabajo) {
   let cuadros = process.env.CUADROS;

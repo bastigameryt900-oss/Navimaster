@@ -1,6 +1,6 @@
 {
   "name": "aurora-studios-app",
-  "version": "2.1.0",
+  "version": "2.2.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
@@ -8,7 +8,6 @@
     "lint": "eslint",
     "web": "node web/construir.mjs",
     "web:ver": "node web/servir.mjs",
-    "importar": "node scripts/importar-catalogo.mjs",
     "iconos": "node scripts/generar-iconos.mjs",
     "laminas": "node scripts/generar-laminas.mjs",
     "logos": "node --experimental-strip-types --no-warnings scripts/logos/logos.mjs",
@@ -40,7 +39,6 @@
     "esbuild": "^0.28.2",
     "eslint": "^9",
     "eslint-config-next": "16.2.3",
-    "node-html-parser": "^9.0.23",
     "sharp": "^0.35.6",
     "tailwindcss": "^4",
     "typescript": "^5"

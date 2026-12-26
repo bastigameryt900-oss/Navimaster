@@ -4,7 +4,7 @@ import { HACIA_LUZ, LUCES, type Invitados, type M4, type Momento } from "@/lib/e
  * Los juguetes 3D que acompañan al anillo: el robot, las piezas de cada servicio y el teléfono.
  * Las formas vienen de Blender (scripts/3d/mallas.py) y aquí se iluminan igual que el anillo.
  */
-export type NombreJuguete = "bots" | "web" | "reels" | "video" | "medida" | "telefono";
+export type NombreJuguete = "bots" | "web" | "apps" | "reels" | "video" | "medida" | "telefono";
 type Sitio3 = [number, number, number];
 type Ficha = { desdeV: number; desdeI: number; vertices: number; indices: number; talla: number; partes: Record<string, Sitio3> };
 export type Cofre = { vertices: ArrayBuffer; indices: Uint16Array; fichas: Record<NombreJuguete, Ficha> };

@@ -1,11 +1,11 @@
 {
   "meta": {
-    "title": "Aurora Studios AI Development | Websites and Discord bots from Chile",
-    "description": "Aurora Studios builds custom websites, Discord bots, Reels and YouTube videos, with published prices in Chilean pesos and direct contact on WhatsApp.",
+    "title": "Aurora Studios AI Development | Websites, apps and Discord bots from Chile",
+    "description": "Aurora Studios builds custom websites, mobile apps, Discord bots, Reels and YouTube videos, with published prices and direct contact on WhatsApp.",
     "ogTitle": "Aurora Studios AI Development | Technology that powers your ideas",
-    "ogDescription": "Custom websites, Discord bots, Reels and YouTube videos, made in Chile. Request a quote on WhatsApp.",
+    "ogDescription": "Custom websites, mobile apps, Discord bots, Reels and YouTube videos, made in Chile. Request a quote on WhatsApp.",
     "ogImageAlt": "Aurora Studios AI Development: technology that powers your ideas",
-    "jsonLdDescription": "Custom websites and Discord bots, plus Reels and YouTube video editing and creation."
+    "jsonLdDescription": "Custom websites, mobile apps and Discord bots, plus Reels and YouTube video editing and creation."
   },
   "common": {
     "skip": "Skip to content",
@@ -41,7 +41,7 @@
   },
   "hero": {
     "title": "Technology that powers *your ideas.*",
-    "lead": "We build custom websites, Discord bots and videos from Chile’s Valparaíso Region. Published prices and direct contact on WhatsApp.",
+    "lead": "We build custom websites, mobile apps, Discord bots and videos from Chile’s Valparaíso Region. Published prices and direct contact on WhatsApp.",
     "ctaPrimary": "Get a quote",
     "ctaWhatsapp": "Message us on WhatsApp",
     "ctaSecondary": "See services and prices",
@@ -131,7 +131,7 @@
   },
   "about": {
     "title": "Why *Aurora Studios*?",
-    "statement": "We are Aurora Studios AI Development, a technology studio from the Valparaíso Region in Chile. We build custom Discord bots, websites, Reels and YouTube videos, with direct support throughout the whole project.",
+    "statement": "We are Aurora Studios AI Development, a technology studio from the Valparaíso Region in Chile. We build custom Discord bots, websites, mobile apps, Reels and YouTube videos, with direct support throughout the whole project.",
     "cta": "Let’s talk on WhatsApp",
     "servicesCta": "See services",
     "commitmentsTitle": "What we agree with you before we start",
@@ -190,7 +190,7 @@
   },
   "services": {
     "title": "Services and *prices*",
-    "lead": "Bots, websites and videos made to measure, with clear prices from the very first message.",
+    "lead": "Bots, websites, apps and videos made to measure, with clear prices from the very first message.",
     "items": {
       "bots": {
         "name": "Discord bots",
@@ -211,13 +211,27 @@
         "description": "Design and development of modern, fast, mobile-friendly websites.",
         "benefit": "Your customers find you and message you straight from their phone.",
         "priceNotes": [
-          "Without a domain",
-          "With a yearly domain"
+          "With a domain",
+          "With a .cl domain"
         ],
         "features": [
           "Designed for mobile",
           "Direct contact on WhatsApp",
           "Basic technical SEO included"
+        ]
+      },
+      "apps": {
+        "name": "Mobile apps",
+        "description": "Design and development of custom mobile apps for your business or your idea.",
+        "benefit": "Your business sits on your customers’ home screen.",
+        "price": "Made to measure",
+        "priceNotes": [
+          "Depends on scope"
+        ],
+        "features": [
+          "Designed with your branding",
+          "Custom screens and features",
+          "For Android, iPhone or both"
         ]
       },
       "reels": {
@@ -331,7 +345,7 @@
         "id": "precios",
         "q": "How much does it cost?",
         "a": [
-          "Discord bots start at {bots}, websites at {web}, Reels at {reels} and YouTube videos at {video}, in Chilean pesos. Custom projects are quoted by scope."
+          "Discord bots start at {bots}, websites at {web}, Reels at {reels} and YouTube videos at {video}, in Chilean pesos. Mobile apps and custom projects are quoted by scope."
         ]
       }
     ]
@@ -432,7 +446,7 @@
     "qrAlt": "QR code that opens our WhatsApp"
   },
   "footer": {
-    "tagline": "Custom Discord bots, websites, Reels and YouTube videos.",
+    "tagline": "Custom Discord bots, websites, mobile apps, Reels and YouTube videos.",
     "navTitle": "Navigation",
     "servicesTitle": "Services",
     "contactTitle": "Contact",
@@ -928,6 +942,7 @@
     "ribbon": [
       "Discord bots",
       "Websites",
+      "Mobile apps",
       "Reels",
       "YouTube videos",
       "Custom projects"

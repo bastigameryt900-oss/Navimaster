@@ -1,10 +1,13 @@
-# App de Aurora Studios
+# Aurora Studios
 
-La app de [aurorastudios.shop](https://aurorastudios.shop) para web, Android y iPhone: servicios y precios,
-proyectos, y un armador de cotizaciones que abre WhatsApp con el mensaje listo.
+Aquí están las dos cosas:
 
-Las tres versiones salen del mismo código: Next.js genera una web estática (`out/`) y
-[Capacitor](https://capacitorjs.com) la empaqueta como app.
+- **El sitio, [aurorastudios.shop](https://aurorastudios.shop)**, en español, inglés y portugués: carpeta `web/`.
+- **La app** para Android, iPhone y navegador: servicios y precios, proyectos, y un armador de cotizaciones que abre
+  WhatsApp con el mensaje listo. Las tres versiones salen del mismo código: Next.js genera una web estática (`out/`) y
+  [Capacitor](https://capacitorjs.com) la empaqueta.
+
+Los servicios y precios de las dos salen del mismo archivo: `data/catalogo.json`.
 
 ## Empezar
 
@@ -16,18 +19,30 @@ npm run build      # deja la web lista en out/
 
 Las órdenes de Capacitor (`npx cap …`) piden Node 24 o superior.
 
-## Actualizar servicios, precios y proyectos
-
-Todo el contenido está en `data/catalogo.json`, copiado de la web. Cuando cambie algo en aurorastudios.shop:
+## El sitio aurorastudios.shop
 
 ```bash
-npm run importar   # vuelve a leer la web
-npm run promo      # rehace el video promocional con los precios nuevos (opcional)
-npm run build
+npm run web        # lo deja en web/sitio, listo para subir
+npm run web:ver    # lo abre en http://localhost:4300, con las mismas reglas que el servidor
 ```
 
-Las apps instaladas además consultan los precios de la web cada vez que se abren, así que un cambio de precio
-se ve sin publicar una versión nueva. Un servicio nuevo sí necesita estos pasos.
+Para publicarlo, arrastra la carpeta `web/sitio` a *Deploys* en el proyecto de Netlify donde está aurorastudios.shop.
+Son páginas ya escritas en HTML: cargan sin esperar a los guiones, y los buscadores las leen enteras.
+
+- `web/textos/` tiene todos los textos, un archivo por idioma. Lo que va entre `*asteriscos*` sale destacado en el título.
+- `web/partes/` son las secciones, `web/estilo/` su aspecto y `web/cliente/` lo que se mueve.
+- El anillo, el robot y el teléfono son 3D en vivo (WebGL). Si el equipo no puede con ellos, quedan imágenes fijas.
+- Con el movimiento reducido en el teléfono o el computador, la página se queda quieta y se lee igual.
+
+## Cambiar precios, servicios y proyectos
+
+1. Cambia el número en `data/catalogo.json`, y la fecha de `actualizado`.
+2. `npm run web` para el sitio y `npm run build` para la app.
+3. `npm run promo` rehace el video promocional de la app con los precios nuevos.
+
+Las apps instaladas consultan los precios del sitio cada vez que se abren, así que un cambio de precio se ve sin publicar
+una versión nueva, siempre que la opción se siga llamando igual. Un servicio nuevo sí necesita una versión nueva, y además
+sus textos en `web/textos/`, su color en `web/datos.ts` y `lib/catalogo.ts`, y su animación (`scripts/3d/servicios.py`).
 
 ## Cambiar el texto del video «Cómo trabajamos»
 
@@ -74,8 +89,9 @@ La segunda la pone al comienzo del video, durante un segundo, para que salga de 
 
 ## Términos, privacidad y cookies
 
-Se leen dentro de la app, sin salir a la web, y también sin conexión. `npm run importar` los copia de aurorastudios.shop
-a `data/legal.json`. Lo propio de la app (qué guarda el teléfono y qué no) va aparte, en `lib/legal.ts`.
+Los del sitio están en `web/textos/`, en los tres idiomas. La app los lleva dentro, en `data/legal.json`, para leerlos
+sin conexión: son los mismos en español, así que si cambias uno, cambia el otro. Lo propio de la app (qué guarda el
+teléfono y qué no) va aparte, en `lib/legal.ts`.
 
 ## Logos
 
@@ -85,11 +101,11 @@ npm run logos -- carpeta/     # seis logos nuevos y el actual, en SVG, PNG y con
 
 Los dibujos están en `scripts/logos/simbolos.mjs`. Para usar otro en la app, cambia `lib/logo.ts` y corre `npm run iconos`.
 
-## Publicar la web
+## Publicar la app en el navegador
 
-**En Netlify**, donde ya está aurorastudios.shop: *Add new site → Import an existing project*, elige este
-repositorio y publica. `netlify.toml` trae todo configurado. Después puedes ponerle un subdominio, por ejemplo
-`app.aurorastudios.shop`, en *Domain management*.
+**En Netlify**: *Add new site → Import an existing project*, elige este repositorio y publica. `netlify.toml` trae todo
+configurado. Es un sitio aparte de aurorastudios.shop: ponle un subdominio, por ejemplo `app.aurorastudios.shop`, en
+*Domain management*.
 
 **En cualquier otro hosting**, sube la carpeta `out/` a la raíz de un dominio o subdominio. Indica la dirección al
 compilar, para que funcione la imagen que aparece al compartir el enlace:
@@ -155,4 +171,5 @@ Todo está hecho con código, sin bancos de imágenes. Solo hace falta volver a 
 - `lib/luz.ts`: el día y la noche. Los mueve la variable `--dia`, y de ella salen los colores de cada página.
 - `lib/movimiento.ts`: cómo se hunden los botones y la ola de colores que los recorre.
 - `lib/escena/`: el anillo 3D de la portada, en WebGL.
+- `web/`: el sitio aurorastudios.shop. Usa los colores, el logo, el anillo y los datos de arriba.
 - `public/licencias/`: licencias de las tipografías Anybody y Rubik.

@@ -1,5 +1,5 @@
 {
-  "actualizado": "2026-12-25",
+  "actualizado": "2026-12-26",
   "origen": "https://aurorastudios.shop",
   "servicios": [
     {
@@ -38,15 +38,28 @@
       "opciones": [
         {
           "id": "web-1",
-          "nombre": "Sin dominio",
+          "nombre": "Con dominio",
           "precio": 70000
         },
         {
           "id": "web-2",
-          "nombre": "Con dominio anual",
-          "precio": 85000
+          "nombre": "Con dominio .cl",
+          "precio": 90000
         }
       ]
+    },
+    {
+      "id": "apps",
+      "nombre": "Aplicaciones móviles",
+      "descripcion": "Diseño y desarrollo de aplicaciones móviles a medida para tu negocio o tu idea.",
+      "beneficio": "Tu negocio queda en la pantalla de inicio de tus clientes.",
+      "incluye": [
+        "Diseño con tu marca",
+        "Pantallas y funciones a medida",
+        "Para Android, iPhone o ambos"
+      ],
+      "precioTexto": "A medida",
+      "opciones": []
     },
     {
       "id": "reels",
@@ -62,12 +75,12 @@
         {
           "id": "reels-1",
           "nombre": "Edición",
-          "precio": 10000
+          "precio": 5000
         },
         {
           "id": "reels-2",
           "nombre": "Creación",
-          "precio": 15000
+          "precio": 10000
         }
       ]
     },
@@ -85,12 +98,12 @@
         {
           "id": "video-1",
           "nombre": "Edición",
-          "precio": 20000
+          "precio": 17000
         },
         {
           "id": "video-2",
           "nombre": "Creación",
-          "precio": 30000
+          "precio": 27000
         }
       ]
     },
@@ -224,8 +237,8 @@
   },
   "estudio": {
     "titular": "Tecnología que impulsa tus ideas.",
-    "entrada": "Hacemos páginas web, bots de Discord y videos a medida desde la V Región de Valparaíso. Precios publicados y trato directo por WhatsApp.",
-    "presentacion": "Somos Aurora Studios AI Development, un estudio tecnológico de la V Región de Valparaíso, Chile. Desarrollamos bots de Discord, sitios web, Reels y videos para YouTube a medida, con atención directa durante todo el proyecto.",
+    "entrada": "Hacemos páginas web, aplicaciones móviles, bots de Discord y videos a medida desde la V Región de Valparaíso. Precios publicados y trato directo por WhatsApp.",
+    "presentacion": "Somos Aurora Studios AI Development, un estudio tecnológico de la V Región de Valparaíso, Chile. Desarrollamos bots de Discord, sitios web, aplicaciones móviles, Reels y videos para YouTube a medida, con atención directa durante todo el proyecto.",
     "compromisos": [
       {
         "titulo": "Precio confirmado antes de empezar",
@@ -292,7 +305,7 @@
       {
         "pregunta": "¿Cuánto cuesta?",
         "respuesta": [
-          "Los bots de Discord parten en $40.000, las páginas web en $70.000, los Reels en $10.000 y los videos para YouTube en $20.000, en pesos chilenos. Los proyectos a medida se cotizan según alcance."
+          "Los bots de Discord parten en {bots}, las páginas web en {web}, los Reels en {reels} y los videos para YouTube en {video}, en pesos chilenos. Las aplicaciones móviles y los proyectos a medida se cotizan según alcance."
         ]
       }
     ],

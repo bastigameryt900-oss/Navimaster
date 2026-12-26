@@ -37,6 +37,11 @@ export function gestos(cual: NombreJuguete, t: number, h: number, mira = { x: 0,
       const clic = pulso(t, 2.6, 0.42) + h * 0.4;
       return { partes: { cursor: { mueve: [-0.16 * clic, 0.18 * clic, -0.1 * clic] }, bloque: { crece: 1 + 0.12 * pulso(t - 0.2, 2.6, 0.4) + h * 0.06 } } };
     }
+    case "apps": {
+      // El ícono nuevo salta hacia el teléfono, y los demás le hacen lugar.
+      const salta = pulso(t, 3, 0.62) + h * 0.3;
+      return { partes: { icono: { mueve: [-0.3 * salta, 0.62 * salta, 0.18 * salta], gira: Math.sin(t * 1.8) * 0.1 - salta * 0.3, crece: 1 + 0.06 * salta }, fila: { mueve: [0, 0, 0.16 * pulso(t - 0.42, 3, 0.4)] } } };
+    }
     case "reels":
       return { partes: { corazon: { crece: 1 + 0.2 * Math.max(pulso(t, 1.3, 0.26), 0.7 * pulso(t + 0.95, 1.3, 0.26)) + h * 0.22, gira: Math.sin(t * 2.1) * 0.12 } } };
     case "video":
@@ -117,7 +122,7 @@ export function portada() {
       gajosEn(gajos, e.giro, e.olas, ahora, (i) => muelle(t - 0.1 - Math.abs(((i + 12) % 24) - 12) * 0.042, 12, 0.56));
 
       let frente = -1;
-      let cerca = 0.62;
+      let cerca = 0.52;
       const poses = juguetes.map((j, i): Pose => {
         const a = j.fase + e.giro;
         const lejos = Math.abs((((a % TAU) + TAU * 1.5) % TAU) - Math.PI);

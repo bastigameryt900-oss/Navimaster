@@ -40,7 +40,7 @@ export function Cotizar({ idioma }: { idioma: Idioma }) {
               {SERVICIOS.map((s) => (
                 <div key={s.id}>
                   <dt>{services.items[s.id].name}</dt>
-                  <dd>{s.precios.map((p) => pesos(idioma, p)).join(" / ")}</dd>
+                  <dd>{s.precios.map((p) => pesos(idioma, p)).join(" / ") || services.items.apps.price}</dd>
                 </div>
               ))}
               <div>

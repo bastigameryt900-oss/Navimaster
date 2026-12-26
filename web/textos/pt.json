@@ -1,11 +1,11 @@
 {
   "meta": {
-    "title": "Aurora Studios AI Development | Sites e bots de Discord feitos no Chile",
-    "description": "A Aurora Studios cria sites, bots de Discord, Reels e vídeos para YouTube sob medida, com preços publicados em pesos chilenos e contato direto pelo WhatsApp.",
+    "title": "Aurora Studios AI Development | Sites, apps e bots de Discord feitos no Chile",
+    "description": "A Aurora Studios cria sites, aplicativos móveis, bots de Discord, Reels e vídeos para YouTube sob medida, com preços publicados e contato direto pelo WhatsApp.",
     "ogTitle": "Aurora Studios AI Development | Tecnologia que impulsiona suas ideias",
-    "ogDescription": "Sites, bots de Discord, Reels e vídeos para YouTube sob medida, feitos no Chile. Peça seu orçamento pelo WhatsApp.",
+    "ogDescription": "Sites, aplicativos móveis, bots de Discord, Reels e vídeos para YouTube sob medida, feitos no Chile. Peça seu orçamento pelo WhatsApp.",
     "ogImageAlt": "Aurora Studios AI Development: tecnologia que impulsiona suas ideias",
-    "jsonLdDescription": "Desenvolvimento de sites e bots de Discord sob medida, e edição e criação de Reels e vídeos para YouTube."
+    "jsonLdDescription": "Desenvolvimento de sites, aplicativos móveis e bots de Discord sob medida, e edição e criação de Reels e vídeos para YouTube."
   },
   "common": {
     "skip": "Pular para o conteúdo",
@@ -41,7 +41,7 @@
   },
   "hero": {
     "title": "Tecnologia que impulsiona *suas ideias.*",
-    "lead": "Criamos sites, bots de Discord e vídeos sob medida na Região de Valparaíso, no Chile. Preços publicados e contato direto pelo WhatsApp.",
+    "lead": "Criamos sites, aplicativos móveis, bots de Discord e vídeos sob medida na Região de Valparaíso, no Chile. Preços publicados e contato direto pelo WhatsApp.",
     "ctaPrimary": "Pedir orçamento",
     "ctaWhatsapp": "Fale com a gente no WhatsApp",
     "ctaSecondary": "Ver serviços e preços",
@@ -131,7 +131,7 @@
   },
   "about": {
     "title": "Por que a *Aurora Studios*?",
-    "statement": "Somos a Aurora Studios AI Development, um estúdio de tecnologia da Região de Valparaíso, no Chile. Desenvolvemos bots de Discord, sites, Reels e vídeos para YouTube sob medida, com atendimento direto durante todo o projeto.",
+    "statement": "Somos a Aurora Studios AI Development, um estúdio de tecnologia da Região de Valparaíso, no Chile. Desenvolvemos bots de Discord, sites, aplicativos móveis, Reels e vídeos para YouTube sob medida, com atendimento direto durante todo o projeto.",
     "cta": "Vamos conversar no WhatsApp",
     "servicesCta": "Ver serviços",
     "commitmentsTitle": "O que combinamos com você antes de começar",
@@ -190,7 +190,7 @@
   },
   "services": {
     "title": "Serviços e *preços*",
-    "lead": "Bots, sites e vídeos feitos sob medida, com preços claros desde a primeira mensagem.",
+    "lead": "Bots, sites, aplicativos e vídeos feitos sob medida, com preços claros desde a primeira mensagem.",
     "items": {
       "bots": {
         "name": "Bots de Discord",
@@ -211,13 +211,27 @@
         "description": "Design e desenvolvimento de sites modernos, rápidos e adaptados para celular.",
         "benefit": "Seus clientes encontram você e mandam mensagem direto do celular.",
         "priceNotes": [
-          "Sem domínio",
-          "Com domínio anual"
+          "Com domínio",
+          "Com domínio .cl"
         ],
         "features": [
           "Design adaptado para celular",
           "Contato direto pelo WhatsApp",
           "SEO técnico básico incluído"
+        ]
+      },
+      "apps": {
+        "name": "Aplicativos móveis",
+        "description": "Design e desenvolvimento de aplicativos móveis sob medida para o seu negócio ou a sua ideia.",
+        "benefit": "O seu negócio fica na tela inicial dos seus clientes.",
+        "price": "Sob medida",
+        "priceNotes": [
+          "Conforme o escopo"
+        ],
+        "features": [
+          "Design com a sua marca",
+          "Telas e funções sob medida",
+          "Para Android, iPhone ou ambos"
         ]
       },
       "reels": {
@@ -331,7 +345,7 @@
         "id": "precios",
         "q": "Quanto custa?",
         "a": [
-          "Os bots de Discord começam em {bots}, os sites em {web}, os Reels em {reels} e os vídeos para YouTube em {video}, em pesos chilenos. Projetos sob medida são orçados conforme o escopo."
+          "Os bots de Discord começam em {bots}, os sites em {web}, os Reels em {reels} e os vídeos para YouTube em {video}, em pesos chilenos. Os aplicativos móveis e os projetos sob medida são orçados conforme o escopo."
         ]
       }
     ]
@@ -432,7 +446,7 @@
     "qrAlt": "QR code que abre o nosso WhatsApp"
   },
   "footer": {
-    "tagline": "Bots de Discord, sites, Reels e vídeos para YouTube sob medida.",
+    "tagline": "Bots de Discord, sites, aplicativos móveis, Reels e vídeos para YouTube sob medida.",
     "navTitle": "Navegação",
     "servicesTitle": "Serviços",
     "contactTitle": "Contato",
@@ -928,6 +942,7 @@
     "ribbon": [
       "Bots de Discord",
       "Sites",
+      "Aplicativos móveis",
       "Reels",
       "Vídeos para YouTube",
       "Projetos sob medida"

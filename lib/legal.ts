@@ -1,7 +1,7 @@
 import datos from "@/data/legal.json";
 import type { Mundo } from "./paleta";
 
-/** Los textos de aurorastudios.shop, palabra por palabra, tal como los deja `npm run importar`. */
+/** Los textos legales de aurorastudios.shop, palabra por palabra. Los de la web están en web/textos: si cambia uno, cambia el otro. */
 export type Bloque = { parrafo?: string; lista?: string[]; columnas?: string[]; filas?: string[][] };
 export type Documento = { id: string; titulo: string; fecha: string; entrada: string[]; secciones: { titulo: string; bloques: Bloque[] }[] };
 

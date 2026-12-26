@@ -133,6 +133,90 @@ def web():
     return posar
 
 
+def apps():
+    """Una app se instala: su ícono vuela hasta el hueco que la espera y los demás hacen la ola."""
+    luces(C["celeste"], 0.52, 0.52)
+    ola = corona(C["celeste"])
+    noche, blanco = material("noche", NOCHE, 0.24, barniz=0.55), material("blanco", BLANCO, 0.4, barniz=0.25)
+    amarillo, rojo, verde, azul, naranja = (material(n, C[n], 0.4, barniz=0.35) for n in ("amarillo", "rojo", "verde", "azul", "naranja"))
+    marco = grupo((-0.34, 0.3, 2.12))
+    pieza(2.24, 3.86, 0.32, 0.42, blanco, marco, bisel=0.1)
+    pieza(2.02, 3.62, 0.08, 0.34, noche, marco, (0, -0.15, 0), 0.02)
+    pieza(0.52, 0.12, 0.06, 0.055, blanco, marco, (0, -0.2, 1.62), 0.02)
+    # Las que ya estaban. Falta una: la tuya.
+    HUECO = (0, 1)
+    iconos = []
+
+    def signo(cual, mat, g):
+        s = grupo((0, -0.14, 0), g)
+        if cual == "corazon":
+            corazon(0.19, 0.07, mat, s, 0.02)
+        elif cual == "play":
+            triangulo(0.17, 0.07, mat, s, (0.02, 0, 0), bisel=0.02)
+        elif cual == "globo":
+            pieza(0.32, 0.23, 0.07, 0.1, mat, s, (0, 0, 0.03), 0.02)
+            cola = contorno([(-0.1, -0.06), (0.02, -0.06), (-0.11, -0.17)], 0.06, 0.012, mat)
+            cola.parent = s
+        elif cual == "barras":
+            for i, alto in enumerate((0.13, 0.22, 0.31)):
+                pieza(0.075, alto, 0.07, 0.034, mat, s, (-0.105 + 0.105 * i, 0, -0.15 + alto / 2), 0.02)
+        elif cual == "reloj":
+            cilindro(0.155, 0.06, mat, s, bisel=0.02)
+        elif cual == "lineas":
+            for i, largo in enumerate((0.3, 0.3, 0.18)):
+                pieza(largo, 0.06, 0.06, 0.028, mat, s, (-0.15 + largo / 2, 0, 0.1 - 0.1 * i), 0.015)
+        elif cual == "sol":
+            bola(0.12, mat, s)
+
+    plan = [
+        [(rojo, "corazon", blanco), (verde, "globo", blanco), (amarillo, "sol", rojo)],
+        [(azul, "play", blanco), None, (naranja, "barras", blanco)],
+        [(blanco, "lineas", azul), (amarillo, "reloj", noche), (rojo, "play", amarillo)],
+        [(naranja, "globo", noche), (azul, "sol", amarillo), (verde, "corazon", amarillo)],
+    ]
+    sitio = lambda c, f: ((c - 1) * 0.63, -0.26, 1.06 - 0.68 * f)
+    for f, fila in enumerate(plan):
+        for c, ficha in enumerate(fila):
+            if not ficha:
+                continue
+            g = grupo(sitio(c, f), marco)
+            pieza(0.52, 0.52, 0.2, 0.16, ficha[0], g, bisel=0.05)
+            signo(ficha[1], ficha[2], g)
+            iconos.append((g, math.hypot(c - 1, f - 1)))
+    # La app nueva: el ícono del estudio, con su aviso.
+    nueva = grupo((0, 0, 0), marco)
+    pieza(1.3, 1.3, 0.42, 0.4, blanco, nueva, bisel=0.12)
+    a_ = contorno(silueta_a(1 / 78), 0.16, 0.05, noche)
+    a_.parent = nueva
+    a_.location = (0, -0.27, -0.45)
+    bola(0.2, amarillo, nueva, (0, -0.28, -0.25))
+    aviso = grupo((0.56, -0.2, 0.56), nueva)
+    cilindro(0.25, 0.2, rojo, aviso, bisel=0.07)
+    lejos_, dentro = Vector((1.42, -1.55, -0.72)), Vector(sitio(1, 1))
+
+    def posar(t):
+        ola(t)
+        va = tramo(t, 0.33, 0.47) * (1 - tramo(t, 0.79, 0.95))
+        golpe = math.exp(-(((t - 0.475) / 0.03) ** 2))
+        marco.location.z = 2.12 + 0.05 * onda(t, 1)
+        marco.rotation_euler = (-0.08 + 0.07 * golpe, 0, -0.27 + 0.05 * onda(t, 1, 0.15))
+        p = lejos_.lerp(dentro, va)
+        arco = math.sin(math.pi * va)
+        nueva.location = (p.x + 0.25 * arco, p.y - 0.35 * arco, p.z + 0.75 * arco + (1 - va) * 0.1 * onda(t, 1, 0.4))
+        nueva.rotation_euler = ((1 - va) * 0.06 * onda(t, 1, 0.1), (1 - va) * -0.1 + arco * 0.5, (1 - va) * (0.3 + 0.1 * onda(t, 1, 0.3)))
+        e = 1 - (1 - 0.4) * va
+        nueva.scale = (e * (1 + 0.1 * golpe), e, e * (1 - 0.12 * golpe))
+        # El aviso salta apenas queda instalada, y otra vez cuando está cerca.
+        aviso.scale = [max(0.001, (rebote(t, 0.52, 0.12) if 0.52 < t < 0.8 else 0) + (rebote(t, 0.97, 0.03) if t > 0.97 else 1 if t < 0.3 else 1 - tramo(t, 0.3, 0.34)))] * 3
+        for g, d in iconos:
+            sube = math.exp(-(((t - 0.485 - d * 0.045) / 0.035) ** 2))
+            g.location.y = -0.26 - 0.3 * sube
+            g.scale = [1 + 0.16 * sube] * 3
+
+    camara((0, -13.2, 4.9), (0.06, 0, 1.86), 76)
+    return posar
+
+
 def reels():
     luces(C["rojo"], 0.56, 0.56)
     ola = corona(C["rojo"])
@@ -301,7 +385,7 @@ def medida():
 def principal():
     s = escena(a.lado, a.lado, a.muestras, piezas.SUELTAS)
     s.cycles.adaptive_threshold = 0.02
-    posar = {"bots": bots, "web": web, "reels": reels, "video": video, "medida": medida}[a.cual]()
+    posar = {"bots": bots, "web": web, "apps": apps, "reels": reels, "video": video, "medida": medida}[a.cual]()
     if piezas.SUELTAS:
         posar(a.suelta)
         return render(a.salida)

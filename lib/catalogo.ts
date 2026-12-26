@@ -27,13 +27,13 @@ export type Proyecto = {
   detalles: (Imagen & { nombre: string; url: string })[];
 };
 
-/** Todo lo que hay en aurorastudios.shop, tal como lo deja `npm run importar`. */
+/** Los servicios, precios, proyectos y textos del estudio. De aquí salen también los precios de la web (web/datos.ts). */
 export const servicios: Servicio[] = datos.servicios;
 export const proyectos: Proyecto[] = datos.proyectos;
-export const { estudio, portada } = datos;
+export const { estudio, portada, actualizado } = datos;
 
 /** El color de cada servicio: el de su tarjeta, su ficha y su video 3D. */
-const COLOR: Record<string, Mundo> = { bots: "azul", web: "amarillo", reels: "rojo", video: "verde", medida: "naranja" };
+const COLOR: Record<string, Mundo> = { bots: "azul", web: "amarillo", apps: "celeste", reels: "rojo", video: "verde", medida: "naranja" };
 export const mundo = (s: Servicio) => COLOR[s.id] ?? "celeste";
 
 /** Se encargan de a varios; un bot o una página, de a uno. */
@@ -44,3 +44,10 @@ export const desde = (s: Servicio) => Math.min(...s.opciones.map((o) => o.precio
 
 const clp = new Intl.NumberFormat("es-CL", { style: "currency", currency: "CLP", maximumFractionDigits: 0 });
 export const pesos = (n: number) => clp.format(n);
+
+/** Pone los precios de ahora en una frase: «parten en {bots}». */
+export const conPrecios = (frase: string) =>
+  frase.replace(/\{(\w+)\}/g, (hueco, id) => {
+    const s = servicioPorId(id);
+    return s?.opciones.length ? pesos(desde(s)) : hueco;
+  });

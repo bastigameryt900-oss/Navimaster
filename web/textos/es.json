@@ -1,11 +1,11 @@
 {
   "meta": {
-    "title": "Aurora Studios AI Development | Páginas web y bots de Discord en Chile",
-    "description": "Aurora Studios hace páginas web, bots de Discord, Reels y videos para YouTube a medida, con precios publicados en pesos chilenos y trato directo por WhatsApp.",
+    "title": "Aurora Studios AI Development | Páginas web, apps y bots de Discord en Chile",
+    "description": "Aurora Studios hace páginas web, aplicaciones móviles, bots de Discord, Reels y videos para YouTube a medida, con precios publicados y trato directo por WhatsApp.",
     "ogTitle": "Aurora Studios AI Development | Tecnología que impulsa tus ideas",
-    "ogDescription": "Páginas web, bots de Discord, Reels y videos para YouTube a medida en Chile. Cotiza tu proyecto por WhatsApp.",
+    "ogDescription": "Páginas web, aplicaciones móviles, bots de Discord, Reels y videos para YouTube a medida en Chile. Cotiza tu proyecto por WhatsApp.",
     "ogImageAlt": "Aurora Studios AI Development: tecnología que impulsa tus ideas",
-    "jsonLdDescription": "Desarrollo de páginas web y bots de Discord a medida, y edición y creación de Reels y videos para YouTube."
+    "jsonLdDescription": "Desarrollo de páginas web, aplicaciones móviles y bots de Discord a medida, y edición y creación de Reels y videos para YouTube."
   },
   "common": {
     "skip": "Saltar al contenido",
@@ -41,7 +41,7 @@
   },
   "hero": {
     "title": "Tecnología que impulsa *tus ideas.*",
-    "lead": "Hacemos páginas web, bots de Discord y videos a medida desde la V Región de Valparaíso. Precios publicados y trato directo por WhatsApp.",
+    "lead": "Hacemos páginas web, aplicaciones móviles, bots de Discord y videos a medida desde la V Región de Valparaíso. Precios publicados y trato directo por WhatsApp.",
     "ctaPrimary": "Cotizar proyecto",
     "ctaWhatsapp": "Escríbenos por WhatsApp",
     "ctaSecondary": "Ver servicios y precios",
@@ -131,7 +131,7 @@
   },
   "about": {
     "title": "¿Por qué *Aurora Studios*?",
-    "statement": "Somos Aurora Studios AI Development, un estudio tecnológico de la V Región de Valparaíso, Chile. Desarrollamos bots de Discord, sitios web, Reels y videos para YouTube a medida, con atención directa durante todo el proyecto.",
+    "statement": "Somos Aurora Studios AI Development, un estudio tecnológico de la V Región de Valparaíso, Chile. Desarrollamos bots de Discord, sitios web, aplicaciones móviles, Reels y videos para YouTube a medida, con atención directa durante todo el proyecto.",
     "cta": "Conversemos por WhatsApp",
     "servicesCta": "Ver servicios",
     "commitmentsTitle": "Lo que acordamos contigo antes de empezar",
@@ -190,7 +190,7 @@
   },
   "services": {
     "title": "Servicios y *precios*",
-    "lead": "Bots, sitios web y videos hechos a tu medida, con precios claros desde el primer mensaje.",
+    "lead": "Bots, sitios web, aplicaciones y videos hechos a tu medida, con precios claros desde el primer mensaje.",
     "items": {
       "bots": {
         "name": "Bots de Discord",
@@ -211,13 +211,27 @@
         "description": "Diseño y desarrollo de sitios web modernos, rápidos y adaptados a celulares.",
         "benefit": "Tus clientes te encuentran y te escriben directo desde el celular.",
         "priceNotes": [
-          "Sin dominio",
-          "Con dominio anual"
+          "Con dominio",
+          "Con dominio .cl"
         ],
         "features": [
           "Diseño adaptado a celulares",
           "Contacto directo por WhatsApp",
           "SEO técnico básico incluido"
+        ]
+      },
+      "apps": {
+        "name": "Aplicaciones móviles",
+        "description": "Diseño y desarrollo de aplicaciones móviles a medida para tu negocio o tu idea.",
+        "benefit": "Tu negocio queda en la pantalla de inicio de tus clientes.",
+        "price": "A medida",
+        "priceNotes": [
+          "Según alcance"
+        ],
+        "features": [
+          "Diseño con tu marca",
+          "Pantallas y funciones a medida",
+          "Para Android, iPhone o ambos"
         ]
       },
       "reels": {
@@ -331,7 +345,7 @@
         "id": "precios",
         "q": "¿Cuánto cuesta?",
         "a": [
-          "Los bots de Discord parten en {bots}, las páginas web en {web}, los Reels en {reels} y los videos para YouTube en {video}, en pesos chilenos. Los proyectos a medida se cotizan según alcance."
+          "Los bots de Discord parten en {bots}, las páginas web en {web}, los Reels en {reels} y los videos para YouTube en {video}, en pesos chilenos. Las aplicaciones móviles y los proyectos a medida se cotizan según alcance."
         ]
       }
     ]
@@ -432,7 +446,7 @@
     "qrAlt": "Código QR que abre nuestro WhatsApp"
   },
   "footer": {
-    "tagline": "Bots de Discord, páginas web, Reels y videos para YouTube a medida.",
+    "tagline": "Bots de Discord, páginas web, aplicaciones móviles, Reels y videos para YouTube a medida.",
     "navTitle": "Navegación",
     "servicesTitle": "Servicios",
     "contactTitle": "Contacto",
@@ -928,6 +942,7 @@
     "ribbon": [
       "Bots de Discord",
       "Páginas web",
+      "Aplicaciones móviles",
       "Reels",
       "Videos para YouTube",
       "Proyectos a medida"

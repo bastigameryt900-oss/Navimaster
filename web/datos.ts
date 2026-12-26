@@ -33,11 +33,12 @@ export const RUTAS: Record<Pagina, Record<Idioma, string>> = {
 export const MUNDO_DE: Record<Pagina, Mundo> = { inicio: "azul", terminos: "azul", cookies: "naranja", privacidad: "verde" };
 export const FECHAS = { terminos: "2026-10-25", cookies: "2026-11-11", privacidad: "2026-11-23" } as const;
 
-export type Servicio = "bots" | "web" | "reels" | "video";
-export const SERVICIOS: { id: Servicio; mundo: Mundo; precios: [number, number] }[] = (["bots", "web", "reels", "video"] as const).map((id, i) => {
-  const s = catalogo.servicios.find((s) => s.id === id)!;
-  return { id, mundo: (["azul", "amarillo", "rojo", "verde"] as const)[i], precios: s.opciones.map((o) => o.precio) as [number, number] };
-});
+export type Servicio = "bots" | "web" | "apps" | "reels" | "video";
+/** De cuándo son los precios: la app instalada solo toma los que no son más antiguos que los suyos. */
+export const ACTUALIZADO = catalogo.actualizado;
+const COLOR: Record<Servicio, Mundo> = { bots: "azul", web: "amarillo", apps: "celeste", reels: "rojo", video: "verde" };
+/** Los servicios con su color y sus precios publicados. El que no tiene, va a medida. El proyecto libre es aparte. */
+export const SERVICIOS = (Object.keys(COLOR) as Servicio[]).map((id) => ({ id, mundo: COLOR[id], precios: catalogo.servicios.find((s) => s.id === id)!.opciones.map((o) => o.precio) }));
 
 const FORMATO: Record<Idioma, (n: number) => string> = {
   es: (n) => `$${n.toLocaleString("es-CL")}`,
@@ -45,6 +46,8 @@ const FORMATO: Record<Idioma, (n: number) => string> = {
   pt: (n) => `$ ${n.toLocaleString("pt-BR")}`,
 };
 export const pesos = (l: Idioma, n: number) => FORMATO[l](n);
+/** «desde $70.000», o cómo se cobra lo que no tiene precio fijo. */
+export const precioDesde = (l: Idioma, s: (typeof SERVICIOS)[number]) => (s.precios.length ? `${TEXTOS[l].common.from} ${pesos(l, Math.min(...s.precios))}` : TEXTOS[l].services.items.apps.price);
 /** Rellena los huecos {así} de una frase. */
 export const con = (frase: string, valores: Record<string, string | number>) => frase.replace(/\{(\w+)\}/g, (_, k) => String(valores[k] ?? `{${k}}`));
 

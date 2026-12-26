@@ -43,7 +43,7 @@ await Promise.all(hechas.map((p) => poner(p.archivo, p.html)));
 
 // ---------- Imágenes, letras y videos ----------
 const copiar = (de, a) => cp(path.join(RAIZ, de), path.join(SALIDA, a), { recursive: true });
-const MEDIOS = ["anillo-dia.webp", "anillo-noche.webp", "proceso.mp4", "proceso.webp", "proceso.vtt", ...["bots", "web", "reels", "video", "medida"].flatMap((n) => [`${n}.mp4`, `${n}.webp`])];
+const MEDIOS = ["anillo-dia.webp", "anillo-noche.webp", "proceso.mp4", "proceso.webp", "proceso.vtt", ...["bots", "web", "apps", "reels", "video", "medida"].flatMap((n) => [`${n}.mp4`, `${n}.webp`])];
 await copiar("web/publico", ".");
 await Promise.all([copiar("app/fonts", "fuentes"), copiar("public/proyectos", "proyectos"), ...MEDIOS.map((n) => copiar(`public/media/${n}`, `media/${n}`))]);
 

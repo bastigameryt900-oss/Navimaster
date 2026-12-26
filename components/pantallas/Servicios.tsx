@@ -20,7 +20,7 @@ export function Servicios() {
   return (
     <>
       <Cabeza mundo="rojo" titulo="Servicios y precios" desde={2}>
-        <p>Bots, sitios web y videos hechos a tu medida, con precios claros desde el primer mensaje. Todos en pesos chilenos (CLP).</p>
+        <p>Bots, sitios web, aplicaciones y videos hechos a tu medida, con precios claros desde el primer mensaje. Todos en pesos chilenos (CLP).</p>
         <ComoTrabajamos />
       </Cabeza>
       <div className="contenido">

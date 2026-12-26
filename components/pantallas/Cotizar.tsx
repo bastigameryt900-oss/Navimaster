@@ -195,7 +195,7 @@ export function Cotizar() {
             <span className="total-cifra">
               <Rodillo texto={pesos(total)} /> <small>CLP</small>
             </span>
-            <p>{aMedida ? "El proyecto a medida se cotiza aparte, según alcance." : "Con los precios publicados. Lo confirmamos contigo antes de empezar."}</p>
+            <p>{aMedida ? "Lo que va a medida se cotiza aparte, según alcance." : "Con los precios publicados. Lo confirmamos contigo antes de empezar."}</p>
           </div>
         </section>
 

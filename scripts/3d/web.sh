@@ -9,8 +9,8 @@ fuera=../../web/publico/img
 mkdir -p "$taller" "$fuera"
 py=${PYTHON:-python3}
 # El mejor momento de cada servicio, el mismo que abre su bucle.
-declare -A momento=([bots]=0.604 [web]=0.208 [reels]=0.3125 [video]=0.76 [medida]=0.604)
-todas=(conversar definir construir entregar precio boleta calendario carpeta pregunta gajo-rojo gajo-amarillo gajo-azul gajo-celeste gajo-naranja gajo-verde bots web reels video medida ciudad)
+declare -A momento=([bots]=0.604 [web]=0.208 [apps]=0.177 [reels]=0.3125 [video]=0.76 [medida]=0.604)
+todas=(conversar definir construir entregar precio boleta calendario carpeta pregunta gajo-rojo gajo-amarillo gajo-azul gajo-celeste gajo-naranja gajo-verde bots web apps reels video medida ciudad)
 for cual in "${@:-${todas[@]}}"; do
   if [[ $cual == ciudad ]]; then
     # Valparaíso, de día y de noche, y lo que se mueve aparte.

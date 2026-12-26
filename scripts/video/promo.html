@@ -42,7 +42,9 @@ import {
  */
 await letras();
 const COMPAS = 64;
-const COMPASES = 9;
+const COMPASES = 10;
+/** El compás en que vuelve la portada, para el cierre. */
+const CIERRE = 8;
 const TOTAL = COMPAS * COMPASES;
 const pesos = (n) => "$" + String(n).replace(/\B(?=(\d{3})+$)/g, ".");
 const marca = (s) => el("marca", `${LOGO}<span><b>aurora</b>studios</span>`, s);
@@ -163,6 +165,18 @@ const video = escenaServicio("video", "verde", (f) => f + 10, (s, { t }) => {
   };
 });
 
+/** Aplicaciones móviles: las letras aparecen como íconos en la pantalla, y se instala la que faltaba. */
+const apps = escenaServicio("apps", "celeste", (f) => f + 9, (s, t) => {
+  const { letras } = porLetras(t);
+  return (f) => letras.forEach((l, i) => {
+    const a = muelle(f + 3 - i * 1.15, 2.7, 0.44);
+    // Al instalarse la nueva, la ola también pasa por el nombre.
+    const ola = Math.sin(Math.PI * tramo(f, 37 + i * 0.8, 47 + i * 0.8));
+    l.style.transform = `translateY(${-ola * 16}px) scale(${Math.max(0.001, a) * (1 + 0.07 * ola)})`;
+    l.style.opacity = tramo(f + 3 - i * 1.15, 0, 2);
+  });
+});
+
 /** Proyecto a medida: cada letra llega con su talla y todas terminan calzando. */
 const medida = escenaServicio("medida", "naranja", (f) => f + 4, (s, t) => {
   const hasta = t.lineas.map((l) => parseFloat(l.style.fontStretch));
@@ -263,17 +277,17 @@ function pasarLineas({ porLinea }, f, f0, f1 = Infinity) {
 
 function pintarPortada(n) {
   // El mismo muelle que mueve la luz en la app (lib/luz.ts).
-  const dia = n < 5 * COMPAS ? acota(muelle(n - 9, 1.2, 0.95)) : 1 - acota(muelle(n - (7 * COMPAS + 15), 1.2, 0.95));
+  const dia = n < 5 * COMPAS ? acota(muelle(n - 9, 1.2, 0.95)) : 1 - acota(muelle(n - (CIERRE * COMPAS + 15), 1.2, 0.95));
   // Entre la noche y el día hay un cielo celeste.
   portada.style.background = dia < 0.5 ? mezclaLuz(NOCHE, CIELO, dia * 2) : mezclaLuz(CIELO, BLANCO, dia * 2 - 1);
   portada.style.color = mezclaLuz(BLANCO, NOCHE, (dia - 0.18) * 4);
   // El giro sigue de largo al dar la vuelta: el último cuadro continúa en el primero.
   const m = n < 5 * COMPAS ? n + TOTAL : n;
-  const giro = (m - 7 * COMPAS) * 0.013 + 0.5;
-  const olas = [7 * COMPAS + 2, 7 * COMPAS + 34, 7 * COMPAS + 64, 7 * COMPAS + 80, 7 * COMPAS + 96, 7 * COMPAS + 112, TOTAL + 9, TOTAL + 32, TOTAL + 48];
+  const giro = (m - CIERRE * COMPAS) * 0.013 + 0.5;
+  const olas = [...[2, 34, 64, 80, 96, 112].map((k) => CIERRE * COMPAS + k), TOTAL + 9, TOTAL + 32, TOTAL + 48];
   ring.pinta({
     x: 540, y: 1130, ancho: 1010 * (1 + 0.05 * tramo(n, 0, COMPAS + 6) * (n < 5 * COMPAS)), giro, dia,
-    altura: 0.62 + 0.2 * (1 - llega(tramo(m, 7 * COMPAS - 4, 7 * COMPAS + 30))),
+    altura: 0.62 + 0.2 * (1 - llega(tramo(m, CIERRE * COMPAS - 4, CIERRE * COMPAS + 30))),
     sube(i) {
       let v = 0;
       olas.forEach((en, k) => {
@@ -285,7 +299,7 @@ function pintarPortada(n) {
   });
   // El lema entra al terminar el cierre.
   const final = n >= 5 * COMPAS;
-  const f = final ? n - 7 * COMPAS : n + 2 * COMPAS;
+  const f = final ? n - CIERRE * COMPAS : n + 2 * COMPAS;
   lema.t.style.visibility = f > 109 ? "inherit" : "hidden";
   pasarLineas(lema, f, 110);
   for (const e of [cierre.t, sitio, llamada]) e.style.visibility = final ? "inherit" : "hidden";
@@ -375,9 +389,10 @@ const orden = [
   { ...bots, cortina: (f) => cerrarLosas(f, 0, "amarillo", "azul"), de: { caja } },
   { ...reels, empuja: true },
   { ...video, cortina: (f) => cerrarLosas(f, 90, "rojo", "verde"), de: { caja } },
+  { ...apps, cortina: (f) => cerrarLosas(f, 0, "verde", "celeste", true), de: { caja } },
   { ...medida, cortina: (f) => rayos.pinta(f, { x: 540, y: 960 }), de: rayos },
   { ...proyectos, cortina: (f) => abanico.pinta(f), de: abanico },
-  { s: portada, pinta: (f) => pintarPortada(f + 7 * COMPAS), cortina: (f) => cerrarLosas(f, 180, "celeste", "azul", true), de: { caja } },
+  { s: portada, pinta: (f) => pintarPortada(f + CIERRE * COMPAS), cortina: (f) => cerrarLosas(f, 180, "celeste", "azul", true), de: { caja } },
 ];
 
 async function pintar(n) {

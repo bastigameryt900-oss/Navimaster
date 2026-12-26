@@ -90,6 +90,21 @@ def web(g):
     flecha.scale = [1.25] * 3
 
 
+def apps(g):
+    pieza(2.5, 4.0, 0.46, 0.52, tono("blanco"), g, bisel=0.13)
+    pieza(2.22, 3.7, 0.1, 0.42, tono("azulHondo"), g, (0, -0.22, 0), 0.04)
+    pieza(0.56, 0.13, 0.08, 0.06, tono("blanco"), g, (0, -0.28, 1.6), 0.02)
+    fila = parte("fila", (0, -0.34, 0), g)
+    colores = ("rojo", "verde", "amarillo", "azul", "naranja", "celeste", "amarillo", "rojo", "blanco", "celeste")
+    for i, c in enumerate(colores):
+        pieza(0.56, 0.56, 0.2, 0.17, tono(c), fila, ((i % 3 - 1) * 0.68, 0, 1.0 - 0.72 * (i // 3)), 0.06)
+    icono = parte("icono", (0.86, -0.78, -1.12), g)
+    pieza(1.6, 1.6, 0.46, 0.48, tono("naranja"), icono, bisel=0.13)
+    letra = contorno(silueta_a(1 / 64, 6), 0.2, 0.05, tono("blanco"))
+    letra.parent, letra.location = icono, (0, -0.28, -0.56)
+    bola(0.25, tono("amarillo"), icono, (0, -0.3, -0.3))
+
+
 def reels(g):
     pieza(2.2, 4.0, 0.46, 0.5, tono("azulHondo"), g, bisel=0.13)
     pieza(1.94, 3.72, 0.1, 0.4, tono("rojo"), g, (0, -0.22, 0), 0.04)
@@ -137,7 +152,7 @@ def telefono(g):
         pieza(0.12, alto, 0.16, 0.05, tono("celesteClaro"), g, (1.42, 0, z), 0.04)
 
 
-JUGUETES = (bots, web, reels, video, medida, telefono)
+JUGUETES = (bots, web, apps, reels, video, medida, telefono)
 
 
 # ---------- A números ----------

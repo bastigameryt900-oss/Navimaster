@@ -136,7 +136,7 @@ export function RobotEnVivo({ idioma }: { idioma: Idioma }) {
                 <li key={s.id}>
                   <b>{services.items[s.id].name}</b>
                   <br />
-                  {s.precios.map((p, i) => `${services.items[s.id].priceNotes[i]}: ${pesos(idioma, p)}`).join(" / ")}
+                  {s.precios.map((p, i) => `${services.items[s.id].priceNotes[i]}: ${pesos(idioma, p)}`).join(" / ") || services.items.apps.price}
                 </li>
               ))}
             </ul>

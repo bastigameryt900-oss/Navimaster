@@ -1,14 +1,14 @@
 #!/usr/bin/env bash
-# Calcula los cinco bucles de los servicios y los guarda en public/media.
+# Calcula los bucles de los servicios y los guarda en public/media.
 #   PYTHON=…/bin/python FUENTES=… bash scripts/3d/servicios.sh /tmp/cuadros
 # Cada bucle empieza en su mejor momento: es el mismo cuadro que la imagen fija.
 set -euo pipefail
 cd "$(dirname "$0")"
 salida=${1:?carpeta para los cuadros}
 fuera=../../public/media
-declare -A inicio=([bots]=58 [web]=20 [reels]=30 [video]=73 [medida]=58)
+declare -A inicio=([bots]=58 [web]=20 [apps]=17 [reels]=30 [video]=73 [medida]=58)
 n=96
-for s in ${SERVICIOS:-bots web reels video medida}; do
+for s in ${SERVICIOS:-bots web apps reels video medida}; do
   mkdir -p "$salida/$s"
   "${PYTHON:-python3}" servicios.py --cual "$s" --salida "$salida/$s" --cuadros $n --lado "${LADO:-720}" --muestras "${MUESTRAS:-32}" --fuentes "${FUENTES:?carpeta con anybody.ttf}" >"$salida/$s.log" 2>&1
   orden=$(mktemp -d)

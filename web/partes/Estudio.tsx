@@ -164,7 +164,7 @@ export function ProximaApp({ idioma }: { idioma: Idioma }) {
 
 export function Preguntas({ idioma }: { idioma: Idioma }) {
   const { faq: t, common } = TEXTOS[idioma];
-  const valores = { whatsapp: WHATSAPP.visible, ...Object.fromEntries(SERVICIOS.map((s) => [s.id, pesos(idioma, Math.min(...s.precios))])) };
+  const valores = { whatsapp: WHATSAPP.visible, ...Object.fromEntries(SERVICIOS.filter((s) => s.precios.length).map((s) => [s.id, pesos(idioma, Math.min(...s.precios))])) };
   return (
     <section id="preguntas" className="preguntas" aria-labelledby="preguntas-title">
       <div className="preguntas-dentro ancho">
