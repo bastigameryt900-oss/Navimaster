@@ -16,7 +16,7 @@ const Capa = ({ cual }: { cual: "lejos" | "cerca" }) => (
 );
 const Ola = ({ n }: { n: number }) => (
   <svg className={`mar mar-${n}`} viewBox="0 0 2400 120" preserveAspectRatio="none">
-    <path d={`M0 40${Array.from({ length: 20 }, (_, i) => `q30 ${i % 2 ? 26 : -26} 60 0t60 0`).join("")}V120H0z`} />
+    <path d={`M0 40${"q30-26 60 0t60 0".repeat(20)}V120H0z`} />
   </svg>
 );
 

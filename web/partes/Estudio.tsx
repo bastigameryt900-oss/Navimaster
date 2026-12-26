@@ -71,7 +71,7 @@ export function Proceso({ idioma }: { idioma: Idioma }) {
           </p>
         </div>
         <div className="cine-pantalla">
-          <video width={1080} height={1920} preload="none" playsInline poster={recurso("media/proceso.webp")} aria-label={extra.video.title}>
+          <video controls width={1080} height={1920} preload="none" playsInline poster={recurso("media/proceso.webp")} aria-label={extra.video.title}>
             <source src={recurso("media/proceso.mp4")} type="video/mp4" />
             {(["es", "en", "pt"] as const).map((l) => (
               <track key={l} kind={l === "es" ? "captions" : "subtitles"} src={recurso(`media/proceso${l === "es" ? "" : `-${l}`}.vtt`)} srcLang={l} label={{ es: "Español", en: "English", pt: "Português" }[l]} default={l === idioma} />
@@ -140,7 +140,6 @@ export function ProximaApp({ idioma }: { idioma: Idioma }) {
           <span className="escena-fija">
             <Imagen nombre="img/telefono.webp" ancho={900} alto={1200} />
           </span>
-          <canvas aria-hidden="true" />
         </div>
         <div className="app-texto ancho">
           <Titulo id="app-title" texto={t.title} cinta="amarillo" />

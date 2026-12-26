@@ -1,0 +1,370 @@
+.portada {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+  overflow-x: clip;
+}
+.portada-texto {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  justify-items: start;
+  gap: clamp(16px, 2.3vh, 26px);
+  width: min(100% - 2 * var(--margen), 1320px);
+  margin-inline: auto;
+  padding-top: calc(104px + var(--arriba));
+  pointer-events: none;
+}
+.portada-texto > * {
+  pointer-events: auto;
+}
+.portada-titulo {
+  position: relative;
+  font-size: clamp(2rem, 11.7vw, 4.6rem);
+  font-stretch: 122%;
+  line-height: 0.96;
+}
+/* La bola que salta por las palabras y termina siendo el punto final. */
+.bola-titulo {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: 0;
+  width: 0.2em;
+  height: 0.2em;
+  border-radius: 50%;
+  background: var(--noche);
+  will-change: transform;
+}
+.portada-titulo[data-bola] .punto {
+  opacity: 0;
+}
+.portada .entrada {
+  max-width: 30em;
+}
+.portada .acciones > * {
+  flex: 1 1 15rem;
+}
+.prueba {
+  display: grid;
+  gap: 6px;
+  font-size: 0.98rem;
+  color: var(--suave);
+}
+.prueba a {
+  position: relative;
+  color: var(--texto);
+  font-weight: 600;
+  text-decoration-color: var(--mundo);
+  text-decoration-thickness: 0.17em;
+}
+.prueba-estrellas {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  color: var(--texto);
+  font-weight: 600;
+}
+.prueba-estrellas span {
+  margin-left: 8px;
+}
+.estrella {
+  color: var(--bola);
+  stroke: var(--texto);
+}
+.visto .estrella,
+.resena.visto .estrella {
+  animation: estrella-salta 0.8s var(--muelle) calc(0.25s + var(--i) * 0.09s) backwards;
+}
+@keyframes estrella-salta {
+  from {
+    transform: scale(0) rotate(-140deg);
+  }
+}
+
+/* ---------- La escena: el anillo con los servicios girando alrededor ---------- */
+.portada-escena {
+  position: relative;
+  z-index: 1;
+  order: 1;
+  width: 100%;
+  height: clamp(390px, 112vw, 640px);
+  margin-top: -14px;
+}
+.portada-escena canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 0.35s;
+}
+.portada-escena[data-modo="vivo"] canvas {
+  opacity: 1;
+}
+.portada-fija {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+  transition: opacity 0.5s;
+}
+.portada-fija img {
+  grid-area: 1 / 1;
+  width: min(100%, 760px);
+  max-height: 100%;
+  object-fit: contain;
+}
+:is(html:not(.js) .portada-fija, .portada-escena[data-modo="fijo"] .portada-fija) {
+  opacity: 1;
+}
+.portada-asa {
+  position: absolute;
+  left: var(--x, 50%);
+  top: var(--y, 50%);
+  width: calc(var(--w, 80%) * 1);
+  height: calc(var(--w, 300px) * 0.72);
+  translate: -50% -56%;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.portada-asa:active {
+  cursor: grabbing;
+}
+.portada-pista {
+  position: absolute;
+  z-index: 3;
+  left: var(--x, 50%);
+  top: calc(var(--y, 50%) + var(--w, 300px) * 0.62);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px 7px 11px;
+  border-radius: 12px;
+  background: var(--texto);
+  color: var(--fondo);
+  font-size: 0.9rem;
+  font-weight: 600;
+  white-space: nowrap;
+  translate: -50% 0;
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.5;
+  transition:
+    opacity 0.25s,
+    scale 0.5s var(--muelle);
+}
+.portada-escena[data-pista] .portada-pista {
+  opacity: 1;
+  scale: 1;
+}
+.portada-pista svg {
+  width: 42px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  animation: mece 1.5s ease-in-out infinite alternate;
+}
+@keyframes mece {
+  from {
+    transform: translateX(-3px) rotate(-7deg);
+  }
+  to {
+    transform: translateX(3px) rotate(7deg);
+  }
+}
+
+/* Los rótulos de cada juguete: los coloca el guion encima de su pieza 3D. */
+.juguetes a {
+  position: absolute;
+  z-index: 2;
+  left: 0;
+  top: 0;
+  display: grid;
+  place-items: center;
+  width: var(--lado, 74px);
+  height: var(--lado, 74px);
+  margin: calc(var(--lado, 74px) / -2);
+  border-radius: 50%;
+  text-decoration: none;
+  transform: translate(var(--jx, -300px), var(--jy, 0));
+  touch-action: pan-y;
+}
+.juguetes a[data-detras] {
+  z-index: 1;
+  pointer-events: none;
+}
+.juguete-rotulo {
+  position: absolute;
+  bottom: calc(100% - 6px);
+  display: grid;
+  padding: 8px 14px 9px;
+  border-radius: 14px;
+  font-family: var(--letra-titular);
+  font-size: 0.98rem;
+  font-weight: 850;
+  line-height: 1.15;
+  white-space: nowrap;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transform-origin: 50% 118%;
+  scale: 0.3;
+  rotate: -12deg;
+  transition:
+    opacity 0.16s,
+    scale 0.45s var(--muelle),
+    rotate 0.55s var(--muelle);
+}
+.juguete-rotulo::after {
+  content: "";
+  position: absolute;
+  top: calc(100% - 1px);
+  left: 50%;
+  width: 18px;
+  height: 9px;
+  margin-left: -9px;
+  background: var(--mundo);
+  clip-path: polygon(0 0, 100% 0, 50% 100%);
+}
+.juguete-rotulo small {
+  font: 600 0.86rem/1.2 Rubik, sans-serif;
+}
+.juguetes a:is(:focus-visible, [data-mira]) .juguete-rotulo {
+  opacity: 1;
+  scale: 1;
+  rotate: 0deg;
+}
+@media (hover: hover) {
+  .juguetes a:hover .juguete-rotulo {
+    opacity: 1;
+    scale: 1;
+    rotate: 0deg;
+  }
+}
+.portada-escena:not([data-modo="vivo"]) .juguetes {
+  display: none;
+}
+
+.portada-baja {
+  display: none;
+}
+
+@media (min-width: 900px) {
+  .portada {
+    min-height: min(100svh, 1000px);
+    justify-content: center;
+    padding-bottom: clamp(96px, 13vh, 150px);
+  }
+  .portada-texto {
+    padding-top: calc(112px + var(--arriba));
+  }
+  .portada-texto > * {
+    max-width: 51%;
+  }
+  .portada-titulo {
+    max-width: 62%;
+    font-size: clamp(3.3rem, min(6.05vw, 12vh), 6.9rem);
+  }
+  .portada .entrada {
+    max-width: min(47%, 27em);
+  }
+  .portada .acciones > * {
+    flex: 0 1 auto;
+  }
+  .portada-escena {
+    position: absolute;
+    inset: 0 0 0 34%;
+    width: auto;
+    height: auto;
+    margin: 0;
+  }
+  .portada-fija {
+    padding-block: 120px;
+  }
+  .portada-baja {
+    position: absolute;
+    z-index: 3;
+    left: max(var(--margen), calc((100% - 1320px) / 2));
+    bottom: clamp(60px, 9vh, 104px);
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 40px;
+    font-size: 0.95rem;
+    font-weight: 550;
+    color: var(--suave);
+    text-decoration: none;
+  }
+  .portada-baja .icono {
+    width: 24px;
+    animation: bota 0.62s cubic-bezier(0.3, 0, 0.7, 1) infinite alternate;
+    scale: 1 0.95;
+  }
+}
+@media (min-width: 900px) and (max-height: 760px) {
+  .portada-baja {
+    display: none;
+  }
+}
+
+/* ---------- Dos cintas que se cruzan ---------- */
+.cintas {
+  position: relative;
+  z-index: 4;
+  order: 2;
+  height: clamp(96px, 13vw, 168px);
+  margin-top: 18px;
+  pointer-events: none;
+}
+.cinta {
+  position: absolute;
+  left: -4vw;
+  top: 50%;
+  width: 108vw;
+  overflow: hidden;
+  translate: 0 -50%;
+  rotate: calc(var(--sentido) * -2.6deg);
+}
+.cinta-corre {
+  display: flex;
+  width: max-content;
+  translate: var(--corre, 0) 0;
+  will-change: translate;
+}
+.cinta-corre > span {
+  display: flex;
+  flex: none;
+}
+.cinta-palabra {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  padding: 0.3em 0.3em;
+  font-family: var(--letra-titular);
+  font-size: clamp(1.35rem, 3vw, 2.7rem);
+  font-weight: 900;
+  font-stretch: 122%;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  white-space: nowrap;
+}
+.cinta-palabra svg {
+  width: 1.05em;
+  height: 1.05em;
+  overflow: visible;
+  rotate: calc(var(--sentido) * var(--rueda, 0deg));
+}
+@media (min-width: 900px) {
+  .cintas {
+    position: absolute;
+    inset: auto 0 0;
+    margin: 0;
+    translate: 0 50%;
+  }
+}

@@ -100,7 +100,6 @@ export function RobotEnVivo({ idioma }: { idioma: Idioma }) {
           <span className="escena-fija" aria-hidden="true">
             <Imagen nombre="img/servicio-bots.webp" ancho={560} alto={395} />
           </span>
-          <canvas aria-hidden="true" />
           <button type="button" className="robot-asa" data-quieto="" aria-label={extra.pet} />
         </div>
         <figure className="discord" data-chat="" data-entra="pieza">

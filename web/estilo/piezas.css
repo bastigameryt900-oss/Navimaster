@@ -9,7 +9,7 @@
   display: inline-block;
   max-width: 100%;
   margin: 0.05em -0.04em 0;
-  padding: 0.03em 0.2em 0.1em;
+  padding: 0.09em 0.2em 0.12em;
   border-radius: 0.14em;
   background: var(--mundo, var(--bola));
   color: var(--sobre-mundo, var(--noche));

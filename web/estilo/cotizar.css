@@ -1,0 +1,496 @@
+.cotizar {
+  position: relative;
+}
+.cotizar-dentro {
+  display: grid;
+  gap: 30px 60px;
+  padding-block: clamp(46px, 6vw, 96px) clamp(90px, 9vw, 150px);
+}
+.cotizar-cabeza {
+  display: grid;
+  align-content: start;
+  gap: 20px;
+}
+.lista-precios {
+  max-width: 470px;
+  margin-top: 8px;
+}
+.lista-precios h3 {
+  margin-bottom: 8px;
+  font-size: 1.18rem;
+}
+.lista-precios dl > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 0;
+  border-top: 2px solid var(--linea);
+}
+.lista-precios dd {
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.cotizar-tarjeta {
+  --fondo: #fff;
+  --superficie: #eef2ff;
+  --superficie-2: #dde5ff;
+  --texto: #0b1046;
+  --suave: #474d7e;
+  --linea: #0b104626;
+  --linea-fuerte: #0b104694;
+  --foco: #2a46f0;
+  --error: #c4123a;
+  --principal: #0b1046;
+  --sobre-principal: #fff;
+  align-self: start;
+  padding: clamp(20px, 3.2vw, 44px);
+  border-radius: 36px;
+  background: #fff;
+  color: #0b1046;
+}
+.cotizar-tarjeta form {
+  display: grid;
+  gap: 24px 20px;
+}
+.campo {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 7px;
+}
+.campo > label:first-child,
+.campo legend {
+  padding: 0;
+  font-weight: 650;
+}
+.campo legend {
+  margin-bottom: 9px;
+}
+.campo > label:first-child span:first-of-type,
+.campo legend span:first-of-type {
+  color: var(--error);
+}
+.campo :is(input:not([type="radio"], [type="checkbox"]), textarea) {
+  width: 100%;
+  min-height: 56px;
+  padding: 14px 18px;
+  border: 2.5px solid #0000;
+  border-radius: 17px;
+  background: var(--superficie);
+  font-size: 1.0625rem;
+  outline: none;
+  transition:
+    border-color 0.18s,
+    background-color 0.18s;
+}
+.campo textarea {
+  min-height: 128px;
+  resize: vertical;
+}
+.campo ::placeholder {
+  color: #5d6390;
+  opacity: 1;
+}
+.campo :is(input, textarea):focus {
+  border-color: var(--azul);
+  background: #fff;
+}
+.campo [aria-invalid="true"] {
+  border-color: var(--error) !important;
+}
+.campo.bien > label:first-child::after,
+.campo.bien legend::after {
+  content: "";
+  display: inline-block;
+  width: 0.72em;
+  height: 0.72em;
+  margin-left: 0.5em;
+  border-radius: 50%;
+  background: var(--verde);
+  animation: salta 0.6s var(--muelle);
+}
+.campo-error {
+  color: var(--error);
+  font-size: 0.95rem;
+  font-weight: 550;
+  animation: niega 0.42s ease-out;
+}
+@keyframes niega {
+  20% {
+    transform: translateX(-9px);
+  }
+  45% {
+    transform: translateX(7px);
+  }
+  70% {
+    transform: translateX(-4px);
+  }
+}
+.campo-pista {
+  color: var(--suave);
+  font-size: 0.93rem;
+}
+.servicio-opciones {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(104px, 1fr));
+  gap: 9px;
+}
+.servicio-opcion {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 6px 12px;
+  border-radius: 20px;
+  background: var(--superficie);
+  font-size: 0.93rem;
+  font-weight: 600;
+  line-height: 1.16;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+.servicio-foto {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 84px;
+}
+.servicio-foto img {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  transition: transform 0.6s var(--muelle);
+}
+.servicio-opcion input,
+.ficha input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+.servicio-opcion:has(:checked) {
+  background: var(--mundo);
+  color: var(--sobre-mundo);
+}
+.servicio-opcion:has(:checked) img {
+  transform: translateY(-9px) scale(1.18) rotate(-6deg);
+}
+:is(.servicio-opcion, .ficha, .casilla):has(:focus-visible) {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+}
+@media (hover: hover) {
+  .servicio-opcion:hover img {
+    transform: translateY(-5px) rotate(5deg);
+  }
+  .servicio-opcion:hover:has(:checked) img {
+    transform: translateY(-9px) scale(1.18) rotate(-6deg);
+  }
+  .ficha:hover,
+  .servicio-opcion:not(:has(:checked)):hover {
+    background: var(--superficie-2);
+  }
+}
+.fichas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+.ficha {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 8px 18px;
+  border-radius: 15px;
+  background: var(--superficie);
+  font-weight: 550;
+  cursor: pointer;
+}
+.ficha::before {
+  content: "";
+  width: 0;
+  height: 13px;
+  border-radius: 50%;
+  background: var(--bola);
+  transition:
+    width 0.4s var(--muelle),
+    margin 0.4s var(--muelle);
+}
+.ficha:has(:checked),
+.ficha:has(:checked):hover {
+  background: var(--texto);
+  color: #fff;
+}
+.ficha:has(:checked)::before {
+  width: 13px;
+  margin-right: 9px;
+}
+.contador {
+  height: 6px;
+  margin-inline: 10px;
+  border-radius: 3px;
+  background: var(--superficie-2);
+  overflow: hidden;
+}
+.contador i {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--naranja);
+  transform: scaleX(var(--lleno, 0));
+  transform-origin: 0;
+  transition:
+    transform 0.4s var(--muelle-suave),
+    background-color 0.3s;
+}
+.bien .contador i {
+  background: var(--verde);
+}
+.casilla {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 48px;
+  border-radius: 14px;
+  line-height: 1.35;
+  cursor: pointer;
+}
+.campo > .casilla:first-child {
+  font-weight: 450;
+}
+.campo > .casilla:first-child span:first-of-type {
+  color: inherit;
+}
+.campo > .casilla::after {
+  display: none !important;
+}
+.casilla input {
+  position: absolute;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  opacity: 0;
+}
+.casilla i {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: var(--superficie-2);
+  color: #fff;
+  transition: background-color 0.2s;
+}
+.casilla .icono {
+  width: 25px;
+  stroke-width: 3.6;
+}
+.casilla .icono path {
+  stroke-dashoffset: 1;
+  transition: stroke-dashoffset 0.35s ease-out;
+}
+.casilla :checked + i {
+  background: var(--verde-hondo);
+  animation: salta 0.6s var(--muelle);
+}
+.casilla :checked + i path {
+  stroke-dashoffset: 0;
+}
+.casilla [aria-invalid="true"] + i {
+  box-shadow: 0 0 0 2.5px var(--error);
+}
+.campo > .plano {
+  justify-self: start;
+  margin-left: 50px;
+}
+.errores {
+  grid-column: 1 / -1;
+  padding: 16px 20px;
+  border-radius: 20px;
+  background: #ffe3e8;
+  color: #8f0f2c;
+  outline: none;
+  animation: niega 0.42s ease-out;
+}
+.errores ul {
+  display: grid;
+  margin-top: 4px;
+  padding-left: 1.1em;
+  list-style: disc;
+}
+.errores a {
+  display: inline-block;
+  padding-block: 4px;
+}
+.enviar {
+  display: grid;
+  justify-items: start;
+  gap: 2px;
+}
+.enviado {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 16px;
+  min-height: 460px;
+  text-align: center;
+  outline: none;
+}
+.enviado .acciones {
+  justify-content: center;
+}
+.enviado h3 {
+  font-size: clamp(1.7rem, 1.2rem + 1.6vw, 2.6rem);
+}
+.enviado p {
+  max-width: 32em;
+}
+.enviado-anillo {
+  position: relative;
+  width: 200px;
+}
+.enviado-anillo path[data-gajo] {
+  fill: var(--c);
+  stroke: var(--c);
+  stroke-width: 2.4;
+  transform-origin: 50px 50px;
+  animation: sale-gajo 0.8s var(--muelle) calc(var(--i) * 45ms) backwards;
+}
+@keyframes sale-gajo {
+  from {
+    transform: scale(0.2) rotate(-50deg);
+    opacity: 0;
+  }
+}
+.enviado-anillo .icono {
+  position: absolute;
+  inset: 26%;
+  width: 48%;
+  color: var(--verde-hondo);
+}
+.enviado-anillo .icono path {
+  animation: dibuja 0.5s ease-out 0.5s backwards;
+}
+@keyframes dibuja {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+/* ---------- El anillo que se completa y el mensaje que se va armando ---------- */
+.previa {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+}
+.avance {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  font-family: var(--letra-titular);
+  font-size: 1.25rem;
+  font-weight: 800;
+}
+.avance-anillo {
+  position: relative;
+  flex: none;
+  width: 122px;
+  transition: rotate 0.9s var(--muelle);
+  rotate: calc(var(--listos, 0) * 45deg);
+}
+.avance-anillo svg {
+  width: 100%;
+  overflow: visible;
+}
+.avance-anillo path[data-gajo] {
+  fill: var(--rojo-hondo);
+  stroke: var(--rojo-hondo);
+  stroke-width: 3;
+  transform-origin: 50px 50px;
+  transition:
+    fill 0.25s,
+    stroke 0.25s;
+}
+.avance-anillo path.lleno {
+  fill: var(--c);
+  stroke: var(--c);
+  animation: ola-gajo 0.75s var(--muelle);
+}
+@keyframes ola-gajo {
+  from {
+    transform: scale(1.4);
+  }
+}
+.avance-a {
+  position: absolute;
+  inset: 0;
+  color: #fff;
+  rotate: calc(var(--listos, 0) * -45deg);
+  transition: rotate 0.9s var(--muelle);
+}
+.avance-a circle {
+  transition: transform 0.9s var(--muelle);
+}
+.avance-anillo:not(.todo) .avance-a circle {
+  transform: translateY(-150px);
+}
+.previa-titulo {
+  font-weight: 650;
+}
+.previa-globo {
+  max-width: 470px;
+  max-height: 330px;
+  padding: 16px 20px;
+  border-radius: 24px 24px 6px;
+  background: #d9fdd3;
+  color: #0b1046;
+  overflow: hidden;
+}
+.previa-globo p {
+  white-space: pre-wrap;
+  font-size: 0.98rem;
+  line-height: 1.42;
+}
+.previa-globo mark {
+  border-radius: 4px;
+  background: none;
+  color: inherit;
+  font-weight: 600;
+  animation: resalta 1.1s ease-out;
+}
+@keyframes resalta {
+  from {
+    background: var(--amarillo);
+  }
+}
+@media (min-width: 620px) {
+  .cotizar-tarjeta form {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .cotizar-tarjeta [data-ancho] {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 1000px) {
+  .cotizar-dentro {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+    grid-template-rows: auto 1fr;
+  }
+  .cotizar-tarjeta {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+  .previa {
+    position: sticky;
+    top: 104px;
+    align-self: start;
+  }
+}

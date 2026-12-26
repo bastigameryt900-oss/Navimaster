@@ -6,6 +6,8 @@
     "dev": "next dev",
     "build": "next build",
     "lint": "eslint",
+    "web": "node web/construir.mjs",
+    "web:ver": "node web/servir.mjs",
     "importar": "node scripts/importar-catalogo.mjs",
     "iconos": "node scripts/generar-iconos.mjs",
     "laminas": "node scripts/generar-laminas.mjs",

@@ -9,7 +9,8 @@ const VIVO =
 const GELATINA =
   "linear(0, 0.319, 0.912, 1.324, 1.383, 1.194, 0.966, 0.847, 0.865, 0.955, 1.036, 1.064, 1.043, 1.005, 0.979, 0.976, 0.988, 1.002, 1.01, 1.009, 1.003, 0.998, 0.996, 0.997, 1, 1.001, 1)";
 
-export const sinMovimiento = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
+/** Lo pide el sistema o, en la web, se eligió en Personalizar. */
+export const sinMovimiento = () => document.documentElement.dataset.motion === "reduced" || matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 function muelle(curva: string) {
   return CSS.supports("transition-timing-function", "linear(0, 1)") ? curva : "cubic-bezier(.34, 1.56, .64, 1)";

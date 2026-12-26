@@ -69,7 +69,7 @@ html[data-esconde] .cabecera:not(:focus-within) {
   inset: 0;
   border-radius: inherit;
   background: var(--mundo);
-  translate: 0 101%;
+  translate: 0 150%;
   rotate: 8deg;
   transition:
     translate 0.4s var(--muelle-suave),

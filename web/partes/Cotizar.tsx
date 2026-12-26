@@ -34,16 +34,6 @@ export function Cotizar({ idioma }: { idioma: Idioma }) {
         <header className="cotizar-cabeza">
           <Titulo id="cotizar-title" texto={t.title} cinta="amarillo" />
           <p className="entrada">{t.lead}</p>
-          <div className="avance" aria-hidden="true">
-            <div className="avance-anillo">
-              <Anillo n={8} colores={["amarillo", "celeste", "verde", "naranja", "azul", "amarilloClaro", "verde", "celeste"]} dentro={34} fuera={48} rendija={3.4} />
-              <svg viewBox="0 0 100 100" className="avance-a">
-                <path d={A.d} fill="none" stroke="currentColor" strokeWidth={A.trazo} strokeLinecap="round" strokeLinejoin="round" />
-                <circle cx={BOLA.x} cy={BOLA.y} r={BOLA.r} fill="var(--bola)" />
-              </svg>
-            </div>
-            <p data-avance={extra.progress}>{extra.progress.replace("{n}", "0")}</p>
-          </div>
           <div className="lista-precios">
             <h3>{t.pricesTitle}</h3>
             <dl>
@@ -172,6 +162,16 @@ export function Cotizar({ idioma }: { idioma: Idioma }) {
           </div>
         </div>
         <aside className="previa" aria-hidden="true">
+          <div className="avance">
+            <div className="avance-anillo">
+              <Anillo n={8} colores={["amarillo", "celeste", "verde", "naranja", "azul", "amarilloClaro", "verde", "celeste"]} dentro={34} fuera={48} rendija={3.4} />
+              <svg viewBox="0 0 100 100" className="avance-a">
+                <path d={A.d} fill="none" stroke="currentColor" strokeWidth={A.trazo} strokeLinecap="round" strokeLinejoin="round" />
+                <circle cx={BOLA.x} cy={BOLA.y} r={BOLA.r} fill="var(--bola)" />
+              </svg>
+            </div>
+            <p data-avance={extra.progress}>{extra.progress.replace("{n}", "0")}</p>
+          </div>
           <p className="previa-titulo">{extra.preview}</p>
           <div className="previa-globo">
             <p data-previa="" />

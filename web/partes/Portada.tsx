@@ -24,7 +24,6 @@ export function Portada({ idioma }: { idioma: Idioma }) {
           <Imagen nombre="media/anillo-dia.webp" ancho={1200} alto={1200} pronto className="de-dia" />
           <Imagen nombre="media/anillo-noche.webp" ancho={1200} alto={1200} className="de-noche" />
         </span>
-        <canvas aria-hidden="true" />
         <button type="button" className="portada-asa" data-quieto="" aria-label={t.extra.ring.label} />
         <span className="portada-pista" aria-hidden="true">
           <svg viewBox="0 0 64 24">

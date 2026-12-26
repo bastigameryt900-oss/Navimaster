@@ -263,7 +263,7 @@ export function apuntar(px: number, py: number, d: Encaje, altura: number) {
  * Prepara el dibujo. Devuelve cómo pintar un instante, o nada si no hay WebGL 2.
  * La escena es transparente: debajo se ve la página, con su color de ahora.
  */
-export function prepararAnillo(lienzo: HTMLCanvasElement, densidad = Math.min(devicePixelRatio || 1, 2), invitados?: Invitados) {
+export function prepararAnillo(lienzo: HTMLCanvasElement, densidad: number | (() => number) = Math.min(devicePixelRatio || 1, 2), invitados?: Invitados) {
   const gl = lienzo.getContext("webgl2", { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: "low-power" });
   if (!gl) return;
   const programa = (v: string, f: string) => {
@@ -341,8 +341,9 @@ export function prepararAnillo(lienzo: HTMLCanvasElement, densidad = Math.min(de
   /** Pinta la escena. Devuelve la cámara con que la pintó, o nada si se perdió el contexto. */
   return function pintar(m: Momento, d: Encaje) {
     if (gl.isContextLost()) return;
-    const ancho = Math.max(1, Math.round(lienzo.clientWidth * densidad));
-    const alto = Math.max(1, Math.round(lienzo.clientHeight * densidad));
+    const escala = typeof densidad === "number" ? densidad : densidad();
+    const ancho = Math.max(1, Math.round(lienzo.clientWidth * escala));
+    const alto = Math.max(1, Math.round(lienzo.clientHeight * escala));
     if (lienzo.width !== ancho || lienzo.height !== alto) {
       lienzo.width = ancho;
       lienzo.height = alto;

@@ -1,13 +1,13 @@
 @font-face {
   font-family: Anybody;
-  src: url("../fuentes/anybody.woff2") format("woff2");
+  src: url("./fuentes/anybody.woff2") format("woff2");
   font-weight: 100 900;
   font-stretch: 50% 150%;
   font-display: swap;
 }
 @font-face {
   font-family: Rubik;
-  src: url("../fuentes/rubik.woff2") format("woff2");
+  src: url("./fuentes/rubik.woff2") format("woff2");
   font-weight: 300 900;
   font-display: swap;
 }
@@ -207,7 +207,6 @@ html {
   text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
   scroll-padding-top: 96px;
-  scrollbar-gutter: stable;
 }
 html[data-text="large"] {
   font-size: 112.5%;

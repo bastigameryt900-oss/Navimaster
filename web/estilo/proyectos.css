@@ -1,0 +1,499 @@
+.proyectos {
+  position: relative;
+  padding-block: clamp(80px, 11vw, 170px) clamp(130px, 17vw, 250px);
+  overflow-x: clip;
+}
+.proyecto {
+  display: grid;
+  gap: 40px;
+  margin-top: clamp(48px, 7vw, 110px);
+}
+.proyecto-texto {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 16px;
+}
+.proyecto-tipo {
+  color: var(--suave);
+}
+.proyecto .titulo {
+  font-size: clamp(2rem, 1.2rem + 2.7vw, 3.5rem);
+}
+
+/* ---------- El computador y el celular, que se enderezan al llegar ---------- */
+.maqueta {
+  --p: 1;
+  position: relative;
+  perspective: 1300px;
+  padding: 8% 0 9%;
+}
+.maqueta-fondo {
+  position: absolute;
+  inset: 0 4%;
+  border-radius: 34px;
+  transform: skewX(calc(-13deg + var(--p) * 5deg)) rotate(calc(var(--lado, 1) * (9deg - var(--p) * 11deg)));
+}
+.navegador {
+  position: relative;
+  width: 91%;
+  border-radius: 17px;
+  background: #0b1046;
+  box-shadow: 0 34px 60px -30px #0b1046cc;
+  overflow: hidden;
+  transform-origin: 50% 60%;
+  transform: translateY(calc((1 - var(--p)) * 9%)) rotateX(calc((1 - var(--p)) * 34deg + var(--gy, 0) * -5deg)) rotateY(calc(var(--lado, 1) * (-7deg - (1 - var(--p)) * 20deg) + var(--gx, 0) * 8deg));
+}
+.navegador-barra {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  height: 36px;
+  padding: 0 14px;
+  color: #fff;
+  font-size: 0.83rem;
+}
+.navegador-barra i {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  background: var(--rojo);
+}
+.navegador-barra i:nth-child(2) {
+  background: var(--amarillo);
+}
+.navegador-barra i:nth-child(3) {
+  background: var(--verde);
+}
+.navegador-barra span {
+  margin-left: 8px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.navegador-pantalla {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+}
+.navegador-pantalla img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 50% 0;
+}
+/* Una captura tapa a otra abriéndose como un abanico desde abajo. */
+.navegador-pantalla img.entra {
+  -webkit-mask: conic-gradient(from calc(-1 * var(--abre)) at 50% 118%, #000 calc(2 * var(--abre)), #0000 0);
+  mask: conic-gradient(from calc(-1 * var(--abre)) at 50% 118%, #000 calc(2 * var(--abre)), #0000 0);
+  animation: abanica 0.75s cubic-bezier(0.5, 0, 0.2, 1) both;
+}
+@keyframes abanica {
+  from {
+    --abre: 0deg;
+  }
+  to {
+    --abre: 90deg;
+  }
+}
+.movil {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 23.5%;
+  padding: 1.1%;
+  border-radius: clamp(14px, 2vw, 26px);
+  background: #0b1046;
+  box-shadow: 0 26px 44px -20px #0b1046;
+  transform: translateY(calc((1 - var(--p)) * 62%)) rotate(calc((1 - var(--p)) * 15deg)) translate(calc(var(--gx, 0) * -14px), calc(var(--gy, 0) * -10px));
+}
+.movil img {
+  width: 100%;
+  border-radius: clamp(10px, 1.6vw, 19px);
+}
+.capturas {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  width: 100%;
+}
+.capturas a {
+  display: grid;
+  gap: 8px;
+  height: 100%;
+  align-content: start;
+  padding: 6px 6px 10px;
+  border-radius: 16px;
+  background: var(--superficie);
+  font-size: 0.9rem;
+  line-height: 1.28;
+  text-decoration: none;
+  transition: background-color 0.2s;
+}
+.capturas a > span:last-child {
+  padding-inline: 5px;
+}
+.capturas img {
+  width: 100%;
+  border-radius: 11px;
+}
+.capturas a[aria-pressed="true"],
+.capturas a[aria-current] {
+  background: var(--mundo);
+  color: var(--sobre-mundo);
+}
+.js .capturas li {
+  transition:
+    translate 0.9s var(--muelle-suave) calc(var(--i) * 80ms),
+    rotate 0.9s var(--muelle) calc(var(--i) * 80ms),
+    opacity 0.3s calc(var(--i) * 80ms);
+}
+.js .capturas:not(.visto) li {
+  translate: 0 60px;
+  rotate: calc((var(--i) - 1) * 12deg);
+  opacity: 0;
+}
+.resena {
+  position: relative;
+  display: grid;
+  gap: 8px;
+  margin-top: 10px;
+  padding: 20px 24px;
+  border-radius: 26px;
+  background: var(--superficie);
+}
+.resena::before {
+  content: "";
+  position: absolute;
+  bottom: calc(100% - 2px);
+  left: 34px;
+  width: 34px;
+  height: 20px;
+  background: var(--superficie);
+  clip-path: polygon(0 100%, 26% 0, 100% 100%);
+}
+.estrellas {
+  display: flex;
+  gap: 3px;
+  font-size: 1.25rem;
+}
+.resena blockquote {
+  font-size: 1.14rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.resena figcaption {
+  font-weight: 650;
+}
+.js .resena {
+  transform-origin: 40px 0;
+  transition:
+    scale 0.8s var(--muelle),
+    rotate 0.8s var(--muelle),
+    opacity 0.2s;
+}
+.js .resena:not(.visto) {
+  scale: 0.4;
+  rotate: -8deg;
+  opacity: 0;
+}
+@media (min-width: 900px) {
+  .proyecto {
+    grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+    gap: 70px;
+    align-items: center;
+  }
+  .proyecto:nth-of-type(even) {
+    --lado: -1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+  }
+  .proyecto:nth-of-type(even) .maqueta {
+    order: 2;
+  }
+  .proyecto:nth-of-type(even) .navegador {
+    margin-left: 9%;
+  }
+  .proyecto:nth-of-type(even) .movil {
+    right: auto;
+    left: 0;
+  }
+}
+
+/* ---------- Aurora Bot ---------- */
+.bot {
+  position: relative;
+}
+.bot-dentro {
+  display: grid;
+  gap: 24px 48px;
+  padding-block: clamp(50px, 6vw, 100px) clamp(120px, 12vw, 190px);
+}
+.bot-texto {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 18px;
+}
+.robot {
+  position: relative;
+  min-height: clamp(330px, 88vw, 480px);
+}
+.robot canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.escena-fija {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  opacity: 0;
+}
+.escena-fija img {
+  max-height: 100%;
+  object-fit: contain;
+}
+:is(html:not(.js) .escena-fija, [data-modo="fijo"] > .escena-fija) {
+  opacity: 1;
+}
+[data-escena]:not([data-modo="vivo"]) > canvas {
+  opacity: 0;
+}
+.robot-asa {
+  position: absolute;
+  inset: 8% 14% 16%;
+  border-radius: 40%;
+  touch-action: pan-y;
+}
+.discord {
+  align-self: center;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #0b1046;
+  color: #fff;
+  --foco: #a4e2ff;
+  box-shadow: 0 36px 60px -34px #0b1046;
+}
+.discord-barra {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 16px 20px;
+  background: #171f66;
+}
+.discord-barra .icono {
+  width: 21px;
+  height: 21px;
+}
+.discord-barra span {
+  margin-left: auto;
+  padding: 2px 11px;
+  border-radius: 9px;
+  background: var(--amarillo);
+  color: var(--noche);
+  font-size: 0.86rem;
+  font-weight: 650;
+}
+.discord-hilo {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  height: 344px;
+  padding: 20px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: #ffffff52 #0000;
+}
+.discord-hilo > :first-child {
+  margin-top: auto;
+}
+.mensaje {
+  max-width: 88%;
+  align-self: flex-start;
+  line-height: 1.42;
+}
+.mensaje > b {
+  display: block;
+  margin-bottom: 4px;
+  color: var(--celeste-claro);
+}
+.mensaje > div {
+  padding: 11px 16px;
+  border-radius: 5px 18px 18px;
+  background: #26318c;
+}
+.mensaje[data-de="tu"] {
+  align-self: flex-end;
+}
+.mensaje[data-de="tu"] > b {
+  color: var(--amarillo);
+  text-align: right;
+}
+.mensaje[data-de="tu"] > div {
+  border-radius: 18px 5px 18px 18px;
+  background: #fff;
+  color: var(--noche);
+}
+.mensaje ul {
+  display: grid;
+  gap: 7px;
+  margin-top: 8px;
+  padding-left: 1.1em;
+  list-style: disc;
+}
+.mensaje li::marker {
+  color: var(--amarillo);
+}
+.mensaje.nuevo {
+  transform-origin: 0 0;
+  animation: globo 0.62s var(--muelle);
+}
+.mensaje.nuevo[data-de="tu"] {
+  transform-origin: 100% 0;
+}
+@keyframes globo {
+  from {
+    transform: scale(0.2) rotate(-8deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 1;
+  }
+}
+.mensaje.nuevo li {
+  animation: sube-linea 0.5s var(--muelle-suave) calc(0.14s + var(--i, 0) * 0.07s) backwards;
+}
+@keyframes sube-linea {
+  from {
+    transform: translateY(16px);
+    opacity: 0;
+  }
+}
+.escribiendo {
+  display: flex;
+  gap: 6px;
+  width: fit-content;
+}
+.escribiendo i {
+  width: 9px;
+  height: 9px;
+  margin-block: 6px;
+  border-radius: 50%;
+  background: var(--amarillo);
+  animation: teclea 0.9s ease-in-out infinite;
+}
+.escribiendo i:nth-child(2) {
+  animation-delay: 0.13s;
+}
+.escribiendo i:nth-child(3) {
+  animation-delay: 0.26s;
+}
+@keyframes teclea {
+  35% {
+    transform: translateY(-9px);
+  }
+  70% {
+    transform: none;
+  }
+}
+.discord-comandos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 9px;
+  padding: 0 20px 18px;
+}
+.discord-comandos button {
+  flex: 1 1 auto;
+  min-height: 48px;
+  padding: 0 16px;
+  border-radius: 14px;
+  background: var(--azul);
+  font-weight: 650;
+}
+.discord-comandos button:nth-child(2) {
+  background: var(--amarillo);
+  color: var(--noche);
+}
+.discord-comandos button:nth-child(3) {
+  background: var(--verde);
+  color: var(--noche);
+}
+.discord-comandos button:disabled {
+  opacity: 0.45;
+}
+.discord figcaption {
+  padding: 0 20px 18px;
+  font-size: 0.9rem;
+  color: #c5ccf5;
+}
+@media (min-width: 900px) {
+  .bot-dentro {
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+    grid-template-rows: auto 1fr;
+  }
+  .discord {
+    grid-area: 1 / 2 / 3 / 3;
+  }
+  .discord-hilo {
+    height: 430px;
+  }
+  .robot {
+    min-height: 460px;
+  }
+}
+
+/* ---------- Este sitio también es nuestro ---------- */
+.propio {
+  display: grid;
+  justify-items: center;
+  gap: 24px;
+  padding-block: clamp(70px, 9vw, 130px) clamp(130px, 17vw, 240px);
+  text-align: center;
+}
+.propio-texto {
+  max-width: 19em;
+  font-family: var(--letra-titular);
+  font-size: clamp(1.5rem, 1rem + 2.2vw, 2.9rem);
+  font-weight: 800;
+  line-height: 1.14;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.propio-muestras {
+  display: flex;
+}
+.muestra {
+  width: 66px;
+  height: 66px;
+  margin-inline: -7px;
+  border-radius: 50%;
+  box-shadow: 0 0 0 5px var(--fondo);
+  transition: translate 0.45s var(--muelle);
+}
+.muestra[aria-pressed="true"] {
+  z-index: 1;
+  translate: 0 -13px;
+  box-shadow: 0 0 0 5px var(--texto);
+}
+.muestra:hover {
+  translate: 0 -9px;
+}
+.js .propio-muestras:not(.visto) .muestra {
+  translate: calc((1.5 - var(--i)) * 52px) 40px;
+}
+.palabra-sube {
+  display: inline-block;
+  transition:
+    translate 0.9s var(--muelle-suave) calc(var(--i) * 34ms),
+    rotate 0.9s var(--muelle) calc(var(--i) * 34ms),
+    opacity 0.2s calc(var(--i) * 34ms);
+}
+.js [data-palabras]:not(.visto) .palabra-sube {
+  translate: 0 0.9em;
+  rotate: 9deg;
+  opacity: 0;
+}

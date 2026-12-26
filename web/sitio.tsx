@@ -6,6 +6,10 @@ import { Inicio } from "./partes/Inicio";
 import { Legal } from "./partes/Legal";
 import { NoExiste } from "./partes/NoExiste";
 
+export { ESTUDIO, FECHAS, IDIOMAS, LENGUAS, RUTAS, TEXTOS, WEB } from "./datos";
+export { logo } from "../lib/logo";
+export { COLORES, NOCHE } from "../lib/paleta";
+
 /**
  * Las páginas del sitio como HTML ya escrito. Las llama web/construir.mjs, que dice cómo:
  * para publicar en aurorastudios.shop o como vista previa, que se abre desde cualquier carpeta.

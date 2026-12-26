@@ -1,0 +1,61 @@
+/* ---------- Con menos movimiento: todo en su sitio, sin rebotes ni vueltas ---------- */
+html[data-motion="reduced"] *,
+html[data-motion="reduced"] *::before,
+html[data-motion="reduced"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-delay: 0s !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  transition-delay: 0s !important;
+}
+html[data-motion="reduced"] :is(.portada-pista, .seguidor) {
+  display: none;
+}
+html[data-motion="reduced"] .cinta-corre {
+  translate: 0 0;
+}
+html[data-motion="reduced"] .rayos,
+html[data-motion="reduced"] .sol svg {
+  animation: none !important;
+}
+/* Fuera de la pantalla nada se mueve: no se gasta batería en lo que no se ve. */
+.lejos-de-aqui,
+.lejos-de-aqui *,
+.lejos-de-aqui *::before,
+.lejos-de-aqui *::after {
+  animation-play-state: paused !important;
+}
+html[data-theme="daltonic"] :is(p, dd, li) a:not(.boton, .boton-2, .idiomas a) {
+  text-decoration: underline;
+}
+@media (forced-colors: active) {
+  .boton,
+  .boton-2,
+  .opcion,
+  .ficha,
+  .servicio-opcion,
+  .pregunta {
+    border: 2px solid ButtonText;
+  }
+  :is(.opcion, .ficha, .servicio-opcion):has(:checked) {
+    border-color: Highlight;
+  }
+}
+@media print {
+  .cabecera,
+  .flotantes,
+  .avisos,
+  .cintas,
+  .portada-escena,
+  .paisaje,
+  .ruleta,
+  .grada {
+    display: none !important;
+  }
+  .js * {
+    opacity: 1 !important;
+    scale: none !important;
+    rotate: none !important;
+    translate: none !important;
+  }
+}
