@@ -58,12 +58,12 @@
 .borde {
   position: absolute;
   z-index: 3;
-  inset: -1px 0 auto;
-  height: 46px;
+  inset: -2px 0 auto;
+  height: 47px;
   pointer-events: none;
   background: none;
-  /* La sombra cae hacia abajo: por arriba se corta justo en el borde. */
-  clip-path: inset(0 0 -60px);
+  /* La sombra cae hacia abajo. Por arriba se corta un poco más adentro que el papel: así no se nota la unión. */
+  clip-path: inset(1px 0 -60px);
   filter: drop-shadow(0 1px 0 #ffffff59) drop-shadow(1px 3px 2px #0b104640) drop-shadow(5px 12px 12px #0b104659);
 }
 .borde i {

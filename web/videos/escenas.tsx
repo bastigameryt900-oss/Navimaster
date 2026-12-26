@@ -80,7 +80,7 @@ const pagina: Hace = (hoja, e) => {
   const busca = globo(hoja, { y: 804, mundo: "blanco", en: 92, sale: 166, punta: 0, clase: "buscador", dentro: <><svg className="icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.8" strokeLinecap="round"><circle cx="10.5" cy="10.5" r="6.5" /><path d="m15.5 15.5 5 5" /></svg><span /><u /></> });
   const [, escrito, cursor] = [...busca.e.children] as HTMLElement[];
   const halla = globo(hoja, { derecha: 70, y: 912, mundo: "azul", en: 144, sale: 168, punta: 0, dentro: <><Icono nombre="visto" />¡Aquí está!</> });
-  const c = cintas(hoja, [{ texto: "Diseño adaptado a celulares", en: 176, listo: 217, y: 792, mundo: "celeste" }, { texto: "Contacto directo por WhatsApp", en: 236, listo: 277, y: 866, mundo: "verde" }, { texto: "SEO técnico básico", en: 292, listo: 330, y: 940, mundo: "rojo" }], 338);
+  const c = cintas(hoja, [{ texto: "Diseño adaptado a celulares", en: 176, listo: 217, y: 772, mundo: "celeste" }, { texto: "Contacto directo por WhatsApp", en: 236, listo: 277, y: 844, mundo: "verde" }, { texto: "SEO técnico básico", en: 292, listo: 330, y: 916, mundo: "rojo" }], 338);
   const [p1, p2] = precios("web");
   const p = etiquetas(hoja, [{ ...p1, mundo: "azul", en: 358, rueda: 362, precioEn: 386 }, { ...p2, mundo: "rojo", en: 423, rueda: 427, precioEn: 469 }]);
   const abajo = banda(hoja, ["naranja", "azul"], "punta");
@@ -101,7 +101,7 @@ const apps: Hace = (hoja, e) => {
   const t = titular(hoja, e.frases[0]);
   const uno = globo(hoja, { x: 40, y: 806, mundo: "rojo", en: 85, sale: 900, punta: 0, dentro: "Tu negocio" });
   const dos = globo(hoja, { derecha: 44, y: 890, mundo: "verde", en: 112, sale: 900, punta: 0, dentro: "Tu idea" });
-  const c = cintas(hoja, [{ texto: "Con tu marca", en: 204, listo: 222, y: 792, mundo: "rojo" }, { texto: "Pantallas y funciones a medida", en: 231, listo: 280, y: 866, mundo: "verde" }, { texto: "Android, iPhone o ambos", en: 301, listo: 352, y: 940, mundo: "azul" }], 386);
+  const c = cintas(hoja, [{ texto: "Con tu marca", en: 204, listo: 222, y: 772, mundo: "rojo" }, { texto: "Pantallas y funciones a medida", en: 231, listo: 280, y: 844, mundo: "verde" }, { texto: "Android, iPhone o ambos", en: 301, listo: 352, y: 916, mundo: "azul" }], 386);
   const p = etiquetas(hoja, [{ nombre: "Según alcance", precio: "A medida", mundo: "amarillo", en: 404, rueda: 404, precioEn: 434 }]);
   const abajo = banda(hoja, ["azul", "azulHondo"], "ola");
   const s = subtitulos(hoja, e, e.frases.slice(1));
@@ -214,7 +214,7 @@ const youtube: Hace = (hoja, e) => {
 const medida: Hace = (hoja, e) => {
   const fondo = roseta(hoja, { anillo: ["rojo", "rojoHondo"], disco: "azul" });
   const t = titular(hoja, e.frases[0]);
-  const c = cintas(hoja, [{ texto: "Integraciones", en: 81, listo: 89, y: 792, mundo: "celeste" }, { texto: "Automatizaciones", en: 115, listo: 123, y: 866, mundo: "verde" }, { texto: "Cosas que no están en la lista", en: 155, listo: 208, y: 940, mundo: "rojo" }], 254);
+  const c = cintas(hoja, [{ texto: "Integraciones", en: 81, listo: 89, y: 772, mundo: "celeste" }, { texto: "Automatizaciones", en: 115, listo: 123, y: 844, mundo: "verde" }, { texto: "Cosas que no están en la lista", en: 155, listo: 208, y: 916, mundo: "rojo" }], 254);
   const p = etiquetas(hoja, [{ nombre: "Nos cuentas y lo cotizamos", precio: "A medida", mundo: "azul", en: 274, rueda: 274, precioEn: 304 }]);
   const abajo = banda(hoja, ["amarillo", "rojo"], "punta");
   const s = subtitulos(hoja, e, e.frases.slice(1));

@@ -4,7 +4,7 @@
  *   npm run web:videos                                los dos
  *   npm run web:videos -- proceso                     solo «Cómo trabajamos»
  *   npm run web:videos -- servicios --mira 0,120,300  una hoja con esos cuadros, para revisar
- *   npm run web:videos -- servicios --tramo 160-735   solo dibuja de nuevo ese tramo, sobre los cuadros que ya están en CARPETA
+ *   npm run web:videos -- servicios --tramo 160-735,900-960   solo dibuja de nuevo esos tramos, sobre los cuadros de CARPETA
  *
  * La voz y la música son las mismas de los videos de la app (public/media): aquí solo cambia lo que se ve. Los dibujos
  * están puestos con los tiempos de web/videos/tiempos.json; si la voz es otra, toma los que dejó `npm run explicacion` o
@@ -26,7 +26,7 @@ const AQUI = path.dirname(fileURLToPath(import.meta.url));
 const [WEB, RAIZ] = [path.dirname(AQUI), path.resolve(AQUI, "../..")];
 const pedido = process.argv.slice(2);
 const mira = pedido.includes("--mira") ? pedido[pedido.indexOf("--mira") + 1].split(",").map(Number) : null;
-const rango = pedido.includes("--tramo") ? pedido[pedido.indexOf("--tramo") + 1].split("-").map(Number) : null;
+const rangos = pedido.includes("--tramo") ? pedido[pedido.indexOf("--tramo") + 1].split(",").map((r) => r.split("-").map(Number)) : null;
 const cuales = ["servicios", "proceso"].filter((c) => pedido.includes(c) || !pedido.some((x) => x === "servicios" || x === "proceso"));
 const TRABAJO = process.env.TRABAJO ?? path.join(RAIZ, "node_modules/.cache/videos-web");
 const SALIDA = process.env.SALIDA ?? path.join(WEB, "publico/media");
@@ -96,7 +96,7 @@ const foto = (p, archivo) => p.screenshot({ path: archivo, ...(archivo.endsWith(
 
 for (const cual of cuales) {
   voz = otraVoz(cual);
-  const carpeta = (rango && process.env.CARPETA) || path.join(TRABAJO, `${cual}-${Date.now()}`);
+  const carpeta = (rangos && process.env.CARPETA) || path.join(TRABAJO, `${cual}-${Date.now()}`);
   hojas = path.join(carpeta, "hojas");
   for (const c of [hojas, path.join(carpeta, "cuadros"), SALIDA]) mkdirSync(c, { recursive: true });
   const taller = await Promise.all(Array.from({ length: obreros }, () => abrir(cual)));
@@ -112,7 +112,7 @@ for (const cual of cuales) {
       }
     }));
   };
-  const lista = mira ?? Array.from({ length: total }, (_, i) => i).filter((n) => !rango || (n >= rango[0] && n <= rango[1]));
+  const lista = mira ?? Array.from({ length: total }, (_, i) => i).filter((n) => !rangos || rangos.some(([a, b]) => n >= a && n <= b));
   // Primero, el retrato de cada hoja que después se da vuelta.
   await repartir(vueltas.filter((v) => lista.some((n) => n >= v && n < v + 18)), async (p, n) => {
     await p.evaluate((x) => window.pintar(x, true), n);
@@ -133,11 +133,11 @@ for (const cual of cuales) {
   } else {
     await taller[0].p.evaluate((x) => window.pintar(x, true), PORTADA[cual]);
     await taller[0].p.addStyleTag({ content: ".dicho { display: none !important }" });
-    await sharp(await taller[0].p.screenshot()).webp({ quality: 84, effort: 6 }).toFile(path.join(SALIDA, `${cual}.webp`));
+    await sharp(await taller[0].p.screenshot()).resize(900).webp({ quality: 80, effort: 6 }).toFile(path.join(SALIDA, `${cual}.webp`));
     const voz = path.join(carpeta, "voz.m4a");
     ffmpeg("-i", path.join(RAIZ, `public/media/${cual}.mp4`), "-map", "0:a:0", "-c:a", "copy", voz);
     const { capitulos } = JSON.parse(readFileSync(path.join(RAIZ, `data/video-${cual}.json`), "utf8"));
-    montar(path.join(carpeta, "cuadros"), null, path.join(carpeta, "mudo.mp4"), { calidad: Number(process.env.CALIDAD) || 22, claves: capitulos.map((c) => c.desde), ancho: 720 });
+    montar(path.join(carpeta, "cuadros"), null, path.join(carpeta, "mudo.mp4"), { calidad: Number(process.env.CALIDAD) || 27, claves: capitulos.map((c) => c.desde), ancho: 720 });
     ffmpeg("-i", path.join(carpeta, "mudo.mp4"), "-i", voz, "-map", "0:v:0", "-map", "1:a:0", "-c", "copy", "-movflags", "+faststart", path.join(SALIDA, `${cual}.mp4`));
     console.log(`${cual}: ${total} cuadros en ${((Date.now() - t0) / 60000).toFixed(1)} min`);
   }

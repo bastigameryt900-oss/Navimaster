@@ -2,12 +2,13 @@
  * La película con voz de la web: el mundo de papel, cuadro por cuadro. `?cual=servicios` explica cada servicio y
  * `?cual=proceso`, cómo trabajamos. `pintar(n)` deja la página como va en el cuadro `n`; la graba web/videos/grabar.mjs.
  */
-import { mezcla, suave } from "../cliente/papel/cuentas";
+import { suave } from "../cliente/papel/cuentas";
 import { prepararPincel } from "../cliente/papel/pincel";
+import { calce, enFrases, type Guion } from "./calce";
 import { PROCESO, SERVICIOS } from "./escenas";
 import { doblador } from "./hoja";
 import type { Modelo } from "./modelos";
-import { ALTO, ANCHO, type Escena, type Frase } from "./papeles";
+import { ALTO, ANCHO, type Escena } from "./papeles";
 import tiempos from "./tiempos.json";
 
 declare global {
@@ -23,35 +24,6 @@ const q = new URLSearchParams(location.search);
 const cual = q.get("cual") === "proceso" ? "proceso" : "servicios";
 /** Lo que tarda la hoja en darse vuelta: termina justo donde empieza la parte que sigue. */
 const VUELTA = 18;
-
-type Guion = { cuadros: number; escenas: (Omit<Escena, "frases" | "mundo"> & { mundo: string; frases: (string | number)[][] })[] };
-const enFrases = (x: Guion["escenas"][number]) => ({ ...x, frases: x.frases.map((f) => Array.from({ length: f.length / 2 }, (_, j) => [f[j * 2], f[j * 2 + 1]]) as Frase) }) as Escena;
-/**
- * Los dibujos están puestos con los tiempos de tiempos.json. Si se graba otra voz (por ejemplo, porque cambió un precio),
- * esto lleva cada cuadro de la grabación nueva al que le toca aquí: así todo sigue saliendo con su palabra.
- */
-function calce(era: Escena, es: Escena) {
-  if (era.frases.length !== es.frases.length) throw new Error(`Una parte tenía ${era.frases.length} frases y ahora tiene ${es.frases.length}: hay que acomodarla en web/videos/escenas.tsx.`);
-  const hitos: [number, number][] = [[0, 0]];
-  era.frases.forEach((antes, j) => {
-    const ahora = es.frases[j];
-    const comunes = (desde: 0 | 1) => {
-      let n = 0;
-      const [a, b] = desde ? [antes.toReversed(), ahora.toReversed()] : [antes, ahora];
-      while (n < Math.min(a.length, b.length) && a[n][1] === b[n][1]) n++;
-      return n;
-    };
-    const [inicio, final] = [Math.max(1, comunes(0)), comunes(1)];
-    for (let k = 0; k < inicio; k++) hitos.push([ahora[k][0], antes[k][0]]);
-    for (let k = Math.min(final, ahora.length - inicio, antes.length - inicio); k > 0; k--) hitos.push([ahora.at(-k)![0], antes.at(-k)![0]]);
-  });
-  hitos.push([es.calla, era.calla], [es.dura, era.dura]);
-  return (f: number) => {
-    const i = Math.max(1, hitos.findIndex(([x]) => x > f));
-    const [[a, b], [c, d]] = f >= es.dura ? hitos.slice(-2) : [hitos[i - 1], hitos[i]];
-    return mezcla(b, d, (f - a) / (c - a || 1));
-  };
-}
 
 await Promise.all(["900 40px Londrina", "700 40px Asap"].map((f) => document.fonts.load(f, "Ñandú")));
 const cuerpo = document.body;

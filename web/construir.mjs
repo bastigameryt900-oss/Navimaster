@@ -7,7 +7,7 @@
  * El visor de la vista previa no entrega archivos .vtt: ahí los subtítulos van dentro de la página.
  */
 import { createHash } from "node:crypto";
-import { existsSync, readFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync } from "node:fs";
 import { cp, mkdir, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
@@ -39,7 +39,13 @@ const molde = path.join(taller, `sitio-${process.pid}.mjs`);
 await build({ entryPoints: [path.join(WEB, "sitio.tsx")], bundle: true, platform: "node", format: "esm", packages: "external", outfile: molde, jsx: "automatic", define: { "process.env.NODE_ENV": '"production"' }, logLevel: "warning", alias: { "@": RAIZ } });
 const { paginas, logo, COLORES, NOCHE, ESTUDIO, FECHAS, IDIOMAS, LENGUAS, RUTAS, TEXTOS, WEB: DIRECCION } = await import(pathToFileURL(molde).href);
 await rm(molde);
-const hechas = paginas({ vistaPrevia, piezas });
+// Los subtítulos son los mismos de la app: la voz es la misma. Los videos, no: los de la web están en web/publico/media.
+const SUBTITULOS = ["proceso.vtt", "servicios-en.vtt", "servicios-pt.vtt"];
+const versiones = {};
+if (!vistaPrevia)
+  for (const [n, f] of [...["img", "media"].flatMap((c) => readdirSync(path.join(WEB, "publico", c)).map((x) => [`${c}/${x}`, `web/publico/${c}/${x}`])), ...SUBTITULOS.map((x) => [`media/${x}`, `public/media/${x}`])])
+    versiones[n] = createHash("sha256").update(readFileSync(path.join(RAIZ, f))).digest("hex").slice(0, 8);
+const hechas = paginas({ vistaPrevia, piezas, versiones });
 if (vistaPrevia) {
   const restaura = readFileSync(path.join(WEB, "vista-previa.html"), "utf8");
   const enTexto = (_, f) => `"data:text/vtt;base64,${readFileSync([`web/publico/${f}`, `public/${f}`].map((x) => path.join(RAIZ, x)).find(existsSync), "base64")}"`;
@@ -50,8 +56,6 @@ await Promise.all(hechas.map((p) => poner(p.archivo, p.html)));
 // ---------- Imágenes, letras y videos ----------
 const copiar = (de, a) => cp(path.join(RAIZ, de), path.join(SALIDA, a), { recursive: true, filter: (f) => !vistaPrevia || !f.endsWith(".vtt") });
 await copiar("web/publico", ".");
-// Los subtítulos son los mismos de la app: la voz es la misma. Los videos, no: los de la web están en web/publico/media.
-const SUBTITULOS = ["proceso.vtt", "servicios-en.vtt", "servicios-pt.vtt"];
 await Promise.all([copiar("web/fuentes", "fuentes"), copiar("public/proyectos", "proyectos"), ...SUBTITULOS.map((n) => copiar(`public/media/${n}`, `media/${n}`))]);
 
 const svg = (dentro, fondo = "") => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${fondo}${dentro}</svg>`;
