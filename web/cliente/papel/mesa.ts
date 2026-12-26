@@ -2,6 +2,7 @@ import { azarDe, entre, giraX, giraY, giraZ, mezcla, mirar, mueve, perspectiva, 
 import { imprenta } from "./imprenta";
 import { ampolleta, flipbook, OCULTA, pagina, robot, teatro, telefono, type Cual, type Gesto, type Modelo } from "./modelos";
 import { matricesPara, type Caja } from "./pincel";
+import { FOV } from "./solo";
 import { disco, rect, redondeado, Taller, type Tinta } from "./taller";
 
 export const HACEN: Record<Cual, (t: Taller, i: ReturnType<typeof imprenta>) => Modelo> = { bots: robot, web: pagina, apps: telefono, reels: flipbook, video: teatro, medida: ampolleta };
@@ -14,7 +15,6 @@ const VISTA: Record<Cual, { alto: number; medio: number; gira: number }> = {
   video: { alto: 5.1, medio: 1.6, gira: -0.1 },
   medida: { alto: 5.3, medio: 1.95, gira: 0 },
 };
-export const FOV = (24 * Math.PI) / 180;
 /** Un modelo entra por la derecha como hoja, se arma, se desarma y sale por la izquierda. */
 const PASO = 11;
 

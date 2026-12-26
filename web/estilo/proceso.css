@@ -1,0 +1,289 @@
+/* ---------- Cómo trabajamos: una hoja cuadriculada y un avión que se dobla solo ---------- */
+.proceso {
+  --recorte: var(--rojo);
+  --raya: color-mix(in srgb, var(--celeste) 30%, transparent);
+  --cuadros: linear-gradient(var(--raya) 1.5px, #0000 1.5px) 50% 0 / 38px 38px, linear-gradient(90deg, var(--raya) 1.5px, #0000 1.5px) 50% 0 / 38px 38px;
+  position: relative;
+  padding-block: clamp(96px, 11vw, 160px) clamp(80px, 9vw, 140px);
+  background: var(--cuadros), var(--fondo) var(--grano);
+}
+.proceso > .cabeza-seccion {
+  position: relative;
+  z-index: 1;
+}
+.vuelo {
+  position: relative;
+  display: grid;
+}
+.paso {
+  position: relative;
+  display: grid;
+  align-content: center;
+  gap: 10px;
+}
+.paso > p {
+  max-width: 30rem;
+  font-size: clamp(1.12rem, 1.02rem + 0.42vw, 1.4rem);
+  line-height: 1.42;
+}
+.numero {
+  justify-self: start;
+  margin-left: -6px;
+  color: var(--mundo);
+  font: 900 clamp(5.2rem, 10vw, 9.5rem) / 0.86 var(--letra-titular);
+  -webkit-text-stroke: 14px #fff;
+  paint-order: stroke fill;
+  filter: drop-shadow(1px 1px 0 #0b104633) drop-shadow(4px 9px 8px #0b10464d);
+  rotate: -5deg;
+}
+.paso:nth-child(even) .numero {
+  rotate: 4deg;
+}
+.js .paso .numero {
+  transition: scale 0.7s var(--muelle), rotate 0.7s var(--muelle);
+}
+.js .paso:not(.toca) .numero {
+  scale: 0.72;
+  rotate: 0deg;
+}
+.vuelo-mesa .escena-fija img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* En el teléfono la mesa se queda arriba y los textos pasan por debajo de ella. */
+@media (max-width: 899px) {
+  .vuelo-mesa {
+    position: sticky;
+    z-index: 2;
+    top: 0;
+    height: 54svh;
+    margin-top: 10px;
+    background: var(--cuadros), var(--fondo) var(--grano);
+    -webkit-mask: linear-gradient(#000 calc(100% - 26px), #0000);
+    mask: linear-gradient(#000 calc(100% - 26px), #0000);
+  }
+  .pasos {
+    width: min(100% - 2 * var(--margen), 35rem);
+    margin-inline: auto;
+  }
+  .paso {
+    min-height: 56svh;
+    align-content: start;
+    padding-top: 18px;
+  }
+  .paso:last-child {
+    min-height: 44svh;
+  }
+}
+@media (min-width: 900px) {
+  .vuelo {
+    margin-top: -20svh;
+  }
+  .vuelo-mesa {
+    position: sticky;
+    z-index: 2;
+    top: 0;
+    grid-area: 1 / 1;
+    height: 100svh;
+    pointer-events: none;
+  }
+  .pasos {
+    grid-area: 1 / 1;
+    width: min(100% - 2 * var(--margen), var(--tope));
+    margin-inline: auto;
+    padding: 12svh 0 10svh;
+  }
+  .paso {
+    width: min(36rem, 46%);
+    min-height: 84svh;
+    margin-left: auto;
+  }
+}
+
+/* ---------- El video, en su teatro de cartulina ---------- */
+.cine {
+  position: relative;
+  z-index: 3;
+  display: grid;
+  gap: 34px 70px;
+  margin-top: clamp(50px, 6vw, 90px);
+}
+.cine-texto {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  gap: 18px;
+}
+.cine-partes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.cine-partes button {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  min-height: 48px;
+  padding: 6px 16px 7px 8px;
+  background: #fff var(--grano);
+  color: var(--noche);
+  font-weight: 600;
+  text-align: left;
+  box-shadow: var(--sombra-1);
+  rotate: calc(0.9deg * sin(var(--i) * 2.1 + 0.6));
+  transition: translate 0.35s var(--muelle);
+}
+@media (hover: hover) {
+  .cine-partes button:hover {
+    translate: 0 -4px;
+  }
+}
+.cine-hora {
+  padding: 5px 8px;
+  background: var(--mundo) var(--grano);
+  color: var(--sobre-mundo);
+  font-size: 0.95rem;
+  font-variant-numeric: tabular-nums;
+}
+.cine-partes [aria-current] {
+  background: var(--mundo) var(--grano);
+  color: var(--sobre-mundo);
+}
+.cine-partes [aria-current] .cine-hora {
+  background: #fff;
+  color: var(--noche);
+}
+.funcion {
+  position: relative;
+  justify-self: center;
+  width: min(100% - 20px, 372px, 50svh);
+  padding: 56px 18px 34px;
+  background:
+    linear-gradient(var(--celeste) 0 0) 50% calc(100% - 13px) / calc(100% - 60px) 8px no-repeat,
+    #fff var(--grano);
+  box-shadow: var(--sombra-3);
+  rotate: 1.2deg;
+}
+/* La guirnalda de arriba, en los seis colores. */
+.funcion-guirnalda {
+  position: absolute;
+  z-index: 3;
+  inset: 13px 10px auto;
+  height: 40px;
+  background: linear-gradient(var(--azul) 0 0) 0 0 / 100% 7px no-repeat;
+  filter: drop-shadow(1px 3px 2px #0b104659);
+}
+.funcion-guirnalda::after {
+  content: "";
+  position: absolute;
+  inset: 5px 0 0;
+  background: linear-gradient(90deg, var(--rojo) 16.66%, var(--amarillo) 0 33.33%, var(--azul) 0 50%, var(--verde) 0 66.66%, var(--naranja) 0 83.33%, var(--celeste) 0) 0 0 / 180px 100%;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 35' preserveAspectRatio='none'%3E%3Cpath d='M0 0h30L15 32z'/%3E%3C/svg%3E") 0 0 / 30px 100%;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 35' preserveAspectRatio='none'%3E%3Cpath d='M0 0h30L15 32z'/%3E%3C/svg%3E") 0 0 / 30px 100%;
+}
+.cine-pantalla {
+  position: relative;
+  background: var(--noche);
+  overflow: hidden;
+}
+.cine-pantalla::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  box-shadow: inset 5px 8px 13px #0b104699, inset -2px -2px 8px #0b10464d;
+  pointer-events: none;
+}
+.cine-pantalla video {
+  width: 100%;
+  aspect-ratio: 9 / 16;
+  object-fit: cover;
+}
+/* El telón: tablas de papel rojo. A medio abrir deja ver la portada; al reproducir, se va del todo. */
+.telon {
+  position: absolute;
+  inset: 0 50% 0 0;
+  background: repeating-linear-gradient(90deg, #a80f3800 0 7px, #a80f38 19px 21px, #ff5a7340 22px 26px, #a80f3800 30px), var(--rojo) var(--grano);
+  box-shadow: 5px 0 12px #0b104680;
+  transform-origin: 0 0;
+  transition: transform 1.3s cubic-bezier(0.5, 0, 0.2, 1);
+}
+.telon-der {
+  inset: 0 0 0 50%;
+  transform-origin: 100% 0;
+  box-shadow: -5px 0 12px #0b104680;
+}
+.visto .telon {
+  transform: scaleX(0.2);
+}
+html:not(.js) .telon,
+[data-visto] .telon {
+  transform: scaleX(0);
+}
+.cine-play {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  padding-bottom: 12%;
+}
+.cine-play-texto {
+  padding: 6px 16px 8px;
+  background: #fff var(--grano);
+  color: var(--noche);
+  font-weight: 700;
+  box-shadow: var(--sombra-2);
+  rotate: -1.5deg;
+}
+.cine-play-bola {
+  display: grid;
+  place-items: center;
+  width: 92px;
+  height: 92px;
+  border-radius: 50%;
+  background: var(--bola) var(--grano);
+  color: var(--noche);
+  box-shadow: var(--sombra-3);
+  transition: scale 0.4s var(--muelle);
+}
+.cine-play-bola .icono {
+  width: 50px;
+  height: 50px;
+}
+@media (hover: hover) {
+  .cine-play:hover .cine-play-bola {
+    scale: 1.12;
+  }
+}
+.cine-pantalla[data-visto] .cine-play {
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s;
+}
+@media (max-width: 899px) {
+  .cine {
+    gap: 18px;
+    justify-items: start;
+  }
+  .cine-texto {
+    display: contents;
+  }
+  .funcion {
+    order: 1;
+    margin-block: 12px 14px;
+  }
+  .cine-partes,
+  .cine-texto > .acciones {
+    order: 2;
+  }
+}
+@media (min-width: 900px) {
+  .cine {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  }
+}

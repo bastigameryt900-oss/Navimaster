@@ -333,8 +333,7 @@
       grid-area: 1 / 1;
       align-self: start;
       height: 62px;
-      overflow: clip;
-      overflow-clip-margin: 40px;
+      clip-path: inset(-40px -40px 0);
     }
     .lenguetas ol {
       flex-wrap: nowrap;

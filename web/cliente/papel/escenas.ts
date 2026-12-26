@@ -9,6 +9,8 @@ export type Escena = {
   corta(ancho: number, alto: number): Figura;
   /** Lo que va impreso en las hojas, si algo va impreso. */
   imprime?(): TexImageSource | null;
+  /** Lo impreso otra vez, si cambió desde el cuadro anterior: así se dibuja en vivo sobre una hoja. */
+  repinta?(): TexImageSource | null;
   cuadro(c: Instante): { matrices: Float32Array; cuadro: Cuadro; calma?: boolean };
 };
 export type Instante = { t: number; dt: number; ahora: number; dia: number; ancho: number; alto: number };
@@ -127,6 +129,8 @@ function paso(ahora: number) {
     if (m.antes) ms = Math.max(ms, pasaron);
     m.antes = ahora;
     const c = m.escena.cuadro({ t: sin ? 60 : (ahora - m.nacio) / 1000, dt: sin ? 0 : Math.min(0.05, pasaron / 1000), ahora, dia, ancho, alto });
+    const otra = m.escena.repinta?.();
+    if (otra) p.estampa = p.pincel.estampar(otra, p.estampa);
     // En calma basta con un cuadro de cada dos.
     if (c.calma && par % 2 && !sin && m.caja.dataset.modo === "vivo") continue;
     p.pincel.medir(ancho, alto, densidad(ancho, alto));

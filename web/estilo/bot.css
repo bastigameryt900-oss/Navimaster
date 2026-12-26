@@ -1,0 +1,232 @@
+/* ---------- El bot de muestra: un robot de papel y su libreta ---------- */
+.bot {
+  --recorte: #fff;
+  position: relative;
+  padding-block: clamp(96px, 11vw, 160px) clamp(70px, 8vw, 120px);
+}
+.bot-dentro {
+  display: grid;
+  gap: 8px 40px;
+}
+.bot-texto {
+  display: grid;
+  gap: 20px;
+  justify-items: start;
+}
+.robot {
+  width: 100%;
+  max-width: 30rem;
+  margin: -6px auto -10px;
+  aspect-ratio: 1 / 0.98;
+}
+.robot .escena-fija img {
+  width: 100%;
+}
+.robot-asa {
+  position: absolute;
+  inset: 12% 22% 6%;
+  z-index: 1;
+}
+
+/* La libreta: hoja blanca con sus anillas. */
+.charla {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  width: 100%;
+  max-width: 38rem;
+  margin: 30px auto 0;
+  padding: 50px clamp(14px, 2vw, 26px) 20px;
+  box-shadow: var(--sombra-3);
+  rotate: 0.7deg;
+}
+.charla::before {
+  content: "";
+  position: absolute;
+  inset: -20px 10px auto;
+  height: 52px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 52'%3E%3Ccircle cx='21' cy='42' r='6' fill='%230b1046' fill-opacity='.8'/%3E%3Cg fill='none' stroke-linecap='round'%3E%3Cpath d='M21 42C6 38 5 9 14 7s13 17 9 34' stroke='%230b1046' stroke-opacity='.35' stroke-width='5' transform='translate(2 3)'/%3E%3Cpath d='M21 42C6 38 5 9 14 7s13 17 9 34' stroke='%23fff' stroke-width='4.5'/%3E%3Cpath d='M21 42C6 38 5 9 14 7' stroke='%23b9c4f0' stroke-width='1.8'/%3E%3C/g%3E%3C/svg%3E") 50% 0 / 36px 52px repeat-x;
+  pointer-events: none;
+}
+.charla-cabeza {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding-bottom: 12px;
+  border-bottom: 3px solid var(--celeste);
+  font-size: 1.16rem;
+}
+.charla-cabeza span {
+  margin-left: auto;
+  padding: 3px 12px 4px;
+  background: var(--naranja) var(--grano);
+  color: var(--noche);
+  font-size: 0.95rem;
+  font-weight: 700;
+  rotate: 2deg;
+}
+.charla-hilo {
+  display: grid;
+  align-content: start;
+  gap: 14px;
+  height: clamp(330px, 52svh, 440px);
+  padding: 6px 8px 12px;
+  margin-inline: -8px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  background: repeating-linear-gradient(#0000 0 33px, #a4e2ff8c 33px 35px) 0 0 / 100% 35px local;
+}
+.dicho {
+  position: relative;
+  max-width: 88%;
+  justify-self: start;
+  padding: 9px 16px 12px;
+  background: var(--celeste-claro) var(--grano);
+  box-shadow: var(--sombra-1);
+  rotate: -0.5deg;
+  transform-origin: 0 0;
+}
+.dicho[data-de="tu"] {
+  justify-self: end;
+  background: var(--amarillo) var(--grano);
+  rotate: 0.9deg;
+}
+.dicho > b {
+  font-size: 0.95rem;
+}
+.dicho ul {
+  display: grid;
+  gap: 5px;
+  margin-top: 5px;
+}
+.dicho li {
+  position: relative;
+  padding-left: 19px;
+  line-height: 1.38;
+}
+.dicho li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.42em;
+  width: 10px;
+  height: 10px;
+  background: var(--azul);
+  rotate: 8deg;
+}
+.dicho a {
+  font-weight: 700;
+}
+.dicho.nuevo {
+  animation: cae-dicho 0.6s var(--muelle);
+}
+.dicho.nuevo li {
+  animation: cae-dicho 0.5s var(--muelle) calc(120ms + var(--i) * 70ms) backwards;
+}
+@keyframes cae-dicho {
+  from {
+    opacity: 0;
+    transform: translateY(-34px) rotate(-7deg) scale(1.1);
+  }
+}
+.escribiendo {
+  display: inline-flex;
+  gap: 7px;
+  padding: 9px 2px 5px;
+}
+.escribiendo i {
+  width: 11px;
+  height: 11px;
+  background: var(--rojo);
+  animation: salta-punto 0.8s ease-in-out infinite;
+}
+.escribiendo i:nth-child(2) {
+  background: var(--amarillo);
+  animation-delay: 0.13s;
+}
+.escribiendo i:nth-child(3) {
+  background: var(--azul);
+  animation-delay: 0.26s;
+}
+@keyframes salta-punto {
+  0%,
+  60%,
+  100% {
+    transform: none;
+  }
+  30% {
+    transform: translateY(-9px) rotate(80deg);
+  }
+}
+
+/* Los comandos son boletos para cortar. */
+.comandos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.comandos button {
+  flex: 1 1 auto;
+  filter: drop-shadow(1px 1px 0 #0b104633) drop-shadow(2px 5px 5px #0b10464d);
+  rotate: calc(-1.2deg + var(--i) * 1.2deg);
+  transition:
+    translate 0.35s var(--muelle),
+    rotate 0.35s var(--muelle);
+}
+.comandos span {
+  display: grid;
+  place-items: center;
+  min-height: 54px;
+  padding: 0 22px 1px 34px;
+  background:
+    repeating-linear-gradient(#0000 0 4px, #ffffffb3 4px 9px) 21px 0 / 2.5px 100% no-repeat,
+    var(--mundo) var(--grano);
+  color: var(--sobre-mundo);
+  font-weight: 700;
+  -webkit-mask:
+    radial-gradient(circle at 0 50%, #0000 7.5px, #000 8.2px) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, #0000 7.5px, #000 8.2px) 100% 0 / 51% 100% no-repeat;
+  mask:
+    radial-gradient(circle at 0 50%, #0000 7.5px, #000 8.2px) 0 0 / 51% 100% no-repeat,
+    radial-gradient(circle at 100% 50%, #0000 7.5px, #000 8.2px) 100% 0 / 51% 100% no-repeat;
+}
+.comandos button:disabled {
+  cursor: progress;
+  translate: 0 3px;
+}
+@media (hover: hover) {
+  .comandos button:not(:disabled):hover {
+    translate: 0 -5px;
+    rotate: -2.5deg;
+  }
+}
+.comandos button:active {
+  translate: 0 2px;
+}
+.charla figcaption {
+  font-size: 0.97rem;
+  line-height: 1.4;
+  color: var(--suave);
+}
+
+@media (min-width: 900px) {
+  .bot-dentro {
+    grid-template: "texto charla" auto "robot charla" 1fr / minmax(0, 1fr) minmax(0, min(37rem, 47vw));
+    align-items: start;
+  }
+  .bot-texto {
+    grid-area: texto;
+  }
+  .robot {
+    grid-area: robot;
+    max-width: 33rem;
+    margin: 0 auto -20px;
+  }
+  .charla {
+    grid-area: charla;
+    margin: 24px 0 0;
+  }
+  .charla-hilo {
+    height: clamp(380px, 56svh, 540px);
+  }
+}

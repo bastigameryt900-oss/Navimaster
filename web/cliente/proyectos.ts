@@ -1,82 +1,66 @@
-import { $, $$, alAsomar, conRaton, MUELLE, quieto, recorrer, suave } from "./comun";
+import { $, $$, alVer, espera, quieto, recorrer, suave } from "./comun";
 
-/** Lo que se inclina hacia el ratón: deja en `--{a}` y `--{b}` por dónde va, de -0.5 a 0.5. */
-export function inclinar(el: HTMLElement, a: string, b: string, clase?: string) {
-  if (!conRaton.matches) return;
-  let vuelta = 0;
-  el.addEventListener("pointermove", (e) => {
-    if (e.pointerType !== "mouse" || quieto()) return;
-    cancelAnimationFrame(vuelta);
-    const r = el.getBoundingClientRect();
-    el.style.setProperty(`--${a}`, (((e.clientX - r.left) / r.width - 0.5) * 1.6).toFixed(3));
-    el.style.setProperty(`--${b}`, (((e.clientY - r.top) / r.height - 0.5) * 1.6).toFixed(3));
-    if (clase) el.classList.add(clase);
-  });
-  el.addEventListener("pointerleave", () => {
-    if (clase) return el.classList.remove(clase);
-    let [x, y] = [a, b].map((n) => Number(el.style.getPropertyValue(`--${n}`)) || 0);
-    const volver = () => {
-      x *= 0.86;
-      y *= 0.86;
-      if (Math.abs(x) + Math.abs(y) < 0.01) x = y = 0;
-      el.style.setProperty(`--${a}`, x.toFixed(3));
-      el.style.setProperty(`--${b}`, y.toFixed(3));
-      if (x || y) vuelta = requestAnimationFrame(volver);
-    };
-    vuelta = requestAnimationFrame(volver);
-  });
-}
-
-/** El computador y el celular se enderezan al llegar, y las capturas chicas cambian lo que se ve en la pantalla grande. */
+/** El dojo se abre al llegar; el food truck entra rodando. Al tocar una foto del cordel, se cierran, cambian y vuelven a abrir. */
 export function proyectos() {
   for (const p of $$(".proyecto")) {
-    const maqueta = $("[data-maqueta]", p)!;
-    recorrer(maqueta, alAsomar, (x) => maqueta.style.setProperty("--p", quieto() ? "1" : suave(x).toFixed(3)));
-    inclinar(maqueta, "gx", "gy");
+    const lugar = $("[data-maqueta]", p)!;
+    const ventana = $(".ventana", lugar)!;
+    const portada = $<HTMLImageElement>("img", ventana)!;
+    const puertas = lugar.dataset.maqueta === "puertas";
+    if (puertas)
+      recorrer(
+        lugar,
+        ({ top, alto, pantalla }) => [top + alto * 0.55 - pantalla, top + alto * 0.62 - pantalla * 0.52],
+        (x) => lugar.style.setProperty("--abre", quieto() ? "1" : suave(x).toFixed(3)),
+      );
+    else alVer([lugar], () => lugar.classList.add("visto"), 0.45);
 
-    const pantalla = $(".navegador-pantalla", p)!;
-    const portada = $<HTMLImageElement>("img", pantalla)!;
-    const botones = $$<HTMLAnchorElement>("[data-captura]", p);
-    const mostrar = (img: HTMLImageElement) => {
-      const antes = [...pantalla.children].filter((x) => x !== img);
-      img.className = quieto() ? "" : "entra";
-      pantalla.append(img);
-      const listo = () => {
-        img.className = "";
-        antes.forEach((x) => x.remove());
-      };
-      if (quieto()) return listo();
-      img.addEventListener("animationend", listo, { once: true });
-      $(".movil", p)!.animate([{ translate: "0 0" }, { translate: "0 -14px", offset: 0.3 }, { translate: "0 0" }], { duration: 760, easing: MUELLE });
+    const tapan = puertas ? $$(".shoji", lugar) : [$(".cortina", lugar)!];
+    /** Las puertas se juntan, o la cortina baja. */
+    const mover = (cierra: boolean) =>
+      Promise.all(
+        tapan.map((h) => {
+          const abierta = puertas ? `translateX(calc(var(--va) * 100% * var(--abre, 1)))` : "translateY(-101%)";
+          const pasos = [{ transform: abierta }, { transform: "translate(0, 0)" }];
+          return h.animate(cierra ? pasos : pasos.reverse(), { duration: cierra ? 360 : 560, easing: cierra ? "cubic-bezier(.5, 0, .6, 1)" : "cubic-bezier(.3, .8, .3, 1)", fill: "both" }).finished;
+        }),
+      );
+    const soltar = () => tapan.forEach((h) => h.getAnimations().forEach((a) => a.effect && a.playState === "finished" && a.cancel()));
+
+    let ocupado = false;
+    const mostrar = async (img: HTMLImageElement) => {
+      const cambiar = () => $("img", ventana)!.replaceWith(img);
+      if (quieto()) return cambiar();
+      ocupado = true;
+      await mover(true);
+      cambiar();
+      await Promise.race([img.decode().catch(() => {}), espera(900)]);
+      await mover(false);
+      soltar();
+      ocupado = false;
     };
-    for (const b of botones) {
-      // Sin guion son enlaces al sitio del cliente; con guion, botones que cambian la captura.
+    const fotos = $$<HTMLAnchorElement>("[data-captura]", p);
+    for (const b of fotos) {
+      // Sin guion son enlaces al sitio del cliente; con guion, botones que cambian lo que se ve adentro.
       b.setAttribute("role", "button");
       b.setAttribute("aria-pressed", "false");
       b.removeAttribute("target");
       const ver = () => {
+        if (ocupado) return;
         const estaba = b.getAttribute("aria-pressed") === "true";
-        botones.forEach((x) => x.setAttribute("aria-pressed", String(x === b && !estaba)));
-        if (estaba) return mostrar(portada);
-        const chica = $<HTMLImageElement>("img", b)!;
-        const img = Object.assign(new Image(), { src: chica.currentSrc || chica.src, alt: $("span:not(.ola-dentro)", b)!.textContent!, draggable: false });
-        void img.decode().then(
-          () => mostrar(img),
-          () => mostrar(img),
-        );
-        // En el celular la captura grande puede haber quedado arriba.
-        const r = pantalla.getBoundingClientRect();
-        if (r.top < 0) maqueta.scrollIntoView({ block: "center", behavior: quieto() ? "instant" : "smooth" });
+        fotos.forEach((x) => x.setAttribute("aria-pressed", String(x === b && !estaba)));
+        if (estaba) return void mostrar(portada);
+        const de = $<HTMLImageElement>("img", b)!;
+        void mostrar(Object.assign(new Image(), { src: de.currentSrc || de.src, alt: b.textContent!.trim() }));
+        const r = lugar.getBoundingClientRect();
+        if (r.top < -r.height * 0.3) lugar.scrollIntoView({ behavior: quieto() ? "instant" : "smooth", block: "center" });
       };
       b.addEventListener("click", (e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return;
         e.preventDefault();
         ver();
       });
-      b.addEventListener("keydown", (e) => {
-        if (e.key !== " ") return;
-        e.preventDefault();
-        ver();
-      });
+      b.addEventListener("keydown", (e) => e.key === " " && (e.preventDefault(), ver()));
     }
   }
 }

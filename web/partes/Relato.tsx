@@ -63,7 +63,7 @@ export function Relato({ idioma }: { idioma: Idioma }) {
           <p className="relato-texto" aria-hidden="true" hidden />
           <svg className="relato-pausa" viewBox="0 0 24 24" aria-hidden="true">
             <circle cx="12" cy="12" r="12" fill={NOCHE} />
-            <path d="M9.4 7.300v9.400l7.400-4.700z" fill={BLANCO} stroke={BLANCO} strokeWidth="1.4" strokeLinejoin="round" />
+            <path d="M9.4 7.3v9.400l7.400-4.7z" fill={BLANCO} stroke={BLANCO} strokeWidth="1.4" strokeLinejoin="round" />
           </svg>
           <div className="relato-fin" hidden>
             <Boton href="#cotizar" data-hace="cotizar" data-otro={nav.quote}>

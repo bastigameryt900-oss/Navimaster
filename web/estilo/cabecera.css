@@ -193,7 +193,7 @@ html[data-esconde] .cabecera:not(:focus-within) {
 .rayas i {
   position: absolute;
   inset: 9px 0 auto;
-  height: 4.500px;
+  height: 4.5px;
   background: var(--rojo);
   transition:
     transform 0.45s var(--muelle),
@@ -201,11 +201,11 @@ html[data-esconde] .cabecera:not(:focus-within) {
 }
 .rayas i:nth-child(1) {
   background: var(--azul);
-  transform: translateY(-8px) rotate(-1.500deg);
+  transform: translateY(-8px) rotate(-1.5deg);
 }
 .rayas i:nth-child(3) {
   background: var(--verde);
-  transform: translateY(8px) rotate(1.500deg);
+  transform: translateY(8px) rotate(1.5deg);
 }
 [aria-expanded="true"] .rayas i:nth-child(1) {
   transform: rotate(45deg);
@@ -615,10 +615,10 @@ html:not([data-lejos]) .subir {
   background: var(--m) var(--grano);
 }
 [data-muestra="theme-light"] {
-  --m: linear-gradient(135deg, #ffc91f 50%, #fff 50.500%);
+  --m: linear-gradient(135deg, #ffc91f 50%, #fff 50.5%);
 }
 [data-muestra="theme-dark"] {
-  --m: linear-gradient(135deg, #0b1046 50%, #2a46f0 50.500%);
+  --m: linear-gradient(135deg, #0b1046 50%, #2a46f0 50.5%);
 }
 [data-muestra="theme-daltonic"] {
   --m: conic-gradient(#d55e00 25%, #56b4e9 0 50%, #f0e442 0 75%, #0072b2 0);
@@ -638,7 +638,7 @@ html:not([data-lejos]) .subir {
 [data-muestra="palette-bosque"] {
   --m: #7ddfb0;
 }
-[data-muestra^="palette"] i {
+.opcion [data-muestra^="palette"] i {
   box-shadow: 0 0 0 2px #fff, 1px 3px 5px 2px #0b104640;
 }
 [data-muestra^="motion"] i {

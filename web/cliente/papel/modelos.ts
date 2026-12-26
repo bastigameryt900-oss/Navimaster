@@ -103,7 +103,7 @@ function acordeon(t: Taller, n: number, ancho: number, largo: number, colores: T
   };
 }
 /** Un cilindro de papel de pocas caras. */
-function tubo(t: Taller, r0: number, r1: number, y0: number, y1: number, color: Tinta, n = 14, tono = 1) {
+export function tubo(t: Taller, r0: number, r1: number, y0: number, y1: number, color: Tinta, n = 14, tono = 1) {
   for (let i = 0; i < n; i++) {
     const [u, v] = [(i / n) * TAU, ((i + 1) / n) * TAU];
     t.cara([[Math.cos(v) * r0, y0, Math.sin(v) * r0], [Math.cos(u) * r0, y0, Math.sin(u) * r0], [Math.cos(u) * r1, y1, Math.sin(u) * r1], [Math.cos(v) * r1, y1, Math.sin(v) * r1]], color, { tono });

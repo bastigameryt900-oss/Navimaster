@@ -15,6 +15,8 @@ export type Cuadro = {
   caja: Caja;
   /** Una hoja invisible que solo recibe sombras, para que caigan sobre lo que es HTML: cuatro puntas. */
   atrapa?: { puntas: V3[]; fuerza: number };
+  /** Hasta dónde se ablanda una sombra lejana. Con 1 llega a media unidad. */
+  blanda?: number;
 };
 type Subida = { vao: WebGLVertexArrayObject; vertices: number; piezas: number };
 export type Pincel = {
@@ -65,7 +67,7 @@ uniform vec3 uTintas[${TINTAS.length}];
 uniform vec3 uOjo, uDe, uSolLuz, uCielo, uSuelo;
 uniform mat4 uSol, uAire;
 uniform vec4 uMide;
-uniform float uNoche, uAtrapa;
+uniform float uNoche, uAtrapa, uBlanda;
 uniform sampler2DShadow uSombraSol, uSombraAire;
 uniform highp sampler2D uHondoSol;
 uniform sampler2D uGrano, uEstampa;
@@ -82,12 +84,12 @@ float sol(vec3 p, float giro, float cae) {
   float falta = .0006 + .0016 * cae;
   float suma = 0., n = 0.;
   for (int i = 0; i < 6; i++) {
-    float d = texture(uHondoSol, q.xy + vuelta(i, 6., giro) * uMide.x * .42).r;
+    float d = texture(uHondoSol, q.xy + vuelta(i, 6., giro) * uMide.x * .42 * uBlanda).r;
     if (d < q.z - falta) { suma += d; n += 1.; }
   }
   if (n < .5) return 1.;
   float lejos = (q.z - suma / n) * uMide.y;
-  float radio = clamp(lejos * .17, .018, .55) * uMide.x;
+  float radio = clamp(lejos * .17, .018, .55 * uBlanda) * uMide.x;
   float s = 0.;
   for (int i = 0; i < ${muestras}; i++) s += texture(uSombraSol, vec3(q.xy + vuelta(i, ${muestras}., giro) * radio, q.z - falta));
   return s / ${muestras}.;
@@ -365,6 +367,7 @@ export function prepararPincel(lienzo: HTMLCanvasElement, sombras = 2048): Pince
       gl.uniform3fv(u.uCielo, c.luz.cielo);
       gl.uniform3fv(u.uSuelo, c.luz.suelo);
       gl.uniform1f(u.uNoche, c.luz.noche);
+      gl.uniform1f(u.uBlanda, c.blanda ?? 1);
       gl.uniformMatrix4fv(u.uSol, false, sol.m);
       gl.uniformMatrix4fv(u.uAire, false, aire.m);
       gl.uniform4f(u.uMide, 1 / sol.ancho, sol.rango, 1 / aire.ancho, aire.rango);

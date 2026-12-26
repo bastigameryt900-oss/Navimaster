@@ -40,11 +40,11 @@ export function CambiarModo({ idioma }: { idioma: Idioma }) {
       <svg className="astro" viewBox="0 0 40 40" aria-hidden="true">
         <g className="astro-sol">
           {Array.from({ length: 10 }, (_, i) => (
-            <path key={i} d="M16.600 6.500 20 .8l3.400 5.700z" transform={`rotate(${i * 36} 20 20)`} />
+            <path key={i} d="M16.600 6.5 20 .8l3.400 5.7z" transform={`rotate(${i * 36} 20 20)`} />
           ))}
-          <circle cx="20" cy="20" r="11.500" />
+          <circle cx="20" cy="20" r="11.5" />
         </g>
-        <path className="astro-luna" d="M25.500 3.800a16.500 16.500 0 1 0 10.700 21.400A13.500 13.500 0 0 1 25.500 3.800z" />
+        <path className="astro-luna" d="M25.500 3.8a16.500 16.5 0 1 0 10.7 21.4A13.500 13.5 0 0 1 25.5 3.8z" />
       </svg>
     </button>
   );

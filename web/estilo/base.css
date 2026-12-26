@@ -186,6 +186,11 @@ html[data-theme="daltonic"] {
   --mundo-2: var(--celeste-claro);
   --sobre-mundo: var(--noche);
 }
+[data-mundo="blanco"] {
+  --mundo: #fff;
+  --mundo-2: var(--celeste-claro);
+  --sobre-mundo: var(--noche);
+}
 html[data-theme="daltonic"] [data-mundo="rojo"] {
   --mundo-2: #f29a57;
   --sobre-mundo: #0b1046;
