@@ -59,7 +59,6 @@ export function enlaces() {
     const idioma = a.dataset.idioma;
     if (idioma) guardado.poner("aurora-lang", idioma);
     const destino = new URL(a.href);
-    if (destino.origin !== location.origin && destino.protocol !== location.protocol) return;
     if (destino.origin !== location.origin) return;
     const aqui = destino.pathname === location.pathname && destino.search === location.search;
     const desde = dondeSeToco();

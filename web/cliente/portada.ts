@@ -6,7 +6,7 @@ import { enPantalla, type NombreJuguete, type Pose } from "./gl/juguetes";
 const DERIVA = 0.14;
 const ALTURA = { reposo: 0.6, inicio: 1.5, arriba: 1.46 };
 /** Cuánto se separan los juguetes del centro. El anillo termina en 1.72. */
-const ORBITA = { ancha: 2.34, angosta: 2.12 };
+const ORBITA = { ancha: 2.24, angosta: 2.12 };
 
 /** Caída con tres botes desde la altura `h`. */
 function botes(t: number, h: number) {
@@ -82,7 +82,7 @@ export function portada() {
     const angosta = w < 620;
     orbita = angosta ? ORBITA.angosta : ORBITA.ancha;
     const ancho = angosta ? Math.min(w * 0.8, h / 1.02) : Math.min(w * 0.5, h * 0.62, 740);
-    encaje = { x: w * (angosta ? 0.5 : 0.585), y: h * (angosta ? 0.58 : 0.56), ancho };
+    encaje = { x: w * (angosta ? 0.5 : 0.6), y: h * (angosta ? 0.58 : 0.56), ancho };
     caja.style.setProperty("--x", `${encaje.x}px`);
     caja.style.setProperty("--y", `${encaje.y}px`);
     caja.style.setProperty("--w", `${ancho}px`);

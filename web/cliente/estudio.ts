@@ -21,8 +21,8 @@ export function camino() {
       d = `M${-r.left - 60} ${ps[0].y}H${ps[0].x}`;
       for (let i = 1; i < ps.length; i++) {
         const [a, b] = [ps[i - 1], ps[i]];
-        const x = b.x - 96;
-        d += `H${x}C${x + 50} ${a.y} ${b.x - 58} ${b.y} ${b.x} ${b.y}`;
+        const x = b.x - 128;
+        d += `H${x}C${x + 44} ${a.y} ${x + 30} ${b.y} ${x + 74} ${b.y}H${b.x}`;
       }
       d += `H${r.width + r.left + 60}`;
     } else {

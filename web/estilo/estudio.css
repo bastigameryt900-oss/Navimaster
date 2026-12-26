@@ -86,7 +86,7 @@
 .paso h3 {
   font-size: clamp(1.45rem, 1.1rem + 0.9vw, 1.9rem);
 }
-.paso p {
+.paso > p {
   grid-column: 2;
 }
 .camino.vivo .paso-foto {
@@ -115,18 +115,23 @@
 .camino.vivo .paso:not(.llego) :is(h3, p) {
   opacity: 0.62;
 }
-@media (min-width: 900px) {
+@media (min-width: 1000px) {
+  /* El camino sube y baja por el espacio entre columnas (cliente/estudio.ts). */
   .pasos {
     grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 30px;
+    gap: 56px;
     align-items: start;
+  }
+  .paso h3 {
+    font-size: clamp(1.1rem, 2vw, 1.8rem);
+    font-stretch: 106%;
   }
   .paso {
     grid-template-columns: minmax(0, 1fr);
     justify-items: start;
     gap: 16px;
   }
-  .paso > * {
+  .paso > :is(div, p) {
     grid-column: 1;
   }
   .paso:nth-child(even) {
@@ -399,7 +404,7 @@
   padding-top: clamp(54px, 11vh, 120px);
 }
 .app .titulo {
-  font-size: clamp(2.3rem, 1.3rem + 4.4vw, 5.4rem);
+  font-size: clamp(2.3rem, 1.3rem + 3.9vw, 4.9rem);
 }
 .app-puntos {
   display: none;
@@ -459,6 +464,9 @@
   }
   .app-texto > * {
     max-width: 50%;
+  }
+  .app-texto > .titulo {
+    max-width: 62%;
   }
   .app-puntos {
     display: grid;

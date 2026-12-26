@@ -40,7 +40,9 @@ function indice() {
     (xs) => {
       for (const x of xs) {
         if (!x.isIntersecting) continue;
-        for (const a of pasos) a.toggleAttribute("aria-current", a.hash === `#${x.target.id}`);
+        for (const a of pasos)
+          if (a.hash === `#${x.target.id}`) a.setAttribute("aria-current", "true");
+          else a.removeAttribute("aria-current");
       }
     },
     { rootMargin: "-18% 0px -70%" },
