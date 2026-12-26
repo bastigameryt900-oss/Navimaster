@@ -88,7 +88,7 @@ cuáles son y de dónde se bajan.
 
 ## El video publicitario
 
-Es vertical, dura 40 segundos y lo cuentan dos voces que se turnan. El texto está en `data/guion-anuncio.json`, con las
+Es vertical, dura 44 segundos y lo cuentan dos voces que se turnan. El texto está en `data/guion-anuncio.json`, con las
 mismas reglas del video de «Cómo trabajamos»; además, cada escena dice cuál de las dos `voces` habla.
 
 ```bash
@@ -96,7 +96,8 @@ npm run build      # el teléfono del anuncio muestra esta app, filmada cuadro a
 MODELOS=/ruta/a/los/modelos PYTHON=/ruta/a/python npm run anuncio -- anuncio.mp4
 ```
 
-Aquí los precios van escritos en el guion y en `scripts/video/anuncio.html`: si cambian, hay que cambiarlos en los dos.
+Los precios salen de `data/catalogo.json`, tanto los que se dicen como los que se ven; el pedido de WhatsApp y su total son
+los que arma la app mientras se la filma. Si cambias un precio, basta con repetir las dos órdenes.
 
 La portada es una escena en 3D con la app. Sus textos («Próximamente», «Nuestra app»…) están al final de `scripts/3d/portada.py`.
 Demora unos tres minutos; con `BOCETO=1` sale chica y en segundos, para probar. Usa la filmación del anuncio, así que

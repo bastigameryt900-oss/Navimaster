@@ -63,8 +63,8 @@ ACORDES = {
 # Por escena: los acordes y cuánta banda toca (0 la melodía sola, 3 todos).
 PARTES = {
     "idea": (["D", "D"], 0), "andar": (["Bm", "A"], 1), "marca": (["D", "G"], 3),
-    "bots": (["D", "Bm", "G"], 3), "web": (["A", "D"], 3), "reels": (["Bm", "G"], 3), "video": (["Em", "G", "A"], 3),
-    "app": (["D", "D"], 2), "eliges": (["G", "D", "A"], 2), "armas": (["Bm", "G", "D", "A"], 2), "mandas": (["Em", "G", "A"], 3),
+    "bots": (["D", "Bm", "G"], 3), "web": (["A", "D"], 3), "apps": (["G", "Em", "A"], 3), "reels": (["Bm", "G"], 3), "video": (["Em", "G", "A"], 3),
+    "app": (["D", "D", "Bm"], 2), "eliges": (["G", "D", "A"], 2), "armas": (["Bm", "G", "D", "A"], 2), "mandas": (["Em", "G", "A"], 3),
     "precio": (["G", "A", "Bm"], 2), "sorpresa": (["Em", "A"], 3), "partimos": (["A"], 1), "cierre": (["G", "A", "D"], 3),
 }
 # La caja sorpresa se queda con el silencio, hasta el portazo.

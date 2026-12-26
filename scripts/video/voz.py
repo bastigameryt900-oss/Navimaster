@@ -122,14 +122,17 @@ def escuchar(x, sr):
     t = oido().create_stream()
     t.accept_waveform(16000, np.concatenate([silencio, resample_poly(x, 16000, sr), silencio]).astype(np.float32))
     oido().decode_stream(t)
-    oidas = []
-    for ficha, cuando in zip(t.result.tokens, t.result.timestamps):
-        ficha = ficha.replace("▁", " ")
-        if ficha.startswith(" ") or not oidas:
-            oidas.append([ficha.strip(), cuando - margen, cuando - margen])
+    oidas, aparte = [], True
+    fichas = [(f.replace("▁", " "), c - margen) for f, c in zip(t.result.tokens, t.result.timestamps)]
+    for i, (ficha, cuando) in enumerate(fichas):
+        # Una dirección la anota «aurorastudios.shop», pero ese punto se dijo: son tres palabras.
+        punto = ficha == "." and i + 1 < len(fichas) and fichas[i + 1][0][:1].isalpha()
+        if aparte or punto or ficha.startswith(" "):
+            oidas.append(["punto" if punto else ficha.strip(), cuando, cuando])
         else:
             oidas[-1][0] += ficha
-        oidas[-1][2] = cuando - margen + 0.08
+        oidas[-1][2] = cuando + 0.08
+        aparte = punto
     # «70.000» son dos palabras dichas, y «35.000», cuatro.
     sueltas = [(q, a + (b - a) * i / len(dichas), a + (b - a) * (i + 1) / len(dichas)) for p, a, b in oidas for dichas in [MILES.get(pelar(p), [p])] for i, q in enumerate(dichas)]
     return [(pelar(p), a, b) for p, a, b in sueltas if pelar(p)]

@@ -17,6 +17,8 @@
   .precio strong { display: flex; font: 900 150px/1 Anybody; font-stretch: 80%; letter-spacing: -0.03em; }
   .cifra { display: inline-block; height: 1em; overflow: hidden; }
   .cifra span { display: block; height: 1em; }
+  .tipo { display: inline-block; height: 1.12em; margin-top: -0.12em; padding-top: 0.12em; overflow: hidden; }
+  .tipo span { display: block; }
   .letrero { position: absolute; inset: 0; transform-origin: 50% 20%; }
   .pegatina { position: absolute; font: 900 96px/1 Anybody; letter-spacing: -0.02em; white-space: nowrap; display: grid; place-content: center; transform-origin: 50% 0; }
   .telefono { transform-style: preserve-3d; position: absolute; width: 824px; height: 1732px; margin: -866px 0 0 -412px; }
@@ -50,7 +52,7 @@
   .direccion u { position: absolute; top: 34px; width: 12px; height: 88px; border-radius: 6px; background: #e8193a; }
   .boton-wa { left: 90px; top: 1318px; width: 900px; height: 176px; display: flex; align-items: center; justify-content: center; gap: 26px; background: #25d366; color: #0b1046; font: 900 84px/1 Anybody; font-stretch: 88%; letter-spacing: -0.02em; white-space: nowrap; transform-origin: 50% 0; }
   .boton-wa svg { width: 108px; height: 108px; }
-  .hace { position: absolute; left: 0; right: 0; top: 1528px; text-align: center; font: 500 41px/1 Rubik; letter-spacing: -0.01em; }
+  .hace { position: absolute; left: 0; right: 0; top: 1530px; text-align: center; font: 500 38px/1 Rubik; letter-spacing: -0.01em; }
   .encima { position: absolute; left: 0; top: 0; z-index: 42; }
   .bola { width: 200px; height: 200px; margin: -100px 0 0 -100px; background: radial-gradient(circle at 36% 30%, #fff3b8 0, #ffd94a 24%, #ffc91f 52%, #f0a800 86%, #e39a00 100%); }
 </style>
@@ -77,9 +79,12 @@ const [W, H] = [1080, 1920];
 const TOTAL = guion.cuadros;
 const DE = Object.fromEntries(guion.escenas.map((e) => [e.escena, e.desde]));
 const FIN = Object.fromEntries(guion.escenas.map((e) => [e.escena, e.desde + e.dura]));
-/** El cuadro en que se dice la marca `i` de una escena (las marcas van entre [corchetes] en el guion). */
-const dicho = (id, i) => guion.escenas.find((e) => e.escena === id).marcas[i].en;
+/** El cuadro en que se dice la marca `i` de una escena (las marcas van entre [corchetes] en el guion; -1 es la última). */
+const dicho = (id, i) => guion.escenas.find((e) => e.escena === id).marcas.at(i).en;
 const pesos = (n) => "$" + String(n).replace(/\B(?=(\d{3})+$)/g, ".");
+/** Lo que la app iba a mandar por WhatsApp cuando se filmó, y su total. */
+const PEDIDO = filmado.mensaje.split("\n");
+const SUMA = PEDIDO.find((l) => l.startsWith("Total")).match(/\$[\d.]+/)[0];
 /** Lo que se oye: anuncio.mjs se lo pasa a la música. */
 const golpes = [];
 const suena = (n, que, lado = 0, cuanto = 1) => golpes.push({ n: Math.round(n), que, lado, cuanto });
@@ -110,6 +115,17 @@ function saltan({ letras }, f, { cada = 1.2, desde = 1.1, gira = 16 } = {}) {
     l.style.opacity = tramo(t, 0, 1.5);
     l.style.transform = `translateY(${(1 - a) * desde}em) rotate(${(1 - a) * gira * (i % 2 ? 1 : -1)}deg) scaleY(${mezcla(0.3, 1, a)})`;
   });
+}
+/** Un cartel de color que se despliega de su borde de arriba, algo torcido. */
+function cartel(padre, texto, { x, y, h, mundo }) {
+  const e = el("pegatina", texto, padre);
+  Object.assign(e.style, { left: `${x}px`, top: `${y}px`, height: `${h}px`, padding: `0 ${h * 0.36}px`, background: COLORES[mundo], color: MUNDOS[mundo], fontSize: `${h * 0.61}px` });
+  e.style.clipPath = gajo(e.offsetWidth, h, { r: h * 0.27, bi: h * 0.125, bd: h * 0.125 });
+  return (f, sale = 0) => {
+    const a = muelle(f, 2.6, 0.55);
+    e.style.opacity = tramo(a, 0, 0.1);
+    e.style.transform = `translateY(${-sale * 760}px) perspective(900px) rotateX(${mezcla(-105, 0, a)}deg) rotate(${-3 - sale * 5}deg)`;
+  };
 }
 /** Un gajo suelto, con las puntas redondas. */
 function pieza(c, d, color, redondo = 24) {
@@ -321,8 +337,7 @@ const CENTRO = { x: 540, y: 1277 };
 escena(DE.marca, FIN.marca, "azul", (s, desde) => {
   const ring = anillo(s, { h: H });
   const letrero = el("letrero", "", s);
-  const somos = el("pegatina", "Somos", letrero);
-  Object.assign(somos.style, { left: "72px", top: "206px", width: "330px", height: "112px", background: COLORES.amarillo, color: NOCHE, fontSize: "68px", clipPath: gajo(330, 112, { r: 30, bi: 14, bd: 14 }) });
+  const somos = cartel(letrero, "Somos", { x: 72, y: 206, h: 112, mundo: "amarillo" });
   const l = [linea(letrero, "Aurora", { y: 324, alto: 236 }), linea(letrero, "Studios", { y: 554, alto: 236 })];
   const horas = [dicho("marca", 0), dicho("marca", 1)];
   suena(desde, "abre"), suena(horas[0], "salta", -0.3), suena(horas[1], "salta", 0.3), suena(desde + 24, "logo");
@@ -338,9 +353,7 @@ escena(DE.marca, FIN.marca, "azul", (s, desde) => {
       x: CENTRO.x + (VISTA.x - CENTRO.x) * k, y: mezcla(CENTRO.y, 960, entra) + (VISTA.y - CENTRO.y) * k, ancho: VISTA.ancho * k, giro, nace, altura: mezcla(1.5, 0.6, baja), a: Math.max(0, muelle(f - 14, 2, 0.5)), bola: 0.55 * Math.exp(-Math.max(0, f - 6) / 9) * Math.abs(Math.cos(Math.max(0, f - 6) * 0.42)),
       sube: (i) => horas.reduce((v, h) => v + 0.9 * Math.exp(-(((lejos(i, giro) - (n - h) * 1.1) / 1.6) ** 2)) * (n > h ? 1 : 0), 0),
     });
-    const p = muelle(n - guion.escenas.find((e) => e.escena === "marca").palabras[0].en + 3, 2.6, 0.55);
-    somos.style.transform = `perspective(900px) rotateX(${mezcla(-105, 0, p)}deg) rotate(-3deg)`;
-    somos.style.opacity = tramo(p, 0, 0.1);
+    somos(n - guion.escenas.find((e) => e.escena === "marca").palabras[0].en + 3);
     l.forEach((x, k) => saltan(x, n - horas[k] + 3));
   };
 });
@@ -352,12 +365,19 @@ const TARJETA = { x: 100, w: 880, y: 286, altos: [330, 716, 236], dibujo: 820 };
 const VITRINA = [
   { id: "bots", mundo: "azul", atras: "amarillo", titulo: ["Bots", "de Discord"], cuadro: 4, sale: -1 },
   { id: "web", mundo: "amarillo", atras: "azul", titulo: ["Páginas", "web"], cuadro: 26, sale: 1 },
-  { id: "reels", mundo: "rojo", atras: "celeste", titulo: ["Reels"], cuadro: 46, sale: -1 },
-  { id: "video", mundo: "verde", atras: "naranja", titulo: ["Videos", "para YouTube"], cuadro: 10, sale: 1 },
+  { id: "apps", mundo: "celeste", atras: "rojo", titulo: ["Aplicaciones", "móviles"], cuadro: 17, sale: -1 },
+  { id: "reels", mundo: "rojo", atras: "celeste", titulo: ["Reels"], cuadro: 46, sale: 1 },
+  { id: "video", mundo: "verde", atras: "naranja", titulo: ["Videos", "para YouTube"], cuadro: 10, sale: -1 },
 ];
+const ULTIMA = VITRINA.length - 1;
 const numero = (texto) => [...texto].map((c) => (/\d/.test(c) ? `<span class="cifra" data-n="${c}">${[..."01234567890123456789"].map((d) => `<span>${d}</span>`).join("")}</span>` : `<span>${c}</span>`)).join("");
 /** Las cifras ruedan hasta su número. */
 const ruedan = (cifras, t, dura = 24) => cifras.forEach((c, i) => (c.firstChild.style.marginTop = `${-mezcla(0, 10 + Number(c.dataset.n), llega(tramo(t, i * 2, dura + i * 3)))}em`));
+
+/** Un texto en letras sueltas, para el servicio que no tiene precio publicado. */
+const sueltas = (texto) => [...texto].map((c) => (c === " " ? "<span>&nbsp;</span>" : `<span class="tipo"><span>${c}</span></span>`)).join("");
+/** Las letras suben a su línea, una detrás de otra. */
+const suben = (tipos, t) => tipos.forEach((c, i) => (c.firstChild.style.transform = `translateY(${(1 - muelle(t - 1 - i * 1.3, 2.4, 0.62)) * 1.05}em)`));
 
 /** Una lámina que cuelga del borde de abajo de la anterior y se abre como una bisagra. */
 function lamina(padre, y, w, h, mundo, redondo) {
@@ -389,16 +409,21 @@ escena(DE.bots, FIN.video, "amarillo", (s) => {
     const c = lamina(b.e, h2 - 1, TARJETA.w, h3, v.mundo, "0 0 58px 58px");
     const t = titulo(a.cara, v.titulo, { x: 56, y: v.titulo.length > 1 ? 48 : 66, ancho: TARJETA.w - 112, alto: v.titulo.length > 1 ? 146 : 236, tope: 150 });
     const { c: dibujo, pinta: mueve } = bucle(b.cara, v.id, TARJETA.dibujo);
-    Object.assign(dibujo.style, { left: `${(TARJETA.w - TARJETA.dibujo) / 2}px`, top: `${h2 - TARJETA.dibujo}px` });
-    const minimo = Math.min(...porId[v.id].opciones.map((o) => o.precio));
-    const p = el("precio", `<span>Desde</span><strong>${numero(pesos(minimo))}</strong><span>CLP</span>`, c.cara);
+    // El fondo del dibujo no es idéntico al de la tarjeta: por los bordes se funde con ella.
+    const corta = TARJETA.dibujo - h2;
+    const borde = (hacia, desde, cuanto) => `linear-gradient(${hacia}, transparent ${desde}px, #000 ${desde + cuanto}px, #000 calc(100% - ${cuanto}px), transparent)`;
+    Object.assign(dibujo.style, { left: `${(TARJETA.w - TARJETA.dibujo) / 2}px`, top: `${-corta}px`, maskImage: `${borde("90deg", 0, 36)}, ${borde("180deg", corta, 60)}`, maskComposite: "intersect" });
+    const { opciones, precioTexto } = porId[v.id];
+    const p = el("precio", opciones.length ? `<span>Desde</span><strong>${numero(pesos(Math.min(...opciones.map((o) => o.precio))))}</strong><span>CLP</span>` : `<strong>${sueltas(precioTexto)}</strong>`, c.cara);
     p.style.height = `${h3 - 30}px`;
-    const cifras = [...p.querySelectorAll(".cifra")];
+    const [cifras, tipos] = [".cifra", ".tipo"].map((q) => [...p.querySelectorAll(q)]);
     const [d0, dura] = [DE[v.id], FIN[v.id] - DE[v.id]];
-    const precio = dicho(v.id, v.id === "bots" || v.id === "web" || v.id === "video" ? 2 : 1) - d0; // «desde»
-    suena(d0 + 1, "bota", 0), suena(d0 + 2, "pliega", -0.3), suena(d0 + 8, "pliega", 0.2);
-    suena(d0 + precio - 2, "pliega", 0.4), suena(d0 + precio + 2, "cifras"), suena(d0 + precio + 28, "precio");
-    if (k < 3) suena(d0 + dura - 8, "vuela", v.sale);
+    const nombre = Math.round(dicho(v.id, 0)) - d0 - 3;
+    const precio = dicho(v.id, cifras.length ? -2 : -1) - d0; // «desde», o «a medida» si no tiene precio publicado
+    suena(d0 + 1, "bota", 0), suena(d0 + 2, "pliega", -0.3), suena(d0 + 8, "pliega", 0.2), suena(d0 + precio - 2, "pliega", 0.4);
+    if (cifras.length) suena(d0 + precio + 2, "cifras"), suena(d0 + precio + 28, "precio");
+    else suena(d0 + precio + 12, "precio");
+    if (k < ULTIMA) suena(d0 + dura - 8, "vuela", v.sale);
     return {
       async pinta(n) {
         const f = n - d0;
@@ -408,18 +433,18 @@ escena(DE.bots, FIN.video, "amarillo", (s) => {
         if (!va) return;
         a.abre(f + 1, -120), b.abre(f - 4), c.abre(f - precio + 3);
         t.lineas.forEach((l, i) => {
-          const q = muelle(f - 1 - i * 3, 2.5, 0.55);
+          const q = muelle(f - nombre - i * 3, 2.5, 0.55);
           l.style.transform = `translateX(${(1 - q) * (i % 2 ? 260 : -260)}px)`;
-          l.style.opacity = tramo(f, 1 + i * 3, 4 + i * 3);
+          l.style.opacity = tramo(f, nombre + i * 3, nombre + 3 + i * 3);
         });
-        ruedan(cifras, f - precio);
+        ruedan(cifras, f - precio), suben(tipos, f - precio);
         await mueve(v.cuadro + Math.max(0, f));
         // La última no se va: se da vuelta, y del otro lado está el teléfono.
-        const ida = k < 3 ? tramo(f, dura - 8, dura + 4) ** 1.9 : tramo(f, dura - 9, dura) ** 2;
+        const ida = k < ULTIMA ? tramo(f, dura - 8, dura + 4) ** 1.9 : tramo(f, dura - 9, dura) ** 2;
         const llegada = 1 - muelle(f + 2, 2, 0.6);
         const vaiven = Math.sin(f / 15) * 5;
         const golpe = hunde(f - 1, 0.05);
-        nodo.style.transform = k < 3
+        nodo.style.transform = k < ULTIMA
           ? `translate3d(${v.sale * 1500 * ida}px, ${-llegada * 160 - 260 * ida}px, ${-llegada * 500}px) rotateY(${vaiven - v.sale * 24 * ida}deg) rotateZ(${llegada * 9 * v.sale + v.sale * 34 * ida}deg) scale(${1 + golpe}, ${1 - golpe})`
           : `translate3d(0, ${-llegada * 160 + 300 * ida}px, ${-llegada * 500}px) rotateY(${mezcla(vaiven, 88, ida)}deg) rotateZ(${llegada * 9}deg) scale(${1 - 0.28 * ida}, ${1 + 0.04 * ida})`;
       },
@@ -434,7 +459,7 @@ escena(DE.bots, FIN.video, "amarillo", (s) => {
 const BORDE = TARJETA.y - 62;
 CAMINO.push({ n: DE.bots - 4, x: 860, y: -400, r: 62 }, { n: DE.bots + 1, x: 800, y: BORDE, r: 62, alto: 10, golpe: true });
 VITRINA.slice(1).forEach((v, k) => {
-  const x = [300, 780, 330][k];
+  const x = [300, 780, 330, 760][k];
   const antes = CAMINO.at(-1);
   const medio = Math.round((antes.n + DE[v.id]) / 2);
   CAMINO.push({ n: medio, x: (antes.x + x) / 2, y: -900, r: 62 }, { n: DE[v.id] + 1, x, y: BORDE, r: 62, alto: 10, golpe: true });
@@ -449,7 +474,7 @@ const ENTRA = DE.app; // la última tarjeta queda de canto, y al terminar de gir
 const POSES = [
   { n: 0, z: 0.77, arriba: 552, x: 540, giro: -92, cabeza: 0, cae: 0 },
   { n: ENTRA, giro: -13, cabeza: 5, cae: -3, f: 1.5, d: 0.52 },
-  { n: DE.app + 34, giro: 10, cae: 2, f: 0.8, d: 0.9 },
+  { n: DE.app + 46, giro: 10, cae: 2, f: 0.8, d: 0.9 },
   { n: DE.eliges - 12, giro: 0, cabeza: 9, cae: 0, f: 1.3, d: 0.9 },
   { n: DE.eliges + 15, z: 1.06, giro: 10, cabeza: 3, cae: 2, f: 1.3, d: 0.8 },
   { n: DE.eliges + 52, z: 1.12, giro: -8, cae: -2, f: 0.9, d: 0.9 },
@@ -564,7 +589,7 @@ function rotulo(padre, lineas, horas, fin) {
     });
 }
 /** Lo que cae dentro del teléfono: una ficha por servicio. */
-const TRAGOS = [0, 1, 2, 3].map((k) => Math.round(dicho("app", 0)) - 3 + k * 4);
+const TRAGOS = VITRINA.map((_, k) => Math.round(dicho("app", 1)) - 3 + k * 4);
 const BURBUJA = { n: Math.round(dicho("mandas", 1)) + 6, x: 60, y: 1176, w: 960 };
 let total; // dónde quedó el total dentro del mensaje: de ahí salta a la etiqueta
 let viajera;
@@ -581,19 +606,21 @@ escena(ENTRA, DE.precio, "naranja", (s) => {
   const CAMBIOS = [{ n: toca(0), mundo: "rojo", desde: de(0) }, { n: toca(paneles), mundo: "amarillo", desde: de(paneles) }, { n: toca(ultimo), mundo: "verde", desde: de(ultimo) }];
   const atras = fondo(s, "naranja", CAMBIOS);
   const textos = [
-    rotulo(s, [["Todo en", 206, 160], ["una app", 352, 190]], [dicho("app", 0), dicho("app", 1)], DE.eliges - 3),
+    rotulo(s, [["todo en una app", 378, 160]], [dicho("app", 1)], DE.eliges - 3),
     rotulo(s, [["Eliges", 206, 170], ["lo que necesitas", 366, 160]], [dicho("eliges", 0), dicho("eliges", 0) + 15], DE.armas - 3),
     rotulo(s, [["Armas", 206, 170], ["tu pedido", 366, 170]], [dicho("armas", 0), dicho("armas", 0) + 14], DE.mandas - 1),
     rotulo(s, [["y lo mandas", 206, 160], ["por WhatsApp", 352, 170]], [DE.mandas + 5, dicho("mandas", 1) - 5], DE.precio + 9),
   ];
+  const pronto = cartel(s, "Muy pronto", { x: 70, y: 176, h: 178, mundo: "azul" });
+  suena(dicho("app", 0), "salta", -0.3);
   const espacio = el("espacio", "", s);
   const pinta = telefono(espacio);
   const fichas = VITRINA.map((v, k) => {
     const f = el("ficha", "", s);
     f.style.background = COLORES[v.mundo];
-    return { ...v, f, ...bucle(f, v.id, 300), en: TRAGOS[k], x: [-170, 1250, -170, 1250][k], y: [380, 520, 1500, 1640][k] };
+    return { ...v, f, ...bucle(f, v.id, 300), en: TRAGOS[k], x: [-170, 1250, -170, 1250, -170][k], y: [380, 520, 1500, 1640, 1010][k] };
   });
-  const burbuja = el("globo", `<span>Hola Aurora Studios, quiero cotizar un proyecto.</span><span class="servicio">• Páginas Web (Con dominio anual): $85.000</span><span class="servicio">• Reels (Creación): $15.000</span><b>Total: <em>$100.000</em></b><small>10:24 <svg viewBox="0 0 30 18" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5l5 5L18 3"/><path d="M12.5 13.5l1.2 1L25 3"/></svg></small>`, s);
+  const burbuja = el("globo", `<span>${PEDIDO[0]}</span>${PEDIDO.filter((l) => l.startsWith("•")).map((l) => `<span class="servicio">${l}</span>`).join("")}<b>Total: <em>${SUMA}</em></b><small>10:24 <svg viewBox="0 0 30 18" fill="none" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9.5l5 5L18 3"/><path d="M12.5 13.5l1.2 1L25 3"/></svg></small>`, s);
   Object.assign(burbuja.style, { left: `${BURBUJA.x}px`, top: `${BURBUJA.y}px`, width: `${BURBUJA.w}px` });
   const cifra = burbuja.querySelector("em").getBoundingClientRect();
   total = { x: cifra.left + cifra.width / 2, y: cifra.top + cifra.height / 2, talla: 74 };
@@ -609,6 +636,7 @@ escena(ENTRA, DE.precio, "naranja", (s) => {
     // La tinta cambia cuando el anillo pasa por el rótulo.
     const claro = tramo(n, toca(0) + 4, toca(0) + 7) - tramo(n, toca(paneles) + 5, toca(paneles) + 8);
     for (const t of textos) t(n, claro > 0.5 ? BLANCO : NOCHE);
+    pronto(n - dicho("app", 0) + 3, tramo(n, DE.eliges - 7, DE.eliges - 1) ** 2);
     await pinta(n);
     for (const { f: e, pinta: mueve, cuadro, en, x, y } of fichas) {
       const u = tramo(n, en - 13, en);
@@ -667,7 +695,7 @@ escena(DE.precio, FIN.precio, "celeste", (s) => {
   const texto = rotulo(s, [["El precio", 206, 160], ["se confirma", 352, 170]], [dicho("precio", 0), TIMBRA - 4], 9999);
   const c = lienzo(s);
   const espacio = el("espacio", "", s);
-  const nodo = el("tres etiqueta", `<svg viewBox="0 0 900 600"><path d="M150 40H840a20 20 0 0 1 20 20V540a20 20 0 0 1-20 20H150L40 430V170Z" fill="#fff" stroke="#fff" stroke-width="44" stroke-linejoin="round"/><circle cx="92" cy="300" r="34" fill="${COLORES.celeste}"/></svg><p>Total estimado</p><strong>${pesos(100000)}</strong><div class="sello">Confirmado</div>`, espacio);
+  const nodo = el("tres etiqueta", `<svg viewBox="0 0 900 600"><path d="M150 40H840a20 20 0 0 1 20 20V540a20 20 0 0 1-20 20H150L40 430V170Z" fill="#fff" stroke="#fff" stroke-width="44" stroke-linejoin="round"/><circle cx="92" cy="300" r="34" fill="${COLORES.celeste}"/></svg><p>Total estimado</p><strong>${SUMA}</strong><div class="sello">Confirmado</div>`, espacio);
   Object.assign(nodo.style, { left: `${ETIQUETA.x}px`, top: `${ETIQUETA.y}px` });
   const sello = nodo.querySelector(".sello");
   const cifra = nodo.querySelector("strong");
@@ -879,7 +907,7 @@ escena(DE.cierre, TOTAL + 1, "azul", (s, desde) => {
   const espacio = el("espacio", "", s);
   const boton = el("tres boton-wa", `${ICONOS.whatsapp}<span>${numero}</span>`, espacio);
   boton.style.clipPath = gajo(900, 176, { r: 54, bi: 28, bd: 28 });
-  const hace = el("hace", "Páginas web · Bots de Discord · Reels · Videos", s);
+  const hace = el("hace", "Bots de Discord · Páginas web · Apps · Reels · Videos", s);
   const grada = publico(s);
   const lluvia = papelitos(s, "azul", direccion);
   teclas.forEach((_, i) => suena(cuando(i), "tecla", (i / teclas.length - 0.5) * 0.8));

@@ -8,16 +8,18 @@
  * Python necesita Blender como módulo (bpy) y fontTools con brotli y skia-pathops. Los textos están en scripts/3d/portada.py.
  */
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdtempSync, rmSync } from "node:fs";
+import { existsSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { dibujante } from "./cuadros.mjs";
 import { RAIZ } from "./servidor.mjs";
 
 const salida = resolve(process.argv[2] ?? "portada.png");
-const CUADRO = 520; // La portada de la app, con el anillo entero y sin avisos encima.
-const app = join(process.env.TALLER ?? join(tmpdir(), "video-anuncio"), `app/${CUADRO}.jpg`);
-if (!existsSync(app)) throw new Error(`No está ${app}: primero hay que hacer el anuncio (npm run anuncio) con el mismo TALLER.`);
+const filmada = join(process.env.TALLER ?? join(tmpdir(), "video-anuncio"), "app");
+if (!existsSync(join(filmada, "toques.json"))) throw new Error(`No está ${filmada}: primero hay que hacer el anuncio (npm run anuncio) con el mismo TALLER.`);
+// El inicio de la app, recién girado el anillo: entero y ya sin el aviso encima.
+const { toques } = JSON.parse(readFileSync(join(filmada, "toques.json"), "utf8"));
+const app = join(filmada, `${toques.find((t) => t.tipo === "sube").n + 5}.jpg`);
 process.env.OBREROS = "1";
 
 const trabajo = mkdtempSync(join(tmpdir(), "portada-"));

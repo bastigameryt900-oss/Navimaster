@@ -1,6 +1,6 @@
 /**
  * La app de verdad, filmada para el anuncio: un recorrido con toques reales que calza con la voz.
- * Deja un cuadro por cada cuadro del video y, en toques.json, por dónde pasa el dedo.
+ * Deja un cuadro por cada cuadro del video y, en toques.json, por dónde pasa el dedo y el mensaje que armó la app.
  */
 import { existsSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -16,7 +16,7 @@ const suave = (x) => x * x * x * (x * (6 * x - 15) + 10);
 
 /** El recorrido, en cuadros del video. `de` dice en qué cuadro empieza cada escena. */
 const recorrido = (de) => [
-  { en: de.app + 26, arrastra: [[80, 262], [330, 250]], dura: 9 }, // Gira el anillo.
+  { en: de.app + 54, arrastra: [[80, 262], [330, 250]], dura: 9 }, // Gira el anillo.
   { en: de.eliges + 3, toca: '.pestana[href*="servicios"]' },
   { en: de.eliges + 42, corre: 745, dura: 20 },
   { en: de.eliges + 68, corre: 1180, dura: 18 },
@@ -26,7 +26,7 @@ const recorrido = (de) => [
   { en: de.armas + 69, toca: '.grupo[data-abierto="true"] .grupo-opcion label', cual: 1 },
   { en: de.armas + 86, toca: '.grupo-cabeza[name="reels"]' },
   { en: de.armas + 103, toca: '.grupo[data-abierto="true"] .grupo-opcion label', cual: 1 },
-  { en: de.armas + 112, llena: { nombre: "Camila Rojas", correo: "camila@correo.cl", descripcion: "Quiero una página web para mostrar mis productos y dos reels para presentarla." } },
+  { en: de.armas + 112, llena: { nombre: "Camila Rojas", correo: "camila@correo.cl", descripcion: "Quiero una página web para mostrar mis productos y un reel para presentarla." } },
   { en: de.mandas - 3, corre: ".cotizar button[type=submit]", dura: 15 },
   { en: de.mandas + 15, toca: ".cotizar button[type=submit]" },
 ];
@@ -48,8 +48,8 @@ export async function filmar(de, hasta, carpeta) {
   const servidor = await servir((ruta) => deBucles(ruta) ?? join(RAIZ, "out", ruta.endsWith("/") ? `${ruta}index.html` : ruta));
   const { ancho, alto, escala, arriba, abajo } = PANTALLA;
   const cam = await abrir({ url: `${servidor.url}/`, ancho, alto, escala, inicio: INICIO, margenes: { top: arriba, bottom: abajo } });
-  // La cotización no sale de aquí: WhatsApp no se abre.
-  await cam.p.evaluate(() => void (HTMLAnchorElement.prototype.click = () => {}));
+  // La cotización no sale de aquí: WhatsApp no se abre, solo se anota lo que se le iba a mandar.
+  await cam.p.evaluate(() => void (HTMLAnchorElement.prototype.click = function () { window.enviado = this.href; }));
   await cam.mientras(cam.p.evaluate((ids) => window.cargarBucles(ids), Object.keys(INICIO)));
   const pasos = recorrido(de);
   const toques = [];
@@ -84,7 +84,8 @@ export async function filmar(de, hasta, carpeta) {
     }
     await cam.foto(join(carpeta, `${n}.jpg`));
   }
-  writeFileSync(join(carpeta, "toques.json"), JSON.stringify({ desde, hasta, toques }));
+  const mensaje = new URL(await cam.p.evaluate(() => window.enviado)).searchParams.get("text");
+  writeFileSync(join(carpeta, "toques.json"), JSON.stringify({ desde, hasta, toques, mensaje }));
   await cam.cerrar();
   servidor.cerrar();
 }
