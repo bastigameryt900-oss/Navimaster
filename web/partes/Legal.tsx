@@ -1,6 +1,6 @@
 import { con, FECHAS, IDIOMAS, MUNDO_DE, TEXTOS, type Idioma } from "../datos";
 import { ruta } from "../sitio";
-import { Grada, Icono, Titulo, v } from "./piezas";
+import { Borde, Icono, Titulo, v } from "./piezas";
 
 type Bloque = { title: string; before?: string[]; list?: string[]; after?: string[] };
 const DOCUMENTOS = [["terminos", "terms"], ["privacidad", "privacy"], ["cookies", "cookies"]] as const;
@@ -30,7 +30,7 @@ export function Legal({ idioma, pagina }: { idioma: Idioma; pagina: "terminos" |
             </p>
           ))}
         </div>
-        <Grada desde={6} cuelga />
+        <Borde de="azul" corte="roto" />
       </header>
       <div className="legal ancho">
         <nav className="indice" aria-label={t.contents}>

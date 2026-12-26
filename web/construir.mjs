@@ -30,7 +30,7 @@ const sinTelefono = { name: "sin-telefono", setup: (b) => b.onResolve({ filter: 
 const comun = { bundle: true, minify: true, logLevel: "warning", target: ["chrome111", "safari16.4", "firefox115"], outdir: SALIDA, metafile: true, alias: { "@": RAIZ }, define: { VISTA_PREVIA: String(vistaPrevia) } };
 const [guiones, estilo] = await Promise.all([
   build({ ...comun, entryPoints: ["sitio", "casa"].map((n) => path.join(WEB, `cliente/${n}.ts`)), format: "esm", splitting: true, entryNames: "[name]-[hash]", chunkNames: "parte-[hash]", plugins: [sinTelefono] }),
-  build({ ...comun, entryPoints: [path.join(WEB, "estilo/sitio.css")], entryNames: "[name]-[hash]", external: ["./fuentes/*"] }),
+  build({ ...comun, entryPoints: [path.join(WEB, "estilo/sitio.css")], entryNames: "[name]-[hash]", external: ["./fuentes/*", "./img/*"] }),
 ]);
 const piezas = {};
 for (const [archivo, o] of Object.entries({ ...guiones.metafile.outputs, ...estilo.metafile.outputs })) if (o.entryPoint) piezas[path.basename(o.entryPoint).replace(/\.ts$/, ".js")] = path.basename(archivo);
@@ -55,7 +55,7 @@ await Promise.all(hechas.map((p) => poner(p.archivo, p.html)));
 const copiar = (de, a) => cp(path.join(RAIZ, de), path.join(SALIDA, a), { recursive: true, filter: (f) => !vistaPrevia || !/\.(gz|vtt)$/.test(f) });
 const MEDIOS = ["anillo-dia.webp", "anillo-noche.webp", "proceso.mp4", "proceso.webp", "proceso.vtt", "servicios.mp4", "servicios.webp", "servicios-en.vtt", "servicios-pt.vtt", ...["bots", "web", "apps", "reels", "video", "medida"].flatMap((n) => [`${n}.mp4`, `${n}.webp`])];
 await copiar("web/publico", ".");
-await Promise.all([copiar("app/fonts", "fuentes"), copiar("public/proyectos", "proyectos"), ...MEDIOS.map((n) => copiar(`public/media/${n}`, `media/${n}`))]);
+await Promise.all([copiar("web/fuentes", "fuentes"), copiar("public/proyectos", "proyectos"), ...MEDIOS.map((n) => copiar(`public/media/${n}`, `media/${n}`))]);
 
 const svg = (dentro, fondo = "") => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${fondo}${dentro}</svg>`;
 // En la pestaña del navegador la A cambia a blanco si el sistema está en oscuro.

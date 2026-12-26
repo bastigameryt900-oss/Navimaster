@@ -3,19 +3,16 @@ import { ruta } from "../sitio";
 import { saludo } from "./Documento";
 import { Boton, Icono, IconoWhatsapp, Logo, v } from "./piezas";
 
-/** Las secciones de la portada y el color del telón que lleva hasta cada una. */
-export const SECCIONES: { id: string; clave: "servicios" | "proyectos" | "proceso" | "nosotros" | "app" | "preguntas" | "contacto"; mundo: Mundo }[] = [
-  { id: "servicios", clave: "servicios", mundo: "azul" },
-  { id: "proyectos", clave: "proyectos", mundo: "naranja" },
-  { id: "nosotros", clave: "nosotros", mundo: "celeste" },
-  { id: "app", clave: "app", mundo: "azul" },
-  { id: "preguntas", clave: "preguntas", mundo: "verde" },
-  { id: "contacto", clave: "contacto", mundo: "amarillo" },
+/** Las secciones de la portada y el color del banderín que lleva a cada una. */
+export const SECCIONES: { id: string; clave: "servicios" | "proyectos" | "nosotros" | "app" | "preguntas" | "contacto"; mundo: Mundo }[] = [
+  { id: "servicios", clave: "servicios", mundo: "verde" },
+  { id: "proyectos", clave: "proyectos", mundo: "amarillo" },
+  { id: "nosotros", clave: "nosotros", mundo: "rojo" },
+  { id: "app", clave: "app", mundo: "naranja" },
+  { id: "preguntas", clave: "preguntas", mundo: "celeste" },
+  { id: "contacto", clave: "contacto", mundo: "azul" },
 ];
-export const nombreDe = (idioma: Idioma, clave: (typeof SECCIONES)[number]["clave"]) => {
-  const t = TEXTOS[idioma];
-  return clave === "app" ? t.extra.app.nav : clave === "proceso" ? t.services.seeProcess : t.nav.items[clave];
-};
+export const nombreDe = (idioma: Idioma, clave: (typeof SECCIONES)[number]["clave"]) => (clave === "app" ? TEXTOS[idioma].extra.app.nav : TEXTOS[idioma].nav.items[clave]);
 type Datos = { idioma: Idioma; pagina: Pagina | "404" };
 
 /** Dentro de la portada se baja hasta la sección; desde otra página, se vuelve a ella. */
@@ -35,26 +32,20 @@ export function Idiomas({ idioma, pagina }: Datos) {
   );
 }
 
-/** El sol se esconde y sale la luna: cambia entre claro y oscuro. */
-const Astro = () => (
-  <svg className="astro" viewBox="0 0 40 40" aria-hidden="true">
-    <g className="astro-rayos">
-      {Array.from({ length: 8 }, (_, i) => (
-        <path key={i} d="M18 3.500h4l-1 6.500h-2z" transform={`rotate(${i * 45} 20 20)`} style={v({ "--i": i })} />
-      ))}
-    </g>
-    <mask id="mordisco">
-      <rect width="40" height="40" fill="#fff" />
-      <circle className="astro-sombra" cx="26" cy="14" r="8.500" fill="#000" />
-    </mask>
-    <circle className="astro-bola" cx="20" cy="20" r="8" mask="url(#mordisco)" />
-  </svg>
-);
+/** Una moneda de papel: sol por un lado y luna por el otro. Cambia entre claro y oscuro. */
 export function CambiarModo({ idioma }: { idioma: Idioma }) {
   const t = TEXTOS[idioma].theme.names;
   return (
     <button type="button" className="redondo" data-modo="" data-claro={t.light} data-oscuro={t.dark} aria-label={t.dark}>
-      <Astro />
+      <svg className="astro" viewBox="0 0 40 40" aria-hidden="true">
+        <g className="astro-sol">
+          {Array.from({ length: 10 }, (_, i) => (
+            <path key={i} d="M16.600 6.500 20 .8l3.400 5.700z" transform={`rotate(${i * 36} 20 20)`} />
+          ))}
+          <circle cx="20" cy="20" r="11.500" />
+        </g>
+        <path className="astro-luna" d="M25.500 3.800a16.500 16.500 0 1 0 10.700 21.400A13.500 13.500 0 0 1 25.500 3.800z" />
+      </svg>
     </button>
   );
 }
@@ -63,24 +54,21 @@ export function Cabecera({ idioma, pagina }: Datos) {
   const t = TEXTOS[idioma];
   return (
     <header className="cabecera">
-      <div className="cabecera-dentro">
-        <a className="marca" href={pagina === "inicio" ? "#inicio" : ruta("inicio", idioma)} aria-label={`${ESTUDIO}, ${t.nav.home}`}>
-          <Logo />
-          <span className="marca-nombre">Aurora Studios</span>
-        </a>
-        <nav className="secciones" aria-label={t.nav.label}>
-          {SECCIONES.map((s) => (
-            <a key={s.id} href={hacia({ idioma, pagina }, s.id)} data-mundo={s.mundo}>
-              <span data-texto={nombreDe(idioma, s.clave)}>{nombreDe(idioma, s.clave)}</span>
-            </a>
-          ))}
-        </nav>
-        <div className="cabecera-fin">
+      <a className="marca blanca" href={pagina === "inicio" ? "#inicio" : ruta("inicio", idioma)} aria-label={`${ESTUDIO}, ${t.nav.home}`}>
+        <Logo />
+        <span>Aurora Studios</span>
+      </a>
+      <nav className="banderines" aria-label={t.nav.label}>
+        {SECCIONES.map((s, i) => (
+          <a key={s.id} href={hacia({ idioma, pagina }, s.id)} data-mundo={s.mundo} style={v({ "--i": i })}>
+            <span className="color">{nombreDe(idioma, s.clave)}</span>
+          </a>
+        ))}
+      </nav>
+      <div className="cabecera-fin">
+        <div className="tira blanca">
           <Idiomas idioma={idioma} pagina={pagina} />
           <CambiarModo idioma={idioma} />
-          <Boton href={hacia({ idioma, pagina }, "cotizar")} className="boton chico cabecera-cotizar">
-            {t.nav.quote}
-          </Boton>
           <button type="button" className="redondo abre-menu" aria-label={t.nav.openMenu} data-cierra={t.nav.closeMenu} aria-expanded="false" aria-controls="menu">
             <span className="rayas" aria-hidden="true">
               <i />
@@ -89,48 +77,52 @@ export function Cabecera({ idioma, pagina }: Datos) {
             </span>
           </button>
         </div>
+        <Boton href={hacia({ idioma, pagina }, "cotizar")} className="boton chico cabecera-cotizar">
+          {t.nav.quote}
+        </Boton>
       </div>
     </header>
   );
 }
 
-/** El menú del teléfono: cada sección es una franja de su color que entra como un gajo. */
+/** El menú del teléfono es un folleto doblado en acordeón: cada sección es una cara que se despliega. */
 export function Menu({ idioma, pagina }: Datos) {
   const t = TEXTOS[idioma];
   return (
     <dialog id="menu" className="menu" aria-label={t.nav.menu}>
       <nav aria-label={t.nav.menu}>
         {SECCIONES.map((s, i) => (
-          <a key={s.id} href={hacia({ idioma, pagina }, s.id)} className="color ola" data-mundo={s.mundo} style={v({ "--i": i })}>
+          <a key={s.id} href={hacia({ idioma, pagina }, s.id)} className="color" data-mundo={s.mundo} style={v({ "--i": i })}>
             <span>{nombreDe(idioma, s.clave)}</span>
             <Icono nombre="flecha" />
           </a>
         ))}
+        <div className="menu-pie blanca" style={v({ "--i": SECCIONES.length })}>
+          <Boton href={hacia({ idioma, pagina }, "cotizar")}>{t.nav.quote}</Boton>
+          <Idiomas idioma={idioma} pagina={pagina} />
+          <button type="button" className="plano" data-abre="personalizar">
+            <Icono nombre="ajustes" /> {t.prefs.open}
+          </button>
+        </div>
       </nav>
-      <div className="menu-pie" style={v({ "--i": SECCIONES.length })}>
-        <Boton href={hacia({ idioma, pagina }, "cotizar")}>{t.nav.quote}</Boton>
-        <Idiomas idioma={idioma} pagina={pagina} />
-        <button type="button" className="plano" data-abre="personalizar">
-          <Icono nombre="ajustes" /> {t.prefs.open}
-        </button>
-      </div>
     </dialog>
   );
 }
 
-/** Abajo a la derecha: WhatsApp y, al bajar, el anillo que cuenta lo recorrido y lleva arriba. */
+/** Abajo a la derecha: WhatsApp en una calcomanía y, al bajar, el avión de papel que lleva arriba. */
 export function Flotantes({ idioma }: { idioma: Idioma }) {
   const t = TEXTOS[idioma];
   return (
     <aside className="flotantes" aria-label={t.extra.quick}>
       <a className="subir" href="#contenido" aria-label={t.floating.top}>
-        <svg viewBox="0 0 48 48" aria-hidden="true">
-          <circle cx="24" cy="24" r="20" className="subir-pista" />
-          <circle cx="24" cy="24" r="20" className="subir-recorrido" pathLength={1} />
+        <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M32 4 6 54l22-9z" className="avion-a" />
+          <path d="M32 4 58 54l-22-9z" className="avion-b" />
+          <path d="M32 4 28 45l1 15 3-9z" className="avion-c" />
+          <path d="M32 4 36 45l-1 15-3-9z" className="avion-d" />
         </svg>
-        <Icono nombre="arriba" />
       </a>
-      <a className="flota-whatsapp ola" href={saludo(idioma)} target="_blank" rel="noopener noreferrer" aria-label={`${t.footer.whatsappLabel} ${t.common.newTab}`}>
+      <a className="flota-whatsapp" href={saludo(idioma)} target="_blank" rel="noopener noreferrer" aria-label={`${t.footer.whatsappLabel} ${t.common.newTab}`}>
         <IconoWhatsapp />
         <span aria-hidden="true">
           <b>{t.extra.write}</b>

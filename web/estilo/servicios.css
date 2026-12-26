@@ -1,328 +1,361 @@
+/* ---------- Servicios: la mesa donde cada uno se arma desde una hoja plana ---------- */
 .servicios {
+  --recorte: #fff;
   position: relative;
+  padding-top: clamp(96px, 13vw, 168px);
 }
-.servicios .cabeza-seccion {
-  padding-block: clamp(60px, 9vw, 150px) clamp(92px, 13vw, 190px);
-}
-@media (min-width: 900px) {
-  .servicios .cabeza-seccion {
-    padding-top: clamp(150px, 15vw, 230px);
-  }
-}
-.pila {
+.servicios > .cabeza-seccion {
   position: relative;
-}
-.panel {
-  position: relative;
-  z-index: var(--i);
-  min-height: 100vh;
-  min-height: 100svh;
-}
-/* Cada panel se queda quieto al terminar de verse y el siguiente le sube por encima. */
-.pila.apila .panel {
-  position: sticky;
-  top: min(0px, 100svh - var(--alto, 100svh));
-}
-.panel-dentro {
-  display: grid;
-  align-content: center;
-  gap: 6px 40px;
-  min-height: inherit;
-  padding-block: 34px 118px;
-}
-.apila .panel-dentro {
-  transform: translateY(calc(var(--tapa, 0) * -9vh)) scale(calc(1 - var(--tapa, 0) * 0.07));
-  transform-origin: 50% 0;
-}
-.panel-escena {
-  position: relative;
-  width: min(100%, 48svh, 420px);
-  margin-inline: auto;
-}
-.bucle {
-  width: 100%;
-  aspect-ratio: 1;
-  object-fit: cover;
-  /* Los bordes se funden con el color de la sección. */
-  --filo: 7%;
-  -webkit-mask:
-    linear-gradient(90deg, #0000, #000 var(--filo) calc(100% - var(--filo)), #0000),
-    linear-gradient(#0000, #000 var(--filo) calc(100% - var(--filo)), #0000);
-  -webkit-mask-composite: source-in;
-  mask:
-    linear-gradient(90deg, #0000, #000 var(--filo) calc(100% - var(--filo)), #0000),
-    linear-gradient(#0000, #000 var(--filo) calc(100% - var(--filo)), #0000);
-  mask-composite: intersect;
-}
-/* Sin JavaScript el navegador le pone controles al bucle: también va la imagen. */
-html:is([data-theme="daltonic"], :not(.js)) .bucle {
-  visibility: hidden;
-}
-html:is([data-theme="daltonic"], :not(.js)) .panel-escena::before {
-  content: "";
-  position: absolute;
-  inset: 12% 10% 16%;
-  background: var(--foto) center / contain no-repeat;
-}
-html.js[data-theme="daltonic"] .panel-escena::before {
-  transition: scale 1.1s var(--muelle);
-  animation: flota 3.4s ease-in-out infinite alternate;
-}
-html.js[data-theme="daltonic"] .panel-escena:not(.visto)::before {
-  scale: 0;
-}
-.js .panel-escena:not(.visto) .bucle {
-  scale: 0.4;
-  rotate: -18deg;
-  opacity: 0;
-}
-.panel-escena .bucle {
-  transition:
-    scale 1.1s var(--muelle),
-    rotate 1.1s var(--muelle),
-    opacity 0.25s;
-}
-.panel-texto {
-  display: grid;
-  align-content: center;
+  z-index: 1;
   justify-items: start;
-  gap: clamp(12px, 1.9vh, 20px);
 }
-.panel .titulo {
-  font-size: min(12vw, clamp(2.45rem, 1.1rem + 5.4vw, 5.8rem));
-}
-/* «Aplicaciones» es la palabra más larga: se angosta para caber en su columna. */
-.panel[data-mundo="celeste"] .titulo {
-  font-stretch: 100%;
-}
-.panel-que {
-  max-width: 34em;
-}
-.panel-gancho {
-  max-width: 24em;
-  font-size: clamp(1.18rem, 1rem + 0.75vw, 1.6rem);
-  font-weight: 600;
-  line-height: 1.3;
-}
-.panel-lista {
+.taller {
+  position: relative;
   display: grid;
-  gap: 8px;
-  padding-block: 2px;
+  margin-top: 26px;
 }
-.panel-lista li {
-  display: flex;
-  align-items: center;
-  gap: 12px;
+.taller-mesa {
+  display: none;
 }
-.panel-lista .icono {
-  flex: none;
-  width: 32px;
-  height: 32px;
-  padding: 6px;
-  border-radius: 10px;
-  background: var(--sobre-mundo);
-  color: var(--mundo);
-  stroke-width: 4;
-}
-.icono-visto path {
-  stroke-dasharray: 1;
-}
-.js .panel-lista:not(.visto) .icono {
-  scale: 0;
-}
-.js .panel-lista:not(.visto) .icono-visto path {
-  stroke-dashoffset: 1;
-}
-.panel-lista .icono {
-  transition: scale 0.6s var(--muelle) calc(var(--i, 0) * 120ms);
-}
-.panel-lista li:nth-child(2) .icono {
-  --i: 1;
-}
-.panel-lista li:nth-child(3) .icono {
-  --i: 2;
-}
-.panel-lista .icono-visto path {
-  transition: stroke-dashoffset 0.45s ease-out calc(200ms + var(--i, 0) * 120ms);
-}
-.precios {
+
+/* Las lengüetas de una carpeta: asoman, y la del servicio que toca se levanta. */
+.lenguetas ol {
   display: flex;
   flex-wrap: wrap;
-  gap: 12px;
+  gap: 10px;
+  width: min(100% - 2 * var(--margen), var(--tope));
+  margin-inline: auto;
 }
-.precio {
+.lenguetas a {
   position: relative;
-  display: grid;
-  padding: 11px 22px 12px;
-  border-radius: 20px;
-  background: var(--mundo-2);
-  color: var(--sobre-mundo);
-}
-.precio dt {
-  font-size: 0.95rem;
-  font-weight: 550;
-}
-.precio dd,
-.precio.suelto {
-  font-family: var(--letra-titular);
-  font-size: clamp(1.7rem, 1.1rem + 2vw, 2.9rem);
-  font-weight: 900;
-  font-stretch: 112%;
-  font-variant-numeric: tabular-nums;
-  line-height: 1.08;
-  letter-spacing: -0.02em;
-}
-.js .precio:not(.suelto) {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 5px 13px 6px;
+  border: 3px solid #fff;
+  font-weight: 700;
+  line-height: 1.1;
+  text-decoration: none;
+  box-shadow: var(--sombra-1);
+  rotate: calc(1.1deg * sin(var(--i) * 2.3 + 1));
   transition:
-    scale 0.7s var(--muelle) calc(var(--i) * 110ms),
-    rotate 0.7s var(--muelle) calc(var(--i) * 110ms);
+    translate 0.4s var(--muelle),
+    box-shadow 0.25s;
 }
-.js .precios:not(.visto) .precio {
-  scale: 0;
-  rotate: -9deg;
-}
-/* Las cifras de los precios ruedan hasta su número. */
-.cifra {
-  display: inline-block;
-  height: 1.08em;
-  overflow: hidden;
-  vertical-align: bottom;
-}
-.cifra i {
-  display: block;
-  white-space: pre;
-  font-style: normal;
-  /* En partes de su propio alto: Safari redondea el de cada renglón. */
-  translate: 0 calc(-100% * var(--n) / (var(--n) + 1));
-  transition: translate 1.1s var(--muelle-suave) calc(var(--k) * 70ms);
-}
-.js .precios:not(.visto) .cifra i {
-  translate: 0 0;
-}
-@media (max-width: 899px) {
-  .panel-escena {
-    margin-block: 4px 18px;
-  }
-  .panel .acciones .boton,
-  .panel .acciones .boton-2 {
-    flex: 1 1 100%;
-  }
-  .panel .acciones {
-    width: 100%;
-  }
-}
-@media (min-width: 900px) {
-  .panel-dentro {
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
-    padding-block: 46px 130px;
-  }
-  .panel-escena {
-    order: 2;
-    align-self: center;
-    width: min(100%, 76svh);
-  }
-  .panel:nth-of-type(even) .panel-dentro {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
-  }
-  .panel:nth-of-type(even) .panel-escena {
-    order: 0;
-  }
-}
-@media (min-width: 900px) {
-  .panel[data-mundo="naranja"] .titulo {
-    font-size: min(6.4vw, clamp(2.45rem, 1.1rem + 5.4vw, 5.8rem));
-  }
-}
-@media (min-width: 900px) and (max-height: 780px) {
-  .panel .titulo {
-    font-size: clamp(2.45rem, 4.4vw, 4rem);
-  }
-  .panel-dentro {
-    padding-block: 24px 96px;
+@media (hover: hover) {
+  .lenguetas a:hover {
+    translate: 0 -5px;
+    box-shadow: var(--sombra-2);
   }
 }
 
-/* ---------- La ruleta: un anillo chico para saltar de un servicio a otro ---------- */
-.ruleta {
-  display: none;
+.servicio {
+  position: relative;
+  scroll-margin-top: 0;
 }
-@media (min-width: 1180px) {
-  .js .ruleta {
-    position: sticky;
-    z-index: 20;
-    top: calc(50vh - 58px);
-    display: block;
-    width: 116px;
-    height: 116px;
-    margin: 0 max(14px, calc((100vw - 1700px) / 2)) -116px auto;
-    transition:
-      scale 0.5s var(--muelle),
-      opacity 0.2s;
-  }
-  .js .ruleta:not([data-en]) {
-    scale: 0;
-    opacity: 0;
-  }
+.servicio-mesa {
+  aspect-ratio: 1;
+  max-height: 78svh;
+  margin: 0 auto -34px;
+  width: 100%;
+  cursor: pointer;
 }
-.ruleta-anillo {
-  position: absolute;
-  inset: 0;
-  overflow: visible;
+.servicio-mesa .escena-fija img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
-.ruleta-anillo path {
-  fill: var(--c);
-  stroke: #fff;
-  stroke-width: 2.4;
-  transform-origin: 50px 50px;
-  transition: scale 0.5s var(--muelle);
-}
-.ruleta path[data-activo] {
-  scale: 1.24;
-}
-.ruleta li a {
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 46px;
-  height: 46px;
-  margin: -23px;
-  border-radius: 50%;
-  transform: rotate(var(--a)) translateY(-41px) rotate(calc(var(--a) * -1));
-}
-.ruleta li span {
-  position: absolute;
-  right: 100%;
-  top: 50%;
-  padding: 7px 13px;
-  border-radius: 12px;
-  background: var(--noche);
-  color: #fff;
-  font-size: 0.92rem;
-  font-weight: 600;
-  white-space: nowrap;
-  translate: 12px -50%;
-  scale: 0.4;
-  opacity: 0;
-  pointer-events: none;
-  transform-origin: 100% 50%;
-  transition:
-    scale 0.4s var(--muelle),
-    opacity 0.15s;
-}
-.ruleta li a:is(:hover, :focus-visible) span {
-  scale: 1;
-  opacity: 1;
-}
-.ruleta-numero {
-  position: absolute;
-  inset: 0;
+.ficha {
+  position: relative;
   display: grid;
+  gap: 16px;
+  width: min(100% - 2 * var(--margen), 35rem);
+  margin: 0 auto 64px;
+  padding: clamp(30px, 3vw, 40px) clamp(20px, 2.6vw, 38px) clamp(20px, 2.2vw, 30px);
+  box-shadow: var(--sombra-3);
+  rotate: -0.5deg;
+}
+.servicio:nth-child(even) .ficha {
+  rotate: 0.5deg;
+}
+/* La cinta con que está pegada. */
+.ficha::before {
+  content: "";
+  position: absolute;
+  top: -17px;
+  left: 50%;
+  width: 142px;
+  height: 34px;
+  background: color-mix(in srgb, var(--mundo) 88%, transparent) var(--grano);
+  box-shadow: 0 2px 4px #0b104633;
+  clip-path: polygon(0 0, 3% 17%, 0 33%, 3% 50%, 0 67%, 3% 83%, 0 100%, 100% 100%, 97% 83%, 100% 67%, 97% 50%, 100% 33%, 97% 17%, 100% 0);
+  translate: -50%;
+  rotate: -1.6deg;
+}
+.lista-vistos {
+  display: grid;
+  gap: 7px;
+}
+.lista-vistos li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+.lista-vistos .icono {
+  flex: none;
+  width: 25px;
+  height: 25px;
+  padding: 3px;
+  background: var(--mundo) var(--grano);
+  color: var(--sobre-mundo);
+  stroke-width: 3.4;
+  rotate: calc(-7deg + var(--i) * 6deg);
+}
+.gancho {
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.ficha :is(.boton, .boton-2) {
+  padding-inline: 0.95em;
+  font-size: 1.04rem;
+}
+.ficha .acciones {
+  gap: 12px 11px;
+}
+@media (max-width: 560px) {
+  .ficha :is(.boton, .boton-2) {
+    flex: 1 1 100%;
+    font-size: 1.1rem;
+  }
+}
+
+/* ---------- Las etiquetas de precio cuelgan de su hilo ---------- */
+.precios {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 16px;
+  padding-top: 6px;
+}
+.precio {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-content: center;
+  min-height: 78px;
+  padding: 9px 22px 11px 42px;
+  color: var(--sobre-mundo);
+  transform-origin: 17px 50%;
+  rotate: calc(-1.6deg + var(--i) * 2.6deg);
+  filter: drop-shadow(1px 1px 0 #0b104633) drop-shadow(3px 6px 6px #0b104647);
+}
+.precio::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--mundo) var(--grano);
+  clip-path: polygon(0 30%, 20px 0, 100% 0, 100% 100%, 20px 100%, 0 70%);
+  -webkit-mask: radial-gradient(circle at 19px 50%, #0000 5.5px, #000 6.2px);
+  mask: radial-gradient(circle at 19px 50%, #0000 5.5px, #000 6.2px);
+}
+/* El hilo pasa por el ojal. */
+.precio::after {
+  content: "";
+  position: absolute;
+  left: -13px;
+  top: calc(50% - 25px);
+  width: 34px;
+  height: 27px;
+  border: 2.4px solid #fff;
+  border-color: #fff #fff #0000 #0000;
+  border-radius: 60% 70% 40% 0;
+  filter: drop-shadow(1px 1px 1px #0b104680);
+  rotate: -8deg;
+}
+.precio dt {
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1.15;
+}
+.precio dd {
+  font: 900 2.15rem/1 var(--letra-titular);
+}
+@media (max-width: 560px) {
+  .precios {
+    gap: 12px;
+  }
+  .precio {
+    padding: 9px 13px 11px 35px;
+  }
+  .precio dt {
+    font-size: 0.95rem;
+  }
+  .precio dd {
+    font-size: 1.74rem;
+  }
+}
+.js .precio.visto {
+  animation: cuelga 1.3s var(--muelle) calc(var(--i) * 110ms) backwards;
+}
+@keyframes cuelga {
+  from {
+    transform: rotate(-24deg);
+  }
+}
+@media (hover: hover) {
+  .precio:hover {
+    animation: mece 0.9s ease-in-out;
+  }
+}
+@keyframes mece {
+  25% {
+    transform: rotate(6deg);
+  }
+  60% {
+    transform: rotate(-4deg);
+  }
+}
+
+/* ---------- «Ver explicación» ---------- */
+.explica {
+  display: inline-flex;
+  align-items: center;
+  gap: 13px;
+  justify-self: start;
+  min-height: 56px;
+  text-decoration: none;
+}
+.explica-bola {
+  display: grid;
+  flex: none;
   place-items: center;
-  font-family: var(--letra-titular);
-  font-size: 1.7rem;
-  font-weight: 900;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  background: var(--rojo) var(--grano);
   color: #fff;
-  -webkit-text-stroke: 5px var(--noche);
-  paint-order: stroke fill;
-  pointer-events: none;
+  box-shadow: var(--sombra-2);
+  transition: scale 0.4s var(--muelle);
+}
+.explica.entera .explica-bola {
+  background: var(--bola) var(--grano);
+  color: var(--noche);
+}
+.explica-bola .icono {
+  width: 28px;
+  height: 28px;
+}
+.explica-texto {
+  display: grid;
+  line-height: 1.2;
+}
+.explica b {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.24em;
+}
+.explica small {
+  margin-top: 3px;
+  font-size: 0.95rem;
+}
+@media (hover: hover) {
+  .explica:hover .explica-bola {
+    scale: 1.12;
+  }
+}
+
+/* ---------- Con sitio a los lados: una sola mesa que se queda y las fichas que pasan ---------- */
+@media (min-width: 900px) {
+  .servicio {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, min(35rem, 44vw));
+    align-items: center;
+    gap: 20px;
+    width: min(100% - 2 * var(--margen), var(--tope));
+    margin-inline: auto;
+  }
+  .servicio-mesa {
+    margin: 0;
+  }
+  .ficha {
+    width: auto;
+    margin: 0 0 40px;
+  }
+}
+@media (min-width: 900px) and (min-height: 560px) {
+  html.js:not([data-papel="fijo"]) {
+    .taller {
+      margin-top: -14svh;
+    }
+    .taller-mesa {
+      position: sticky;
+      top: 0;
+      grid-area: 1 / 1;
+      display: block;
+      height: 100svh;
+      cursor: pointer;
+    }
+    .taller-lista {
+      grid-area: 1 / 1;
+      padding-top: 10svh;
+      pointer-events: none;
+    }
+    .servicios .entrada {
+      max-width: 44vw;
+    }
+    .servicio {
+      grid-template-columns: min(35rem, 41vw);
+      align-items: start;
+      justify-content: end;
+      min-height: max(128svh, calc(var(--alta, 34rem) + 46svh));
+      padding-bottom: 9svh;
+      scroll-margin-top: calc(50svh - max(64svh, var(--alta, 34rem) / 2 + 23svh));
+    }
+    .servicio:last-child {
+      min-height: calc(50svh + var(--alta, 34rem) / 2 + 90px);
+      padding-bottom: 0;
+      scroll-margin-top: calc(50svh - var(--alta, 34rem) / 2);
+    }
+    .servicio-mesa {
+      display: none;
+    }
+    .ficha {
+      position: sticky;
+      top: calc(50svh - var(--alta, 34rem) / 2);
+      margin: 0;
+      pointer-events: auto;
+    }
+    .lenguetas {
+      position: sticky;
+      z-index: 2;
+      top: calc(100svh - 62px);
+      grid-area: 1 / 1;
+      align-self: start;
+      height: 62px;
+      overflow: clip;
+      overflow-clip-margin: 40px;
+    }
+    .lenguetas ol {
+      flex-wrap: nowrap;
+      gap: 6px;
+      justify-content: flex-start;
+      padding-right: min(37rem, 43vw);
+    }
+    .lenguetas a {
+      height: 82px;
+      padding: 7px clamp(7px, 0.8vw, 12px) 24px;
+      align-items: flex-start;
+      font-size: clamp(0.84rem, 0.96vw, 0.98rem);
+      text-wrap: balance;
+      rotate: 0deg;
+      translate: 0 12px;
+    }
+    .lenguetas a:is(:hover, :focus-visible) {
+      translate: 0 2px;
+    }
+    .lenguetas a[aria-current] {
+      translate: 0 -9px;
+    }
+  }
 }

@@ -1,5 +1,5 @@
 import { COLORES } from "@/lib/paleta";
-import { $, $$, conRaton, guardado, quieto, raiz } from "./comun";
+import { $, $$, guardado, quieto, raiz } from "./comun";
 
 /** Claro, oscuro o daltónico; color de acento; movimiento y tamaño de la letra. */
 type Tema = "light" | "dark" | "daltonic";
@@ -43,7 +43,7 @@ function paso(ahora: number) {
 
 function alCambiarTema() {
   const t = temaActual();
-  // Los gajos que saltan y el telón también usan los colores del modo.
+  // Las cartulinas del 3D también usan los colores del modo.
   Object.assign(COLORES, t === "daltonic" ? DALTONICO : VIVOS);
   $('meta[name="theme-color"]')?.setAttribute("content", t === "dark" ? "#0b1046" : "#ffffff");
   for (const b of $$("[data-modo]")) b.setAttribute("aria-label", (t === "dark" ? b.dataset.claro : b.dataset.oscuro)!);
@@ -123,37 +123,4 @@ export function ajustes() {
     e.preventDefault();
     cerrar(cajon);
   });
-}
-
-/** La bola que acompaña al ratón y se hincha sobre lo que se puede tocar. */
-export function seguidor() {
-  if (!conRaton.matches) return;
-  const bola = Object.assign(document.createElement("span"), { className: "seguidor", ariaHidden: "true" });
-  document.body.append(bola);
-  const b = { x: 0, y: 0, vx: 0, vy: 0, mx: 0, my: 0, talla: 1, meta: 1 };
-  let cuadro = 0;
-  let antes = 0;
-  const paso = (ahora: number) => {
-    const dt = Math.min(0.03, antes ? (ahora - antes) / 1000 : 0.016);
-    antes = ahora;
-    b.vx += (420 * (b.mx - b.x) - 27 * b.vx) * dt;
-    b.vy += (420 * (b.my - b.y) - 27 * b.vy) * dt;
-    b.x += b.vx * dt;
-    b.y += b.vy * dt;
-    b.talla += (b.meta - b.talla) * Math.min(1, dt * 14);
-    const v = Math.min(0.55, Math.hypot(b.vx, b.vy) / 2600);
-    bola.style.transform = `translate(${b.x.toFixed(1)}px, ${b.y.toFixed(1)}px) rotate(${Math.atan2(b.vy, b.vx).toFixed(2)}rad) scale(${(b.talla * (1 + v)).toFixed(3)}, ${(b.talla * (1 - v * 0.6)).toFixed(3)})`;
-    if (Math.abs(b.mx - b.x) + Math.abs(b.my - b.y) + Math.abs(b.vx) + Math.abs(b.vy) > 0.6 || Math.abs(b.meta - b.talla) > 0.01) cuadro = requestAnimationFrame(paso);
-    else cuadro = antes = 0;
-  };
-  document.addEventListener("pointermove", (e) => {
-    if (e.pointerType !== "mouse" || quieto()) return bola.classList.remove("vivo");
-    if (!bola.classList.contains("vivo")) [b.x, b.y] = [e.clientX, e.clientY];
-    bola.classList.add("vivo");
-    // Se queda abajo a la derecha del puntero: acompaña sin tapar.
-    [b.mx, b.my] = [e.clientX + 17, e.clientY + 21];
-    b.meta = (e.target as Element).closest?.("a, button, label, summary, input, textarea") ? 1.7 : 1;
-    cuadro ||= requestAnimationFrame(paso);
-  });
-  raiz.addEventListener("pointerleave", () => bola.classList.remove("vivo"));
 }

@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
-import { A, BOLA, gajo, gajosDelLogo, TRAZO_GAJO } from "../../lib/logo";
-import { FILA, type Color } from "../../lib/paleta";
+import { A, BOLA, gajosDelLogo, TRAZO_GAJO } from "../../lib/logo";
+import type { Color } from "../../lib/paleta";
 import type { Mundo } from "../datos";
 import { recurso } from "../sitio";
 
@@ -8,39 +8,21 @@ export const v = (o: Record<string, string | number>) => o as CSSProperties;
 /** `rojoHondo` en lib/paleta.ts es `--rojo-hondo` en el estilo. */
 export const tinte = (c: Color | Mundo) => `var(--${c.replace(/[A-Z]/g, (l) => `-${l.toLowerCase()}`)})`;
 
-/** Un titular: lo que va entre *asteriscos* lleva su cinta de color. Las letras las separa el navegador (cliente/letras.ts). */
-export function Titulo({ como: Como = "h2", id, texto, cinta, className = "" }: { como?: "h1" | "h2" | "h3"; id?: string; texto: string; cinta?: Mundo; className?: string }) {
+/** Un titular de letras recortadas: lo que va entre *asteriscos* es de otra cartulina. Las letras las separa el navegador (cliente/letras.ts). */
+export function Titulo({ como: Como = "h2", id, texto, className = "" }: { como?: "h1" | "h2" | "h3"; id?: string; texto: string; className?: string }) {
   return (
     <Como id={id} className={`titulo ${className}`} data-letras="" tabIndex={-1}>
-      {texto.split(/(\*[^*]+\*)/).map((t, i) =>
-        t.startsWith("*") ? (
-          <em key={i} data-mundo={cinta}>
-            {t.slice(1, -1)}
-          </em>
-        ) : (
-          t
-        ),
-      )}
+      {texto.split(/(\*[^*]+\*)/).map((t, i) => (t.startsWith("*") ? <em key={i}>{t.slice(1, -1)}</em> : t))}
     </Como>
   );
 }
 
-/** Una fila de gajos sobre el borde de una sección, como el público en la grada: dan la ola al pasar. */
-export function Grada({ n = 18, desde = 0, cuelga = false }: { n?: number; desde?: number; cuelga?: boolean }) {
-  return (
-    <span className="grada" data-cuelga={cuelga || undefined} data-vista="" aria-hidden="true">
-      {Array.from({ length: n }, (_, i) => {
-        const lado = 0.5 - i / (n - 1);
-        return (
-          <i
-            key={i}
-            style={v({ "--c": tinte(FILA[(i + desde) % FILA.length]), "--h": (0.62 + 0.2 * Math.sin(i * 1.9 + desde) * Math.cos(i * 0.7)).toFixed(2), "--s": `${((cuelga ? -lado : lado) * 34).toFixed(1)}deg`, "--k": (i / (n - 1)).toFixed(2) })}
-          />
-        );
-      })}
-    </span>
-  );
-}
+/** El borde de abajo de la hoja anterior, cortado con tijera: cae sobre el principio de esta y le hace sombra. */
+export const Borde = ({ de, corte = "ola" }: { de: Mundo; corte?: "ola" | "punta" | "fiesta" | "roto" }) => (
+  <span className="borde hoja" data-mundo={de} aria-hidden="true">
+    <i data-corte={corte} />
+  </span>
+);
 
 export function Logo({ className = "", conA = true }: { className?: string; conA?: boolean }) {
   return (
@@ -56,17 +38,6 @@ export function Logo({ className = "", conA = true }: { className?: string; conA
           <circle className="logo-bola" cx={BOLA.x} cy={BOLA.y} r={BOLA.r} fill="var(--bola)" />
         </>
       )}
-    </svg>
-  );
-}
-
-/** Un anillo de `n` gajos sueltos en SVG, para contar o elegir. */
-export function Anillo({ n, colores, dentro = 32, fuera = 47, rendija = 3, className = "" }: { n: number; colores: Color[]; dentro?: number; fuera?: number; rendija?: number; className?: string }) {
-  return (
-    <svg className={className} viewBox="0 0 100 100" aria-hidden="true">
-      {Array.from({ length: n }, (_, i) => (
-        <path key={i} data-gajo={i} d={gajo((i * 360) / n, 180 / n, dentro, fuera, rendija)} style={v({ "--c": tinte(colores[i % colores.length]), "--i": i, "--a": `${(i * 360) / n}deg` })} strokeLinejoin="round" />
-      ))}
     </svg>
   );
 }
@@ -131,10 +102,10 @@ export const IconoWhatsapp = () => (
 );
 
 type Enlace = { href: string; children: ReactNode; className?: string; afuera?: string | false } & Record<`data-${string}`, string | number | undefined>;
-/** Un botón con forma de gajo. `afuera` es lo que se avisa a los lectores de pantalla cuando abre otra pestaña. */
+/** Un botón: una etiqueta de cartulina con la punta lista para doblarse. `afuera` es lo que se avisa a los lectores de pantalla cuando abre otra pestaña. */
 export function Boton({ href, children, className = "boton", afuera = false, ...datos }: Enlace) {
   return (
-    <a href={href} className={`${className} ola`} {...(afuera ? { target: "_blank", rel: "noopener noreferrer" } : {})} {...datos}>
+    <a href={href} className={className} {...(afuera ? { target: "_blank", rel: "noopener noreferrer" } : {})} {...datos}>
       <span className="boton-dentro">{children}</span>
       {afuera && <span className="sr-only"> {afuera}</span>}
     </a>
@@ -145,7 +116,7 @@ export const Imagen = ({ nombre, ancho, alto, alt = "", className, pronto = fals
   <img src={recurso(nombre)} width={ancho} height={alto} alt={alt} className={className} loading={pronto ? undefined : "lazy"} decoding="async" draggable={false} />
 );
 
-/** La imagen que queda donde el 3D no puede dibujarse: solo se baja en ese caso, o sin JavaScript (cliente/gl/escenario.ts). */
+/** La imagen que queda donde el 3D no puede dibujarse: solo se baja en ese caso, o sin JavaScript (cliente/papel/escenas.ts). */
 export const ImagenFija = (p: Omit<Parameters<typeof Imagen>[0], "alt" | "pronto">) => (
   <>
     <img data-fuente={recurso(p.nombre)} width={p.ancho} height={p.alto} alt="" className={p.className} loading="lazy" decoding="async" draggable={false} />

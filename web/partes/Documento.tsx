@@ -65,8 +65,8 @@ export function Documento({ idioma, pagina, titulo, descripcion, children }: Dat
         <meta name="theme-color" content="#ffffff" />
         <meta name="color-scheme" content="light dark" />
         <script dangerouslySetInnerHTML={{ __html: ANTES(casa && idioma === "es") }} />
-        <link rel="preload" href={recurso("fuentes/anybody.woff2")} as="font" type="font/woff2" crossOrigin="" />
-        <link rel="preload" href={recurso("fuentes/rubik.woff2")} as="font" type="font/woff2" crossOrigin="" />
+        <link rel="preload" href={recurso("fuentes/londrina.woff2")} as="font" type="font/woff2" crossOrigin="" />
+        <link rel="preload" href={recurso("fuentes/asap.woff2")} as="font" type="font/woff2" crossOrigin="" />
         <link rel="stylesheet" href={recurso(pieza("sitio.css"))} />
         <meta name="description" content={descripcion} />
         {existe && !AJUSTES.vistaPrevia && (
@@ -131,7 +131,7 @@ function Avisos({ idioma, pagina }: { idioma: Idioma; pagina: Pagina | "404" }) 
         <div key={l} className="aviso" data-aviso="idioma" data-para={l} lang={IDIOMAS[l].html} hidden role="region" aria-label={TEXTOS[l].lang.label}>
           <p>{TEXTOS[l].lang.suggest.question}</p>
           <p className="aviso-botones">
-            <a className="aviso-si ola" href={ruta(pagina as Pagina, l)} data-idioma={l}>
+            <a className="aviso-si" href={ruta(pagina as Pagina, l)} data-idioma={l}>
               {TEXTOS[l].lang.suggest.accept}
             </a>
             <button type="button" data-cerrar="">
@@ -143,7 +143,7 @@ function Avisos({ idioma, pagina }: { idioma: Idioma; pagina: Pagina | "404" }) 
       <div className="aviso" data-aviso="cookies" hidden role="region" aria-label={t.legal.notice.label}>
         <p>{t.legal.notice.text}</p>
         <p className="aviso-botones">
-          <button type="button" className="aviso-si ola" data-cerrar="">
+          <button type="button" className="aviso-si" data-cerrar="">
             {t.legal.notice.accept}
           </button>
           <a href={ruta("cookies", idioma)}>{t.legal.notice.more}</a>

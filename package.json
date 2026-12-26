@@ -34,9 +34,11 @@
   "devDependencies": {
     "@capacitor/cli": "^9.2.1",
     "@tailwindcss/postcss": "^4",
+    "@types/earcut": "^3.0.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "earcut": "^3.0.2",
     "esbuild": "^0.28.2",
     "eslint": "^9",
     "eslint-config-next": "16.2.3",

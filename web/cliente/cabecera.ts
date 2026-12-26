@@ -1,15 +1,13 @@
 import type { Mundo } from "@/lib/paleta";
-import { dondeSeToco } from "@/lib/movimiento";
-import { $, $$, alBajar, entre, guardado, quieto, raiz } from "./comun";
+import { $, $$, alBajar, guardado, quieto, raiz } from "./comun";
 import { cerrar } from "./ajustes";
-import { irA, irAPagina } from "./telon";
+import { irA, irAPagina } from "./paso";
 
-/** La cabecera se guarda al bajar y vuelve al subir; el anillo del logo rueda con la página. */
+/** La cabecera se guarda al bajar y vuelve al subir; el anillo del logo rueda con la página, y el avión de papel sube con ella. */
 export function cabecera() {
   const cab = $(".cabecera")!;
-  const ruedan = $$(".marca, .pie-marca, .cintas");
-  const recorrido = $(".subir-recorrido");
-  const enlaces = $$<HTMLAnchorElement>('.secciones a[href^="#"]');
+  const ruedan = $$(".marca, .pie-marca");
+  const enlaces = $$<HTMLAnchorElement>('.banderines a[href^="#"]');
   const secciones = enlaces.map((a) => document.getElementById(a.hash.slice(1)));
   let antes = scrollY;
   let bajado = 0;
@@ -22,12 +20,17 @@ export function cabecera() {
     if (y < 140 || bajado < -40) raiz.removeAttribute("data-esconde");
     else if (bajado > 90 && !menu.open) raiz.setAttribute("data-esconde", "");
     if (!quieto()) for (const r of ruedan) r.style.setProperty("--rueda", `${(y * 0.09).toFixed(1)}deg`);
-    recorrido?.style.setProperty("--recorrido", entre(y / (document.body.scrollHeight - alto || 1)).toFixed(3));
     let aqui = -1;
     secciones.forEach((s, i) => s && s.getBoundingClientRect().top < alto * 0.4 && (aqui = i));
     enlaces.forEach((a, i) => (i === aqui ? a.setAttribute("aria-current", "true") : a.removeAttribute("aria-current")));
   });
   cab.addEventListener("focusin", () => raiz.removeAttribute("data-esconde"));
+  const avion = $(".subir");
+  avion?.addEventListener("click", () => {
+    if (quieto()) return;
+    avion.classList.add("despega");
+    setTimeout(() => avion.classList.remove("despega"), 900);
+  });
 
   const menu = $<HTMLDialogElement>("#menu")!;
   const boton = $(".abre-menu")!;
@@ -51,7 +54,7 @@ export function cabecera() {
   matchMedia("(min-width: 1180px)").addEventListener("change", (e) => e.matches && menu.open && poner(false));
 }
 
-/** Todos los enlaces del sitio: cerca, la página se desliza; lejos o en otra página, pasa el telón. */
+/** Todos los enlaces del sitio: cerca, la página se desliza; lejos o en otra página, pasa una hoja. */
 export function enlaces() {
   document.addEventListener("click", (e) => {
     const a = (e.target as Element).closest<HTMLAnchorElement>("a[href]");
@@ -61,7 +64,6 @@ export function enlaces() {
     const destino = new URL(a.href);
     if (destino.origin !== location.origin) return;
     const aqui = destino.pathname === location.pathname && destino.search === location.search;
-    const desde = dondeSeToco();
     const mundo = (a.closest<HTMLElement>("[data-mundo]:not(section, html, article)")?.dataset.mundo ?? raiz.dataset.mundo ?? "azul") as Mundo;
     if (aqui && destino.hash) {
       const id = decodeURIComponent(destino.hash.slice(1));
@@ -70,18 +72,18 @@ export function enlaces() {
       e.preventDefault();
       if (id !== "contenido" && location.hash !== destino.hash) history.pushState(null, "", destino.hash);
       const suyo = el.closest<HTMLElement>("section[data-mundo], article[data-mundo]")?.dataset.mundo as Mundo | undefined;
-      void irA(id === "contenido" ? "contenido" : id, desde, a.dataset.mundo ? mundo : (suyo ?? mundo), "directo" in a.dataset || id === "contenido");
+      void irA(id, a.dataset.mundo ? mundo : (suyo ?? mundo), "directo" in a.dataset || id === "contenido");
       return;
     }
     if (aqui) return;
     e.preventDefault();
     // Al cambiar de idioma se sigue en la misma sección.
     if (idioma && !destino.hash) destino.hash = seccionActual();
-    void irAPagina(destino.href, desde, (a.dataset.mundo as Mundo) ?? raiz.dataset.mundo ?? "azul");
+    void irAPagina(destino.href, (a.dataset.mundo as Mundo) ?? raiz.dataset.mundo ?? "azul");
   });
   addEventListener("popstate", () => {
     const el = location.hash ? document.getElementById(location.hash.slice(1)) : null;
-    if (el) void irA(el.id, { x: innerWidth / 2, y: innerHeight / 2 }, "azul", true);
+    if (el) void irA(el.id, "azul", true);
   });
 }
 function seccionActual() {

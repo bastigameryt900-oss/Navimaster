@@ -1,24 +1,21 @@
-import { instalarPulsacion } from "@/lib/movimiento";
-import { ajustes, seguidor } from "./ajustes";
+import { ajustes } from "./ajustes";
 import { avisos } from "./avisos";
 import { cabecera, enlaces } from "./cabecera";
 import { $$, alVer, mientrasSeVe, probar } from "./comun";
 import { letras } from "./letras";
-import { levantar } from "./telon";
+import { levantar } from "./paso";
 
-/** Lo que tienen todas las páginas: cabecera, menú, modos de color, botones vivos, titulares y telón. */
+/** Lo que tienen todas las páginas: cabecera, menú, modos de color, titulares y la hoja que pasa entre una y otra. */
 probar(
   ajustes,
-  () => void instalarPulsacion(document),
   cabecera,
   enlaces,
   letras,
-  () => alVer($$("[data-entra], [data-vista], [data-palabras], .panel-escena, .panel-lista, .precios, .capturas, .propio-muestras, .promesas"), (el) => el.classList.add("visto")),
+  () => alVer($$("[data-entra], [data-vista]"), (el) => el.classList.add("visto")),
   () => $$("main > section, main > .legal-cabeza, .pie").forEach((s) => mientrasSeVe(s, (ve) => s.classList.toggle("lejos-de-aqui", !ve), "20% 0px")),
   indice,
   levantar,
   avisos,
-  seguidor,
 );
 
 /** En los documentos legales, el índice marca por dónde va la lectura. */

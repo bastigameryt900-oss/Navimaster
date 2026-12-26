@@ -1,6 +1,6 @@
-import { BLANCO, con, DURACION, EXPLICA, FILA, haciaWhatsapp, NOCHE, TEXTOS, type Idioma } from "../datos";
+import { BLANCO, con, DURACION, EXPLICA, haciaWhatsapp, NOCHE, TEXTOS, type Idioma } from "../datos";
 import { recurso } from "../sitio";
-import { Anillo, Boton, Icono, IconoWhatsapp } from "./piezas";
+import { Boton, Icono, IconoWhatsapp } from "./piezas";
 
 const reloj = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
 /** Sin guiones, el mismo enlace muestra el video en la parte que toca. */
@@ -12,7 +12,7 @@ export function VerExplicacion({ idioma, servicio }: { idioma: Idioma; servicio?
   const i = EXPLICA.findIndex((p) => p.servicio && p.servicio === servicio);
   const dura = i < 0 ? DURACION : EXPLICA[i].hasta - EXPLICA[i].desde;
   return (
-    <a className={`explica ola ${i < 0 ? "entera" : ""}`} href={enlace(i)} data-relato={i < 0 ? "todo" : i}>
+    <a className={`explica ${i < 0 ? "entera" : ""}`} href={enlace(i)} data-relato={i < 0 ? "todo" : i}>
       <span className="explica-bola" aria-hidden="true">
         <Icono nombre="play" />
       </span>
@@ -36,13 +36,11 @@ export function Relato({ idioma }: { idioma: Idioma }) {
   const nombre = (p: (typeof EXPLICA)[number], i: number) => (p.servicio === "medida" ? t.custom.name : p.servicio ? t.items[p.servicio].name : i ? x.last : x.hello);
   return (
     <dialog id="relato" className="relato color" data-mundo={EXPLICA[0].mundo} aria-label={x.title} data-siguiente={x.next}>
-      <Anillo n={22} colores={FILA} dentro={29} fuera={49} rendija={1.6} className="relato-anillo" />
       <ol className="relato-partes" aria-label={x.chapters}>
         {EXPLICA.map((p, i) => (
           <li key={p.desde} style={{ flexGrow: Math.round(p.hasta - p.desde) }}>
             <button
               type="button"
-              className="ola"
               data-parte={i}
               data-desde={p.desde}
               data-hasta={p.hasta}
@@ -74,7 +72,7 @@ export function Relato({ idioma }: { idioma: Idioma }) {
             <Boton href={haciaWhatsapp(contact.greeting)} data-hace="escribir" className="boton-2" afuera={common.newTab}>
               <IconoWhatsapp /> {t.ask}
             </Boton>
-            <button type="button" className="boton-2 ola" data-hace="siguiente">
+            <button type="button" className="boton-2" data-hace="siguiente">
               <span className="boton-dentro" />
             </button>
             <button type="button" className="plano" data-hace="otra">
@@ -84,7 +82,7 @@ export function Relato({ idioma }: { idioma: Idioma }) {
           <div className="relato-falla" role="alert" hidden>
             <b>{x.failed}</b>
             <p>{x.failedText}</p>
-            <button type="button" className="boton ola" data-hace="reintentar">
+            <button type="button" className="boton" data-hace="reintentar">
               <span className="boton-dentro">
                 <Icono nombre="otra" /> {x.retry}
               </span>

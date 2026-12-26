@@ -28,7 +28,7 @@ export function Personalizar({ idioma }: { idioma: Idioma }) {
             <legend>{g.titulo}</legend>
             <div className="opciones">
               {g.opciones.map(([valor, nombre]) => (
-                <label key={valor} className="opcion pulsa">
+                <label key={valor} className="opcion">
                   <input type="radio" name={g.nombre} value={valor} />
                   <span className="opcion-muestra" data-muestra={`${g.nombre}-${valor}`} aria-hidden="true">
                     {g.nombre === "text" ? "Aa" : <i />}
@@ -48,7 +48,7 @@ export function Personalizar({ idioma }: { idioma: Idioma }) {
           <button type="button" className="plano" data-restablecer="">
             {t.reset}
           </button>
-          <button className="boton ola" data-cerrar-cajon="">
+          <button className="boton" data-cerrar-cajon="">
             <span className="boton-dentro">{t.done}</span>
           </button>
         </footer>

@@ -2,14 +2,13 @@ import { ESTUDIO, INSTAGRAM, SERVICIOS, TEXTOS, WHATSAPP, type Idioma, type Pagi
 import { ruta } from "../sitio";
 import { hacia, Idiomas, nombreDe, SECCIONES } from "./Cabecera";
 import { saludo } from "./Documento";
-import { Grada, Icono, IconoWhatsapp, Logo } from "./piezas";
+import { Icono, IconoWhatsapp, Logo } from "./piezas";
 
 export function Pie({ idioma, pagina }: { idioma: Idioma; pagina: Pagina | "404" }) {
   const t = TEXTOS[idioma];
   const aqui = { idioma, pagina };
   return (
     <footer className="pie noche" aria-label={t.nav.footerLabel}>
-      {pagina !== "inicio" && <Grada desde={3} />}
       <div className="pie-dentro">
         <div className="pie-marca">
           <Logo />
