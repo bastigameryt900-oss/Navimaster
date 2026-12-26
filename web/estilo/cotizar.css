@@ -452,6 +452,7 @@ html:not([data-esconde]) .avance {
 }
 .errores a {
   display: inline-block;
+  vertical-align: top;
   padding-block: 4px;
 }
 .enviar {
@@ -469,6 +470,8 @@ html:not([data-esconde]) .avance {
   justify-items: center;
   gap: 16px;
   padding-block: 34px 20px;
+  /* Al enviar queda a la vista entera, por debajo de la cabecera. */
+  scroll-margin-top: 190px;
   text-align: center;
   outline: none;
 }

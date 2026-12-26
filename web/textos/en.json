@@ -934,10 +934,6 @@
     "reload": "Reload"
   },
   "extra": {
-    "ring": {
-      "label": "Spin the ring and start a wave",
-      "hint": "Spin the ring"
-    },
     "scroll": "Scroll to explore",
     "ribbon": [
       "Discord bots",
@@ -995,7 +991,7 @@
       "cta": "Tell me when it’s out",
       "message": "Hi Aurora Studios, let me know when the app is out.",
       "nav": "App",
-      "alt": "The Aurora Studios app on a phone: its home screen, services, projects and quote"
+      "alt": "A paper parcel that opens: inside is a phone with the Aurora Studios app"
     },
     "progress": "{n} of 8 done",
     "preview": "This is how your message will look",

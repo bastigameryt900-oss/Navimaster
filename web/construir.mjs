@@ -4,8 +4,7 @@
  *   npm run web             la deja en web/sitio, lista para subir
  *   npm run web -- --vista  la deja en web/vista: todo en una carpeta y con direcciones relativas
  *
- * El visor de la vista previa no entrega archivos .gz ni .vtt: ahí los juguetes van como texto
- * y los subtítulos, dentro de la página.
+ * El visor de la vista previa no entrega archivos .vtt: ahí los subtítulos van dentro de la página.
  */
 import { createHash } from "node:crypto";
 import { existsSync, readFileSync } from "node:fs";
@@ -25,11 +24,9 @@ await rm(SALIDA, { recursive: true, force: true });
 await mkdir(SALIDA, { recursive: true });
 
 // ---------- Estilo y guiones ----------
-/** Lo que en la app habla con el teléfono, en la web no hace nada. */
-const sinTelefono = { name: "sin-telefono", setup: (b) => b.onResolve({ filter: /\/nativo$/ }, () => ({ path: path.join(WEB, "cliente/nativo.ts") })) };
 const comun = { bundle: true, minify: true, logLevel: "warning", target: ["chrome111", "safari16.4", "firefox115"], outdir: SALIDA, metafile: true, alias: { "@": RAIZ }, define: { VISTA_PREVIA: String(vistaPrevia) } };
 const [guiones, estilo] = await Promise.all([
-  build({ ...comun, entryPoints: ["sitio", "casa"].map((n) => path.join(WEB, `cliente/${n}.ts`)), format: "esm", splitting: true, entryNames: "[name]-[hash]", chunkNames: "parte-[hash]", plugins: [sinTelefono] }),
+  build({ ...comun, entryPoints: ["sitio", "casa"].map((n) => path.join(WEB, `cliente/${n}.ts`)), format: "esm", splitting: true, entryNames: "[name]-[hash]", chunkNames: "parte-[hash]" }),
   build({ ...comun, entryPoints: [path.join(WEB, "estilo/sitio.css")], entryNames: "[name]-[hash]", external: ["./fuentes/*", "./img/*"] }),
 ]);
 const piezas = {};
@@ -47,15 +44,15 @@ if (vistaPrevia) {
   const restaura = readFileSync(path.join(WEB, "vista-previa.html"), "utf8");
   const enTexto = (_, f) => `"data:text/vtt;base64,${readFileSync([`web/publico/${f}`, `public/${f}`].map((x) => path.join(RAIZ, x)).find(existsSync), "base64")}"`;
   for (const p of hechas) p.html = p.html.replace(/"\.\/(media\/[\w-]+\.vtt)"/g, enTexto).replace("</body>", () => `${p.html.includes("<textarea") ? restaura : ""}</body>`);
-  await poner("3d/juguetes.txt", readFileSync(path.join(WEB, "publico/3d/juguetes.bin.gz"), "base64"));
 }
 await Promise.all(hechas.map((p) => poner(p.archivo, p.html)));
 
 // ---------- Imágenes, letras y videos ----------
-const copiar = (de, a) => cp(path.join(RAIZ, de), path.join(SALIDA, a), { recursive: true, filter: (f) => !vistaPrevia || !/\.(gz|vtt)$/.test(f) });
-const MEDIOS = ["anillo-dia.webp", "anillo-noche.webp", "proceso.mp4", "proceso.webp", "proceso.vtt", "servicios.mp4", "servicios.webp", "servicios-en.vtt", "servicios-pt.vtt", ...["bots", "web", "apps", "reels", "video", "medida"].flatMap((n) => [`${n}.mp4`, `${n}.webp`])];
+const copiar = (de, a) => cp(path.join(RAIZ, de), path.join(SALIDA, a), { recursive: true, filter: (f) => !vistaPrevia || !f.endsWith(".vtt") });
 await copiar("web/publico", ".");
-await Promise.all([copiar("web/fuentes", "fuentes"), copiar("public/proyectos", "proyectos"), ...MEDIOS.map((n) => copiar(`public/media/${n}`, `media/${n}`))]);
+// Los subtítulos son los mismos de la app: la voz es la misma. Los videos, no: los de la web están en web/publico/media.
+const SUBTITULOS = ["proceso.vtt", "servicios-en.vtt", "servicios-pt.vtt"];
+await Promise.all([copiar("web/fuentes", "fuentes"), copiar("public/proyectos", "proyectos"), ...SUBTITULOS.map((n) => copiar(`public/media/${n}`, `media/${n}`))]);
 
 const svg = (dentro, fondo = "") => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">${fondo}${dentro}</svg>`;
 // En la pestaña del navegador la A cambia a blanco si el sistema está en oscuro.
@@ -83,7 +80,7 @@ if (!vistaPrevia) {
     "_headers",
     `/*\n  X-Content-Type-Options: nosniff\n  X-Frame-Options: SAMEORIGIN\n  Referrer-Policy: strict-origin-when-cross-origin\n  Permissions-Policy: camera=(), microphone=(), geolocation=()\n  Content-Security-Policy: ${reglas}\n` +
       ["/sitio-*", "/casa-*", "/parte-*", "/fuentes/*"].map((r) => `\n${r}\n${parasiempre}\n`).join("") +
-      ["/img/*", "/media/*", "/proyectos/*", "/3d/*"].map((r) => `\n${r}\n  Cache-Control: public, max-age=604800\n`).join(""),
+      ["/img/*", "/media/*", "/proyectos/*"].map((r) => `\n${r}\n  Cache-Control: public, max-age=604800\n`).join(""),
   );
 }
 const kb = (o) => Object.entries(o).map(([f, x]) => `${path.basename(f)} ${(x.bytes / 1024).toFixed(1)} KB`).join(" · ");

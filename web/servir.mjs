@@ -5,7 +5,8 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { gzipSync } from "node:zlib";
 
-const carpeta = path.resolve(process.argv[2] ?? path.join(path.dirname(fileURLToPath(import.meta.url)), "sitio"));
+const solo = process.argv[1] === fileURLToPath(import.meta.url);
+const carpeta = path.resolve((solo && process.argv[2]) || path.join(path.dirname(fileURLToPath(import.meta.url)), "sitio"));
 const TIPOS = { html: "text/html; charset=utf-8", js: "text/javascript", css: "text/css", json: "application/json", svg: "image/svg+xml", webp: "image/webp", png: "image/png", jpg: "image/jpeg", mp4: "video/mp4", vtt: "text/vtt", woff2: "font/woff2", webmanifest: "application/manifest+json", xml: "application/xml", txt: "text/plain; charset=utf-8", gz: "application/gzip" };
 /** Las cabeceras de _headers, para probar con las mismas reglas de seguridad. */
 const reglas = existsSync(path.join(carpeta, "_headers"))
@@ -45,4 +46,4 @@ export const servidor = createServer((q, r) => {
   r.writeHead(falta ? 404 : 200, { "content-length": size });
   createReadStream(archivo).pipe(r);
 });
-if (process.argv[1] === fileURLToPath(import.meta.url)) servidor.listen(Number(process.argv[3] ?? 4300), () => console.log(`http://localhost:${servidor.address().port}`));
+if (solo) servidor.listen(Number(process.argv[3] ?? 4300), () => console.log(`http://localhost:${servidor.address().port}`));

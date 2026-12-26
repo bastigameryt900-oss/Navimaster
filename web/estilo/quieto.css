@@ -8,14 +8,8 @@ html[data-motion="reduced"] *::after {
   transition-duration: 0.01ms !important;
   transition-delay: 0s !important;
 }
-html[data-motion="reduced"] :is(.portada-pista, .seguidor) {
-  display: none;
-}
-html[data-motion="reduced"] .cinta-corre {
-  translate: 0 0;
-}
-html[data-motion="reduced"] .rayos,
-html[data-motion="reduced"] .sol svg {
+html[data-motion="reduced"] .perdida-avion {
+  offset-distance: 47%;
   animation: none !important;
 }
 /* Fuera de la pantalla nada se mueve: no se gasta batería en lo que no se ve. */
@@ -28,34 +22,71 @@ html[data-motion="reduced"] .sol svg {
 html[data-theme="daltonic"] :is(p, dd, li) a:not(.boton, .boton-2, .idiomas a) {
   text-decoration: underline;
 }
+/* Con los colores del sistema desaparecen las cartulinas: quedan sus contornos. */
 @media (forced-colors: active) {
   .boton,
   .boton-2,
   .opcion,
-  .ficha,
+  .ficha-opcion,
   .servicio-opcion,
-  .pregunta {
+  .pregunta,
+  .tira,
+  .marca,
+  .carta,
+  .postal,
+  .trato,
+  .relato-partes button,
+  .redondo {
     border: 2px solid ButtonText;
   }
-  :is(.opcion, .ficha, .servicio-opcion):has(:checked) {
+  :is(.opcion, .ficha-opcion, .servicio-opcion):has(:checked),
+  .relato-partes [aria-current] {
     border-color: Highlight;
+    outline: 2px solid Highlight;
+  }
+  .avance-anillo i.lleno {
+    background: Highlight;
   }
 }
+/* En papel de verdad: solo lo que se lee. */
 @media print {
   .cabecera,
   .flotantes,
   .avisos,
-  .cintas,
-  .portada-escena,
-  .paisaje,
-  .ruleta,
-  .grada {
+  .borde,
+  .escena,
+  .servicio-mesa,
+  .taller-mesa,
+  .cine,
+  .guirnalda,
+  .signo,
+  .avance,
+  .previa,
+  .cotizar form,
+  .enviado,
+  .pie-firma {
     display: none !important;
   }
-  .js * {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
     opacity: 1 !important;
-    scale: none !important;
+    transform: none !important;
     rotate: none !important;
     translate: none !important;
+    text-shadow: none !important;
+  }
+  :root,
+  .hoja,
+  .color,
+  .blanca {
+    --texto: #000 !important;
+    --suave: #222 !important;
+    --recorte: #000 !important;
+    background: none !important;
+    box-shadow: none !important;
+    color: #000 !important;
   }
 }

@@ -934,10 +934,6 @@
     "reload": "Recarregar"
   },
   "extra": {
-    "ring": {
-      "label": "Girar o anel e fazer a ola",
-      "hint": "Gire o anel"
-    },
     "scroll": "Role para descobrir",
     "ribbon": [
       "Bots de Discord",
@@ -995,7 +991,7 @@
       "cta": "Me avisem quando sair",
       "message": "Olá, Aurora Studios! Me avisem quando o app sair.",
       "nav": "App",
-      "alt": "O app da Aurora Studios em um celular: a tela inicial, os serviços, os projetos e o orçamento"
+      "alt": "Uma encomenda de papel que se abre: dentro vem um celular com o app da Aurora Studios"
     },
     "progress": "{n} de 8 prontos",
     "preview": "Assim sua mensagem vai chegar",
