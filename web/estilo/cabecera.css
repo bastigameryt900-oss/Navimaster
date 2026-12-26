@@ -142,6 +142,9 @@ html[data-esconde] .cabecera:not(:focus-within) {
   font-weight: 700;
   text-decoration: none;
 }
+.idiomas a[aria-current] {
+  color: var(--noche);
+}
 .idiomas a[aria-current]::before {
   content: "";
   position: absolute;
