@@ -363,3 +363,15 @@
     }
   }
 }
+@media (min-width: 900px) and (max-width: 1039px) and (min-height: 560px) {
+  html.js:not([data-papel="fijo"]) {
+    .lenguetas ol {
+      gap: 4px;
+    }
+    .lenguetas a {
+      padding-inline: 5px;
+      border-width: 2px;
+      font-size: 0.8rem;
+    }
+  }
+}

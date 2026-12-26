@@ -353,8 +353,10 @@ export function ciudad(ancho: number, texto: Texto = { medio: 9, abajo: 8, techo
     const b = [[1, 1.7, 1.2], [1.2, 1.8, 1.4, 0.8], [0.9, 1.5, 1]][i % 3];
     t.hoja(nube(w, b), { color: "blanco" });
     t.hoja(nube(w * 0.8, [...b].reverse()), { color: "celesteClaro", m: mueve(w * 0.17, -0.14, -0.16) });
-    if (Math.abs(x) * medio > texto.medio + 1) t.hilo([0, w * 0.2, -0.02], [0, 18, -0.02], 0.022, "blanco");
-    return { pieza, x: x * medio, y, z, i };
+    // Las que caben al lado del texto cuelgan de un hilo; las otras entran por el costado, sin taparlo.
+    const cuelga = Math.abs(x) * medio > texto.medio + 1;
+    if (cuelga) t.hilo([0, w * 0.2, -0.02], [0, 18, -0.02], 0.022, "blanco");
+    return { pieza, x: x * medio, y, z, i, de: cuelga ? [0, 7] : [Math.sign(x) * 8, 0] };
   });
   const COLAS: Tinta[][] = [["rojo", "amarillo", "azul", "blanco"], ["verde", "blanco", "naranja", "amarillo"], ["celeste", "rojo", "blanco", "azulHondo"], ["amarillo", "azulHondo", "rojo", "celesteClaro"]];
   const orilla = (texto.medio + holgura * 0.52) / medio;
@@ -471,7 +473,7 @@ export function ciudad(ancho: number, texto: Texto = { medio: 9, abajo: 8, techo
     }
     for (const n of nubes) {
       const k = muelle(s - 0.7 - n.i * 0.16, 5, 0.5) * (1 - cierra);
-      pon(n.pieza, por(mueve(n.x + Math.sin(s * 0.21 + n.i * 2) * 0.35 + mira[0] * -0.12 * (n.i + 1), n.y + (1 - k) * 7, n.z), giraZ(Math.sin(s * 0.6 + n.i * 1.7) * 0.025), giraY(Math.sin(s * 0.33 + n.i) * 0.16)));
+      pon(n.pieza, por(mueve(n.x + (1 - k) * n.de[0] + Math.sin(s * 0.21 + n.i * 2) * 0.35 + mira[0] * -0.12 * (n.i + 1), n.y + (1 - k) * n.de[1], n.z), giraZ(Math.sin(s * 0.6 + n.i * 1.7) * 0.025), giraY(Math.sin(s * 0.33 + n.i) * 0.16)));
     }
     for (const v of volantines) {
       const k = muelle(s - 1.7 - v.i * 0.25, 4.4, 0.5) * (1 - cierra);

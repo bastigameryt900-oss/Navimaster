@@ -66,6 +66,8 @@
   align-self: start;
   justify-self: center;
   display: grid;
+  /* Nada de lo que va aquí puede ensanchar la columna. */
+  grid-template-columns: minmax(0, 1fr);
   justify-items: center;
   gap: clamp(12px, 1.9svh, 20px);
   width: fit-content;
@@ -146,7 +148,6 @@
     padding-bottom: 300px;
   }
   .portada .acciones {
-    flex-wrap: nowrap;
     gap: 12px;
   }
   .portada :is(.boton, .boton-2) {
@@ -164,8 +165,27 @@
     font-size: min(16.8vw, 11.2svh, 5.4rem);
     line-height: 0.95;
   }
+  /* «Que impulsiona» es más largo que en los otros idiomas. */
+  [data-idioma="pt"] .portada-titulo {
+    font-size: min(15.3vw, 11.2svh, 5.4rem);
+  }
   .portada .entrada {
     font-size: 1.05rem;
     line-height: 1.38;
+  }
+}
+/* Los dos botones, en una sola fila también en los teléfonos más angostos. */
+@media (max-width: 379px) {
+  .portada .acciones {
+    gap: 10px;
+  }
+  .portada :is(.boton, .boton-2) {
+    padding-inline: 0.78em;
+    font-size: 0.98rem;
+  }
+}
+@media (max-width: 349px) {
+  .portada .boton .icono {
+    display: none;
   }
 }

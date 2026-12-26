@@ -31,6 +31,9 @@ function Ficha({ idioma, id, cual, mundo, nombre, children }: { idioma: Idioma; 
   );
 }
 
+/** En las lengüetas caben dos líneas: «Videos para / YouTube», «Proyecto / a medida». */
+const enDosLineas = (nombre: string) => nombre.replace(/ para /, "\u00a0para ").replace(/ (a|sob) /, " $1\u00a0");
+
 export function Servicios({ idioma }: { idioma: Idioma }) {
   const { services: t, extra, common } = TEXTOS[idioma];
   const nombres = [...SERVICIOS.map((s) => ({ id: s.id as string, nombre: t.items[s.id].name, mundo: s.mundo })), { id: "custom", nombre: t.custom.name, mundo: "naranja" as Mundo }];
@@ -51,7 +54,7 @@ export function Servicios({ idioma }: { idioma: Idioma }) {
             {nombres.map((s, i) => (
               <li key={s.id}>
                 <a href={`#svc-${s.id}`} data-directo="" className="color" data-mundo={s.mundo} style={v({ "--i": i })}>
-                  {s.nombre}
+                  {enDosLineas(s.nombre)}
                 </a>
               </li>
             ))}
