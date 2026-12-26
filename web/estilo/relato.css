@@ -251,7 +251,8 @@
   inset-inline: 3.4%;
   top: 80.4%;
   display: grid;
-  place-items: center;
+  align-content: center;
+  justify-items: center;
   min-height: 11.6%;
   padding: 6px 12px 8px;
   background: #fff var(--grano);

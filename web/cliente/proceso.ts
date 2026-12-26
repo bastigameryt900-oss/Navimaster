@@ -81,6 +81,7 @@ export function cine() {
   const desde = partes.map((b) => Number(b.dataset.desde));
   const dura = Number(avance.max);
   video.controls = false;
+  mientrasSeVe(pantalla, (cerca) => cerca && (video.poster ||= video.dataset.poster!), "100% 0px");
   alVer([pantalla], () => pantalla.classList.add("visto"), 0.4);
 
   const abierto = () => pantalla.dataset.visto !== undefined;

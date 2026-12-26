@@ -200,6 +200,9 @@
   aspect-ratio: 9 / 16;
   object-fit: cover;
 }
+html:not(.js) .cine-pantalla video {
+  background: var(--portada) 50% / cover;
+}
 /* El telón: tablas de papel rojo. A medio abrir deja ver la portada; al reproducir, se va del todo. */
 .telon {
   position: absolute;

@@ -66,7 +66,7 @@ export function Proceso({ idioma }: { idioma: Idioma }) {
         <div className="funcion" data-estado="quieto">
           <span className="funcion-guirnalda" aria-hidden="true" />
           <div className="cine-pantalla">
-            <video controls width={720} height={1280} preload="none" playsInline poster={recurso("media/proceso.webp")} src={recurso("media/proceso.mp4")} aria-label={extra.video.title}>
+            <video controls width={720} height={1280} preload="none" playsInline data-poster={recurso("media/proceso.webp")} style={v({ "--portada": `url(${recurso("media/proceso.webp")})` })} src={recurso("media/proceso.mp4")} aria-label={extra.video.title}>
               {(["es", "en", "pt"] as const).map((l) => (
                 <track key={l} kind={l === "es" ? "captions" : "subtitles"} src={recurso(`media/proceso${l === "es" ? "" : `-${l}`}.vtt`)} srcLang={l} label={{ es: "Español", en: "English", pt: "Português" }[l]} default={l === idioma && l !== "es"} />
               ))}

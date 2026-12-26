@@ -465,7 +465,8 @@ html:not([data-lejos]) .subir {
 .aviso {
   position: relative;
   padding: 20px 18px 8px;
-  background: var(--amarillo-claro) var(--grano);
+  /* Sin el grano: aparece tarde y, con una imagen, el navegador creería que recién ahí terminó de cargar la página. */
+  background: var(--amarillo-claro);
   color: var(--noche);
   font-size: 0.97rem;
   line-height: 1.38;
