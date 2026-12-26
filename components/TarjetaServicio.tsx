@@ -20,11 +20,14 @@ export const PrecioDesde = ({ servicio: s, className = "" }: { servicio: Servici
 /** Un servicio en su gajo. El fondo de la tarjeta es el mismo color que el de su video. */
 export function TarjetaServicio({ servicio, amplia = false, prioridad = false }: { servicio: Servicio; amplia?: boolean; prioridad?: boolean }) {
   const cuerpo = useRef<HTMLElement>(null);
+  const largo = Math.max(...servicio.nombre.split(" ").map((p) => p.length));
   return (
     <article ref={cuerpo} className="servicio gajo" data-mundo={mundo(servicio)} data-amplia={amplia}>
       <Enlace a={{ pantalla: "servicio", id: servicio.id }} className="servicio-enlace" data-mueve=".servicio" alIr={() => ({ origen: cuerpo.current })}>
         <span className="servicio-texto">
-          <span className="servicio-nombre">{servicio.nombre}</span>
+          <span className="servicio-nombre" data-largo={largo > 10 ? "" : undefined}>
+            {servicio.nombre}
+          </span>
           {amplia && <span className="servicio-detalle">{servicio.beneficio ?? servicio.gancho}</span>}
           <PrecioDesde servicio={servicio} className="gajo" />
         </span>

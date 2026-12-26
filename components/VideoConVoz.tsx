@@ -9,7 +9,7 @@ import { preguntaPor } from "@/lib/whatsapp";
 import { BotonWhatsApp } from "./Contacto";
 import { useNavegacion } from "./Navegacion";
 import { Boton, BotonIcono } from "./ui/Boton";
-import { Adelante, Cerrar, Marca, Pausa, Repetir, Reproducir, Sonido } from "./ui/Iconos";
+import { Cerrar, Marca, Pausa, Repetir, Reproducir, Sonido } from "./ui/Iconos";
 
 /** Un respiro antes de que los gajos del final de cada parte tapen los precios. */
 const AIRE = 0.46;
@@ -264,7 +264,7 @@ export function VideoConVoz({ cual }: { cual: CualVideo }) {
               Preguntar por WhatsApp
             </BotonWhatsApp>
             {siguiente ? (
-              <Boton aspecto="suave" className="ancho" icono={<Adelante />} onClick={() => saltar(capitulo + 1)}>
+              <Boton aspecto="suave" className="ancho" onClick={() => saltar(capitulo + 1)}>
                 {`Siguiente: ${siguiente.nombre}`}
               </Boton>
             ) : (

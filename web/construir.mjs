@@ -51,7 +51,7 @@ const svg = (dentro, fondo = "") => `<svg xmlns="http://www.w3.org/2000/svg" vie
 // En la pestaña del navegador la A cambia a blanco si el sistema está en oscuro.
 await poner("favicon.svg", svg(`<style>.a path:not([fill^="#"]){stroke:${NOCHE}}@media(prefers-color-scheme:dark){.a path:not([fill^="#"]){stroke:#fff}}</style><g class="a">${logo(COLORES, NOCHE)}</g>`));
 const enBlanco = Buffer.from(svg(`<g transform="translate(50 50) scale(.84) translate(-50 -50)">${logo(COLORES, NOCHE)}</g>`, '<rect width="100" height="100" fill="#fff"/>'));
-await Promise.all([["icon-192.png", 192], ["icon-512.png", 512], ["apple-touch-icon.png", 180]].map(([n, lado]) => sharp(enBlanco, { density: 400 }).resize(lado, lado).png({ palette: true, compressionLevel: 9 }).toFile(path.join(SALIDA, n))));
+await Promise.all([["favicon-32.png", 32], ["icon-192.png", 192], ["icon-512.png", 512], ["apple-touch-icon.png", 180]].map(([n, lado]) => sharp(enBlanco, { density: 400 }).resize(lado, lado).png({ palette: true, compressionLevel: 9 }).toFile(path.join(SALIDA, n))));
 
 // ---------- Lo que leen los buscadores y el servidor ----------
 if (!vistaPrevia) {

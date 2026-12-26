@@ -774,6 +774,15 @@ main[data-llegada] {
     transform: translateY(110%);
   }
 }
+/* Al lado del video no hay nada que subir: brotan los botones y el video se corre. */
+@media (min-aspect-ratio: 5/4) {
+  .relato-fin.de-servicio {
+    animation: none;
+  }
+  .relato video {
+    transition: translate 0.7s var(--muelle-suave);
+  }
+}
 .relato-fin > * {
   animation: brota 0.7s 0.1s var(--muelle-suave) backwards;
 }

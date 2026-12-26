@@ -687,6 +687,7 @@ main::after {
 .servicio-texto {
   position: relative;
   z-index: 1;
+  container-type: inline-size;
   display: grid;
   justify-items: start;
   gap: 10px;
@@ -694,13 +695,20 @@ main::after {
 }
 
 .servicio-nombre {
+  --cuerpo: calc(1.62rem * var(--tope));
   font-family: var(--font-anybody);
-  font-size: calc(1.62rem * var(--tope));
+  font-size: var(--cuerpo);
   font-weight: 900;
   font-stretch: 108%;
   line-height: 0.98;
   letter-spacing: -0.02em;
   text-wrap: balance;
+}
+
+/* «Aplicaciones» es larga: va más angosta y nunca más grande que su tarjeta. */
+.servicio-nombre[data-largo] {
+  font-size: min(var(--cuerpo), 14.2cqi);
+  font-stretch: 86%;
 }
 
 .servicio-detalle {
@@ -835,7 +843,7 @@ main::after {
 }
 
 .pila .servicio-nombre {
-  font-size: calc(clamp(2.05rem, 9.4vw, 2.8rem) / var(--letra));
+  --cuerpo: calc(clamp(2.05rem, 9.4vw, 2.8rem) / var(--letra));
 }
 
 .pila .servicio-texto {
@@ -1362,7 +1370,21 @@ html:has(dialog[open]) {
 /* Al terminar la parte de un servicio, los precios siguen a la vista y los botones suben desde abajo. */
 .relato-fin.de-servicio {
   inset: auto 0 0;
-  padding: 30px 24px calc(18px + var(--abajo));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 7px;
+  padding: 12px 16px calc(14px + var(--abajo));
+}
+.relato-fin.de-servicio .boton {
+  max-width: none;
+  min-height: 58px;
+}
+.relato-fin.de-servicio .boton:first-child {
+  grid-column: 1 / -1;
+}
+.relato-fin.de-servicio .boton:not(:first-child) {
+  padding-inline: 12px;
+  font-size: 0.95rem;
+  font-stretch: 84%;
 }
 .relato-fin.de-servicio::before {
   content: "";
@@ -1371,6 +1393,17 @@ html:has(dialog[open]) {
   height: 24px;
   background: linear-gradient(90deg, var(--rojo) 12.5%, var(--amarillo) 0 25%, var(--celeste) 0 37.5%, var(--verde) 0 50%, var(--naranja) 0 62.5%, var(--azul) 0 75%, var(--amarillo-claro) 0 87.5%, var(--rojo) 0);
   clip-path: polygon(0 100%, 0 30%, 12% 0, 12.5% 60%, 13% 10%, 24.5% 30%, 25% 70%, 26% 0, 37% 12%, 37.5% 60%, 38% 30%, 49.5% 0, 50% 60%, 51% 14%, 62% 0, 62.5% 60%, 63% 34%, 74.5% 8%, 75% 60%, 76% 0, 87% 20%, 87.5% 60%, 88% 10%, 100% 34%, 100% 100%);
+}
+
+@media (max-height: 600px) and (max-aspect-ratio: 13/20) {
+  .relato-fin.de-servicio .boton {
+    min-height: 48px;
+  }
+  .relato-fin.de-servicio .boton:not(:first-child) {
+    padding-inline: 8px;
+    font-size: 0.84rem;
+    font-stretch: 76%;
+  }
 }
 
 /* En el teléfono llena la pantalla; en algo más ancho va dentro del marco de un celular. */
@@ -1391,7 +1424,7 @@ html:has(dialog[open]) {
     box-shadow: 0 0 0 clamp(5px, 1svh, 9px) var(--noche);
   }
   .relato .relato-fin.de-servicio {
-    padding-bottom: 18px;
+    padding-bottom: 14px;
     border-radius: 0 0 clamp(16px, 4.4svh, 38px) clamp(16px, 4.4svh, 38px);
   }
   .relato-arriba {
@@ -1406,6 +1439,27 @@ html:has(dialog[open]) {
     left: calc(100% + 36px);
     top: 0;
     flex-direction: column;
+  }
+}
+
+@media (min-aspect-ratio: 5/4) {
+  .relato .relato-fin.de-servicio {
+    --marco: calc(9 / 16 * min(100dvh - var(--arriba) - var(--abajo) - 32px, 1000px));
+    inset: 0 auto 0 calc(100% + 36px);
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    width: min(320px, 50vw - var(--marco) / 2 - 36px - var(--margen));
+    gap: 10px;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+  }
+  .relato-fin.de-servicio::before {
+    display: none;
+  }
+  .relato-fin.de-servicio .boton:not(:first-child) {
+    font-size: 1rem;
+    font-stretch: 92%;
   }
 }
 
@@ -1436,8 +1490,16 @@ html:has(dialog[open]) {
   .relato-caja:has(.relato-fin) .relato-capitulos {
     visibility: hidden;
   }
+  /* El video se corre a un lado y deja sitio a los botones. */
   .relato .relato-fin.de-servicio {
-    grid-template-columns: minmax(0, 300px);
+    inset: 0 calc(var(--margen) + 64px) 0 auto;
+    grid-template-columns: minmax(0, 1fr);
+    width: min(300px, 66vw - var(--marco) / 2 - var(--margen) - 88px);
+    gap: 8px;
+    padding: 0;
+  }
+  .relato-caja:has(.de-servicio) video {
+    translate: -16vw 0;
   }
 }
 
@@ -1751,6 +1813,7 @@ html:has(dialog[open]) {
   align-items: center;
   gap: 8px;
   min-height: 44px;
+  overflow-wrap: anywhere;
   text-decoration: underline;
   text-decoration-thickness: 2px;
   text-underline-offset: 4px;
@@ -2400,6 +2463,9 @@ label.grupo-cabeza:has(input:focus-visible) {
   min-width: 0;
   display: grid;
   line-height: 1.3;
+  /* Con la letra más grande del teléfono, «Aplicaciones» se parte en vez de salirse. */
+  hyphens: auto;
+  overflow-wrap: anywhere;
 }
 
 .grupo-texto b {
@@ -2949,7 +3015,7 @@ label.grupo-cabeza:has(input:focus-visible) {
     aspect-ratio: 1 / 0.66;
   }
   .pila > li:nth-child(n + 3) .servicio-nombre {
-    font-size: calc(1.9rem * var(--tope));
+    --cuerpo: calc(1.9rem * var(--tope));
   }
   .ficha {
     display: grid;
@@ -3102,7 +3168,7 @@ label.grupo-cabeza:has(input:focus-visible) {
     padding: 18px 74px 0 24px;
   }
   .pila > li:nth-child(n) .servicio-nombre {
-    font-size: calc(1.45rem * var(--tope));
+    --cuerpo: calc(1.45rem * var(--tope));
   }
   /* La escena se queda a la vista mientras se recorren los datos. */
   .ficha-escena {
