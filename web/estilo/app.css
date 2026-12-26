@@ -24,6 +24,11 @@
   height: 100%;
   object-fit: contain;
 }
+/* La sombra y el confeti llegan hasta el borde del dibujo: ahí se pierden en el fondo. */
+.encomienda :is(.papel-3d, .escena-fija) {
+  -webkit-mask: linear-gradient(90deg, #0000, #000 6%, #000 94%, #0000);
+  mask: linear-gradient(90deg, #0000, #000 6%, #000 94%, #0000);
+}
 /* Calcomanías a medio pegar: la punta de la derecha se levanta. */
 .calcomanias {
   display: grid;
