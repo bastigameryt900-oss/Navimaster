@@ -58,7 +58,7 @@ export function Relato({ idioma }: { idioma: Idioma }) {
       </ol>
       <div className="relato-caja">
         <div className="relato-marco">
-          <video width={720} height={1280} playsInline preload="none" poster={recurso("media/servicios.webp")} src={recurso("media/servicios.mp4")}>
+          <video width={720} height={1280} playsInline preload="none" data-poster={recurso("media/servicios.webp")} src={recurso("media/servicios.mp4")}>
             {idioma !== "es" && <track kind="subtitles" src={recurso(`media/servicios-${idioma}.vtt`)} srcLang={idioma} label={idioma === "en" ? "English" : "Português"} default />}
           </video>
           <div className="relato-toque" aria-hidden="true" />

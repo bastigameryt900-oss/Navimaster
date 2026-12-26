@@ -89,7 +89,7 @@ html.js[data-theme="daltonic"] .panel-escena:not(.visto)::before {
   gap: clamp(12px, 1.9vh, 20px);
 }
 .panel .titulo {
-  font-size: clamp(2.45rem, 1.1rem + 5.4vw, 5.8rem);
+  font-size: min(12vw, clamp(2.45rem, 1.1rem + 5.4vw, 5.8rem));
 }
 /* «Aplicaciones» es la palabra más larga: se angosta para caber en su columna. */
 .panel[data-mundo="celeste"] .titulo {
@@ -226,6 +226,11 @@ html.js[data-theme="daltonic"] .panel-escena:not(.visto)::before {
   }
   .panel:nth-of-type(even) .panel-escena {
     order: 0;
+  }
+}
+@media (min-width: 900px) {
+  .panel[data-mundo="naranja"] .titulo {
+    font-size: min(6.4vw, clamp(2.45rem, 1.1rem + 5.4vw, 5.8rem));
   }
 }
 @media (min-width: 900px) and (max-height: 780px) {

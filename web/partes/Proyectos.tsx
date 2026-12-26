@@ -1,5 +1,5 @@
 import { con, haciaWhatsapp, INSTAGRAM, pesos, PROYECTOS, SERVICIOS, TEXTOS, WHATSAPP, type Idioma } from "../datos";
-import { Boton, Estrella, Grada, Icono, Imagen, Titulo, v } from "./piezas";
+import { Boton, Estrella, Grada, Icono, Imagen, ImagenFija, Titulo, v } from "./piezas";
 
 const limpio = (url: string) => url.replace(/^https?:\/\//, "");
 
@@ -98,7 +98,7 @@ export function RobotEnVivo({ idioma }: { idioma: Idioma }) {
         </div>
         <div className="robot" data-escena="robot">
           <span className="escena-fija" aria-hidden="true">
-            <Imagen nombre="img/servicio-bots.webp" ancho={560} alto={395} />
+            <ImagenFija nombre="img/servicio-bots.webp" ancho={560} alto={395} />
           </span>
           <button type="button" className="robot-asa" data-quieto="" aria-label={extra.pet} />
         </div>

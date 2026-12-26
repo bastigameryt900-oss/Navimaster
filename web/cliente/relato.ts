@@ -132,6 +132,7 @@ export function relato() {
   function abrir(i: number | null) {
     const { x, y } = dondeSeToco();
     solo = i !== null;
+    video.poster ||= video.dataset.poster!;
     hoja.showModal();
     document.documentElement.style.overflow = "hidden";
     video.muted = false;

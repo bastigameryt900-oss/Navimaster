@@ -19,6 +19,28 @@
 .portada-texto > * {
   pointer-events: auto;
 }
+/* La portada entra sola, sin esperar al guion, y se lee desde el primer momento. */
+.js .portada-texto > [data-entra],
+.js .portada-texto > [data-entra]:not(.visto) {
+  opacity: 1;
+  translate: none;
+  transition: none;
+  animation: llega 0.95s var(--muelle-suave) calc(var(--i, 0) * 80ms + 100ms) backwards;
+}
+html[data-telon] .portada-texto > [data-entra] {
+  animation-play-state: paused;
+}
+.portada-texto > :nth-child(3) {
+  --i: 1;
+}
+.portada-texto > :nth-child(4) {
+  --i: 2;
+}
+@keyframes llega {
+  from {
+    translate: 0 60px;
+  }
+}
 .portada-titulo {
   position: relative;
   /* En un teléfono, el tamaño justo para que «que impulsa» quepa en una línea. */

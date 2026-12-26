@@ -229,6 +229,12 @@ body {
 img:not([src]) {
   opacity: 0;
 }
+html:not(.js) img[data-fuente] {
+  display: none;
+}
+html:not(.js) :is(.portada-fija, .escena-fija) noscript {
+  display: contents;
+}
 /* Lo que entra desde un lado no puede ensanchar la página: en un teléfono la achicaría entera. */
 main,
 main > section,

@@ -145,6 +145,16 @@ export const Imagen = ({ nombre, ancho, alto, alt = "", className, pronto = fals
   <img src={recurso(nombre)} width={ancho} height={alto} alt={alt} className={className} loading={pronto ? undefined : "lazy"} decoding="async" draggable={false} />
 );
 
+/** La imagen que queda donde el 3D no puede dibujarse: solo se baja en ese caso, o sin JavaScript (cliente/gl/escenario.ts). */
+export const ImagenFija = (p: Omit<Parameters<typeof Imagen>[0], "alt" | "pronto">) => (
+  <>
+    <img data-fuente={recurso(p.nombre)} width={p.ancho} height={p.alto} alt="" className={p.className} loading="lazy" decoding="async" draggable={false} />
+    <noscript>
+      <Imagen {...p} />
+    </noscript>
+  </>
+);
+
 export const Estrella = ({ i = 0 }: { i?: number }) => (
   <svg className="estrella" viewBox="0 0 24 24" aria-hidden="true" style={v({ "--i": i })}>
     <path d="m12 2.8 2.8 5.9 6.4.8-4.7 4.5 1.2 6.4L12 17.3l-5.7 3.1 1.2-6.4L2.8 9.5l6.4-.8z" fill="currentColor" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />

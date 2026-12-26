@@ -1,7 +1,7 @@
 import { CAPITULOS, con, haciaWhatsapp, pesos, SERVICIOS, TEXTOS, WHATSAPP, type Idioma } from "../datos";
 import { recurso, ruta } from "../sitio";
 import { saludo } from "./Documento";
-import { Boton, Grada, Icono, IconoWhatsapp, Imagen, Titulo, v } from "./piezas";
+import { Boton, Grada, Icono, IconoWhatsapp, Imagen, ImagenFija, Titulo, v } from "./piezas";
 
 const PASOS = [
   { foto: "conversar", ancho: 522, alto: 560, mundo: "rojo" },
@@ -139,7 +139,7 @@ export function ProximaApp({ idioma }: { idioma: Idioma }) {
         <span className="rayos" aria-hidden="true" />
         <div className="app-escena" data-escena="telefono" role="img" aria-label={t.alt}>
           <span className="escena-fija">
-            <Imagen nombre="img/telefono.webp" ancho={900} alto={1200} />
+            <ImagenFija nombre="img/telefono.webp" ancho={900} alto={1200} />
           </span>
         </div>
         <div className="app-texto ancho">

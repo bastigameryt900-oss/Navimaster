@@ -3,6 +3,7 @@ import { createReadStream, existsSync, readFileSync, statSync } from "node:fs";
 import { createServer } from "node:http";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { gzipSync } from "node:zlib";
 
 const carpeta = path.resolve(process.argv[2] ?? path.join(path.dirname(fileURLToPath(import.meta.url)), "sitio"));
 const TIPOS = { html: "text/html; charset=utf-8", js: "text/javascript", css: "text/css", json: "application/json", svg: "image/svg+xml", webp: "image/webp", png: "image/png", jpg: "image/jpeg", mp4: "video/mp4", vtt: "text/vtt", woff2: "font/woff2", webmanifest: "application/manifest+json", xml: "application/xml", txt: "text/plain; charset=utf-8", gz: "application/gzip" };
@@ -34,6 +35,11 @@ export const servidor = createServer((q, r) => {
     const [de, a] = [tramo[1] ? Number(tramo[1]) : size - Number(tramo[2]), tramo[1] && tramo[2] ? Number(tramo[2]) : size - 1];
     r.writeHead(206, { "content-range": `bytes ${de}-${a}/${size}`, "content-length": a - de + 1 });
     return void createReadStream(archivo, { start: de, end: a }).pipe(r);
+  }
+  // El texto viaja comprimido, como en el servidor de verdad.
+  if (/gzip/.test(q.headers["accept-encoding"] ?? "") && /\.(html|js|css|svg|vtt|xml|txt|webmanifest)$/.test(archivo)) {
+    const zip = gzipSync(readFileSync(archivo));
+    return void r.writeHead(falta ? 404 : 200, { "content-encoding": "gzip", "content-length": zip.length, vary: "accept-encoding" }).end(zip);
   }
   r.writeHead(falta ? 404 : 200, { "content-length": size });
   createReadStream(archivo).pipe(r);

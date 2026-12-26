@@ -5,7 +5,7 @@ import { VerExplicacion } from "./Relato";
 
 /** El bucle 3D de un servicio. Su suelo es del mismo color que la sección: no se le ve el borde. En modo daltónico, donde la sección cambia de color, va su imagen recortada. */
 const Bucle = ({ cual }: { cual: string }) => (
-  <video className="bucle" width={720} height={720} muted loop playsInline preload="none" poster={recurso(`media/${cual}.webp`)} data-bucle="" aria-hidden="true" tabIndex={-1}>
+  <video className="bucle" width={720} height={720} muted loop playsInline preload="none" data-poster={recurso(`media/${cual}.webp`)} data-bucle="" aria-hidden="true" tabIndex={-1}>
     <source src={recurso(`media/${cual}.mp4`)} type="video/mp4" />
   </video>
 );

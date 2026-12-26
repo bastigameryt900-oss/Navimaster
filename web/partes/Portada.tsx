@@ -1,7 +1,7 @@
 import { SIMBOLOS } from "../../scripts/logos/simbolos.mjs";
 import { con, precioDesde, PROYECTOS, SERVICIOS, TEXTOS, type Idioma } from "../datos";
 import { saludo } from "./Documento";
-import { Boton, Estrella, Icono, IconoWhatsapp, Imagen, tinte, Titulo, v } from "./piezas";
+import { Boton, Estrella, Icono, IconoWhatsapp, ImagenFija, tinte, Titulo, v } from "./piezas";
 
 export const plural = (n: number, t: { uno: string; varios: string }) => (n === 1 ? t.uno : con(t.varios, { n }));
 
@@ -21,8 +21,8 @@ export function Portada({ idioma }: { idioma: Idioma }) {
     <section id="inicio" className="portada" aria-labelledby="hero-title">
       <div className="portada-escena" data-escena="anillo">
         <span className="portada-fija" aria-hidden="true">
-          <Imagen nombre="media/anillo-dia.webp" ancho={1200} alto={1200} pronto className="de-dia" />
-          <Imagen nombre="media/anillo-noche.webp" ancho={1200} alto={1200} className="de-noche" />
+          <ImagenFija nombre="media/anillo-dia.webp" ancho={1200} alto={1200} className="de-dia" />
+          <ImagenFija nombre="media/anillo-noche.webp" ancho={1200} alto={1200} className="de-noche" />
         </span>
         <button type="button" className="portada-asa" data-quieto="" aria-label={t.extra.ring.label} />
         <span className="portada-pista" aria-hidden="true">

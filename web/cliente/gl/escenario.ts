@@ -1,7 +1,7 @@
 import { prepararAnillo, type Encaje, type M4, type Momento } from "@/lib/escena/anillo";
 import { N } from "@/lib/escena/figuras";
 import { seguirDia } from "../ajustes";
-import { $, mientrasSeVe, quieto, raiz } from "../comun";
+import { $, $$, mientrasSeVe, quieto, raiz } from "../comun";
 import { abrirCofre, prepararJuguetes, type Pose } from "./juguetes";
 
 /** Lo que cada escena cuenta de sí misma en un cuadro. */
@@ -82,12 +82,17 @@ function densidad() {
   const tope = Math.sqrt(2.6e6 / Math.max(1, lienzo!.clientWidth * lienzo!.clientHeight));
   return Math.max(0.6, Math.min(pantalla, tope) * fineza);
 }
+/** Donde no hay 3D queda una imagen, que se baja recién ahí. */
+function fijar(caja: HTMLElement) {
+  caja.dataset.modo = "fijo";
+  for (const i of $$<HTMLImageElement>("img[data-fuente]", caja)) i.src ||= i.dataset.fuente!;
+}
 function rendirse() {
   rendido = true;
   cancelAnimationFrame(cuadro);
   cuadro = 0;
   lienzo?.remove();
-  for (const m of montadas) m.caja.dataset.modo = "fijo";
+  for (const m of montadas) fijar(m.caja);
 }
 /** Si va lento, primero se dibuja con menos detalle; si ni así, quedan las imágenes fijas. */
 function medirRitmo(ms: number) {
@@ -166,7 +171,7 @@ export function montar(caja: HTMLElement | null, escena: Escena, margen = "160px
   if (!caja) return;
   const m: Montada = { caja, escena, nacio: 0, antes: 0 };
   montadas.add(m);
-  if (rendido) return void (caja.dataset.modo = "fijo");
+  if (rendido) return fijar(caja);
   mientrasSeVe(
     caja,
     (dentro) => {

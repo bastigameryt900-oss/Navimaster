@@ -17,7 +17,7 @@ export function servicios() {
   });
   paneles.forEach((p) => o.observe(p));
 
-  let actual = -2;
+  let actual = "";
   const tapas = paneles.map(() => -1);
   alBajar(({ alto }) => {
     pila.classList.toggle("apila", !quieto());
@@ -32,12 +32,14 @@ export function servicios() {
       if (tapa !== tapas[i]) dentro[i].style.setProperty("--tapa", String((tapas[i] = tapa)));
     });
     ruleta.toggleAttribute("data-en", aqui >= 0 && caja.top < alto * 0.3 && caja.bottom > alto * 0.75);
-    if (aqui === actual) return;
-    actual = aqui;
+    if (`${aqui} ${cerca}` === actual) return;
+    actual = `${aqui} ${cerca}`;
     // Solo se mueve el que se está viendo, y el siguiente ya se va bajando.
     bucles.forEach((b, i) => {
       if (i === aqui && !quieto()) void b.play().catch(() => {});
       else b.pause();
+      if (!cerca) return;
+      if (i <= aqui + 2) b.poster ||= b.dataset.poster!;
       if (i === aqui + 1) b.preload = "auto";
     });
     if (aqui < 0) return;

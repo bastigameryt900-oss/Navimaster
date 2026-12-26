@@ -1,9 +1,11 @@
-/* ---------- Titulares ---------- */
+/* ---------- Titulares ----------
+   En los teléfonos más angostos manda el ancho: que quepa la palabra más larga de los tres idiomas. */
 .titulo {
-  font-size: clamp(2.35rem, 1.1rem + 4.7vw, 5.1rem);
+  font-size: min(10.3vw, clamp(2.35rem, 1.1rem + 4.7vw, 5.1rem));
   font-stretch: 118%;
   line-height: 0.98;
   letter-spacing: -0.025em;
+  overflow-wrap: normal;
 }
 .titulo em {
   display: inline-block;
@@ -59,6 +61,10 @@
 .cabeza-seccion {
   display: grid;
   gap: 18px;
+}
+/* Una palabra larga no ensancha su columna: lo demás se cortaría a la derecha. */
+:where(.cabeza-seccion, .portada-texto, .panel-dentro, .panel-texto, .proyecto-texto, .bot-dentro, .bot-texto, .paso, .cine, .cine-texto, .nosotros > .ancho, .promesa, .app-texto, .preguntas-dentro, .preguntas header, .cotizar-dentro, .cotizar-cabeza, .contacto-dentro, .legal-cabeza > .ancho, .legal, .legal article, .legal article section, .perdida, .perdida > div) > * {
+  min-width: 0;
 }
 
 /* ---------- La grada: el público de gajos sobre el borde de una sección ---------- */
