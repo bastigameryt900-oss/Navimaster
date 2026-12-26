@@ -1,0 +1,973 @@
+{
+  "meta": {
+    "title": "Aurora Studios AI Development | Sites e bots de Discord feitos no Chile",
+    "description": "A Aurora Studios cria sites, bots de Discord, Reels e vídeos para YouTube sob medida, com preços publicados em pesos chilenos e contato direto pelo WhatsApp.",
+    "ogTitle": "Aurora Studios AI Development | Tecnologia que impulsiona suas ideias",
+    "ogDescription": "Sites, bots de Discord, Reels e vídeos para YouTube sob medida, feitos no Chile. Peça seu orçamento pelo WhatsApp.",
+    "ogImageAlt": "Aurora Studios AI Development: tecnologia que impulsiona suas ideias",
+    "jsonLdDescription": "Desenvolvimento de sites e bots de Discord sob medida, e edição e criação de Reels e vídeos para YouTube."
+  },
+  "common": {
+    "skip": "Pular para o conteúdo",
+    "newTab": "(abre em uma nova aba)",
+    "close": "Fechar",
+    "from": "a partir de",
+    "location": "Região de Valparaíso, Chile"
+  },
+  "lang": {
+    "label": "Idioma",
+    "suggest": {
+      "question": "Prefere ver o site em português?",
+      "accept": "Ver em português",
+      "dismiss": "Agora não"
+    }
+  },
+  "nav": {
+    "label": "Principal",
+    "footerLabel": "Rodapé",
+    "items": {
+      "inicio": "Início",
+      "servicios": "Serviços",
+      "nosotros": "Sobre",
+      "proyectos": "Projetos",
+      "preguntas": "Dúvidas",
+      "contacto": "Contato"
+    },
+    "quote": "Pedir orçamento",
+    "home": "ir para o início",
+    "openMenu": "Abrir menu",
+    "closeMenu": "Fechar menu",
+    "menu": "Menu"
+  },
+  "hero": {
+    "title": "Tecnologia que impulsiona *suas ideias.*",
+    "lead": "Criamos sites, bots de Discord e vídeos sob medida na Região de Valparaíso, no Chile. Preços publicados e contato direto pelo WhatsApp.",
+    "ctaPrimary": "Pedir orçamento",
+    "ctaWhatsapp": "Fale com a gente no WhatsApp",
+    "ctaSecondary": "Ver serviços e preços",
+    "ctaProjects": "Ver projetos",
+    "quickLabel": "Peça um orçamento de:",
+    "coverAlt": "Página inicial do Al Paso Food Truck em um computador: um sanduíche ao lado do título Sabor que te deja sin palabras",
+    "mobileAlt": "O mesmo site do Al Paso Food Truck em um celular",
+    "caption": "Captura real do site que fizemos para {n}."
+  },
+  "proof": {
+    "label": "Clientes com site no ar:",
+    "reviews": {
+      "uno": "1 avaliação de 5 estrelas",
+      "varios": "{n} avaliações de 5 estrelas"
+    }
+  },
+  "bot": {
+    "title": "Aurora Bot",
+    "channel": "orcamentos",
+    "demo": "Demo",
+    "logLabel": "Conversa com o Aurora Bot",
+    "commandsLabel": "Comandos do bot",
+    "you": "Você",
+    "youUsed": "Você usou",
+    "typing": "digitando…",
+    "welcome": "Oi, eu sou o bot da Aurora Studios. Escolha um comando e eu respondo na hora.",
+    "commands": {
+      "servicios": "/servicos",
+      "precios": "/precos",
+      "contacto": "/contato"
+    },
+    "servicesIntro": "Isto é o que fazemos:",
+    "pricesIntro": "Preços publicados, em pesos chilenos:",
+    "contactIntro": "Fale com a gente e respondemos com um orçamento claro:",
+    "caption": "Bot de demonstração. Ele responde com os serviços, preços e contatos reais deste site."
+  },
+  "projects": {
+    "title": "Projetos em *destaque*",
+    "lead": "Sites reais, feitos para clientes reais. Entre e veja funcionando.",
+    "client": "Cliente",
+    "visit": "Visitar site",
+    "similar": "Quero um site assim",
+    "details": "Capturas do site no ar",
+    "items": {
+      "kenpo": {
+        "category": "Site",
+        "description": "Site para uma academia de Kenpo Karate em Concón, no Chile: história e linhagem, sistema de faixas, galeria do dojo, horários e contato pelo WhatsApp. Tem uma área privada para alunos, e o cliente edita o conteúdo por um painel.",
+        "coverAlt": "Página inicial do Kenpo Karate Power Evolution: alunos em guarda de combate dentro do dojo",
+        "mobileAlt": "O site do Kenpo Karate Power Evolution em um celular",
+        "details": {
+          "cinturones": "Sistema de faixas, grau por grau",
+          "filosofia": "Filosofia e valores do dojo",
+          "contacto": "Horários e formulário que abre o WhatsApp"
+        }
+      },
+      "alpaso": {
+        "category": "Site",
+        "description": "Site para um food truck: cardápio com preços e filtros, galeria de fotos e um montador de pedidos que calcula o total e envia pelo WhatsApp para pular a fila.",
+        "coverAlt": "Cardápio do site do Al Paso Food Truck com fotos e preços de cada sanduíche",
+        "mobileAlt": "O cardápio do Al Paso Food Truck em um celular",
+        "details": {
+          "pedido": "Montador de pedidos com total estimado",
+          "galeria": "Galeria com fotos reais do food truck",
+          "destacados": "Sanduíches em destaque com o preço"
+        }
+      }
+    },
+    "demo": {
+      "title": "Aurora Bot, ao vivo",
+      "category": "Bot de Discord de demonstração",
+      "text": "Não é um projeto de cliente: é um bot de amostra para você ver como responde um bot feito por nós. Escolha um comando e ele responde com os serviços, preços e contatos reais deste site.",
+      "cta": "Pedir orçamento de um bot"
+    },
+    "own": {
+      "text": "Este site também foi feito por nós: três idiomas, modo claro e escuro e cores que você pode mudar do seu jeito.",
+      "cta": "Testar: personalizar este site"
+    }
+  },
+  "reviews": {
+    "cta": "Começar meu projeto",
+    "stars": "{n} de 5 estrelas",
+    "translatedNote": "Traduzido do espanhol",
+    "items": {
+      "yahir": "Estou muito contente com o site, ficou como eu queria e o melhor é que consegui mudar alguns conteúdos sozinho. Também foi criado muito rápido e logo ficou no ar para os usuários.",
+      "alpaso": "Site muito bom, eu adorei."
+    }
+  },
+  "about": {
+    "title": "Por que a *Aurora Studios*?",
+    "statement": "Somos a Aurora Studios AI Development, um estúdio de tecnologia da Região de Valparaíso, no Chile. Desenvolvemos bots de Discord, sites, Reels e vídeos para YouTube sob medida, com atendimento direto durante todo o projeto.",
+    "cta": "Vamos conversar no WhatsApp",
+    "servicesCta": "Ver serviços",
+    "commitmentsTitle": "O que combinamos com você antes de começar",
+    "commitments": [
+      {
+        "title": "Preço confirmado antes de começar",
+        "text": "Combinamos o preço com você antes de iniciar o trabalho."
+      },
+      {
+        "title": "Sem cobranças surpresa",
+        "text": "Não cobramos nada a mais sem avisar você e sem o seu aceite antes."
+      },
+      {
+        "title": "Tudo definido desde o início",
+        "text": "Funções, prazos e revisões ficam definidos antes de você confirmar o pedido."
+      },
+      {
+        "title": "Seu material continua sendo seu",
+        "text": "Não reivindicamos direitos sobre os logos, fotos e textos que já são seus."
+      }
+    ],
+    "termsCta": "Ler os termos e condições"
+  },
+  "prefs": {
+    "open": "Personalizar",
+    "title": "Personalize o site",
+    "lead": "Ajuste cores, movimento e tamanho do texto do seu jeito. Fica salvo neste navegador.",
+    "palette": {
+      "label": "Cor de destaque",
+      "names": {
+        "aurora": "Amanhecer",
+        "calabaza": "Entardecer",
+        "neon": "Limão",
+        "bosque": "Hortelã"
+      },
+      "daltonicNote": "No modo para daltonismo usamos uma paleta especial para distinguir melhor as cores."
+    },
+    "motion": {
+      "label": "Movimento",
+      "names": {
+        "full": "Normal",
+        "reduced": "Reduzido"
+      },
+      "systemNote": "Seu sistema pede menos movimento, então mantemos reduzido."
+    },
+    "text": {
+      "label": "Tamanho do texto",
+      "names": {
+        "normal": "Normal",
+        "large": "Grande"
+      }
+    },
+    "reset": "Restaurar",
+    "done": "Pronto",
+    "footerLink": "Personalizar design"
+  },
+  "services": {
+    "title": "Serviços e *preços*",
+    "lead": "Bots, sites e vídeos feitos sob medida, com preços claros desde a primeira mensagem.",
+    "items": {
+      "bots": {
+        "name": "Bots de Discord",
+        "description": "Desenvolvimento de bots personalizados para comunidades, servidores e empresas.",
+        "benefit": "Seu servidor se modera e se organiza sozinho, mesmo quando você não está.",
+        "priceNotes": [
+          "Sem hospedagem",
+          "Com hospedagem"
+        ],
+        "features": [
+          "Comandos e funções sob medida",
+          "Moderação, cargos e boas-vindas",
+          "Hospedagem opcional para funcionar 24/7"
+        ]
+      },
+      "web": {
+        "name": "Sites",
+        "description": "Design e desenvolvimento de sites modernos, rápidos e adaptados para celular.",
+        "benefit": "Seus clientes encontram você e mandam mensagem direto do celular.",
+        "priceNotes": [
+          "Sem domínio",
+          "Com domínio anual"
+        ],
+        "features": [
+          "Design adaptado para celular",
+          "Contato direto pelo WhatsApp",
+          "SEO técnico básico incluído"
+        ]
+      },
+      "reels": {
+        "name": "Reels",
+        "description": "Edição dos seus Reels ou criação do vídeo curto completo, em formato vertical e pronto para publicar.",
+        "benefit": "Você publica vídeos curtos com ritmo e acabamento profissional, sem passar horas editando.",
+        "priceNotes": [
+          "Edição",
+          "Criação"
+        ],
+        "features": [
+          "Formato vertical para Reels",
+          "Edição do material que você já gravou",
+          "Criação do vídeo completo"
+        ]
+      },
+      "video": {
+        "name": "Vídeos para YouTube",
+        "description": "Edição de vídeos longos para YouTube ou criação do vídeo completo, pronto para publicar.",
+        "benefit": "Seu canal publica vídeos com acabamento profissional sem você precisar editar.",
+        "priceNotes": [
+          "Edição",
+          "Criação"
+        ],
+        "features": [
+          "Vídeos longos para o seu canal",
+          "Edição do material que você já gravou",
+          "Criação do vídeo completo"
+        ]
+      }
+    },
+    "custom": {
+      "name": "Projeto sob medida",
+      "title": "Tem uma ideia diferente?",
+      "text": "Integrações, automações ou algo que não está na lista. Conte para a gente e fazemos um orçamento sob medida.",
+      "cta": "Pedir orçamento sob medida",
+      "price": "Conforme o escopo"
+    },
+    "cta": "Pedir orçamento deste serviço",
+    "currencyNote": "Todos os preços estão em pesos chilenos (CLP).",
+    "ask": "Perguntar no WhatsApp",
+    "askMessage": "Olá, Aurora Studios! Quero saber mais sobre {n}.",
+    "seeProjects": "Ver projetos reais",
+    "seeProcess": "Como trabalhamos",
+    "includes": "Inclui",
+    "tryBot": "Testar o bot de demonstração"
+  },
+  "process": {
+    "title": "Como *trabalhamos*?",
+    "lead": "Um processo curto e transparente, da sua ideia até a entrega.",
+    "cta": "Começar agora",
+    "faqCta": "Ver perguntas frequentes",
+    "step": "Etapa",
+    "steps": [
+      {
+        "title": "Conversamos sobre sua ideia",
+        "text": "Você escreve pelo WhatsApp ou pelo formulário e conta o que precisa e para quê."
+      },
+      {
+        "title": "Definimos a solução",
+        "text": "Combinamos escopo, prazos e um orçamento claro antes de começar."
+      },
+      {
+        "title": "Criamos e desenvolvemos",
+        "text": "Construímos seu bot, seu site ou seu vídeo e ajustamos os detalhes com você."
+      },
+      {
+        "title": "Testamos e entregamos",
+        "text": "Conferimos que tudo funciona, publicamos ou instalamos e explicamos como usar."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Perguntas *frequentes*",
+    "lead": "O que mais nos perguntam antes de começar um projeto.",
+    "more": "Não encontrou sua resposta?",
+    "formCta": "Ir para o formulário",
+    "moreCta": "Fale com a gente pelo WhatsApp",
+    "items": [
+      {
+        "id": "contratar",
+        "q": "Como contrato um serviço?",
+        "a": [
+          "Mande uma mensagem pelo WhatsApp ou preencha o formulário de orçamento. Respondemos com uma proposta clara e, se fizer sentido para você, começamos o seu projeto."
+        ]
+      },
+      {
+        "id": "cotizar",
+        "q": "Como peço um orçamento?",
+        "a": [
+          "Preencha o formulário desta página. Ao enviar, o WhatsApp abre com a sua solicitação pronta para mandar.",
+          "Você também pode escrever direto para {whatsapp}."
+        ]
+      },
+      {
+        "id": "proceso",
+        "q": "Como funciona um projeto?",
+        "a": [
+          "Em quatro etapas: conversamos sobre sua ideia, definimos a solução com escopo, prazos e preço, criamos e desenvolvemos e, por fim, testamos e entregamos."
+        ]
+      },
+      {
+        "id": "informacion",
+        "q": "Que informações preciso enviar?",
+        "a": [
+          "O que você precisa e para quê, as funções mais importantes, referências de que você gosta e o prazo que tem em mente.",
+          "Se já tiver logo, textos ou fotos, compartilhe. Para um bot, conte como é o seu servidor e quais comandos você imagina. Para um vídeo, compartilhe o material gravado e referências do estilo que você quer."
+        ]
+      },
+      {
+        "id": "precios",
+        "q": "Quanto custa?",
+        "a": [
+          "Os bots de Discord começam em {bots}, os sites em {web}, os Reels em {reels} e os vídeos para YouTube em {video}, em pesos chilenos. Projetos sob medida são orçados conforme o escopo."
+        ]
+      }
+    ]
+  },
+  "quote": {
+    "title": "Conte sobre seu *projeto*",
+    "lead": "Preencha o formulário e o WhatsApp vai abrir com sua solicitação pronta para enviar. Respondemos com um orçamento claro.",
+    "pricesTitle": "Preços publicados",
+    "required": "obrigatório",
+    "fields": {
+      "name": {
+        "label": "Nome",
+        "placeholder": "Ana Souza…"
+      },
+      "email": {
+        "label": "E-mail",
+        "placeholder": "nome@email.com.br"
+      },
+      "whatsapp": {
+        "label": "WhatsApp",
+        "placeholder": "+55 11 91234 5678",
+        "hint": "Inclua o código do país, por exemplo +55. Números chilenos também funcionam sem +56."
+      },
+      "service": {
+        "label": "Serviço de interesse",
+        "placeholder": "Escolha um serviço"
+      },
+      "budget": {
+        "label": "Orçamento aproximado",
+        "placeholder": "Escolha uma faixa (CLP)"
+      },
+      "language": {
+        "label": "Idioma de contato"
+      },
+      "description": {
+        "label": "Descrição do projeto",
+        "placeholder": "Do que você precisa? Objetivo, funções, prazos, referências…"
+      }
+    },
+    "budgets": {
+      "lt50": "Menos de $50.000",
+      "50to90": "De $50.000 a $90.000",
+      "90to150": "De $90.000 a $150.000",
+      "gt150": "Mais de $150.000",
+      "unknown": "Ainda não sei"
+    },
+    "languages": {
+      "es": "Espanhol",
+      "en": "Inglês",
+      "pt": "Português"
+    },
+    "privacy": {
+      "label": "Aceito que a Aurora Studios use estes dados apenas para responder à minha solicitação.",
+      "link": "Ler o aviso de privacidade"
+    },
+    "errors": {
+      "nameRequired": "Escreva seu nome.",
+      "emailInvalid": "Confira o e-mail. Exemplo: nome@email.com.br",
+      "whatsappInvalid": "Escreva um WhatsApp válido com o código do país. Exemplo: +55 11 91234 5678",
+      "serviceRequired": "Escolha o serviço de que você precisa.",
+      "budgetRequired": "Escolha uma faixa, ou a opção Ainda não sei.",
+      "descriptionShort": "Conte um pouco mais: mínimo de 20 caracteres, você escreveu {n}.",
+      "descriptionLong": "Resuma sua ideia em menos de 1200 caracteres.",
+      "privacyRequired": "Aceite o aviso de privacidade para continuar."
+    },
+    "errorSummary": {
+      "uno": "Confira 1 campo antes de enviar:",
+      "varios": "Confira {n} campos antes de enviar:"
+    },
+    "submit": "Pedir orçamento",
+    "note": "O WhatsApp vai abrir. Não guardamos seus dados neste site.",
+    "sent": {
+      "title": "Sua solicitação está pronta no WhatsApp",
+      "body": "Abrimos o WhatsApp com a sua mensagem. Envie por lá para que ela chegue até nós; respondemos o quanto antes.",
+      "blocked": "Seu navegador não deixou o WhatsApp abrir automaticamente. Abra pelo botão e envie a mensagem por lá.",
+      "open": "Abrir WhatsApp",
+      "reset": "Fazer outro orçamento"
+    },
+    "message": {
+      "greeting": "Olá, Aurora Studios! Quero um orçamento para um projeto.",
+      "name": "Nome",
+      "email": "E-mail",
+      "whatsapp": "WhatsApp",
+      "service": "Serviço",
+      "budget": "Orçamento aproximado",
+      "language": "Idioma de contato",
+      "description": "Descrição"
+    }
+  },
+  "contact": {
+    "title": "Vamos conversar sobre seu *próximo projeto.*",
+    "greeting": "Olá, Aurora Studios! Quero conversar sobre um projeto.",
+    "whatsapp": "WhatsApp",
+    "quoteCta": "Pedir orçamento agora",
+    "instagram": "Instagram",
+    "location": "Localização",
+    "qrTitle": "Escaneie e fale com a gente pelo celular",
+    "qrAlt": "QR code que abre o nosso WhatsApp"
+  },
+  "footer": {
+    "tagline": "Bots de Discord, sites, Reels e vídeos para YouTube sob medida.",
+    "navTitle": "Navegação",
+    "servicesTitle": "Serviços",
+    "contactTitle": "Contato",
+    "prefsTitle": "Preferências",
+    "rights": "Todos os direitos reservados.",
+    "legalTitle": "Informações legais",
+    "whatsappLabel": "WhatsApp da Aurora Studios",
+    "instagramLabel": "Instagram da Aurora Studios"
+  },
+  "theme": {
+    "label": "Modo de cor",
+    "names": {
+      "dark": "Modo escuro",
+      "light": "Modo claro",
+      "daltonic": "Modo para daltonismo"
+    },
+    "short": {
+      "dark": "Escuro",
+      "light": "Claro",
+      "daltonic": "Daltonismo"
+    }
+  },
+  "privacy": {
+    "title": "Aviso de privacidade",
+    "body": [
+      "Este site não usa cookies, publicidade nem ferramentas de análise.",
+      "O formulário de orçamento não envia seus dados para nenhum servidor: ele monta uma mensagem que você decide enviar pelo WhatsApp. Usamos esses dados apenas para responder à sua solicitação.",
+      "No seu navegador guardamos apenas as suas preferências (idioma, modo de cor e personalização) para lembrá-las na sua próxima visita. Os detalhes estão na Política de cookies.",
+      "Se quiser que a gente apague a conversa ou seus dados de contato, peça pelo WhatsApp ou pelo Instagram."
+    ]
+  },
+  "floating": {
+    "top": "Voltar ao topo"
+  },
+  "legal": {
+    "back": "Voltar ao início",
+    "updated": "Última atualização: {n}.",
+    "contents": "Nesta página",
+    "related": "Outros documentos",
+    "translationNote": "Esta é uma tradução do documento original em espanhol, oferecida como referência.",
+    "tagline": "Tecnologia que impulsiona suas ideias.",
+    "terms": {
+      "nav": "Termos e condições",
+      "title": "Termos e condições",
+      "metaTitle": "Termos e condições | Aurora Studios AI Development",
+      "metaDescription": "Condições de contratação da Aurora Studios: serviços, pagamentos, entregas, revisões, cancelamentos, bots de Discord, sites e privacidade.",
+      "intro": [
+        "Bem-vindo à Aurora Studios AI Development. Ao contratar qualquer um dos nossos serviços, o cliente aceita os seguintes termos e condições. Nosso objetivo é oferecer serviços digitais de qualidade, com transparência, responsabilidade e uma comunicação clara."
+      ],
+      "sections": [
+        {
+          "title": "Serviços oferecidos",
+          "before": [
+            "A Aurora Studios oferece serviços digitais, que podem incluir:"
+          ],
+          "list": [
+            "Desenvolvimento e personalização de bots para Discord.",
+            "Design e desenvolvimento de sites.",
+            "Edição de vídeos e conteúdo promocional.",
+            "Outros serviços digitais previamente combinados com o cliente."
+          ],
+          "after": [
+            "As características, funcionalidades, prazos e preços serão definidos antes de confirmar cada pedido."
+          ]
+        },
+        {
+          "title": "Pagamentos e preços",
+          "list": [
+            "Todos os preços estão em pesos chilenos (CLP), salvo indicação em contrário.",
+            "O preço combinado deverá ser confirmado antes de iniciar o trabalho.",
+            "Qualquer função adicional, modificação importante ou pedido fora do acordo inicial poderá ter um custo extra, que deverá ser informado e aceito previamente.",
+            "Os gastos de terceiros, como domínios, serviços externos, licenças ou plataformas de pagamento, serão informados quando for o caso.",
+            "Nenhuma cobrança adicional será feita sem informar o cliente previamente."
+          ]
+        },
+        {
+          "title": "Desenvolvimento e entrega",
+          "list": [
+            "Os prazos de entrega são estimados e dependem da complexidade do projeto.",
+            "O cliente deverá fornecer a tempo os recursos, textos, imagens e demais informações necessárias.",
+            "Se houver atrasos relevantes, o cliente será informado quando for o caso.",
+            "A entrega incluirá as características expressamente combinadas ao contratar o serviço."
+          ]
+        },
+        {
+          "title": "Modificações e revisões",
+          "list": [
+            "As revisões incluídas serão definidas no momento da contratação do serviço.",
+            "As alterações menores poderão ser feitas dentro do escopo combinado.",
+            "Novas funcionalidades, redesenhos completos ou modificações que mudem consideravelmente o projeto original poderão ser orçadas à parte.",
+            "Nenhum trabalho adicional será cobrado sem a aceitação prévia do cliente."
+          ]
+        },
+        {
+          "title": "Cancelamentos e reembolsos",
+          "list": [
+            "Os pedidos de cancelamento deverão ser comunicados pelos canais oficiais.",
+            "Se o trabalho ainda não tiver começado, a devolução correspondente será avaliada conforme o combinado e a legislação aplicável.",
+            "Se o projeto já estiver em desenvolvimento, qualquer devolução será avaliada considerando o trabalho realizado, os gastos justificados e os direitos legais do consumidor.",
+            "Se a Aurora Studios não puder cumprir o serviço contratado, será buscada uma solução adequada com o cliente.",
+            "Estas condições não limitam os direitos irrenunciáveis estabelecidos pela legislação aplicável."
+          ]
+        },
+        {
+          "title": "Bots de Discord",
+          "list": [
+            "O cliente é responsável pelo uso que fizer do bot depois de entregue.",
+            "As funções estarão limitadas ao que foi combinado na contratação.",
+            "O funcionamento pode depender do Discord, de serviços externos, permissões, servidores e mudanças em suas plataformas.",
+            "A hospedagem, a manutenção e o suporte estarão incluídos apenas quando tiverem sido contratados ou combinados expressamente.",
+            "Não se garante disponibilidade permanente quando houver dependências de terceiros ou interrupções fora do nosso controle."
+          ]
+        },
+        {
+          "title": "Sites, domínios e hospedagem",
+          "list": [
+            "O domínio, a hospedagem e outros serviços externos serão incluídos apenas se aparecerem no acordo de compra.",
+            "Os domínios estão sujeitos às políticas de seus registradores e aos seus períodos de renovação.",
+            "O cliente deverá renovar os serviços que forem de sua responsabilidade para evitar interrupções.",
+            "Não se garante uma posição determinada no Google, uma quantidade específica de visitas nem resultados comerciais concretos.",
+            "As integrações externas estarão sujeitas à disponibilidade e às condições de seus respectivos fornecedores."
+          ]
+        },
+        {
+          "title": "Propriedade intelectual e direitos de uso",
+          "list": [
+            "Os direitos de uso e a entrega dos arquivos do projeto serão definidos no acordo correspondente.",
+            "O cliente deve ter autorização para usar os logotipos, imagens, vídeos, textos e outros materiais que fornecer.",
+            "Não serão usados deliberadamente materiais de terceiros sem a autorização ou licença necessária.",
+            "As ferramentas, bibliotecas e componentes de terceiros mantêm suas respectivas licenças.",
+            "A Aurora Studios não reivindicará direitos sobre materiais do cliente que ele já possua legitimamente."
+          ]
+        },
+        {
+          "title": "Responsabilidades do cliente",
+          "before": [
+            "O cliente se compromete a:"
+          ],
+          "list": [
+            "Fornecer informações corretas e suficientes.",
+            "Revisar os detalhes do pedido antes de aprová-lo.",
+            "Usar os serviços de forma legal e responsável.",
+            "Não solicitar funções destinadas a fraude, roubo de informações, distribuição de malware ou invasão de sistemas.",
+            "Manter protegidas suas senhas, contas e credenciais."
+          ]
+        },
+        {
+          "title": "Suporte e manutenção",
+          "before": [
+            "O suporte após a entrega dependerá do serviço contratado. As correções de erros atribuíveis ao trabalho entregue serão tratadas conforme as condições combinadas. Novas funções, mudanças pedidas pelo cliente e problemas causados por terceiros poderão exigir um orçamento adicional."
+          ]
+        },
+        {
+          "title": "Privacidade e proteção de dados",
+          "before": [
+            "A Aurora Studios tratará os dados pessoais de acordo com a legislação aplicável e usará as informações apenas para finalidades legítimas relacionadas à prestação dos serviços, à comunicação e à gestão de pedidos.",
+            "O cliente não deve compartilhar senhas nem informações sensíveis desnecessárias. Quando for preciso acessar uma plataforma, serão priorizados os métodos de acesso seguros."
+          ]
+        },
+        {
+          "title": "Modificações dos termos",
+          "before": [
+            "A Aurora Studios poderá atualizar estes termos quando necessário. As modificações serão publicadas pelos canais oficiais e não eliminarão direitos adquiridos nem obrigações que devam ser respeitadas conforme a legislação aplicável."
+          ]
+        },
+        {
+          "title": "Contato oficial",
+          "before": [
+            "Para dúvidas, orçamentos, pedidos de suporte ou reclamações, o cliente deverá usar os canais oficiais da Aurora Studios AI Development."
+          ]
+        },
+        {
+          "title": "Aceitação",
+          "before": [
+            "Ao contratar um serviço, o cliente declara ter tido a oportunidade de ler estes termos e aceita as condições aplicáveis ao seu pedido, sem prejuízo dos direitos que lhe correspondam legalmente."
+          ]
+        }
+      ]
+    },
+    "cookies": {
+      "nav": "Política de cookies",
+      "title": "Política de cookies",
+      "metaTitle": "Política de cookies | Aurora Studios AI Development",
+      "metaDescription": "O que este site guarda no seu navegador: sem cookies de publicidade nem de análise, apenas as suas preferências.",
+      "intro": [
+        "Resumindo: este site não usa cookies de publicidade, de análise nem de rastreamento. Ele só guarda no seu navegador as preferências que você escolhe, para lembrá-las na sua próxima visita."
+      ],
+      "sections": [
+        {
+          "title": "O que são cookies",
+          "before": [
+            "Cookies são pequenos arquivos que um site guarda no seu navegador. Existem tecnologias parecidas, como o armazenamento local (localStorage), que também guardam dados no seu dispositivo."
+          ]
+        },
+        {
+          "title": "O que usamos neste site",
+          "before": [
+            "Não usamos cookies. Usamos o armazenamento local do seu navegador apenas para estas preferências:"
+          ],
+          "after": [
+            "Esses dados ficam no seu navegador: não são enviados à Aurora Studios nem a terceiros, e não servem para identificar você."
+          ]
+        },
+        {
+          "title": "Serviços de terceiros",
+          "list": [
+            "As fontes e as imagens são servidas por este mesmo site: não carregamos Google Fonts nem outros serviços externos durante a navegação.",
+            "Se você clicar em WhatsApp ou Instagram, sairá deste site e valerão as políticas dessas plataformas.",
+            "O serviço que hospeda o site pode registrar dados técnicos, como o endereço IP, para entregar as páginas e protegê-las."
+          ]
+        },
+        {
+          "title": "Como apagar ou bloquear esses dados",
+          "list": [
+            "Nas configurações do seu navegador você pode apagar os dados deste site quando quiser.",
+            "O botão Restaurar em Personalizar volta o design à forma original.",
+            "Se você bloquear o armazenamento, o site funciona normalmente, mas não lembrará as suas preferências."
+          ]
+        },
+        {
+          "title": "Mudanças nesta política",
+          "before": [
+            "Se mudar o que o site guarda no seu navegador, atualizaremos esta página e a sua data."
+          ]
+        },
+        {
+          "title": "Contato",
+          "before": [
+            "Se tiver dúvidas sobre esta política, escreva para nós pelos canais oficiais da Aurora Studios AI Development."
+          ]
+        }
+      ],
+      "table": {
+        "caption": "Dados que o site guarda no seu navegador",
+        "name": "Nome",
+        "purpose": "Para que serve",
+        "duration": "Duração",
+        "rows": [
+          "Lembrar o idioma que você escolheu.",
+          "Lembrar o modo de cor: claro, escuro ou daltônico.",
+          "Lembrar a sua personalização: cor de destaque, movimento e tamanho do texto.",
+          "Não sugerir outro idioma de novo se você já disse que não.",
+          "Não mostrar de novo o aviso de cookies."
+        ],
+        "until": "Até você apagar"
+      }
+    },
+    "privacy": {
+      "nav": "Política de privacidade",
+      "title": "Política de privacidade",
+      "metaTitle": "Política de privacidade | Aurora Studios AI Development",
+      "metaDescription": "Como a Aurora Studios trata seus dados pessoais: quais dados usamos, para quê, com quem compartilhamos, por quanto tempo guardamos e como exercer seus direitos.",
+      "intro": [
+        "Em resumo: o site não usa cookies nem guarda seus formulários, usamos seus dados só para responder e prestar o serviço, e nunca os vendemos. Você pode pedir para ver, corrigir ou apagar seus dados pelo WhatsApp ou Instagram, sem custo. Nosso WhatsApp pode responder você primeiro com um assistente automático."
+      ],
+      "sections": [
+        {
+          "title": "Quem é responsável pelos seus dados",
+          "before": [
+            "Aurora Studios AI Development (“Aurora Studios”), estúdio digital da Região de Valparaíso, Chile, com site em aurorastudios.shop.",
+            "Para qualquer assunto de privacidade, fale conosco pelo WhatsApp +56 9 2099 9516 ou pelo Instagram @aurorastudioscl."
+          ]
+        },
+        {
+          "title": "A quem esta política se aplica",
+          "before": [
+            "Ela se aplica a:"
+          ],
+          "list": [
+            "Pessoas que visitam aurorastudios.shop.",
+            "Pessoas que nos pedem um orçamento ou nos escrevem pelo WhatsApp ou Instagram.",
+            "Nossos clientes e, quando for o caso, seus representantes ou adultos responsáveis.",
+            "Pessoas cujos dados tratamos em nome dos nossos clientes."
+          ]
+        },
+        {
+          "title": "Leis que seguimos",
+          "before": [
+            "Tratamos dados pessoais conforme a Lei chilena nº 19.628 sobre Proteção da Vida Privada e, a partir da sua entrada em vigor, a Lei nº 21.719, que cria a Agência de Proteção de Dados Pessoais. Quando for o caso, também aplicamos a Lei nº 19.496 de Proteção dos Direitos dos Consumidores.",
+            "Esta política complementa nossos Termos e condições. Em tudo o que se refere a dados pessoais, vale esta política."
+          ]
+        },
+        {
+          "title": "Quais dados coletamos",
+          "list": [
+            "Ao navegar no site: só as preferências que você escolhe, guardadas no seu navegador. O serviço que hospeda o site registra dados técnicos, como seu endereço IP, para entregar e proteger as páginas.",
+            "Ao pedir um orçamento: seu nome, e-mail, WhatsApp, o serviço de interesse, o orçamento aproximado, o idioma de comunicação e a descrição do projeto. O formulário não guarda esses dados: eles só chegam até nós se você enviar a mensagem de WhatsApp que o site prepara.",
+            "Ao conversar conosco: seu número de WhatsApp ou usuário do Instagram, seu nome de perfil e as mensagens, imagens e arquivos que você nos enviar.",
+            "Ao contratar: seu nome ou razão social, documento de identidade ou RUT, dados de contato, dados do projeto e sua aceitação. Se você tiver menos de 18 anos, os dados do seu adulto responsável.",
+            "Ao pagar ou receber um reembolso: os comprovantes de pagamento, os dados fiscais se você pedir fatura e a conta para devolvermos o dinheiro.",
+            "Ao prestar o serviço: os acessos que você compartilhar, o material que nos entregar (logos, fotos, vídeos, vozes) e os dados técnicos do projeto, como os identificadores do seu servidor do Discord."
+          ],
+          "after": [
+            "Não pedimos dados sensíveis, como dados de saúde, crenças ou dados biométricos. Se um projeto precisar deles, conversaremos antes e só os trataremos com seu consentimento expresso."
+          ]
+        },
+        {
+          "title": "Para que usamos seus dados",
+          "list": [
+            "Responder suas perguntas e preparar orçamentos, porque você nos pede.",
+            "Prestar, entregar e dar suporte aos serviços que você contratou.",
+            "Cobrar os serviços, enviar lembretes de pagamento e avisos de atraso, emitir documentos fiscais e fazer reembolsos.",
+            "Verificar pagamentos e evitar fraudes e falsificações de identidade.",
+            "Cumprir obrigações legais e defender nossos direitos.",
+            "Mostrar trabalhos concluídos ou avaliações, só com sua autorização.",
+            "Enviar novidades e promoções, só se você aceitar.",
+            "Responder você pelo WhatsApp com um assistente automático, para que tenha informações mesmo quando não estivermos conectados."
+          ],
+          "after": [
+            "Não usamos seus dados para outras finalidades sem avisar antes e, quando a lei exigir, sem pedir seu consentimento."
+          ]
+        },
+        {
+          "title": "O que não fazemos com seus dados",
+          "list": [
+            "Não vendemos nem alugamos dados pessoais.",
+            "Não os entregamos a terceiros para fazer publicidade para você.",
+            "Não usamos cookies de publicidade, de análise nem de rastreamento.",
+            "Não tomamos decisões sobre você baseadas só em processos automatizados.",
+            "Nunca pedimos a senha do seu e-mail principal ou do seu banco, nem seus códigos de verificação."
+          ]
+        },
+        {
+          "title": "Assistente automático do WhatsApp",
+          "before": [
+            "Quando você escreve para o nosso WhatsApp, um assistente automático pode responder primeiro, com um menu, botões e respostas escritas antes pela Aurora Studios.",
+            "Para escolher qual resposta enviar, o texto da sua mensagem passa por um modelo de inteligência artificial da Cloudflare. A IA só escolhe entre respostas aprovadas: não redige o que chega até você nem toma decisões sobre você."
+          ],
+          "list": [
+            "Orçamentos, pagamentos, reclamações e perguntas que ele não sabe responder são revisados por uma pessoa.",
+            "Você pode pedir para falar com uma pessoa a qualquer momento: responda 3, toque em “Hablar con asistente” ou peça por escrito.",
+            "O assistente não guarda suas mensagens, seu nome nem seu número: lembra cada conversa com um código cifrado que é apagado após 30 dias sem atividade.",
+            "A Kapso, nosso provedor de conexão com o WhatsApp, guarda as conversas. Desativamos o uso delas para melhorar os modelos da Kapso e as apagamos dentro dos prazos desta política.",
+            "A Cloudflare não usa esse conteúdo para treinar seus modelos nem o guarda depois de responder."
+          ]
+        },
+        {
+          "title": "Com quem compartilhamos seus dados",
+          "before": [
+            "Usamos serviços de terceiros e só compartilhamos o necessário para cada finalidade:"
+          ],
+          "list": [
+            "WhatsApp e Instagram, da Meta, para conversar com você e coordenar os serviços.",
+            "Netlify, que hospeda este site e registra dados técnicos das visitas.",
+            "Kapso, que conecta nosso WhatsApp ao assistente automático e guarda as conversas.",
+            "Cloudflare, que hospeda o assistente automático e processa o texto das mensagens para escolher a resposta.",
+            "Discord, para que os bots dos nossos clientes funcionem.",
+            "Provedores de hospedagem e armazenamento em nuvem, para publicar sites, hospedar bots e aplicativos e guardar arquivos e backups.",
+            "Registradores de domínios, como o NIC Chile, para registrar e renovar domínios.",
+            "Bancos e meios de pagamento, para receber pagamentos e fazer reembolsos.",
+            "Ferramentas de software, incluindo ferramentas de inteligência artificial, para apoiar o design, a programação, os textos, as imagens e as vozes. Nelas inserimos só o necessário para cada trabalho."
+          ],
+          "after": [
+            "Também podemos entregar dados a uma autoridade quando uma lei ou uma ordem judicial exigir."
+          ]
+        },
+        {
+          "title": "Dados fora do Chile",
+          "before": [
+            "Vários desses provedores têm servidores no exterior, principalmente nos Estados Unidos, por isso alguns dos seus dados podem ser guardados ou processados fora do Chile. Escolhemos provedores reconhecidos, com medidas de segurança adequadas e, quando a lei exigir, aplicaremos as garantias correspondentes."
+          ]
+        },
+        {
+          "title": "Dados que tratamos em nome dos nossos clientes",
+          "before": [
+            "Às vezes tratamos dados de pessoas ligadas aos nossos clientes: membros de um servidor do Discord, quem escreve ou compra no site de um cliente, usuários de um aplicativo ou pessoas que aparecem em um vídeo. Nesses casos, o cliente é o responsável por esses dados e nós agimos em seu nome:"
+          ],
+          "list": [
+            "Usamos esses dados só para o serviço contratado e conforme as instruções do cliente.",
+            "Mantemos esses dados em sigilo e com medidas de segurança razoáveis.",
+            "Não os usamos para fins próprios.",
+            "Ao terminar o serviço, devolvemos os dados ao cliente ou os apagamos, conforme combinado."
+          ],
+          "after": [
+            "Se seus dados estão no bot, no site ou no aplicativo de um dos nossos clientes, você pode exercer seus direitos diante desse cliente. Se escrever para nós, vamos ajudá-lo a responder."
+          ]
+        },
+        {
+          "title": "Por quanto tempo guardamos seus dados",
+          "list": [
+            "Conversas de orçamento que não viraram contrato: até 12 meses após o último contato.",
+            "Dados de clientes e contratos: enquanto durar o serviço e depois pelo tempo necessário para atender garantias, reclamações e ações legais.",
+            "Comprovantes de pagamento e documentos fiscais: o prazo exigido pela lei tributária.",
+            "Arquivos dos projetos: pelo menos 30 dias após a entrega final.",
+            "Dados de um serviço mensal encerrado: 30 dias, para entregá-los a você ou reativar o serviço.",
+            "Acessos e senhas que você compartilhar: só enquanto precisarmos deles.",
+            "Registro do assistente automático: um código por conversa, sem o conteúdo das mensagens, apagado após 30 dias sem atividade."
+          ],
+          "after": [
+            "Quando não precisamos mais dos dados, nós os apagamos de forma segura ou os anonimizamos."
+          ]
+        },
+        {
+          "title": "Como protegemos seus dados",
+          "list": [
+            "Pedimos só os acessos necessários e preferimos convites como colaborador ou acessos temporários.",
+            "Usamos senhas fortes e verificação em duas etapas.",
+            "Este site funciona com conexão criptografada (HTTPS).",
+            "Guardamos arquivos e acessos em contas protegidas e não os compartilhamos com pessoas de fora do serviço.",
+            "Revogamos os acessos de que não precisamos mais ao terminar cada projeto."
+          ]
+        },
+        {
+          "title": "Se houver um problema de segurança",
+          "before": [
+            "Se um incidente de segurança afetar seus dados, agiremos imediatamente para contê-lo, avisaremos você quando puder afetá-lo e, quando a lei exigir, informaremos a Agência de Proteção de Dados Pessoais."
+          ]
+        },
+        {
+          "title": "Este site e seu navegador",
+          "before": [
+            "Este site não usa cookies. Ele só guarda no seu navegador, com armazenamento local, as preferências que você escolhe: idioma, modo de cor e personalização. Esses dados não saem do seu dispositivo e você pode apagá-los quando quiser. Os detalhes estão na Política de cookies.",
+            "Se você clicar no WhatsApp, no Instagram ou no site de um cliente, sairá deste site e valerão as políticas dessas plataformas."
+          ]
+        },
+        {
+          "title": "Seus direitos",
+          "list": [
+            "Acesso: saber quais dados seus temos, para que os usamos e com quem os compartilhamos.",
+            "Retificação: corrigir dados inexatos ou incompletos.",
+            "Eliminação: pedir que apaguemos seus dados quando não forem mais necessários.",
+            "Oposição: pedir que não usemos seus dados para uma finalidade, como as promoções.",
+            "Portabilidade: receber seus dados em um formato de uso comum, quando a lei permitir.",
+            "Bloqueio: pedir que suspendamos temporariamente o uso enquanto analisamos um pedido.",
+            "Retirar seu consentimento quando quiser, sem afetar o que foi feito antes."
+          ],
+          "after": [
+            "Esses direitos são exercidos sem custo, nos termos e com as exceções previstas em lei."
+          ]
+        },
+        {
+          "title": "Como exercer seus direitos",
+          "list": [
+            "Escreva para nós pelo WhatsApp +56 9 2099 9516 ou pelo Instagram @aurorastudioscl e diga qual direito quer exercer.",
+            "Podemos pedir que você confirme sua identidade, por exemplo escrevendo do mesmo número ou conta que usou antes.",
+            "Responderemos dentro dos prazos previstos em lei.",
+            "Se não ficar satisfeito, você pode recorrer à Agência de Proteção de Dados Pessoais, quando estiver em funcionamento, ou à Justiça. Se for consumidor, também ao SERNAC."
+          ],
+          "after": [
+            "Você pode escrever algo assim: “Olá, Aurora Studios. Quero exercer meu direito de acesso (ou o que for o caso) sobre meus dados. Meu nome é …, e falei com vocês pelo …”."
+          ]
+        },
+        {
+          "title": "Menores de idade",
+          "before": [
+            "Nossos serviços são contratados por pessoas maiores de 18 anos ou com a autorização da mãe, do pai ou do representante legal. Só tratamos dados de menores com essa autorização e com cuidado especial. Se descobrirmos que recebemos dados de um menor sem autorização, vamos apagá-los."
+          ]
+        },
+        {
+          "title": "Comunicações comerciais",
+          "before": [
+            "Só enviamos novidades ou promoções se você aceitar, e você pode deixar de recebê-las quando quiser com uma mensagem simples. Lembretes de pagamento e avisos sobre seu serviço não são publicidade: fazem parte do serviço."
+          ]
+        },
+        {
+          "title": "Mudanças nesta política",
+          "before": [
+            "Podemos atualizar esta política por mudanças legais, novos serviços ou novas ferramentas, especialmente com a entrada em vigor da Lei nº 21.719. Cada mudança é publicada nesta página com a sua data. Se uma mudança exigir seu consentimento, vamos pedi-lo antes de aplicá-la."
+          ]
+        },
+        {
+          "title": "Contato",
+          "before": [
+            "Se tiver dúvidas sobre seus dados ou esta política, fale conosco pelo WhatsApp +56 9 2099 9516 ou pelo Instagram @aurorastudioscl."
+          ]
+        }
+      ]
+    },
+    "notice": {
+      "label": "Aviso de cookies",
+      "text": "Este site não usa cookies de publicidade nem de análise. Ele só guarda as suas preferências neste navegador.",
+      "accept": "Entendi",
+      "more": "Política de cookies"
+    }
+  },
+  "notFound": {
+    "code": "Erro 404",
+    "title": "Esta página não existe.",
+    "text": "O link pode estar digitado errado ou a página pode ter mudado de lugar.",
+    "back": "Voltar ao início"
+  },
+  "error": {
+    "title": "Não conseguimos carregar a página.",
+    "text": "Recarregue para tentar de novo.",
+    "reload": "Recarregar"
+  },
+  "extra": {
+    "ring": {
+      "label": "Girar o anel e fazer a ola",
+      "hint": "Gire o anel"
+    },
+    "scroll": "Role para descobrir",
+    "ribbon": [
+      "Bots de Discord",
+      "Sites",
+      "Reels",
+      "Vídeos para YouTube",
+      "Projetos sob medida"
+    ],
+    "servicesNav": "Escolher serviço",
+    "screens": "Telas de {n}",
+    "cover": "Página inicial",
+    "pet": "Dar oi para o robô",
+    "video": {
+      "title": "Veja em um minuto",
+      "play": "Ver o vídeo",
+      "note": "Voz em espanhol com legendas em português",
+      "chapters": "Partes do vídeo",
+      "names": [
+        "Olá",
+        "Conversamos sobre sua ideia",
+        "Definimos a solução",
+        "Criamos e desenvolvemos",
+        "Testamos e entregamos",
+        "O que sempre cumprimos",
+        "Vamos começar?"
+      ]
+    },
+    "app": {
+      "title": "Em breve, *nosso app.*",
+      "text": "Atendimento ao cliente e todos os nossos serviços no seu bolso, no Android e no iPhone.",
+      "points": [
+        "Peça orçamento pelo celular",
+        "Preços sempre à vista",
+        "Fale direto com a gente"
+      ],
+      "cta": "Me avisem quando sair",
+      "message": "Olá, Aurora Studios! Me avisem quando o app sair.",
+      "nav": "App",
+      "alt": "O app da Aurora Studios em um celular: a tela inicial, os serviços, os projetos e o orçamento"
+    },
+    "progress": "{n} de 8 prontos",
+    "preview": "Assim sua mensagem vai chegar",
+    "write": "Fale com a gente",
+    "sound": "Com som",
+    "sent": "Pronto!"
+  }
+}

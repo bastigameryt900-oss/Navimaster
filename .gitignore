@@ -20,6 +20,10 @@
 # production
 /build
 
+# la web ya construida (npm run web)
+/web/sitio/
+/web/vista/
+
 # misc
 .DS_Store
 *.pem

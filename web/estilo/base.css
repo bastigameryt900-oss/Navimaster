@@ -1,0 +1,342 @@
+@font-face {
+  font-family: Anybody;
+  src: url("../fuentes/anybody.woff2") format("woff2");
+  font-weight: 100 900;
+  font-stretch: 50% 150%;
+  font-display: swap;
+}
+@font-face {
+  font-family: Rubik;
+  src: url("../fuentes/rubik.woff2") format("woff2");
+  font-weight: 300 900;
+  font-display: swap;
+}
+
+/*
+ * --dia va de 0 (noche) a 1 (día): cliente/ajustes.ts la mueve cuadro a cuadro y de
+ * ella salen todos los colores de la página. Los seis vivos no cambian, salvo en modo daltónico.
+ */
+@property --dia {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+@property --abre {
+  syntax: "<angle>";
+  inherits: true;
+  initial-value: 0deg;
+}
+
+:root {
+  /* Los mismos valores que lib/paleta.ts */
+  --rojo: #e8193a;
+  --naranja: #ff7a1a;
+  --amarillo: #ffc91f;
+  --verde: #12b76a;
+  --celeste: #2bb8f5;
+  --azul: #2a46f0;
+  --rojo-hondo: #a80f38;
+  --naranja-claro: #ffa552;
+  --amarillo-claro: #ffe27a;
+  --verde-hondo: #067a4c;
+  --celeste-claro: #a4e2ff;
+  --azul-hondo: #1a2a9e;
+  --noche: #0b1046;
+  --whatsapp: #25d366;
+  /* El color de la bola: es el de acento, y se elige en Personalizar. */
+  --bola: var(--amarillo);
+
+  --fondo: #fff;
+  --superficie: #eef2ff;
+  --superficie-2: #dde5ff;
+  --texto: #0b1046;
+  --suave: #474d7e;
+  --pagina: var(--fondo);
+  --sobre-pagina: var(--texto);
+  --linea: #0b104626;
+  --linea-fuerte: #0b104694;
+  --foco: #2a46f0;
+  --error: #c4123a;
+  --principal: var(--texto);
+  --sobre-principal: var(--fondo);
+
+  --arriba: env(safe-area-inset-top, 0px);
+  --abajo: env(safe-area-inset-bottom, 0px);
+  --costados: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
+  --margen: max(20px, 4.4vw, var(--costados));
+  --cabecera: 88px;
+
+  --muelle: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --muelle-suave: cubic-bezier(0.22, 1.1, 0.36, 1);
+  --salida: cubic-bezier(0.23, 1, 0.32, 1);
+  --letra-titular: Anybody, "Arial Black", ui-sans-serif, system-ui, sans-serif;
+}
+@supports (transition-timing-function: linear(0, 1)) {
+  :root {
+    --muelle: linear(0, 0.147, 0.467, 0.805, 1.063, 1.203, 1.232, 1.187, 1.109, 1.032, 0.977, 0.95, 0.947, 0.959, 0.978, 0.995, 1.007, 1.012, 1.012, 1.009, 1.004, 1, 0.998, 0.997, 0.997, 0.998, 1);
+    --muelle-suave: linear(0, 0.051, 0.171, 0.322, 0.477, 0.62, 0.743, 0.841, 0.916, 0.969, 1.004, 1.025, 1.035, 1.038, 1.037, 1.032, 1.026, 1.02, 1.015, 1.01, 1.006, 1.003, 1.001, 1, 0.999, 0.999, 1);
+  }
+}
+@supports (color: color-mix(in srgb-linear, red calc(1 * 50%), blue)) {
+  :root {
+    /* De la noche al día se pasa por un cielo celeste, no por un gris: primero --d1 y después --d2. */
+    --d1: calc(clamp(0, var(--dia) * 2, 1) * 100%);
+    --d2: calc(clamp(0, var(--dia) * 2 - 1, 1) * 100%);
+    --t: calc(clamp(0, (var(--dia) - 0.18) * 4, 1) * 100%);
+    --fondo: color-mix(in srgb-linear, #fff var(--d2), color-mix(in srgb-linear, #6cc4ff var(--d1), #0b1046));
+    --superficie: color-mix(in srgb-linear, #eef2ff var(--d2), color-mix(in srgb-linear, #97d6ff var(--d1), #171f66));
+    --superficie-2: color-mix(in srgb-linear, #dde5ff var(--d2), color-mix(in srgb-linear, #b4e1ff var(--d1), #26318c));
+    --texto: color-mix(in srgb-linear, #0b1046 var(--t), #fff);
+    --suave: color-mix(in srgb-linear, #474d7e var(--t), #c5ccf5);
+    --linea: color-mix(in srgb-linear, #0b104626 var(--t), #ffffff2e);
+    --linea-fuerte: color-mix(in srgb-linear, #0b104694 var(--t), #ffffff94);
+    --foco: color-mix(in srgb-linear, #2a46f0 var(--t), #a4e2ff);
+    --error: color-mix(in srgb-linear, #c4123a var(--t), #ff9bab);
+  }
+}
+html[data-theme="dark"] {
+  --dia: 0;
+  color-scheme: dark;
+}
+html[data-palette="calabaza"] {
+  --bola: #ff9f45;
+}
+html[data-palette="neon"] {
+  --bola: #c8f04a;
+}
+html[data-palette="bosque"] {
+  --bola: #7ddfb0;
+}
+/* Daltónico: los seis colores que se distinguen con cualquier tipo de visión (Okabe e Ito). */
+html[data-theme="daltonic"] {
+  --rojo: #d55e00;
+  --naranja: #e69f00;
+  --amarillo: #f0e442;
+  --verde: #009e73;
+  --celeste: #56b4e9;
+  --azul: #0072b2;
+  --rojo-hondo: #8f3f00;
+  --naranja-claro: #f3c55f;
+  --amarillo-claro: #f8f2a0;
+  --verde-hondo: #00664b;
+  --celeste-claro: #b9dff5;
+  --azul-hondo: #004b78;
+  --bola: var(--amarillo);
+  --foco: #005f8f;
+}
+
+/* ---------- Cada color, con lo que se lee encima y su segundo tono ---------- */
+[data-mundo="azul"] {
+  --mundo: var(--azul);
+  --mundo-2: var(--azul-hondo);
+  --sobre-mundo: #fff;
+}
+[data-mundo="rojo"] {
+  --mundo: var(--rojo);
+  --mundo-2: var(--rojo-hondo);
+  --sobre-mundo: #fff;
+}
+[data-mundo="amarillo"] {
+  --mundo: var(--amarillo);
+  --mundo-2: var(--amarillo-claro);
+  --sobre-mundo: var(--noche);
+}
+[data-mundo="verde"] {
+  --mundo: var(--verde);
+  --mundo-2: #7be3b1;
+  --sobre-mundo: var(--noche);
+}
+[data-mundo="naranja"] {
+  --mundo: var(--naranja);
+  --mundo-2: var(--naranja-claro);
+  --sobre-mundo: var(--noche);
+}
+[data-mundo="celeste"] {
+  --mundo: var(--celeste);
+  --mundo-2: var(--celeste-claro);
+  --sobre-mundo: var(--noche);
+}
+html[data-theme="daltonic"] [data-mundo="rojo"] {
+  --mundo-2: #f29a57;
+  --sobre-mundo: #0b1046;
+}
+/* Lo que se pinta entero de su color le presta sus tonos a todo lo que lleva dentro. */
+.color {
+  --fondo: var(--mundo);
+  --superficie: var(--mundo-2);
+  --superficie-2: var(--mundo-2);
+  --texto: var(--sobre-mundo);
+  --suave: var(--sobre-mundo);
+  --linea: color-mix(in srgb, var(--sobre-mundo) 22%, transparent);
+  --linea-fuerte: color-mix(in srgb, var(--sobre-mundo) 62%, transparent);
+  --foco: var(--sobre-mundo);
+  --principal: var(--sobre-mundo);
+  --sobre-principal: var(--mundo);
+  background: var(--mundo);
+  color: var(--sobre-mundo);
+}
+[data-mundo="azul"].color,
+[data-mundo="rojo"].color {
+  --sobre-principal: #0b1046;
+}
+/* Siempre de noche, también en modo claro. */
+.noche {
+  --fondo: #0b1046;
+  --superficie: #171f66;
+  --superficie-2: #26318c;
+  --texto: #fff;
+  --suave: #c5ccf5;
+  --linea: #ffffff2e;
+  --linea-fuerte: #ffffff94;
+  --foco: #a4e2ff;
+  --principal: #fff;
+  --sobre-principal: #0b1046;
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+*,
+::before,
+::after {
+  box-sizing: border-box;
+}
+html {
+  color-scheme: light;
+  background: var(--fondo);
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+  scroll-padding-top: 96px;
+  scrollbar-gutter: stable;
+}
+html[data-text="large"] {
+  font-size: 112.5%;
+}
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font: 400 1.0625rem/1.55 Rubik, ui-sans-serif, system-ui, sans-serif;
+  overflow-x: clip;
+  overflow-wrap: break-word;
+}
+h1,
+h2,
+h3,
+h4,
+p,
+ul,
+ol,
+dl,
+dd,
+figure,
+blockquote,
+fieldset {
+  margin: 0;
+  padding: 0;
+}
+ul,
+ol {
+  list-style: none;
+}
+fieldset {
+  min-width: 0;
+  border: 0;
+}
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--letra-titular);
+  font-weight: 900;
+  font-stretch: 112%;
+  line-height: 1.04;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+h1:focus,
+h2:focus,
+h3:focus,
+main:focus {
+  outline: none;
+}
+p {
+  text-wrap: pretty;
+}
+a {
+  color: inherit;
+  text-underline-offset: 0.18em;
+  text-decoration-thickness: 0.09em;
+}
+b {
+  font-weight: 650;
+}
+img,
+video,
+svg {
+  display: block;
+  max-width: 100%;
+}
+img,
+video {
+  height: auto;
+}
+img {
+  -webkit-user-drag: none;
+  user-select: none;
+}
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+button,
+label,
+summary {
+  user-select: none;
+  -webkit-user-select: none;
+}
+button,
+a,
+summary,
+label {
+  touch-action: manipulation;
+}
+[hidden] {
+  display: none !important;
+}
+:focus-visible {
+  outline: 3px solid var(--foco);
+  outline-offset: 3px;
+}
+::selection {
+  background: var(--bola);
+  color: var(--noche);
+}
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+.ancho {
+  width: min(100% - 2 * var(--margen), 1320px);
+  margin-inline: auto;
+}
+.de-noche {
+  opacity: calc(1 - var(--dia));
+}
+html:not(.js) :is([data-modo], .abre-menu, [data-abre], .portada-asa, .portada-pista, .robot-asa, .cine-play, .discord-comandos, .juguetes, .muestra, .propio-muestras, .avance, .previa) {
+  display: none;
+}

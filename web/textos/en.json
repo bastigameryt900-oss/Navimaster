@@ -1,0 +1,973 @@
+{
+  "meta": {
+    "title": "Aurora Studios AI Development | Websites and Discord bots from Chile",
+    "description": "Aurora Studios builds custom websites, Discord bots, Reels and YouTube videos, with published prices in Chilean pesos and direct contact on WhatsApp.",
+    "ogTitle": "Aurora Studios AI Development | Technology that powers your ideas",
+    "ogDescription": "Custom websites, Discord bots, Reels and YouTube videos, made in Chile. Request a quote on WhatsApp.",
+    "ogImageAlt": "Aurora Studios AI Development: technology that powers your ideas",
+    "jsonLdDescription": "Custom websites and Discord bots, plus Reels and YouTube video editing and creation."
+  },
+  "common": {
+    "skip": "Skip to content",
+    "newTab": "(opens in a new tab)",
+    "close": "Close",
+    "from": "from",
+    "location": "Valparaíso Region, Chile"
+  },
+  "lang": {
+    "label": "Language",
+    "suggest": {
+      "question": "Would you rather read this site in English?",
+      "accept": "View in English",
+      "dismiss": "No, thanks"
+    }
+  },
+  "nav": {
+    "label": "Main",
+    "footerLabel": "Footer",
+    "items": {
+      "inicio": "Home",
+      "servicios": "Services",
+      "nosotros": "About",
+      "proyectos": "Work",
+      "preguntas": "FAQ",
+      "contacto": "Contact"
+    },
+    "quote": "Get a quote",
+    "home": "go to the home page",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu",
+    "menu": "Menu"
+  },
+  "hero": {
+    "title": "Technology that powers *your ideas.*",
+    "lead": "We build custom websites, Discord bots and videos from Chile’s Valparaíso Region. Published prices and direct contact on WhatsApp.",
+    "ctaPrimary": "Get a quote",
+    "ctaWhatsapp": "Message us on WhatsApp",
+    "ctaSecondary": "See services and prices",
+    "ctaProjects": "See our work",
+    "quickLabel": "Get a quote for:",
+    "coverAlt": "Al Paso Food Truck home page on a computer: a sandwich next to the headline Sabor que te deja sin palabras",
+    "mobileAlt": "The same Al Paso Food Truck website on a phone",
+    "caption": "Real screenshot of the website we built for {n}."
+  },
+  "proof": {
+    "label": "Clients with a live website:",
+    "reviews": {
+      "uno": "1 five-star review",
+      "varios": "{n} five-star reviews"
+    }
+  },
+  "bot": {
+    "title": "Aurora Bot",
+    "channel": "quotes",
+    "demo": "Demo",
+    "logLabel": "Conversation with Aurora Bot",
+    "commandsLabel": "Bot commands",
+    "you": "You",
+    "youUsed": "You used",
+    "typing": "typing…",
+    "welcome": "Hi, I’m the Aurora Studios bot. Pick a command and I’ll answer straight away.",
+    "commands": {
+      "servicios": "/services",
+      "precios": "/pricing",
+      "contacto": "/contact"
+    },
+    "servicesIntro": "Here’s what we do:",
+    "pricesIntro": "Published prices, in Chilean pesos:",
+    "contactIntro": "Message us and we’ll reply with a clear quote:",
+    "caption": "Demo bot. It answers with the real services, prices and contact details from this website."
+  },
+  "projects": {
+    "title": "Selected *work*",
+    "lead": "Real websites, built for real clients. Open them and see them working.",
+    "client": "Client",
+    "visit": "Visit website",
+    "similar": "I want a site like this",
+    "details": "Screenshots of the live website",
+    "items": {
+      "kenpo": {
+        "category": "Website",
+        "description": "A website for a Kenpo Karate academy in Concón, Chile: history and lineage, belt system, dojo gallery, timetable and WhatsApp contact. It has a private area for students, and the client edits the content from a panel.",
+        "coverAlt": "Kenpo Karate Power Evolution home page: students in a fighting stance inside the dojo",
+        "mobileAlt": "The Kenpo Karate Power Evolution website on a phone",
+        "details": {
+          "cinturones": "Belt system, grade by grade",
+          "filosofia": "The dojo’s philosophy and values",
+          "contacto": "Timetable and a form that opens WhatsApp"
+        }
+      },
+      "alpaso": {
+        "category": "Website",
+        "description": "A website for a food truck: menu with prices and filters, photo gallery and an order builder that adds up the total and sends it on WhatsApp to skip the queue.",
+        "coverAlt": "Al Paso Food Truck menu with photos and prices for each sandwich",
+        "mobileAlt": "The Al Paso Food Truck menu on a phone",
+        "details": {
+          "pedido": "Order builder with an estimated total",
+          "galeria": "Gallery with real photos from the truck",
+          "destacados": "Featured sandwiches with their price"
+        }
+      }
+    },
+    "demo": {
+      "title": "Aurora Bot, live",
+      "category": "Demo Discord bot",
+      "text": "This isn’t a client project: it’s a sample bot so you can see how one of ours replies. Pick a command and it answers with the real services, prices and contact details from this website.",
+      "cta": "Get a quote for a bot"
+    },
+    "own": {
+      "text": "We built this website too: three languages, light and dark modes, and colours you can change to your taste.",
+      "cta": "Try it: customise this site"
+    }
+  },
+  "reviews": {
+    "cta": "Start my project",
+    "stars": "{n} out of 5 stars",
+    "translatedNote": "Translated from Spanish",
+    "items": {
+      "yahir": "I’m very happy with the website. It turned out just as I wanted, and the best part is that I’ve been able to change some of the content myself. It was also built very quickly and was up and running for users in no time.",
+      "alpaso": "Really good website, I loved it."
+    }
+  },
+  "about": {
+    "title": "Why *Aurora Studios*?",
+    "statement": "We are Aurora Studios AI Development, a technology studio from the Valparaíso Region in Chile. We build custom Discord bots, websites, Reels and YouTube videos, with direct support throughout the whole project.",
+    "cta": "Let’s talk on WhatsApp",
+    "servicesCta": "See services",
+    "commitmentsTitle": "What we agree with you before we start",
+    "commitments": [
+      {
+        "title": "Price confirmed before we start",
+        "text": "We agree the price with you before any work begins."
+      },
+      {
+        "title": "No surprise charges",
+        "text": "We don’t charge anything extra without telling you and getting your OK first."
+      },
+      {
+        "title": "Everything defined up front",
+        "text": "Features, timing and revisions are set before you confirm your order."
+      },
+      {
+        "title": "Your material stays yours",
+        "text": "We don’t claim rights over the logos, photos and copy that are already yours."
+      }
+    ],
+    "termsCta": "Read the terms and conditions"
+  },
+  "prefs": {
+    "open": "Customise",
+    "title": "Customise the site",
+    "lead": "Adjust colours, motion and text size to your taste. It’s saved in this browser.",
+    "palette": {
+      "label": "Accent colour",
+      "names": {
+        "aurora": "Sunrise",
+        "calabaza": "Sunset",
+        "neon": "Lime",
+        "bosque": "Mint"
+      },
+      "daltonicNote": "Colour-blind mode uses a special palette that keeps colours easy to tell apart."
+    },
+    "motion": {
+      "label": "Motion",
+      "names": {
+        "full": "Normal",
+        "reduced": "Reduced"
+      },
+      "systemNote": "Your system asks for less motion, so we keep it reduced."
+    },
+    "text": {
+      "label": "Text size",
+      "names": {
+        "normal": "Normal",
+        "large": "Large"
+      }
+    },
+    "reset": "Reset",
+    "done": "Done",
+    "footerLink": "Customise design"
+  },
+  "services": {
+    "title": "Services and *prices*",
+    "lead": "Bots, websites and videos made to measure, with clear prices from the very first message.",
+    "items": {
+      "bots": {
+        "name": "Discord bots",
+        "description": "Custom bots for communities, servers and businesses.",
+        "benefit": "Your server moderates and organises itself, even when you’re away.",
+        "priceNotes": [
+          "Without hosting",
+          "With hosting"
+        ],
+        "features": [
+          "Custom commands and features",
+          "Moderation, roles and welcome messages",
+          "Optional hosting so it runs 24/7"
+        ]
+      },
+      "web": {
+        "name": "Websites",
+        "description": "Design and development of modern, fast, mobile-friendly websites.",
+        "benefit": "Your customers find you and message you straight from their phone.",
+        "priceNotes": [
+          "Without a domain",
+          "With a yearly domain"
+        ],
+        "features": [
+          "Designed for mobile",
+          "Direct contact on WhatsApp",
+          "Basic technical SEO included"
+        ]
+      },
+      "reels": {
+        "name": "Reels",
+        "description": "Editing for your Reels, or the whole short video created for you, vertical and ready to publish.",
+        "benefit": "You post short videos with professional pacing and finish, without spending hours editing.",
+        "priceNotes": [
+          "Editing",
+          "Creation"
+        ],
+        "features": [
+          "Vertical format for Reels",
+          "Editing of footage you’ve already recorded",
+          "Full video creation"
+        ]
+      },
+      "video": {
+        "name": "YouTube videos",
+        "description": "Editing for long YouTube videos, or the whole video created for you, ready to publish.",
+        "benefit": "Your channel publishes professionally finished videos without you doing the editing.",
+        "priceNotes": [
+          "Editing",
+          "Creation"
+        ],
+        "features": [
+          "Long videos for your channel",
+          "Editing of footage you’ve already recorded",
+          "Full video creation"
+        ]
+      }
+    },
+    "custom": {
+      "name": "Custom project",
+      "title": "Got a different idea?",
+      "text": "Integrations, automations or something that isn’t on the list. Tell us about it and we’ll quote it to measure.",
+      "cta": "Get a custom quote",
+      "price": "Depends on scope"
+    },
+    "cta": "Get a quote for this",
+    "currencyNote": "All prices are in Chilean pesos (CLP).",
+    "ask": "Ask on WhatsApp",
+    "askMessage": "Hi Aurora Studios, I’d like to know more about {n}.",
+    "seeProjects": "See real projects",
+    "seeProcess": "How we work",
+    "includes": "Includes",
+    "tryBot": "Try the demo bot"
+  },
+  "process": {
+    "title": "How we *work*",
+    "lead": "A short, transparent process, from your idea to delivery.",
+    "cta": "Get started",
+    "faqCta": "Read the FAQ",
+    "step": "Step",
+    "steps": [
+      {
+        "title": "We talk about your idea",
+        "text": "Message us on WhatsApp or through the form and tell us what you need and why."
+      },
+      {
+        "title": "We define the solution",
+        "text": "We agree on scope, timing and a clear quote before we start."
+      },
+      {
+        "title": "We design and build",
+        "text": "We build your bot, website or video and fine-tune the details with you."
+      },
+      {
+        "title": "We test and deliver",
+        "text": "We check that everything works, publish or install it and show you how to use it."
+      }
+    ]
+  },
+  "faq": {
+    "title": "Frequently asked *questions*",
+    "lead": "What people ask us most before starting a project.",
+    "more": "Can’t find your answer?",
+    "formCta": "Go to the form",
+    "moreCta": "Message us on WhatsApp",
+    "items": [
+      {
+        "id": "contratar",
+        "q": "How do I hire you?",
+        "a": [
+          "Message us on WhatsApp or fill in the quote form. We reply with a clear proposal and, if it works for you, we get started on your project."
+        ]
+      },
+      {
+        "id": "cotizar",
+        "q": "How do I request a quote?",
+        "a": [
+          "Fill in the form on this page. When you send it, WhatsApp opens with your request ready to go.",
+          "You can also message us directly at {whatsapp}."
+        ]
+      },
+      {
+        "id": "proceso",
+        "q": "How does a project work?",
+        "a": [
+          "In four steps: we talk about your idea, define the solution with scope, timing and price, design and build it, and finally test and deliver it."
+        ]
+      },
+      {
+        "id": "informacion",
+        "q": "What information should I send?",
+        "a": [
+          "What you need and why, the most important features, references you like and the timing you have in mind.",
+          "If you already have a logo, copy or photos, share them. For a bot, tell us about your server and the commands you have in mind. For a video, share your footage and examples of the style you want."
+        ]
+      },
+      {
+        "id": "precios",
+        "q": "How much does it cost?",
+        "a": [
+          "Discord bots start at {bots}, websites at {web}, Reels at {reels} and YouTube videos at {video}, in Chilean pesos. Custom projects are quoted by scope."
+        ]
+      }
+    ]
+  },
+  "quote": {
+    "title": "Tell us about your *project*",
+    "lead": "Fill in the form and WhatsApp will open with your request ready to send. We’ll reply with a clear quote.",
+    "pricesTitle": "Published prices",
+    "required": "required",
+    "fields": {
+      "name": {
+        "label": "Name",
+        "placeholder": "Olivia Hart…"
+      },
+      "email": {
+        "label": "Email",
+        "placeholder": "name@email.com"
+      },
+      "whatsapp": {
+        "label": "WhatsApp",
+        "placeholder": "+44 7700 900123",
+        "hint": "Include your country code, for example +44. Chilean numbers also work without +56."
+      },
+      "service": {
+        "label": "Service",
+        "placeholder": "Choose a service"
+      },
+      "budget": {
+        "label": "Approximate budget",
+        "placeholder": "Choose a range (CLP)"
+      },
+      "language": {
+        "label": "Preferred language"
+      },
+      "description": {
+        "label": "Project description",
+        "placeholder": "What do you need? Goal, features, timing, references…"
+      }
+    },
+    "budgets": {
+      "lt50": "Under $50,000",
+      "50to90": "$50,000 to $90,000",
+      "90to150": "$90,000 to $150,000",
+      "gt150": "Over $150,000",
+      "unknown": "Not sure yet"
+    },
+    "languages": {
+      "es": "Spanish",
+      "en": "English",
+      "pt": "Portuguese"
+    },
+    "privacy": {
+      "label": "I agree that Aurora Studios uses this data only to reply to my request.",
+      "link": "Read the privacy notice"
+    },
+    "errors": {
+      "nameRequired": "Enter your name.",
+      "emailInvalid": "Check your email. Example: name@email.com",
+      "whatsappInvalid": "Enter a valid WhatsApp number with its country code. Example: +44 7700 900123",
+      "serviceRequired": "Choose the service you need.",
+      "budgetRequired": "Choose a range, or the Not sure yet option.",
+      "descriptionShort": "Tell us a bit more: at least 20 characters, you have {n}.",
+      "descriptionLong": "Summarise your idea in under 1200 characters.",
+      "privacyRequired": "Accept the privacy notice to continue."
+    },
+    "errorSummary": {
+      "uno": "Check 1 field before sending:",
+      "varios": "Check {n} fields before sending:"
+    },
+    "submit": "Request a quote",
+    "note": "WhatsApp will open. We don’t store your data on this website.",
+    "sent": {
+      "title": "Your request is ready in WhatsApp",
+      "body": "We opened WhatsApp with your message. Send it from there so it reaches us; we’ll reply as soon as we can.",
+      "blocked": "Your browser didn’t let WhatsApp open automatically. Open it with the button and send the message from there.",
+      "open": "Open WhatsApp",
+      "reset": "Request another quote"
+    },
+    "message": {
+      "greeting": "Hi Aurora Studios, I’d like a quote for a project.",
+      "name": "Name",
+      "email": "Email",
+      "whatsapp": "WhatsApp",
+      "service": "Service",
+      "budget": "Approximate budget",
+      "language": "Preferred language",
+      "description": "Description"
+    }
+  },
+  "contact": {
+    "title": "Let’s talk about your *next project.*",
+    "greeting": "Hi Aurora Studios, I’d like to talk about a project.",
+    "whatsapp": "WhatsApp",
+    "quoteCta": "Get a quote now",
+    "instagram": "Instagram",
+    "location": "Location",
+    "qrTitle": "Scan to message us from your phone",
+    "qrAlt": "QR code that opens our WhatsApp"
+  },
+  "footer": {
+    "tagline": "Custom Discord bots, websites, Reels and YouTube videos.",
+    "navTitle": "Navigation",
+    "servicesTitle": "Services",
+    "contactTitle": "Contact",
+    "prefsTitle": "Preferences",
+    "rights": "All rights reserved.",
+    "legalTitle": "Legal information",
+    "whatsappLabel": "Aurora Studios on WhatsApp",
+    "instagramLabel": "Aurora Studios on Instagram"
+  },
+  "theme": {
+    "label": "Colour mode",
+    "names": {
+      "dark": "Dark mode",
+      "light": "Light mode",
+      "daltonic": "Colour-blind mode"
+    },
+    "short": {
+      "dark": "Dark",
+      "light": "Light",
+      "daltonic": "Colour-blind"
+    }
+  },
+  "privacy": {
+    "title": "Privacy notice",
+    "body": [
+      "This website doesn’t use cookies, advertising or analytics tools.",
+      "The quote form doesn’t send your data to any server: it prepares a message that you choose to send on WhatsApp. We only use that data to reply to your request.",
+      "In your browser we only store your preferences (language, colour mode and customisation) so we can remember them on your next visit. The details are in the Cookie policy.",
+      "If you’d like us to delete the conversation or your contact details, ask us on WhatsApp or Instagram."
+    ]
+  },
+  "floating": {
+    "top": "Back to top"
+  },
+  "legal": {
+    "back": "Back to the home page",
+    "updated": "Last updated: {n}.",
+    "contents": "On this page",
+    "related": "Other documents",
+    "translationNote": "This is an English translation of the original Spanish document, provided for reference.",
+    "tagline": "Technology that powers your ideas.",
+    "terms": {
+      "nav": "Terms and conditions",
+      "title": "Terms and conditions",
+      "metaTitle": "Terms and conditions | Aurora Studios AI Development",
+      "metaDescription": "How Aurora Studios works with clients: services, payments, delivery, revisions, cancellations, Discord bots, websites and privacy.",
+      "intro": [
+        "Welcome to Aurora Studios AI Development. By hiring any of our services, the client accepts the following terms and conditions. Our goal is to offer quality digital services, with transparency, responsibility and clear communication."
+      ],
+      "sections": [
+        {
+          "title": "Services offered",
+          "before": [
+            "Aurora Studios offers digital services, which may include:"
+          ],
+          "list": [
+            "Development and customisation of Discord bots.",
+            "Website design and development.",
+            "Video editing and promotional content.",
+            "Other digital services previously agreed with the client."
+          ],
+          "after": [
+            "Features, functionality, timelines and prices will be defined before each order is confirmed."
+          ]
+        },
+        {
+          "title": "Payments and prices",
+          "list": [
+            "All prices are in Chilean pesos (CLP), unless stated otherwise.",
+            "The agreed price must be confirmed before work begins.",
+            "Any additional feature, major change or request outside the initial agreement may have an extra cost, which must be communicated and accepted beforehand.",
+            "Third-party costs, such as domains, external services, licences or payment platforms, will be disclosed when they apply.",
+            "No additional charges will be made without informing the client first."
+          ]
+        },
+        {
+          "title": "Development and delivery",
+          "list": [
+            "Delivery times are estimates and depend on the complexity of the project.",
+            "The client must provide the necessary resources, texts, images and other information in good time.",
+            "If significant delays occur, the client will be informed when appropriate.",
+            "The delivery will include the features expressly agreed when the service was hired."
+          ]
+        },
+        {
+          "title": "Changes and revisions",
+          "list": [
+            "The revisions included will be defined when the service is hired.",
+            "Minor changes may be made within the agreed scope.",
+            "New features, complete redesigns or changes that considerably alter the original project may be quoted separately.",
+            "No additional work will be charged without the client’s prior acceptance."
+          ]
+        },
+        {
+          "title": "Cancellations and refunds",
+          "list": [
+            "Cancellation requests must be made through the official channels.",
+            "If work has not yet started, the corresponding refund will be assessed according to what was agreed and the applicable regulations.",
+            "If the project is already in development, any refund will be assessed taking into account the work done, justified expenses and the consumer’s legal rights.",
+            "If Aurora Studios cannot deliver the service hired, a suitable solution will be sought with the client.",
+            "These conditions do not limit any non-waivable rights established by the applicable legislation."
+          ]
+        },
+        {
+          "title": "Discord bots",
+          "list": [
+            "The client is responsible for how they use the bot once delivered.",
+            "Features will be limited to what was agreed when hiring.",
+            "Operation may depend on Discord, external services, permissions, servers and changes to their platforms.",
+            "Hosting, maintenance and support are included only when expressly hired or agreed.",
+            "Permanent availability is not guaranteed when there are third-party dependencies or interruptions beyond our control."
+          ]
+        },
+        {
+          "title": "Websites, domains and hosting",
+          "list": [
+            "The domain, hosting and other external services are included only if they appear in the purchase agreement.",
+            "Domains are subject to their registrars’ policies and renewal periods.",
+            "The client must renew the services they are responsible for to avoid interruptions.",
+            "A particular position on Google, a specific number of visits or concrete business results are not guaranteed.",
+            "External integrations are subject to the availability and conditions of their respective providers."
+          ]
+        },
+        {
+          "title": "Intellectual property and usage rights",
+          "list": [
+            "Usage rights and the delivery of project files will be defined in the corresponding agreement.",
+            "The client must be authorised to use the logos, images, videos, texts and other materials they provide.",
+            "Third-party materials will not be knowingly used without the necessary authorisation or licence.",
+            "Third-party tools, libraries and components keep their respective licences.",
+            "Aurora Studios will not claim rights over client materials that the client already legitimately owns."
+          ]
+        },
+        {
+          "title": "Client responsibilities",
+          "before": [
+            "The client agrees to:"
+          ],
+          "list": [
+            "Provide correct and sufficient information.",
+            "Review the order details before approving it.",
+            "Use the services legally and responsibly.",
+            "Not request features intended for fraud, data theft, malware distribution or breaking into systems.",
+            "Keep their passwords, accounts and credentials secure."
+          ]
+        },
+        {
+          "title": "Support and maintenance",
+          "before": [
+            "Support after delivery depends on the service hired. Fixes for errors attributable to the delivered work will be handled according to the agreed conditions. New features, changes requested by the client and problems caused by third parties may require an additional quote."
+          ]
+        },
+        {
+          "title": "Privacy and data protection",
+          "before": [
+            "Aurora Studios will process personal data in accordance with the applicable legislation and will use the information only for legitimate purposes related to providing the services, communication and order management.",
+            "The client should not share passwords or unnecessary sensitive information. When access to a platform is needed, secure access methods will be preferred."
+          ]
+        },
+        {
+          "title": "Changes to these terms",
+          "before": [
+            "Aurora Studios may update these terms when necessary. Changes will be published through the official channels and will not remove acquired rights or obligations that must be respected under the applicable legislation."
+          ]
+        },
+        {
+          "title": "Official contact",
+          "before": [
+            "For questions, quotes, support requests or complaints, the client must use the official channels of Aurora Studios AI Development."
+          ]
+        },
+        {
+          "title": "Acceptance",
+          "before": [
+            "By hiring a service, the client declares that they have had the opportunity to read these terms and accepts the conditions that apply to their order, without prejudice to the rights they are legally entitled to."
+          ]
+        }
+      ]
+    },
+    "cookies": {
+      "nav": "Cookie policy",
+      "title": "Cookie policy",
+      "metaTitle": "Cookie policy | Aurora Studios AI Development",
+      "metaDescription": "What this website stores in your browser: no advertising or analytics cookies, only your preferences.",
+      "intro": [
+        "In short: this website doesn’t use advertising, analytics or tracking cookies. It only stores the preferences you choose in your browser, so it can remember them on your next visit."
+      ],
+      "sections": [
+        {
+          "title": "What cookies are",
+          "before": [
+            "Cookies are small files that a website stores in your browser. There are similar technologies, such as local storage (localStorage), that also keep data on your device."
+          ]
+        },
+        {
+          "title": "What we use on this website",
+          "before": [
+            "We don’t use cookies. We use your browser’s local storage only for these preferences:"
+          ],
+          "after": [
+            "This data stays in your browser: it isn’t sent to Aurora Studios or to third parties, and it can’t be used to identify you."
+          ]
+        },
+        {
+          "title": "Third-party services",
+          "list": [
+            "Fonts and images are served from this same website: we don’t load Google Fonts or other external services while you browse.",
+            "If you click WhatsApp or Instagram, you leave this website and those platforms’ policies apply.",
+            "The service that hosts the website may log technical data, such as your IP address, to deliver the pages and keep them secure."
+          ]
+        },
+        {
+          "title": "How to delete or block this data",
+          "list": [
+            "You can delete this website’s data from your browser settings at any time.",
+            "The Reset button in Customise puts the design back to how it was.",
+            "If you block storage, the website still works, but it won’t remember your preferences."
+          ]
+        },
+        {
+          "title": "Changes to this policy",
+          "before": [
+            "If what the website stores in your browser changes, we’ll update this page and its date."
+          ]
+        },
+        {
+          "title": "Contact",
+          "before": [
+            "If you have questions about this policy, write to us through the official channels of Aurora Studios AI Development."
+          ]
+        }
+      ],
+      "table": {
+        "caption": "Data the website stores in your browser",
+        "name": "Name",
+        "purpose": "What it’s for",
+        "duration": "Duration",
+        "rows": [
+          "Remembering the language you chose.",
+          "Remembering the colour mode: light, dark or colour-blind.",
+          "Remembering your customisation: accent colour, motion and text size.",
+          "Not suggesting another language again once you said no.",
+          "Not showing you the cookie notice again."
+        ],
+        "until": "Until you delete it"
+      }
+    },
+    "privacy": {
+      "nav": "Privacy policy",
+      "title": "Privacy policy",
+      "metaTitle": "Privacy policy | Aurora Studios AI Development",
+      "metaDescription": "How Aurora Studios handles your personal data: what we use, why, who we share it with, how long we keep it and how to exercise your rights.",
+      "intro": [
+        "In short: the site uses no cookies and does not store your forms, we only use your data to reply to you and provide the service, and we never sell it. You can ask to see, correct or delete your data on WhatsApp or Instagram, free of charge. Our WhatsApp may answer you first with an automated assistant."
+      ],
+      "sections": [
+        {
+          "title": "Who is responsible for your data",
+          "before": [
+            "Aurora Studios AI Development (“Aurora Studios”), a digital studio based in the Valparaíso Region, Chile, with its website at aurorastudios.shop.",
+            "For any privacy matter, message us on WhatsApp at +56 9 2099 9516 or on Instagram at @aurorastudioscl."
+          ]
+        },
+        {
+          "title": "Who this policy applies to",
+          "before": [
+            "It applies to:"
+          ],
+          "list": [
+            "People who visit aurorastudios.shop.",
+            "People who ask us for a quote or message us on WhatsApp or Instagram.",
+            "Our clients and, where relevant, their representatives or responsible adults.",
+            "People whose data we process on behalf of our clients."
+          ]
+        },
+        {
+          "title": "Laws we follow",
+          "before": [
+            "We process personal data under Chilean Law No. 19,628 on the Protection of Private Life and, once it comes into force, Law No. 21,719, which creates the Personal Data Protection Agency. Where relevant, we also apply Law No. 19,496 on Consumer Protection.",
+            "This policy complements our Terms and conditions. For anything related to personal data, this policy applies."
+          ]
+        },
+        {
+          "title": "What data we collect",
+          "list": [
+            "When you browse the site: only the preferences you choose, stored in your browser. The service that hosts the site logs technical data, such as your IP address, to deliver and protect the pages.",
+            "When you request a quote: your name, email, WhatsApp number, the service you are interested in, your approximate budget, your preferred language and your project description. The form does not store them: we only receive them if you send the WhatsApp message the site prepares.",
+            "When you talk to us: your WhatsApp number or Instagram username, your profile name and the messages, images and files you send us.",
+            "When you hire us: your name or company name, tax ID or identity document, contact details, project details and your acceptance. If you are under 18, the details of your responsible adult.",
+            "When you pay or receive a refund: payment receipts, tax details if you ask for an invoice, and the account for refunds.",
+            "When we provide the service: the access you share with us, the material you give us (logos, photos, videos, voices) and technical project data, such as your Discord server IDs."
+          ],
+          "after": [
+            "We do not ask for sensitive data, such as health data, beliefs or biometric data. If a project needs it, we will discuss it first and only process it with your explicit consent."
+          ]
+        },
+        {
+          "title": "Why we use your data",
+          "list": [
+            "To answer your questions and prepare quotes, because you ask us to.",
+            "To provide, deliver and support the services you hired.",
+            "To charge for the services, send payment reminders and late notices, issue tax documents and make refunds.",
+            "To verify payments and prevent fraud and impersonation.",
+            "To meet legal obligations and defend our rights.",
+            "To show finished work or reviews, only with your permission.",
+            "To send you news and promotions, only if you agree.",
+            "To answer you on WhatsApp with an automated assistant, so you get information even when we are offline."
+          ],
+          "after": [
+            "We do not use your data for other purposes without telling you first and, where the law requires it, asking for your consent."
+          ]
+        },
+        {
+          "title": "What we never do with your data",
+          "list": [
+            "We do not sell or rent personal data.",
+            "We do not hand it to third parties to advertise to you.",
+            "We do not use advertising, analytics or tracking cookies.",
+            "We do not make decisions about you based solely on automated processing.",
+            "We never ask for the password of your main email or your bank, or for your verification codes."
+          ]
+        },
+        {
+          "title": "Automated WhatsApp assistant",
+          "before": [
+            "When you write to our WhatsApp, an automated assistant may answer first, with a menu, buttons and replies written in advance by Aurora Studios.",
+            "To choose which reply to send, the text of your message goes through an artificial intelligence model run by Cloudflare. The AI only picks among approved replies: it does not write what you receive or make decisions about you."
+          ],
+          "list": [
+            "Quotes, payments, complaints and questions it cannot answer are reviewed by a person.",
+            "You can ask to talk to a person at any time: reply 3, tap “Hablar con asistente” or ask in writing.",
+            "The assistant does not store your messages, your name or your number: it remembers each conversation with an encrypted code that is deleted after 30 days without activity.",
+            "Kapso, our WhatsApp connection provider, stores the conversations. We turned off its use of them to improve its models, and we delete them within the periods in this policy.",
+            "Cloudflare does not use that content to train its models or keep it after answering."
+          ]
+        },
+        {
+          "title": "Who we share your data with",
+          "before": [
+            "We use third-party services and only share what each purpose needs:"
+          ],
+          "list": [
+            "WhatsApp and Instagram, by Meta, to talk to you and coordinate the services.",
+            "Netlify, which hosts this site and logs technical visit data.",
+            "Kapso, which connects our WhatsApp to the automated assistant and stores the conversations.",
+            "Cloudflare, which hosts the automated assistant and processes message text to choose the reply.",
+            "Discord, so our clients' bots can work.",
+            "Hosting and cloud storage providers, to publish websites, host bots and apps, and keep files and backups.",
+            "Domain registrars, such as NIC Chile, to register and renew domains.",
+            "Banks and payment providers, to receive payments and make refunds.",
+            "Software tools, including artificial intelligence tools, to support design, programming, copy, images and voices. We only enter what each job needs."
+          ],
+          "after": [
+            "We may also hand data to an authority when a law or a court order requires it."
+          ]
+        },
+        {
+          "title": "Data outside Chile",
+          "before": [
+            "Several of these providers have servers abroad, mainly in the United States, so some of your data may be stored or processed outside Chile. We choose well-known providers with appropriate security and, where the law requires it, we will apply the corresponding safeguards."
+          ]
+        },
+        {
+          "title": "Data we process on behalf of our clients",
+          "before": [
+            "Sometimes we process data of people connected to our clients: members of a Discord server, people who write or buy on a client's website, users of an app or people who appear in a video. In those cases the client is responsible for that data and we act on its behalf:"
+          ],
+          "list": [
+            "We use that data only for the service hired and according to the client's instructions.",
+            "We keep it confidential and reasonably secure.",
+            "We do not use it for our own purposes.",
+            "When the service ends, we return it to the client or delete it, as agreed."
+          ],
+          "after": [
+            "If your data is in the bot, website or app of one of our clients, you can exercise your rights with that client. If you contact us instead, we will help them answer you."
+          ]
+        },
+        {
+          "title": "How long we keep your data",
+          "list": [
+            "Quote conversations that did not lead to a contract: up to 12 months after the last contact.",
+            "Client and contract data: while the service lasts and then as long as needed for warranties, complaints and legal claims.",
+            "Payment receipts and tax documents: the period required by tax law.",
+            "Project files: at least 30 days after final delivery.",
+            "Data from a finished monthly service: 30 days, to hand it over to you or reactivate the service.",
+            "Access and passwords you share with us: only while we need them.",
+            "Automated assistant records: one code per conversation, without message content, deleted after 30 days without activity."
+          ],
+          "after": [
+            "When we no longer need the data, we delete it securely or anonymise it."
+          ]
+        },
+        {
+          "title": "How we protect your data",
+          "list": [
+            "We only ask for the access we need and prefer collaborator invitations or temporary access.",
+            "We use strong passwords and two-step verification.",
+            "This site runs over an encrypted connection (HTTPS).",
+            "We keep files and access in protected accounts and do not share them with anyone outside the service.",
+            "We revoke access we no longer need when each project ends."
+          ]
+        },
+        {
+          "title": "If a security problem happens",
+          "before": [
+            "If a security breach affects your data, we will act immediately to contain it, tell you when it may affect you and, where the law requires it, inform the Personal Data Protection Agency."
+          ]
+        },
+        {
+          "title": "This site and your browser",
+          "before": [
+            "This site uses no cookies. It only keeps the preferences you choose in your browser, using local storage: language, colour mode and customisation. That data never leaves your device and you can delete it whenever you want. The details are in the Cookie policy.",
+            "If you click WhatsApp, Instagram or a client's website, you leave this site and the policies of those platforms apply."
+          ]
+        },
+        {
+          "title": "Your rights",
+          "list": [
+            "Access: know what data we hold about you, why we use it and who we share it with.",
+            "Rectification: correct inaccurate or incomplete data.",
+            "Erasure: ask us to delete your data when it is no longer needed.",
+            "Objection: ask us not to use your data for a purpose, such as promotions.",
+            "Portability: receive your data in a commonly used format, where the law allows it.",
+            "Blocking: ask us to temporarily stop using it while we review a request.",
+            "Withdraw your consent at any time, without affecting what was done before."
+          ],
+          "after": [
+            "You can exercise these rights free of charge, under the terms and exceptions set by law."
+          ]
+        },
+        {
+          "title": "How to exercise your rights",
+          "list": [
+            "Message us on WhatsApp at +56 9 2099 9516 or on Instagram at @aurorastudioscl and tell us which right you want to exercise.",
+            "We may ask you to confirm your identity, for example by writing from the same number or account you used before.",
+            "We will reply within the time limits set by law.",
+            "If you are not satisfied, you can go to the Personal Data Protection Agency, once it is operating, or to the courts. If you are a consumer, also to SERNAC."
+          ],
+          "after": [
+            "You can write something like: “Hi, Aurora Studios. I want to exercise my right of access (or the one that applies) over my data. My name is …, and I contacted you from …”."
+          ]
+        },
+        {
+          "title": "Minors",
+          "before": [
+            "Our services are hired by people over 18, or with the permission of their mother, father or legal guardian. We only process minors' data with that permission and with special care. If we find out we received a minor's data without permission, we will delete it."
+          ]
+        },
+        {
+          "title": "Marketing messages",
+          "before": [
+            "We only send you news or promotions if you agree, and you can stop them at any time with a simple message. Payment reminders and notices about your service are not advertising: they are part of the service."
+          ]
+        },
+        {
+          "title": "Changes to this policy",
+          "before": [
+            "We may update this policy because of legal changes, new services or new tools, especially when Law No. 21,719 comes into force. Every change is published on this page with its date. If a change needs your consent, we will ask for it before applying it."
+          ]
+        },
+        {
+          "title": "Contact",
+          "before": [
+            "If you have questions about your data or this policy, message us on WhatsApp at +56 9 2099 9516 or on Instagram at @aurorastudioscl."
+          ]
+        }
+      ]
+    },
+    "notice": {
+      "label": "Cookie notice",
+      "text": "This website doesn’t use advertising or analytics cookies. It only stores your preferences in this browser.",
+      "accept": "Got it",
+      "more": "Cookie policy"
+    }
+  },
+  "notFound": {
+    "code": "Error 404",
+    "title": "This page doesn’t exist.",
+    "text": "The link may be mistyped, or the page may have moved.",
+    "back": "Back to the home page"
+  },
+  "error": {
+    "title": "We couldn’t load the page.",
+    "text": "Reload to try again.",
+    "reload": "Reload"
+  },
+  "extra": {
+    "ring": {
+      "label": "Spin the ring and start a wave",
+      "hint": "Spin the ring"
+    },
+    "scroll": "Scroll to explore",
+    "ribbon": [
+      "Discord bots",
+      "Websites",
+      "Reels",
+      "YouTube videos",
+      "Custom projects"
+    ],
+    "servicesNav": "Choose a service",
+    "screens": "Screens of {n}",
+    "cover": "Home page",
+    "pet": "Say hi to the robot",
+    "video": {
+      "title": "See it in one minute",
+      "play": "Watch the video",
+      "note": "Spanish voice with English subtitles",
+      "chapters": "Parts of the video",
+      "names": [
+        "Hello",
+        "We talk about your idea",
+        "We define the solution",
+        "We design and build",
+        "We test and deliver",
+        "What we always keep",
+        "Shall we start?"
+      ]
+    },
+    "app": {
+      "title": "Our app is *coming soon.*",
+      "text": "Customer support and all our services in your pocket, on Android and iPhone.",
+      "points": [
+        "Get a quote from your phone",
+        "Prices always in sight",
+        "Talk directly to us"
+      ],
+      "cta": "Tell me when it’s out",
+      "message": "Hi Aurora Studios, let me know when the app is out.",
+      "nav": "App",
+      "alt": "The Aurora Studios app on a phone: its home screen, services, projects and quote"
+    },
+    "progress": "{n} of 8 done",
+    "preview": "This is how your message will look",
+    "write": "Message us",
+    "sound": "With sound",
+    "sent": "Done!"
+  }
+}

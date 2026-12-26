@@ -17,6 +17,9 @@ export type Momento = {
   lado?: number;
 };
 
+/** Otras piezas que comparten la escena: se dibujan una vez para la sombra y otra a la vista. */
+export type Invitados = (p: { gl: WebGL2RenderingContext; matriz: Float32Array; desdeLuz: Float32Array; ojo: [number, number, number]; momento: Momento; enSombra: boolean }) => void;
+
 /** Dónde cae el anillo dentro del lienzo, en píxeles CSS: su centro y cuánto mide de punta a punta. */
 export type Encaje = { x: number; y: number; ancho: number };
 
@@ -85,9 +88,9 @@ void main() {
   gl_Position = uVista * vec4(p, 1);
 }`;
 
-const COLOREAR = `${COMUN}
-in vec3 vSitio, vNormal, vColor, vSombra;
-in vec2 vTipo;
+/** Lo que comparten las piezas del anillo y los juguetes: el estudio que se refleja, la luz del anillo y la sombra. */
+export const LUCES = `
+in vec3 vSombra;
 uniform sampler2DShadow uSombra;
 uniform sampler2DArray uRueda;
 uniform vec3 uOjo, uHaciaLuz;
@@ -119,7 +122,12 @@ vec3 aPantalla(vec3 c) {
   c = c / (1. + max(vec3(0), c - .8) * .55); // Solo doblega los brillos: los colores quedan enteros.
   return mix(c * 12.92, 1.055 * pow(max(c, 1e-5), vec3(1. / 2.4)) - .055, step(.0031308, c));
 }
-void main() {
+`;
+
+const COLOREAR = `${COMUN}
+in vec3 vSitio, vNormal, vColor;
+in vec2 vTipo;
+${LUCES}void main() {
   if (vTipo.x > 1.5 && vTipo.x < 2.5 && vTipo.y * vSitio.x < -.02) discard; // Cada pata, hasta la mitad de la punta (y un pelo más, para que no quede rendija).
   vec3 n = normalize(vNormal), v = normalize(uOjo - vSitio);
   float luz = sombra() * smoothstep(-.05, .25, dot(n, uHaciaLuz));
@@ -202,8 +210,8 @@ precision mediump float;
 void main() {}`;
 
 // ---------- Matrices (por columnas) ----------
-type M4 = Float32Array;
-const por = (a: M4, b: M4): M4 => {
+export type M4 = Float32Array;
+export const por = (a: M4, b: M4): M4 => {
   const o = new Float32Array(16);
   for (let c = 0; c < 4; c++) for (let f = 0; f < 4; f++) for (let k = 0; k < 4; k++) o[c * 4 + f] += a[k * 4 + f] * b[c * 4 + k];
   return o;
@@ -228,7 +236,7 @@ const MIRA: V3 = [0, 0.4, 0];
 const DISTANCIA = 9;
 /** Semiángulo de una cámara a la que le cabe justo el anillo de punta a punta. */
 const ABERTURA = (RADIOS.fuera * 1.045) / DISTANCIA;
-const HACIA_LUZ = uno([-0.42, 1, 0.38]);
+export const HACIA_LUZ = uno([-0.42, 1, 0.38]);
 
 function camara(altura: number, lado: number) {
   const ojo: V3 = [
@@ -255,7 +263,7 @@ export function apuntar(px: number, py: number, d: Encaje, altura: number) {
  * Prepara el dibujo. Devuelve cómo pintar un instante, o nada si no hay WebGL 2.
  * La escena es transparente: debajo se ve la página, con su color de ahora.
  */
-export function prepararAnillo(lienzo: HTMLCanvasElement, densidad = Math.min(devicePixelRatio || 1, 2)) {
+export function prepararAnillo(lienzo: HTMLCanvasElement, densidad = Math.min(devicePixelRatio || 1, 2), invitados?: Invitados) {
   const gl = lienzo.getContext("webgl2", { alpha: true, antialias: true, premultipliedAlpha: true, powerPreference: "low-power" });
   if (!gl) return;
   const programa = (v: string, f: string) => {
@@ -315,7 +323,7 @@ export function prepararAnillo(lienzo: HTMLCanvasElement, densidad = Math.min(de
   const marco = gl.createFramebuffer();
   gl.bindFramebuffer(gl.FRAMEBUFFER, marco);
   gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.DEPTH_ATTACHMENT, gl.TEXTURE_2D, mapa, 0);
-  const TAM = 2.6;
+  const TAM = invitados ? 3.3 : 2.6;
   const orto = new Float32Array([1 / TAM, 0, 0, 0, 0, 1 / TAM, 0, 0, 0, 0, -2 / 12, 0, 0, 0, -1, 1]);
   const desdeLuz = por(orto, mirar([HACIA_LUZ[0] * 6, HACIA_LUZ[1] * 6, HACIA_LUZ[2] * 6], [0, 0, 0], [0, 0, -1]));
 
@@ -330,9 +338,9 @@ export function prepararAnillo(lienzo: HTMLCanvasElement, densidad = Math.min(de
 
   gl.enable(gl.DEPTH_TEST);
 
-  /** Pinta la escena. Devuelve falso si se perdió el contexto. */
+  /** Pinta la escena. Devuelve la cámara con que la pintó, o nada si se perdió el contexto. */
   return function pintar(m: Momento, d: Encaje) {
-    if (gl.isContextLost()) return false;
+    if (gl.isContextLost()) return;
     const ancho = Math.max(1, Math.round(lienzo.clientWidth * densidad));
     const alto = Math.max(1, Math.round(lienzo.clientHeight * densidad));
     if (lienzo.width !== ancho || lienzo.height !== alto) {
@@ -385,6 +393,7 @@ export function prepararAnillo(lienzo: HTMLCanvasElement, densidad = Math.min(de
     usar(sombras, desdeLuz);
     gl.bindVertexArray(malla);
     gl.drawElements(gl.TRIANGLES, f.indices.length, gl.UNSIGNED_SHORT, 0);
+    invitados?.({ gl, matriz: desdeLuz, desdeLuz, ojo, momento: m, enSombra: true });
     gl.disable(gl.POLYGON_OFFSET_FILL);
 
     gl.bindFramebuffer(gl.FRAMEBUFFER, null);
@@ -392,8 +401,10 @@ export function prepararAnillo(lienzo: HTMLCanvasElement, densidad = Math.min(de
     gl.clearColor(0, 0, 0, 0);
     gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
     gl.bindTexture(gl.TEXTURE_2D, mapa);
+    gl.bindVertexArray(malla);
     usar(piezas, vp);
     gl.drawElements(gl.TRIANGLES, f.indices.length, gl.UNSIGNED_SHORT, 0);
+    invitados?.({ gl, matriz: vp, desdeLuz, ojo, momento: m, enSombra: false });
     // El suelo, al final y mezclado: es solo sombra y luz.
     usar(suelo, vp);
     gl.enable(gl.BLEND);
@@ -403,7 +414,7 @@ export function prepararAnillo(lienzo: HTMLCanvasElement, densidad = Math.min(de
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
     gl.depthMask(true);
     gl.disable(gl.BLEND);
-    return true;
+    return vp;
   };
 }
 

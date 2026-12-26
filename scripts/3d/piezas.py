@@ -5,6 +5,7 @@ from estudio import *
 TAU = math.tau
 C = COLORES
 FUENTES = ""  # Carpeta con anybody.ttf: la pone cada escena.
+SUELTAS = False  # Solo el producto, sin fondo y sin anillo: el suelo le da su luz, pero no se ve.
 
 
 def grupo(pos=(0, 0, 0), padre=None):
@@ -107,7 +108,7 @@ def luces(mundo_hex, boveda=0.5, sol=0.5, giro=(0.55, 0.62, -1.0)):
     ob.rotation_euler = v.to_track_quat("-Z", "Y").to_euler()
     m = material("suelo", tuple(lineal(mundo_hex) / (boveda + sol)), 1.0)
     m.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0
-    suelo(m)
+    suelo(m).visible_camera = not SUELTAS
 
 
 def gajo(r0, r1, medio, alto, mat, bisel=0.035, rendija=0.04, esquina=0.055):
@@ -135,6 +136,8 @@ def gajo(r0, r1, medio, alto, mat, bisel=0.035, rendija=0.04, esquina=0.055):
 
 def corona(fondo, dentro=1.36, fuera=2.86, centro=(0, 0.1, 0)):
     """El anillo de gajos de la app alrededor del producto. Devuelve la función que le hace dar la ola."""
+    if SUELTAS:
+        return lambda t, sube=0: None
     n = len(GAJOS)
     mats = {}
 

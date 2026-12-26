@@ -1,0 +1,381 @@
+/* ---------- Titulares ---------- */
+.titulo {
+  font-size: clamp(2.35rem, 1.1rem + 4.7vw, 5.1rem);
+  font-stretch: 118%;
+  line-height: 0.98;
+  letter-spacing: -0.025em;
+}
+.titulo em {
+  display: inline-block;
+  max-width: 100%;
+  margin: 0.05em -0.04em 0;
+  padding: 0.03em 0.2em 0.1em;
+  border-radius: 0.14em;
+  background: var(--mundo, var(--bola));
+  color: var(--sobre-mundo, var(--noche));
+  font-style: normal;
+  rotate: -1.6deg;
+  transform-origin: 0 60%;
+}
+.palabra {
+  display: inline-block;
+  white-space: nowrap;
+}
+.letra {
+  display: inline-block;
+  transform-origin: 50% 90%;
+}
+.js [data-letras]:not(.visto) .letra {
+  opacity: 0;
+}
+.js [data-letras]:not(.visto) em {
+  scale: 0 1;
+}
+.js [data-letras] em {
+  transition: scale 0.8s var(--muelle-suave) calc(var(--i, 0) * 26ms);
+}
+[data-letras].visto .letra {
+  animation: brinca 0.9s var(--muelle) calc(var(--i) * 26ms) backwards;
+}
+@keyframes brinca {
+  from {
+    transform: translateY(0.75em) rotate(calc((var(--v) - 0.5) * 44deg)) scale(0.6, 1.25);
+  }
+  0%,
+  1% {
+    opacity: 0;
+  }
+  12%,
+  100% {
+    opacity: 1;
+  }
+}
+.entrada {
+  max-width: 34em;
+  font-size: clamp(1.08rem, 1rem + 0.45vw, 1.35rem);
+  line-height: 1.45;
+  color: var(--suave);
+}
+.cabeza-seccion {
+  display: grid;
+  gap: 18px;
+}
+
+/* ---------- La grada: el público de gajos sobre el borde de una sección ---------- */
+.grada {
+  position: absolute;
+  z-index: 1;
+  inset: auto 0 100%;
+  display: flex;
+  align-items: flex-end;
+  height: clamp(38px, 7.2vw, 96px);
+  margin-bottom: -1px;
+  overflow: hidden;
+  pointer-events: none;
+}
+.grada i {
+  flex: 1;
+  height: calc(var(--h) * 100%);
+  margin-inline: -1.3%;
+  border-radius: clamp(5px, 1vw, 14px) clamp(5px, 1vw, 14px) 0 0;
+  background: var(--c);
+  transform: skewX(var(--s));
+  transform-origin: 50% 100%;
+}
+.grada[data-cuelga] {
+  inset: 100% 0 auto;
+  align-items: flex-start;
+  margin: -1px 0 0;
+}
+.grada[data-cuelga] i {
+  border-radius: 0 0 clamp(5px, 1vw, 14px) clamp(5px, 1vw, 14px);
+  transform-origin: 50% 0;
+}
+.js .grada:not(.visto) i {
+  transform: skewX(var(--s)) scaleY(0);
+}
+.js .grada i {
+  transition: transform 0.9s var(--muelle) calc(var(--k) * 420ms);
+}
+.grada.visto i {
+  animation: animate-ola 7s ease-in-out calc(1.6s + var(--k) * 900ms) infinite;
+}
+@keyframes animate-ola {
+  0%,
+  16%,
+  100% {
+    transform: skewX(var(--s));
+  }
+  7% {
+    transform: skewX(var(--s)) scaleY(1.36);
+  }
+}
+@media (max-width: 700px) {
+  .grada i:nth-child(n + 13) {
+    display: none;
+  }
+}
+
+/* ---------- Botones ---------- */
+.ola {
+  position: relative;
+  isolation: isolate;
+}
+.ola-dentro {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  pointer-events: none;
+}
+.ola-dentro i {
+  position: absolute;
+  inset-block: -4%;
+}
+.boton,
+.boton-2 {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  max-width: 100%;
+  min-height: 58px;
+  padding: 8px clamp(18px, 5vw, 28px);
+  border-radius: 18px;
+  font-family: var(--letra-titular);
+  font-size: 1.05rem;
+  font-weight: 800;
+  font-stretch: 104%;
+  line-height: 1.1;
+  text-align: center;
+  text-decoration: none;
+  transition: translate 0.35s var(--muelle-suave);
+}
+.boton {
+  background: var(--principal);
+  color: var(--sobre-principal);
+}
+.boton-2 {
+  color: var(--texto);
+  box-shadow: inset 0 0 0 2.5px var(--linea-fuerte);
+}
+.boton-dentro {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+.boton .icono,
+.boton-2 .icono {
+  flex: none;
+  width: 1.25em;
+  height: 1.25em;
+}
+/* Al pasar por encima, detrás del botón asoma su propia grada. */
+.boton::before,
+.boton-2::before {
+  content: "";
+  position: absolute;
+  inset: auto 20px calc(100% - 0.5px);
+  height: 12px;
+  background: linear-gradient(90deg, var(--rojo) 12.5%, var(--amarillo) 0 25%, var(--celeste) 0 37.5%, var(--verde) 0 50%, var(--naranja) 0 62.5%, var(--azul) 0 75%, var(--amarillo-claro) 0 87.5%, var(--rojo) 0);
+  clip-path: polygon(0 100%, 1% 30%, 12% 0, 12.5% 60%, 13% 10%, 24.5% 30%, 25% 70%, 26% 0, 37% 12%, 37.5% 60%, 38% 30%, 49.5% 0, 50% 60%, 51% 14%, 62% 0, 62.5% 60%, 63% 34%, 74.5% 8%, 75% 60%, 76% 0, 87% 20%, 87.5% 60%, 88% 10%, 99% 34%, 100% 100%);
+  scale: 1 0;
+  transform-origin: 50% 100%;
+  transition: scale 0.45s var(--muelle);
+}
+.boton.grande {
+  min-height: 68px;
+  padding-inline: clamp(22px, 5vw, 38px);
+  border-radius: 21px;
+  font-size: 1.18rem;
+}
+.boton.chico {
+  min-height: 46px;
+  padding: 6px 18px;
+  border-radius: 14px;
+  font-size: 0.95rem;
+}
+.plano {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 44px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--linea-fuerte);
+}
+.plano .icono {
+  width: 1.3em;
+  height: 1.3em;
+}
+.acciones {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 16px;
+}
+.redondo {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 15px;
+  color: inherit;
+}
+.redondo .icono {
+  width: 24px;
+  height: 24px;
+}
+@media (hover: hover) {
+  :is(.boton, .boton-2):hover::before {
+    scale: 1 1;
+  }
+  .plano:hover {
+    text-decoration-color: currentColor;
+  }
+  .redondo:hover {
+    background: var(--linea);
+  }
+  .icono-flecha,
+  .icono-afuera,
+  .icono-abajo {
+    transition: translate 0.45s var(--muelle);
+  }
+  a:hover .icono-flecha:not(.al-reves) {
+    translate: 5px 0;
+  }
+  a:hover .icono-flecha.al-reves {
+    translate: -5px 0;
+  }
+  a:hover .icono-afuera {
+    translate: 3px -3px;
+  }
+}
+:is(.boton, .boton-2):focus-visible::before {
+  scale: 1 1;
+}
+[data-tocado] .icono-whatsapp {
+  animation: timbre 0.6s ease-out;
+}
+@keyframes timbre {
+  20% {
+    transform: rotate(-18deg) scale(1.15);
+  }
+  45% {
+    transform: rotate(14deg) scale(1.1);
+  }
+  70% {
+    transform: rotate(-7deg);
+  }
+}
+.al-reves {
+  scale: -1 1;
+}
+.saltar {
+  position: fixed;
+  z-index: 100;
+  top: 10px;
+  left: 10px;
+}
+.saltar:not(:focus) {
+  translate: 0 -200%;
+}
+
+/* ---------- El logo ---------- */
+.logo {
+  overflow: visible;
+}
+.logo-gajos {
+  transform-origin: 50px 50px;
+}
+.estrella {
+  width: 1.2em;
+  height: 1.2em;
+}
+
+/* ---------- Lo que entra al llegar a la pantalla (cliente/entradas.ts) ---------- */
+.js [data-entra] {
+  transition:
+    opacity 0.35s ease-out calc(var(--i, 0) * 70ms),
+    translate 0.95s var(--muelle-suave) calc(var(--i, 0) * 70ms),
+    scale 0.95s var(--muelle) calc(var(--i, 0) * 70ms),
+    rotate 0.95s var(--muelle) calc(var(--i, 0) * 70ms);
+}
+.js [data-entra]:not(.visto) {
+  opacity: 0;
+}
+.js [data-entra="sube"]:not(.visto) {
+  translate: 0 46px;
+}
+.js [data-entra="lado"]:not(.visto) {
+  translate: 70px 0;
+}
+.js [data-entra="pieza"]:not(.visto) {
+  scale: 0.72;
+  rotate: -5deg;
+}
+
+/* ---------- Gajos que saltan y el telón ---------- */
+.confeti {
+  position: fixed;
+  z-index: 90;
+  width: 0;
+  height: 0;
+  pointer-events: none;
+}
+.chispas {
+  z-index: 60;
+}
+.confeti i {
+  position: absolute;
+  left: -7px;
+  top: -9px;
+  width: 14px;
+  height: 18px;
+  clip-path: polygon(0 0, 100% 0, 80% 100%, 20% 100%);
+}
+.telon {
+  position: fixed;
+  z-index: 95;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+/* Al llegar desde otra página del sitio, el telón ya está puesto; si el guion no llega, se va solo. */
+html[data-telon]::after {
+  content: "";
+  position: fixed;
+  z-index: 94;
+  inset: 0;
+  background: var(--mundo);
+  animation: se-va 0.4s 1.1s forwards;
+}
+@keyframes se-va {
+  to {
+    translate: 0 -100%;
+    visibility: hidden;
+  }
+}
+/* La bola que acompaña al ratón. */
+.seguidor {
+  position: fixed;
+  z-index: 80;
+  left: 0;
+  top: 0;
+  width: 18px;
+  height: 18px;
+  margin: -9px;
+  border-radius: 50%;
+  background: var(--bola);
+  box-shadow: 0 0 0 2px #0b1046;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+.seguidor.vivo {
+  opacity: 1;
+}

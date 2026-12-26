@@ -2,6 +2,7 @@
 
     python servicios.py --cual bots --salida /tmp/bots --cuadros 96
     python servicios.py --cual web --hoja /tmp/web.png       cuatro momentos en una hoja, para mirar
+    python servicios.py --cual web --suelta 0.12 --salida web.png    solo el producto en ese momento, sin fondo
 """
 
 from PIL import Image, ImageDraw
@@ -9,10 +10,11 @@ from PIL import Image, ImageDraw
 import piezas
 from piezas import *
 
-a = argumentos(cual="bots", salida="", hoja="", lado=720, muestras=64, cuadros=96, desde=0, hasta=0, fuentes="", momentos="0,0.2,0.45,0.7")
-piezas.FUENTES = a.fuentes
+a = argumentos(cual="bots", salida="", hoja="", lado=720, muestras=64, cuadros=96, desde=0, hasta=0, fuentes="", momentos="0,0.2,0.45,0.7", suelta=-1.0)
+piezas.FUENTES, piezas.SUELTAS = a.fuentes, a.suelta >= 0
 PROYECTOS = os.path.join(RAIZ, "public", "proyectos")
-MUNDO = {"bots": C["azul"], "web": C["amarillo"], "reels": C["rojo"], "video": C["verde"], "medida": C["naranja"]}
+if piezas.SUELTAS:  # Van sobre cualquier color: les rebota una luz neutra.
+    luces = lambda _, boveda, sol: piezas.luces("#e3e8ff", boveda, sol)
 
 
 # ---------- Tiempo ----------
@@ -44,7 +46,7 @@ def juntar(nombre, *rutas):
     for i in ims:
         tira.paste(i, (0, y))
         y += i.height
-    ruta = os.path.join(a.salida or os.path.dirname(a.hoja), f"_{nombre}.png")
+    ruta = os.path.join(os.path.dirname(a.salida) if piezas.SUELTAS else a.salida or os.path.dirname(a.hoja), f"_{nombre}.png")
     os.makedirs(os.path.dirname(ruta), exist_ok=True)
     tira.save(ruta)
     return ruta
@@ -297,9 +299,12 @@ def medida():
 
 
 def principal():
-    s = escena(a.lado, a.lado, a.muestras)
+    s = escena(a.lado, a.lado, a.muestras, piezas.SUELTAS)
     s.cycles.adaptive_threshold = 0.02
     posar = {"bots": bots, "web": web, "reels": reels, "video": video, "medida": medida}[a.cual]()
+    if piezas.SUELTAS:
+        posar(a.suelta)
+        return render(a.salida)
     if a.hoja:
         ims = []
         for t in a.momentos.split(","):
