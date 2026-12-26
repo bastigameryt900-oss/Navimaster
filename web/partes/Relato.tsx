@@ -62,7 +62,7 @@ export function Relato({ idioma }: { idioma: Idioma }) {
             {idioma !== "es" && <track kind="subtitles" src={recurso(`media/servicios-${idioma}.vtt`)} srcLang={idioma} label={idioma === "en" ? "English" : "Português"} default />}
           </video>
           <div className="relato-toque" aria-hidden="true" />
-          <p className="relato-texto" aria-hidden="true" hidden />
+          <p className="traduccion" aria-hidden="true" hidden />
           <span className="relato-pausa" aria-hidden="true">
             <Icono nombre="play" />
           </span>

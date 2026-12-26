@@ -960,7 +960,10 @@
         "We test and deliver",
         "What we always keep",
         "Shall we start?"
-      ]
+      ],
+      "progress": "Video progress",
+      "full": "Full screen",
+      "exit": "Exit full screen"
     },
     "explain": {
       "title": "Our services, explained one by one",

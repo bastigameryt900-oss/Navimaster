@@ -5,6 +5,7 @@
  *   npm run web:videos -- proceso                     solo «Cómo trabajamos»
  *   npm run web:videos -- servicios --mira 0,120,300  una hoja con esos cuadros, para revisar
  *   npm run web:videos -- servicios --tramo 160-735,900-960   solo dibuja de nuevo esos tramos, sobre los cuadros de CARPETA
+ *   npm run web:videos -- proceso --portada          solo la imagen que se ve antes de reproducir
  *
  * La voz y la música son las mismas de los videos de la app (public/media): aquí solo cambia lo que se ve. Los dibujos
  * están puestos con los tiempos de web/videos/tiempos.json; si la voz es otra, toma los que dejó `npm run explicacion` o
@@ -32,6 +33,9 @@ const TRABAJO = process.env.TRABAJO ?? path.join(RAIZ, "node_modules/.cache/vide
 const SALIDA = process.env.SALIDA ?? path.join(WEB, "publico/media");
 /** Qué cuadro queda de portada antes de reproducir. */
 const PORTADA = { servicios: 150, proceso: 196 };
+/** Lo que no va en la portada: los subtítulos y, donde el telón a medio abrir la cortaría, la bajada. */
+const SIN = { servicios: ".dicho", proceso: ".dicho, .bajada" };
+const soloPortada = pedido.includes("--portada");
 const PORTATILES = { ".woff2": "font/woff2", ".png": "image/png", ".webp": "image/webp" };
 
 const leer = (...x) => JSON.parse(readFileSync(path.join(...x), "utf8"));
@@ -94,8 +98,20 @@ async function abrir(cual) {
 }
 const foto = (p, archivo) => p.screenshot({ path: archivo, ...(archivo.endsWith("png") ? { type: "png" } : { type: "jpeg", quality: 100 }) });
 
+async function portada(p, cual) {
+  await p.evaluate((x) => window.pintar(x, true), PORTADA[cual]);
+  await p.addStyleTag({ content: `:is(${SIN[cual]}) { display: none !important }` });
+  await sharp(await p.screenshot()).resize(900).webp({ quality: 80, effort: 6 }).toFile(path.join(SALIDA, `${cual}.webp`));
+}
+
 for (const cual of cuales) {
   voz = otraVoz(cual);
+  if (soloPortada) {
+    const { p, navegador } = await abrir(cual);
+    await portada(p, cual);
+    await navegador.close();
+    continue;
+  }
   const carpeta = (rangos && process.env.CARPETA) || path.join(TRABAJO, `${cual}-${Date.now()}`);
   hojas = path.join(carpeta, "hojas");
   for (const c of [hojas, path.join(carpeta, "cuadros"), SALIDA]) mkdirSync(c, { recursive: true });
@@ -131,9 +147,7 @@ for (const cual of cuales) {
     ffmpeg("-framerate", "1", "-i", path.join(carpeta, "cuadros/%04d.jpg"), "-vf", `scale=${process.env.LADO ?? 240}:-1:flags=lanczos,tile=${columnas}x${Math.ceil(lista.length / columnas)}:padding=6:color=gray`, "-frames:v", "1", "-q:v", "2", salida);
     console.log(salida, `${((Date.now() - t0) / 1000 / lista.length).toFixed(2)} s por cuadro`);
   } else {
-    await taller[0].p.evaluate((x) => window.pintar(x, true), PORTADA[cual]);
-    await taller[0].p.addStyleTag({ content: ".dicho { display: none !important }" });
-    await sharp(await taller[0].p.screenshot()).resize(900).webp({ quality: 80, effort: 6 }).toFile(path.join(SALIDA, `${cual}.webp`));
+    await portada(taller[0].p, cual);
     const voz = path.join(carpeta, "voz.m4a");
     ffmpeg("-i", path.join(RAIZ, `public/media/${cual}.mp4`), "-map", "0:a:0", "-c:a", "copy", voz);
     const { capitulos } = JSON.parse(readFileSync(path.join(RAIZ, `data/video-${cual}.json`), "utf8"));

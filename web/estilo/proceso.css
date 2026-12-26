@@ -160,11 +160,9 @@
 .funcion {
   position: relative;
   justify-self: center;
-  width: min(100% - 20px, 372px, 50svh);
-  padding: 56px 18px 34px;
-  background:
-    linear-gradient(var(--celeste) 0 0) 50% calc(100% - 13px) / calc(100% - 60px) 8px no-repeat,
-    #fff var(--grano);
+  width: min(100% - 20px, 372px, 48svh);
+  padding: 56px 18px 10px;
+  background: #fff var(--grano);
   box-shadow: var(--sombra-3);
   rotate: 1.2deg;
 }
@@ -262,10 +260,120 @@ html:not(.js) .telon,
     scale: 1.12;
   }
 }
+/* Mientras se detiene, queda el botón solo, en el medio. */
 .cine-pantalla[data-visto] .cine-play {
+  justify-content: center;
+  padding: 0;
+}
+.cine-pantalla[data-visto] .cine-play-texto {
+  display: none;
+}
+[data-estado="anda"] .cine-play {
   opacity: 0;
   pointer-events: none;
   transition: opacity 0.25s;
+}
+
+/* Los controles, en el marco. */
+.cine-mandos {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  margin: 8px -9px 0;
+}
+.cine-mandos button {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  color: var(--noche);
+  transition: scale 0.4s var(--muelle);
+}
+.cine-mandos button[hidden] {
+  display: none;
+}
+.cine-mandos .icono {
+  width: 28px;
+  height: 28px;
+}
+@media (hover: hover) {
+  .cine-mandos button:hover {
+    scale: 1.14;
+  }
+}
+.cine-mandos input {
+  flex: 1;
+  min-width: 0;
+  height: 46px;
+  margin: 0 6px;
+  background: none;
+  appearance: none;
+  cursor: pointer;
+}
+.cine-mandos input::-webkit-slider-runnable-track {
+  height: 9px;
+  background: linear-gradient(var(--azul) 0 0) 0 0 / calc(var(--v, 0) * 100%) 100% no-repeat, var(--celeste-claro) var(--grano);
+}
+.cine-mandos input::-moz-range-track {
+  height: 9px;
+  background: linear-gradient(var(--azul) 0 0) 0 0 / calc(var(--v, 0) * 100%) 100% no-repeat, var(--celeste-claro) var(--grano);
+}
+.cine-mandos input::-webkit-slider-thumb {
+  width: 25px;
+  height: 25px;
+  margin-top: -8px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--bola) var(--grano);
+  box-shadow: var(--sombra-1);
+  appearance: none;
+}
+.cine-mandos input::-moz-range-thumb {
+  width: 19px;
+  height: 19px;
+  border: 3px solid #fff;
+  border-radius: 50%;
+  background: var(--bola) var(--grano);
+  box-shadow: var(--sombra-1);
+}
+[data-espera] .cine-mandos input {
+  animation: late-avance 0.9s ease-in-out infinite alternate;
+}
+@keyframes late-avance {
+  to {
+    opacity: 0.45;
+  }
+}
+.icono-grande .cierra,
+[data-grande] .icono-grande .abre {
+  display: none;
+}
+[data-grande] .icono-grande .cierra {
+  display: inline;
+}
+html:not(.js) .funcion {
+  padding-bottom: 34px;
+}
+/* En grande: el teatro sobre una pared de papel azul. */
+.funcion:fullscreen {
+  --w: min(100vw - 28px, (100vh - 136px) * 9 / 16);
+  display: grid;
+  align-content: center;
+  justify-content: center;
+  padding: 50px 0 0;
+  background: var(--azul) var(--grano);
+  rotate: none;
+}
+.funcion:fullscreen .cine-pantalla {
+  width: var(--w);
+  outline: 10px solid #fff;
+}
+.funcion:fullscreen .cine-mandos {
+  margin: 10px -10px 0;
+  padding: 0 8px 4px;
+  background: #fff var(--grano);
 }
 @media (max-width: 899px) {
   .cine {

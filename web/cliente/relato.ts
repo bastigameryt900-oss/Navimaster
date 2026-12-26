@@ -1,5 +1,6 @@
 import { cerrar } from "./ajustes";
 import { $, $$, entre, MUELLE, quieto } from "./comun";
+import { saltos, traduccion } from "./video";
 
 /** Cada parte termina con la hoja que se da vuelta (0,6 s): se detiene justo antes, con los precios a la vista. */
 const AIRE = 0.64;
@@ -15,44 +16,26 @@ export function relato() {
   const caja = $(".relato-caja", hoja)!;
   const partes = $$<HTMLButtonElement>("[data-parte]", hoja).map((el) => ({ el, desde: Number(el.dataset.desde), hasta: Number(el.dataset.hasta) }));
   const hace = (n: string) => $(`[data-hace="${n}"]`, hoja)!;
-  const [final, falla, texto] = [$(".relato-fin", hoja)!, $(".relato-falla", hoja)!, $(".relato-texto", hoja)!];
+  const [final, falla] = [$(".relato-fin", hoja)!, $(".relato-falla", hoja)!];
   let aqui = 0;
   let solo = false;
   let cuadro = 0;
   let antes = -1;
-  let quiere: number | null = null;
 
   // ---------- Saltar a una parte ----------
-  const archivo = video.src;
-  let entero: Promise<string> | null = null;
-  async function saltar(t: number) {
-    // Antes de saber cuánto dura no se puede saltar: queda pedido para apenas se sepa.
-    if (!video.readyState) return void (quiere = t);
-    quiere = null;
-    const llega = video.seekable.length ? video.seekable.end(video.seekable.length - 1) : 0;
-    if (t < 0.1 || llega > t) return void (video.currentTime = t);
-    // El servidor no entrega videos por partes: se trae entero y se salta en esa copia.
-    quiere = t;
-    caja.dataset.espera = "";
-    const copia = await (entero ??= fetch(archivo).then((r) => (r.ok ? r.blob() : Promise.reject(r.status))).then(URL.createObjectURL));
-    if (video.src === copia) return;
-    video.src = copia;
-    if (hoja.open) void video.play().catch(() => {});
-  }
-  video.addEventListener("loadedmetadata", () => quiere !== null && saltar(quiere).catch(fallar));
-
+  const salta = saltos(video, { espera: () => (caja.dataset.espera = ""), falla: fallar, sigue: () => hoja.open });
+  const traducir = traduccion(video, () => partes[aqui].hasta);
   function ir(i: number) {
     aqui = entre(i, 0, partes.length - 1);
     // El saludo y el cierre no son de ningún servicio: desde ahí sigue de largo.
     solo &&= !!partes[aqui].el.dataset.suyo;
     final.hidden = falla.hidden = true;
     pintar();
-    void saltar(partes[aqui].desde + (aqui ? 0.02 : 0)).catch(fallar);
+    salta.a(partes[aqui].desde + (aqui ? 0.02 : 0));
     void video.play().catch(() => {});
   }
   function fallar() {
     if (!hoja.open) return;
-    entero = null;
     delete caja.dataset.espera;
     final.hidden = true;
     falla.hidden = false;
@@ -76,11 +59,12 @@ export function relato() {
   }
   function mirar() {
     cuadro = requestAnimationFrame(mirar);
-    const t = quiere ?? video.currentTime;
+    const t = salta.quiere ?? video.currentTime;
     if (t === antes) return;
     antes = t;
-    if (quiere === null) delete caja.dataset.espera;
-    if (!solo && final.hidden && quiere === null) {
+    traducir(t);
+    if (salta.quiere === null) delete caja.dataset.espera;
+    if (!solo && final.hidden && salta.quiere === null) {
       const nueva = Math.max(0, partes.findLastIndex((p) => t >= p.desde - 0.03));
       if (nueva !== aqui) {
         aqui = nueva;
@@ -88,13 +72,16 @@ export function relato() {
       }
     }
     partes.forEach((p, i) => p.el.style.setProperty("--v", (solo && i !== aqui ? 0 : entre((t - p.desde) / (p.hasta - p.desde - AIRE))).toFixed(4)));
-    if (solo && final.hidden && !video.seeking && quiere === null && t >= partes[aqui].hasta - AIRE) terminar();
+    if (solo && final.hidden && !video.seeking && salta.quiere === null && t >= partes[aqui].hasta - AIRE) terminar();
   }
 
   /** Lo que se ofrece al terminar: cotizar o preguntar por ese servicio, y el que sigue. */
   function terminar() {
     if (!final.hidden) return;
     video.pause();
+    // Un equipo ocupado puede haberse pasado: vuelve al cuadro con los precios, antes de que la hoja se levante.
+    const tope = partes[aqui].hasta - AIRE;
+    if (solo && video.currentTime > tope + 0.04) video.currentTime = tope;
     const { suyo, pide } = partes[aqui].el.dataset;
     const [cotiza, escribe, sigue] = [hace("cotizar"), hace("escribir") as HTMLAnchorElement, hace("siguiente")];
     const letrero = $("span span", cotiza)!;
@@ -124,19 +111,6 @@ export function relato() {
   for (const e of ["play", "pause", "volumechange"]) video.addEventListener(e, alDia);
   video.addEventListener("waiting", () => (caja.dataset.espera = ""));
   video.addEventListener("error", fallar);
-
-  // Los subtítulos en el idioma de la página van en su propia losa, encima de los que trae el video.
-  const pista = video.textTracks[0];
-  if (pista) {
-    pista.mode = "hidden";
-    pista.addEventListener("cuechange", () => {
-      const linea = pista.activeCues?.[0] as VTTCue | undefined;
-      texto.hidden = !linea;
-      if (!linea || texto.textContent === linea.text) return;
-      texto.textContent = linea.text;
-      if (!quieto()) texto.animate([{ transform: "translateY(35%) rotate(-1.2deg)" }, { transform: "none" }], { duration: 420, easing: MUELLE });
-    });
-  }
 
   // ---------- Abrir y cerrar ----------
   function abrir(i: number | null) {
@@ -191,8 +165,7 @@ export function relato() {
       case "otra":
         return ir(solo ? aqui : 0);
       case "reintentar": {
-        const t = video.currentTime;
-        quiere = t || partes[aqui].desde;
+        salta.quiere = video.currentTime || partes[aqui].desde;
         final.hidden = falla.hidden = true;
         video.load();
         return void video.play().catch(() => {});

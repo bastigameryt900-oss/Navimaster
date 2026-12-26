@@ -59,6 +59,12 @@ const ICONOS = {
       <path className="tacha" pathLength={1} d="m15.5 9.5 5 5M20.5 9.5l-5 5" />
     </>
   ),
+  grande: (
+    <>
+      <path className="abre" d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" />
+      <path className="cierra" d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5" />
+    </>
+  ),
   ajustes: (
     <>
       <path d="M4 7h9M19 7h1M4 17h1M11 17h9" />

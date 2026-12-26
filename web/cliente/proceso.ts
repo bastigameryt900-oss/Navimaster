@@ -4,6 +4,7 @@ import { luzDe } from "./papel/ciudad";
 import { montar, pedir } from "./papel/escenas";
 import type { Luz } from "./papel/pincel";
 import { camara } from "./papel/solo";
+import { saltos, traduccion } from "./video";
 
 /** De frente a la luz el papel se ve un poco más claro que de pie; de noche, además, lo alumbra una lámpara. */
 const LAMPARA = { sol: [0.68, 0.58, 0.44], cielo: [0.31, 0.3, 0.35] };
@@ -63,51 +64,138 @@ export function proceso() {
   );
 }
 
-/** El video de «Cómo trabajamos»: el telón se abre al reproducirlo, y cada parte se puede ver por separado. */
+/**
+ * El video de «Cómo trabajamos», en su teatro: al reproducirlo se abre el telón, y cada parte se puede ver por separado.
+ * Los controles van en el marco de papel; así nada tapa los subtítulos.
+ */
 export function cine() {
   const c = $("[data-cine]")!;
-  const pantalla = $(".cine-pantalla", c)!;
-  const video = $<HTMLVideoElement>("video", pantalla)!;
+  const marco = $(".funcion", c)!;
+  const pantalla = $(".cine-pantalla", marco)!;
+  const video = $<HTMLVideoElement & { webkitSupportsFullscreen?: boolean; webkitEnterFullscreen?(): void }>("video", pantalla)!;
   const boton = $<HTMLButtonElement>(".cine-play", pantalla)!;
+  const letrero = $(".cine-play-texto", boton)!;
+  const avance = $<HTMLInputElement>("input", marco)!;
+  const [pausa, sonido, grande] = ["pausa", "sonido", "grande"].map((n) => $<HTMLButtonElement>(`[data-hace="${n}"]`, marco)!);
   const partes = $$<HTMLButtonElement>("[data-desde]", c);
+  const desde = partes.map((b) => Number(b.dataset.desde));
+  const dura = Number(avance.max);
   video.controls = false;
   alVer([pantalla], () => pantalla.classList.add("visto"), 0.4);
-  const ver = async (desde?: number) => {
-    pantalla.dataset.visto = "";
-    boton.tabIndex = -1;
-    video.controls = true;
-    if (desde !== undefined) {
-      if (!video.readyState) {
-        video.preload = "metadata";
-        await new Promise((r) => {
-          video.addEventListener("loadedmetadata", r, { once: true });
-          video.load();
-        });
-      }
-      video.currentTime = desde + 0.05;
+
+  const abierto = () => pantalla.dataset.visto !== undefined;
+  const salta = saltos(video, { espera: () => (marco.dataset.espera = ""), falla: fallar, sigue: abierto });
+  const donde = () => salta.quiere ?? video.currentTime;
+  let aqui = -1;
+  let arrastra = false;
+  const traducir = traduccion(video, () => desde[aqui + 1] ?? Infinity);
+
+  function ver(t?: number) {
+    if (pantalla.dataset.falla !== undefined) {
+      delete pantalla.dataset.falla;
+      letrero.textContent = dice;
+      video.load();
     }
-    video.focus({ preventScroll: true });
-    await video.play().catch(() => {});
+    pantalla.dataset.visto = "";
+    if (document.activeElement === boton) pausa.focus({ preventScroll: true });
+    boton.tabIndex = -1;
+    if (t !== undefined) salta.a(t);
+    void video.play().catch(() => {});
+  }
+  const dice = letrero.textContent!;
+  function cerrar() {
+    delete pantalla.dataset.visto;
+    delete marco.dataset.espera;
+    boton.tabIndex = 0;
+    alDia();
+  }
+  function fallar() {
+    if (!abierto()) return;
+    pantalla.dataset.falla = "";
+    letrero.textContent = letrero.dataset.otro!;
+    video.pause();
+    cerrar();
+  }
+  video.addEventListener("error", fallar);
+  video.addEventListener("ended", () => {
+    if (document.fullscreenElement) void document.exitFullscreen();
+    video.load(); // Vuelve a la portada del video.
+    cerrar();
+  });
+
+  // ---------- Lo que se ve de cada momento ----------
+  const reloj = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
+  function alDia() {
+    const t = abierto() ? donde() : 0;
+    const es = abierto() ? Math.max(0, desde.findLastIndex((d) => t >= d - 0.05)) : -1;
+    if (es !== aqui) {
+      aqui = es;
+      partes.forEach((b, i) => (i === es ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current")));
+    }
+    traducir(abierto() ? t : -1);
+    avance.style.setProperty("--v", entre(t / dura).toFixed(4));
+    if (!arrastra) avance.value = String(Math.floor(t));
+    const lee = `${reloj(t)} / ${reloj(dura)}`;
+    if (avance.getAttribute("aria-valuetext") !== lee) avance.setAttribute("aria-valuetext", lee);
+  }
+  let cuadro = 0;
+  const mirar = () => {
+    cuadro = video.paused ? 0 : requestAnimationFrame(mirar);
+    alDia();
   };
-  boton.addEventListener("click", () => void ver());
+  const nombra = (b: HTMLElement) => {
+    const uno = b.getAttribute("aria-label")!;
+    return (otro: boolean) => b.setAttribute("aria-label", otro ? b.dataset.otro! : uno);
+  };
+  const [nombraPausa, nombraSonido, nombraGrande] = [pausa, sonido, grande].map(nombra);
+  for (const e of ["play", "pause"])
+    video.addEventListener(e, () => {
+      marco.dataset.estado = video.paused ? "quieto" : "anda";
+      nombraPausa(!video.paused);
+      cuadro ||= requestAnimationFrame(mirar);
+    });
+  for (const e of ["seeked", "timeupdate"]) video.addEventListener(e, alDia);
+  video.addEventListener("waiting", () => (marco.dataset.espera = ""));
+  for (const e of ["playing", "canplay"]) video.addEventListener(e, () => delete marco.dataset.espera);
+  video.addEventListener("volumechange", () => {
+    sonido.toggleAttribute("data-mudo", video.muted);
+    nombraSonido(video.muted);
+  });
+
+  // ---------- Botones ----------
+  const alternar = () => (video.paused ? ver() : video.pause());
+  boton.addEventListener("click", () => ver());
+  pausa.addEventListener("click", alternar);
+  video.addEventListener("click", () => abierto() && alternar());
+  sonido.addEventListener("click", () => (video.muted = !video.muted));
+  avance.addEventListener("input", () => {
+    arrastra = true;
+    const t = Number(avance.value);
+    if (abierto()) salta.a(t);
+    else ver(t);
+    alDia();
+  });
+  avance.addEventListener("change", () => (arrastra = false));
   for (const b of partes)
     b.addEventListener("click", () => {
-      void ver(Number(b.dataset.desde));
+      ver(Number(b.dataset.desde) + 0.05);
       const r = pantalla.getBoundingClientRect();
       if (r.top < 0 || r.bottom > innerHeight) pantalla.scrollIntoView({ block: "center", behavior: quieto() ? "instant" : "smooth" });
     });
-  const marcar = () => {
-    let aqui = -1;
-    if (pantalla.dataset.visto !== undefined) partes.forEach((b, i) => video.currentTime >= Number(b.dataset.desde) - 0.05 && (aqui = i));
-    partes.forEach((b, i) => (i === aqui ? b.setAttribute("aria-current", "true") : b.removeAttribute("aria-current")));
-  };
-  video.addEventListener("timeupdate", marcar);
-  video.addEventListener("ended", () => {
-    delete pantalla.dataset.visto;
-    boton.tabIndex = 0;
-    video.controls = false;
-    video.load(); // Vuelve a la portada del video.
-    marcar();
+
+  // En grande va el teatro completo. El iPhone solo sabe agrandar el video, y recién cuando ya lo conoce.
+  const sePuede = () => (grande.hidden = !(document.fullscreenEnabled || video.webkitSupportsFullscreen));
+  sePuede();
+  video.addEventListener("loadedmetadata", sePuede);
+  grande.addEventListener("click", () => {
+    if (document.fullscreenElement) void document.exitFullscreen();
+    else if (document.fullscreenEnabled) void marco.requestFullscreen().catch(() => {});
+    else video.webkitEnterFullscreen?.();
+  });
+  document.addEventListener("fullscreenchange", () => {
+    const si = document.fullscreenElement === marco;
+    marco.toggleAttribute("data-grande", si);
+    nombraGrande(si);
   });
   // Si se sigue bajando, el video no queda hablando solo.
   mientrasSeVe(pantalla, (ve) => !ve && !document.pictureInPictureElement && video.pause());

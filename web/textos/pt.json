@@ -960,7 +960,10 @@
         "Testamos e entregamos",
         "O que sempre cumprimos",
         "Vamos começar?"
-      ]
+      ],
+      "progress": "Progresso do vídeo",
+      "full": "Tela cheia",
+      "exit": "Sair da tela cheia"
     },
     "explain": {
       "title": "Nossos serviços, explicados um por um",

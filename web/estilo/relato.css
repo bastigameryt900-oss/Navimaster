@@ -243,7 +243,10 @@
 }
 
 /* Los subtítulos en otro idioma: una tira de papel encima de los que ya trae el video. */
-.relato-texto {
+:is(.relato-ventana, .cine-pantalla) {
+  container-type: inline-size;
+}
+.traduccion {
   position: absolute;
   inset-inline: 3.4%;
   top: 80.4%;
@@ -253,7 +256,7 @@
   padding: 6px 12px 8px;
   background: #fff var(--grano);
   color: var(--noche);
-  font-size: clamp(0.86rem, 2.2svh, 1.3rem);
+  font-size: clamp(0.8rem, 5.1cqi, 1.3rem);
   font-weight: 650;
   line-height: 1.2;
   text-align: center;
@@ -262,7 +265,7 @@
   pointer-events: none;
 }
 
-/* Al terminar una parte se levanta una solapa con lo que se puede hacer: los precios siguen a la vista. */
+/* Al terminar una parte, el borde de abajo del marco se dobla hacia arriba con lo que se puede hacer: los precios siguen a la vista. */
 .relato-fin,
 .relato-falla {
   position: absolute;
@@ -273,9 +276,12 @@
   padding: 18px 15px 19px;
 }
 .relato-fin {
+  inset: auto 0 0;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  border-top: 5px solid #fff;
-  box-shadow: 0 -8px 20px #0b104680;
+  gap: 9px;
+  padding: 13px 16px 15px;
+  background: #fff var(--grano);
+  box-shadow: 0 -7px 16px #0b104666;
   transform-origin: 50% 100%;
   animation: solapa-relato 0.75s var(--muelle-suave);
 }
@@ -312,7 +318,7 @@
 :is(.relato-fin, .relato-falla) :is(.boton, .boton-2) {
   width: 100%;
   min-height: 54px;
-  padding-inline: 10px;
+  padding-inline: 8px;
   font-size: 1rem;
   animation: brota-relato 0.7s 0.16s var(--muelle) backwards;
 }
@@ -327,6 +333,30 @@
     scale: 0.4;
     rotate: -7deg;
     opacity: 0;
+  }
+}
+
+/* Debajo de los precios queda poco alto. */
+@media not (min-aspect-ratio: 5/4) {
+  .relato-fin :is(.boton, .boton-2) {
+    min-height: 48px;
+    font-size: 0.94rem;
+    line-height: 1.12;
+  }
+}
+@media (max-height: 720px) and (max-aspect-ratio: 1/1) {
+  .relato-fin {
+    gap: 7px;
+    padding: 9px 11px 11px;
+  }
+  .relato-fin :is(.boton, .boton-2) {
+    min-height: 42px;
+    padding-inline: 4px;
+    font-size: 0.84rem;
+  }
+  .relato-fin .icono {
+    width: 20px;
+    height: 20px;
   }
 }
 
@@ -350,7 +380,6 @@
     width: min(330px, 50vw - var(--w) / 2 - 32px - max(16px, var(--costados)));
     gap: 14px;
     padding: 0;
-    border: 0;
     background: none;
     box-shadow: none;
     translate: 0 50%;

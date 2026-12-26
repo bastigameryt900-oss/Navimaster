@@ -62,6 +62,7 @@ export const PROYECTOS: Proyecto[] = catalogo.proyectos.map((p) => ({
   resena: p.id === "kenpo" ? "yahir" : "alpaso",
 }));
 export const CAPITULOS = capitulos.capitulos.map((c) => ({ desde: c.desde, mundo: c.mundo as Mundo }));
+export const MINUTO = capitulos.duracion;
 /** Las partes del video que explica los servicios, con su comienzo y su final. */
 export const DURACION = explica.duracion;
 export const EXPLICA = explica.capitulos.map((c, i, todas) => ({ desde: c.desde, hasta: todas[i + 1]?.desde ?? DURACION, mundo: c.mundo as Mundo, servicio: c.servicio as Servicio | "medida" | undefined }));

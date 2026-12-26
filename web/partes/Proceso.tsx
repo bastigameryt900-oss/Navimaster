@@ -1,4 +1,4 @@
-import { CAPITULOS, TEXTOS, type Idioma } from "../datos";
+import { CAPITULOS, MINUTO, TEXTOS, type Idioma } from "../datos";
 import { recurso } from "../sitio";
 import { Borde, Boton, Icono, ImagenFija, Titulo, v } from "./piezas";
 
@@ -7,6 +7,7 @@ const COLOR = ["rojo", "azul", "verde", "naranja"] as const;
 /** Cuatro pasos y una sola hoja: la idea se dibuja, se marca, se dobla y termina volando (cliente/proceso.ts). Debajo, el video con todo contado. */
 export function Proceso({ idioma }: { idioma: Idioma }) {
   const { process: t, extra } = TEXTOS[idioma];
+  const x = extra.explain;
   return (
     <section id="proceso" className="proceso hoja" data-mundo="blanco" aria-labelledby="proceso-title">
       <Borde de="celeste" corte="ola" />
@@ -62,22 +63,37 @@ export function Proceso({ idioma }: { idioma: Idioma }) {
             </a>
           </p>
         </div>
-        <div className="funcion">
+        <div className="funcion" data-estado="quieto">
           <span className="funcion-guirnalda" aria-hidden="true" />
           <div className="cine-pantalla">
-            <video controls width={720} height={1280} preload="none" playsInline poster={recurso("media/proceso.webp")} aria-label={extra.video.title}>
-              <source src={recurso("media/proceso.mp4")} type="video/mp4" />
+            <video controls width={720} height={1280} preload="none" playsInline poster={recurso("media/proceso.webp")} src={recurso("media/proceso.mp4")} aria-label={extra.video.title}>
               {(["es", "en", "pt"] as const).map((l) => (
                 <track key={l} kind={l === "es" ? "captions" : "subtitles"} src={recurso(`media/proceso${l === "es" ? "" : `-${l}`}.vtt`)} srcLang={l} label={{ es: "Español", en: "English", pt: "Português" }[l]} default={l === idioma && l !== "es"} />
               ))}
             </video>
+            {idioma !== "es" && <p className="traduccion" aria-hidden="true" hidden />}
             <span className="telon telon-izq" aria-hidden="true" />
             <span className="telon telon-der" aria-hidden="true" />
             <button type="button" className="cine-play" data-quieto="">
               <span className="cine-play-bola" aria-hidden="true">
                 <Icono nombre="play" />
               </span>
-              <span className="cine-play-texto">{extra.video.play}</span>
+              <span className="cine-play-texto" data-otro={`${x.failed}. ${x.retry}`}>
+                {extra.video.play}
+              </span>
+            </button>
+          </div>
+          <div className="cine-mandos" data-quieto="">
+            <button type="button" data-hace="pausa" aria-label={x.play} data-otro={x.pause}>
+              <Icono nombre="pausa" />
+              <Icono nombre="play" />
+            </button>
+            <input type="range" min={0} max={Math.floor(MINUTO)} defaultValue={0} aria-label={extra.video.progress} />
+            <button type="button" data-hace="sonido" aria-label={x.mute} data-otro={x.unmute}>
+              <Icono nombre="sonido" />
+            </button>
+            <button type="button" data-hace="grande" aria-label={extra.video.full} data-otro={extra.video.exit} hidden>
+              <Icono nombre="grande" />
             </button>
           </div>
         </div>

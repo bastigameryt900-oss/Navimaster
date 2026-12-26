@@ -960,7 +960,10 @@
         "Probamos y entregamos",
         "Lo que siempre cumplimos",
         "¿Partimos?"
-      ]
+      ],
+      "progress": "Avance del video",
+      "full": "Pantalla completa",
+      "exit": "Salir de pantalla completa"
     },
     "explain": {
       "title": "Nuestros servicios, explicados uno por uno",
