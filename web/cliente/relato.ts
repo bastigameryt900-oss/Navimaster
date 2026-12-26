@@ -1,8 +1,7 @@
-import { dondeSeToco } from "@/lib/movimiento";
 import { cerrar } from "./ajustes";
 import { $, $$, entre, MUELLE, quieto } from "./comun";
 
-/** Un respiro antes de que los gajos del final de cada parte tapen los precios. */
+/** Un respiro antes de que la hoja del final de cada parte tape los precios. */
 const AIRE = 0.46;
 
 /**
@@ -60,8 +59,19 @@ export function relato() {
   }
 
   // ---------- Lo que se ve de cada momento ----------
+  const pasa = $(".relato-pasa", hoja)!;
+  let mueve: Animation | null = null;
   function pintar() {
-    hoja.dataset.mundo = partes[aqui].el.dataset.mundo;
+    const [era, es] = [hoja.dataset.mundo!, partes[aqui].el.dataset.mundo!];
+    // La hoja de la parte que termina se da vuelta y deja ver la que sigue.
+    if (era !== es && hoja.open && !quieto()) {
+      mueve?.cancel();
+      pasa.dataset.mundo = era;
+      pasa.hidden = false;
+      mueve = pasa.animate([{ transform: "none" }, { transform: "translateX(-112%) rotate(-7deg)" }], { duration: 760, easing: "cubic-bezier(.6, 0, .3, 1)" });
+      mueve.onfinish = () => (pasa.hidden = true);
+    }
+    hoja.dataset.mundo = es;
     partes.forEach((p, i) => (i === aqui ? p.el.setAttribute("aria-current", "step") : p.el.removeAttribute("aria-current")));
   }
   function mirar() {
@@ -130,7 +140,6 @@ export function relato() {
 
   // ---------- Abrir y cerrar ----------
   function abrir(i: number | null) {
-    const { x, y } = dondeSeToco();
     solo = i !== null;
     video.poster ||= video.dataset.poster!;
     hoja.showModal();
@@ -141,10 +150,9 @@ export function relato() {
     cuadro ||= requestAnimationFrame(mirar);
     pausa.focus({ preventScroll: true });
     if (quieto()) return;
-    // Se abre desde donde se tocó, y el video cae en su sitio.
-    const lejos = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) + 20;
-    hoja.animate([{ clipPath: `circle(0px at ${x}px ${y}px)` }, { clipPath: `circle(${lejos}px at ${x}px ${y}px)` }], { duration: 520, easing: "cubic-bezier(.3, .1, .2, 1)" });
-    caja.animate([{ transform: "translateY(60vh) rotate(9deg) scale(.7)" }, { transform: "none" }], { duration: 950, easing: MUELLE });
+    // Sube la hoja, y el video cae encima y se acomoda.
+    hoja.animate([{ transform: "translateY(106%) rotate(4deg)" }, { transform: "none" }], { duration: 560, easing: "cubic-bezier(.2, .8, .25, 1)" });
+    caja.animate([{ transform: "translateY(-115vh) rotate(-13deg)" }, { transform: "none" }], { duration: 900, delay: 200, easing: MUELLE, fill: "backwards" });
   }
   hoja.addEventListener("close", () => {
     cancelAnimationFrame(cuadro);

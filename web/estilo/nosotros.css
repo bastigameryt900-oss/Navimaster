@@ -1,0 +1,140 @@
+/* ---------- Por qué nosotros ---------- */
+.nosotros {
+  --recorte: var(--amarillo);
+  position: relative;
+  padding-block: clamp(110px, 12vw, 180px) clamp(90px, 10vw, 150px);
+}
+.declaracion {
+  max-width: 27em;
+  font-size: clamp(1.25rem, 0.95rem + 1.25vw, 2rem);
+  line-height: 1.38;
+}
+/* La guirnalda se corta de una sola tira doblada: al bajar se estira. */
+.guirnalda {
+  --w: clamp(104px, 13.8vw, 214px);
+  --a: calc(86deg - 70deg * var(--abre));
+  position: relative;
+  height: calc(var(--w) * 1.56);
+  margin-block: clamp(34px, 5vw, 80px) clamp(46px, 6vw, 96px);
+  perspective: 1500px;
+  filter: drop-shadow(2px 3px 1px #0b104640) drop-shadow(8px 16px 12px #0b10464d);
+}
+.muneco {
+  --n: calc(var(--i) - 3);
+  --lado: calc(1 - 2 * mod(var(--i), 2));
+  position: absolute;
+  left: 50%;
+  bottom: 0;
+  width: calc(var(--w) + 1px);
+  max-width: none;
+  margin-left: calc(var(--w) / -2);
+  transform: translateX(calc(var(--n) * var(--w) * cos(var(--a)))) rotateY(calc(var(--lado) * var(--a)));
+}
+/* `mod()` no está en todos los navegadores: los pares e impares se dicen a mano. */
+.muneco:nth-child(odd) {
+  --lado: 1;
+}
+.muneco:nth-child(even) {
+  --lado: -1;
+}
+/* A la mitad que da la espalda a la luz le toca sombra. */
+.muneco-luz {
+  opacity: calc((0.5 + var(--lado) * 0.5) * (1 - var(--abre) * 0.68) * 0.5);
+}
+
+/* Cada acuerdo es una hoja doblada por la mitad, con su color por el revés. */
+.tratos {
+  display: grid;
+  gap: 34px 26px;
+  margin-block: clamp(28px, 3.4vw, 54px) clamp(34px, 4vw, 60px);
+}
+.trato {
+  position: relative;
+  display: grid;
+  /* Todas se doblan a la misma altura. */
+  grid-template-rows: subgrid;
+  grid-row: span 2;
+  row-gap: 0;
+  perspective: 1100px;
+  rotate: calc(1deg * sin(var(--i) * 2.4 + 1));
+}
+.trato-arriba {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  padding: 22px 22px 18px;
+  box-shadow: var(--sombra-2);
+}
+.trato svg:first-child {
+  width: 138px;
+  margin: -46px 0 0 -8px;
+  overflow: visible;
+}
+.trato h4 {
+  font-size: clamp(1.45rem, 1.2rem + 0.6vw, 1.85rem);
+}
+.trato-abajo {
+  position: relative;
+  display: flex;
+  gap: 14px;
+  align-items: end;
+  justify-content: space-between;
+  padding: 16px 22px 22px;
+  box-shadow: var(--sombra-2);
+  transform-origin: 50% 0;
+  transform-style: preserve-3d;
+  transform: rotateX(calc((1 - var(--abre)) * -176deg));
+}
+/* El doblez, que nunca vuelve a quedar liso. */
+.trato-abajo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#0b10462e, #0b10460d 9px, #0b104600 34px);
+  pointer-events: none;
+}
+.trato-abajo > i {
+  position: absolute;
+  inset: 0;
+  background: var(--mundo) var(--grano);
+  transform: rotateX(180deg) translateZ(1px);
+  backface-visibility: hidden;
+}
+.trato-sello .logo {
+  width: 40px;
+}
+.js .trato {
+  transition: --abre 1.1s var(--muelle-suave) calc(0.25s + var(--i) * 0.14s);
+}
+.js .trato:not(.visto) {
+  --abre: 0;
+}
+@media (min-width: 640px) {
+  .trato {
+    margin-bottom: 60px;
+  }
+  .tratos {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: clamp(60px, 6vw, 84px);
+    row-gap: 0;
+  }
+}
+@media (max-width: 639px) {
+  .tratos {
+    margin-top: 72px;
+    row-gap: 0;
+  }
+  .trato {
+    margin-bottom: 62px;
+  }
+}
+@media (min-width: 1080px) {
+  .tratos {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+  .trato {
+    margin-bottom: 0;
+  }
+}

@@ -82,7 +82,7 @@ function armaCaja(pon: Pon, c: Caja, lugar: Afin, k: number, cierra = 1) {
   return m;
 }
 /** Una tira doblada en acordeón: el resorte de papel de las manualidades. */
-function acordeon(t: Taller, n: number, ancho: number, largo: number, colores: Tinta[]) {
+export function acordeon(t: Taller, n: number, ancho: number, largo: number, colores: Tinta[]) {
   const piezas = Array.from({ length: n }, (_, i) => {
     const p = t.nueva();
     t.hoja(rect(-ancho / 2, 0, ancho, largo), { color: colores[i % colores.length], grosor: 0.02 });

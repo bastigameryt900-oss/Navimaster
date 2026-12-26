@@ -13,7 +13,8 @@ export type Escena = {
   repinta?(): TexImageSource | null;
   cuadro(c: Instante): { matrices: Float32Array; cuadro: Cuadro; calma?: boolean };
 };
-export type Instante = { t: number; dt: number; ahora: number; dia: number; ancho: number; alto: number };
+/** `dt` nunca pasa de un veinteavo de segundo, para que nada salte; `real` es lo que pasó de verdad, para seguir a la página sin atrasarse. */
+export type Instante = { t: number; dt: number; real: number; ahora: number; dia: number; ancho: number; alto: number };
 type Puesto = { pincel: Pincel; de: Montada | null; figura: ReturnType<Pincel["subir"]> | null; estampa: WebGLTexture | null; ancho: number; alto: number; talla: Talla };
 type Talla = "grande" | "chica";
 type Montada = { caja: HTMLElement; escena: Escena; talla: Talla; puesto: Puesto | null; cerca: boolean; nacio: number; antes: number; vieja: boolean };
@@ -128,7 +129,7 @@ function paso(ahora: number) {
     const pasaron = m.antes ? ahora - m.antes : 16;
     if (m.antes) ms = Math.max(ms, pasaron);
     m.antes = ahora;
-    const c = m.escena.cuadro({ t: sin ? 60 : (ahora - m.nacio) / 1000, dt: sin ? 0 : Math.min(0.05, pasaron / 1000), ahora, dia, ancho, alto });
+    const c = m.escena.cuadro({ t: sin ? 60 : (ahora - m.nacio) / 1000, dt: sin ? 0 : Math.min(0.05, pasaron / 1000), real: Math.min(0.4, pasaron / 1000), ahora, dia, ancho, alto });
     const otra = m.escena.repinta?.();
     if (otra) p.estampa = p.pincel.estampar(otra, p.estampa);
     // En calma basta con un cuadro de cada dos.

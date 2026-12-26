@@ -1,6 +1,6 @@
-import { BLANCO, con, DURACION, EXPLICA, haciaWhatsapp, NOCHE, TEXTOS, type Idioma } from "../datos";
+import { con, DURACION, EXPLICA, haciaWhatsapp, TEXTOS, type Idioma } from "../datos";
 import { recurso } from "../sitio";
-import { Boton, Icono, IconoWhatsapp } from "./piezas";
+import { Boton, Icono, IconoWhatsapp, v } from "./piezas";
 
 const reloj = (s: number) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, "0")}`;
 /** Sin guiones, el mismo enlace muestra el video en la parte que toca. */
@@ -27,8 +27,8 @@ export function VerExplicacion({ idioma, servicio }: { idioma: Idioma; servicio?
 }
 
 /**
- * La explicación de los servicios, contada con voz. En el teléfono llena la pantalla y las partes son barras;
- * si hay sitio a los lados, van con su nombre a la izquierda y lo que se puede hacer, a la derecha.
+ * La explicación de los servicios, contada con voz: un álbum con separadores. El video va en su paspartú y cada
+ * servicio es una pestaña de su color; al pasar de uno a otro se da vuelta la hoja del fondo.
  */
 export function Relato({ idioma }: { idioma: Idioma }) {
   const { extra, services: t, common, contact, nav } = TEXTOS[idioma];
@@ -36,9 +36,10 @@ export function Relato({ idioma }: { idioma: Idioma }) {
   const nombre = (p: (typeof EXPLICA)[number], i: number) => (p.servicio === "medida" ? t.custom.name : p.servicio ? t.items[p.servicio].name : i ? x.last : x.hello);
   return (
     <dialog id="relato" className="relato color" data-mundo={EXPLICA[0].mundo} aria-label={x.title} data-siguiente={x.next}>
+      <span className="relato-pasa color" aria-hidden="true" hidden />
       <ol className="relato-partes" aria-label={x.chapters}>
         {EXPLICA.map((p, i) => (
-          <li key={p.desde} style={{ flexGrow: Math.round(p.hasta - p.desde) }}>
+          <li key={p.desde} style={v({ "--i": i })}>
             <button
               type="button"
               data-parte={i}
@@ -56,16 +57,17 @@ export function Relato({ idioma }: { idioma: Idioma }) {
       </ol>
       <div className="relato-caja">
         <div className="relato-marco">
+          <div className="relato-ventana">
           <video width={720} height={1280} playsInline preload="none" data-poster={recurso("media/servicios.webp")} src={recurso("media/servicios.mp4")}>
             {idioma !== "es" && <track kind="subtitles" src={recurso(`media/servicios-${idioma}.vtt`)} srcLang={idioma} label={idioma === "en" ? "English" : "Português"} default />}
           </video>
           <div className="relato-toque" aria-hidden="true" />
           <p className="relato-texto" aria-hidden="true" hidden />
-          <svg className="relato-pausa" viewBox="0 0 24 24" aria-hidden="true">
-            <circle cx="12" cy="12" r="12" fill={NOCHE} />
-            <path d="M9.4 7.3v9.400l7.400-4.7z" fill={BLANCO} stroke={BLANCO} strokeWidth="1.4" strokeLinejoin="round" />
-          </svg>
-          <div className="relato-fin" hidden>
+          <span className="relato-pausa" aria-hidden="true">
+            <Icono nombre="play" />
+          </span>
+          </div>
+          <div className="relato-fin color" hidden>
             <Boton href="#cotizar" data-hace="cotizar" data-otro={nav.quote}>
               <span>{t.cta}</span> <Icono nombre="flecha" />
             </Boton>
@@ -79,7 +81,7 @@ export function Relato({ idioma }: { idioma: Idioma }) {
               <Icono nombre="otra" /> {x.again}
             </button>
           </div>
-          <div className="relato-falla" role="alert" hidden>
+          <div className="relato-falla color" role="alert" hidden>
             <b>{x.failed}</b>
             <p>{x.failedText}</p>
             <button type="button" className="boton" data-hace="reintentar">

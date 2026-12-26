@@ -354,16 +354,16 @@ html[data-esconde] .cabecera:not(:focus-within) {
   animation: flota 4s ease-in-out infinite;
 }
 .avion-a {
-  fill: #fff;
+  fill: var(--celeste);
 }
 .avion-b {
-  fill: #dfe7ff;
+  fill: var(--azul);
 }
 .avion-c {
-  fill: #a9b8f2;
+  fill: #fff;
 }
 .avion-d {
-  fill: #7f92e0;
+  fill: var(--celeste-claro);
 }
 @keyframes flota {
   0%,

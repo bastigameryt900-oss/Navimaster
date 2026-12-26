@@ -1,17 +1,30 @@
 import type { ReactNode } from "react";
-import { IDIOMAS, LENGUAS, pesos, SERVICIOS, TEXTOS, type Idioma } from "../datos";
+import { FILA, IDIOMAS, LENGUAS, pesos, precioDesde, SERVICIOS, TEXTOS, type Idioma, type Mundo } from "../datos";
 import { ruta } from "../sitio";
-import { Anillo, Boton, Grada, Icono, IconoWhatsapp, Imagen, Titulo } from "./piezas";
-import { A, BOLA } from "../../lib/logo";
 import { saludo } from "./Documento";
-import { juguetes } from "./Portada";
+import { Borde, Boton, Icono, IconoWhatsapp, Imagen, Logo, Titulo, v } from "./piezas";
+
+/** El matasellos que cae sobre la estampilla elegida. */
+const Matasellos = () => (
+  <svg className="matasellos" viewBox="0 0 150 80" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="3.4" strokeLinecap="round">
+    <circle cx="40" cy="40" r="34" />
+    <circle cx="40" cy="40" r="24" />
+    <path d="m29 41 8 8 15-17M82 22q8-7 16 0t16 0 16 0 14 0M82 34q8-7 16 0t16 0 16 0 14 0M82 46q8-7 16 0t16 0 16 0 14 0M82 58q8-7 16 0t16 0 16 0 14 0" />
+  </svg>
+);
 
 /**
- * El formulario arma un mensaje de WhatsApp y no guarda nada (cliente/cotizar.ts).
- * Cada dato completo enciende un gajo del anillo, y al lado se ve cómo va quedando el mensaje.
+ * El formulario es una carta por avión: arma un mensaje de WhatsApp y no guarda nada (cliente/cotizar.ts).
+ * Cada dato completo hace avanzar el avión una escala, y al lado se ve cómo va quedando el mensaje.
  */
 export function Cotizar({ idioma }: { idioma: Idioma }) {
   const { quote: t, services, extra, hero, common } = TEXTOS[idioma];
+  const Obligatorio = () => (
+    <>
+      <span aria-hidden="true">*</span>
+      <span className="sr-only"> ({t.required})</span>
+    </>
+  );
   const Campo = ({ nombre, children, ancho = false, titulo }: { nombre: "name" | "email" | "whatsapp" | "description"; children: ReactNode; ancho?: boolean; titulo: string }) => (
     <div className="campo" data-campo={nombre} data-ancho={ancho || undefined}>
       <label htmlFor={`quote-${nombre}`}>
@@ -21,21 +34,21 @@ export function Cotizar({ idioma }: { idioma: Idioma }) {
       <p className="campo-error" id={`quote-${nombre}-error`} hidden />
     </div>
   );
-  const Obligatorio = () => (
-    <>
-      <span aria-hidden="true">*</span>
-      <span className="sr-only"> ({t.required})</span>
-    </>
-  );
   const describe = (n: string) => `quote-${n}-error`;
+  const estampillas: { cual: string; valor: string; nombre: string; mundo: Mundo; precio: string }[] = [
+    ...SERVICIOS.map((s) => ({ cual: s.id as string, valor: s.id as string, nombre: services.items[s.id].name, mundo: s.mundo, precio: precioDesde(idioma, s) })),
+    { cual: "medida", valor: "otro", nombre: services.custom.name, mundo: "naranja", precio: services.custom.price },
+  ];
   return (
-    <section id="cotizar" className="cotizar color" data-mundo="rojo" aria-labelledby="cotizar-title">
-      <Grada desde={12} />
+    <section id="cotizar" className="cotizar hoja" data-mundo="azul" aria-labelledby="cotizar-title">
+      <Borde de="blanco" corte="fiesta" />
       <div className="cotizar-dentro ancho">
         <header className="cotizar-cabeza">
-          <Titulo id="cotizar-title" texto={t.title} cinta="amarillo" />
-          <p className="entrada">{t.lead}</p>
-          <div className="lista-precios">
+          <Titulo id="cotizar-title" texto={t.title} />
+          <p className="entrada" data-entra="sube">
+            {t.lead}
+          </p>
+          <div className="boleta blanca" data-vista="">
             <h3>{t.pricesTitle}</h3>
             <dl>
               {SERVICIOS.map((s) => (
@@ -51,12 +64,28 @@ export function Cotizar({ idioma }: { idioma: Idioma }) {
             </dl>
           </div>
         </header>
-        <div className="cotizar-tarjeta" data-entra="pieza">
+
+        <div className="carta blanca" data-vista="">
           <div className="sin-js">
             <p>{extra.direct}</p>
-            <Boton href={saludo(idioma)} className="boton grande" afuera={common.newTab}>
+            <Boton href={saludo(idioma)} afuera={common.newTab}>
               <IconoWhatsapp /> {hero.ctaWhatsapp}
             </Boton>
+          </div>
+          <div className="avance" aria-hidden="true" data-quieto="">
+            <div className="avance-anillo">
+              {FILA.concat("azul", "rojo")
+                .slice(0, 8)
+                .map((c, i) => (
+                  <i key={i} data-gajo="" data-mundo={c} style={v({ "--i": i })} />
+                ))}
+              <svg viewBox="0 0 64 64" className="avance-avion">
+                <path d="M60 32 6 8l12 22z" fill="var(--azul)" />
+                <path d="M60 32 6 56l12-22z" fill="var(--rojo)" />
+                <path d="M60 32 18 30l-6 2 6 2z" fill="var(--noche)" />
+              </svg>
+            </div>
+            <p data-avance={extra.progress}>{extra.progress.replace("{n}", "0")}</p>
           </div>
           {/* `dialog` fuera de un diálogo no manda nada: si el guion no carga, los datos no salen de aquí. */}
           <form method="dialog" noValidate data-cotizar="" aria-labelledby="cotizar-title">
@@ -64,18 +93,22 @@ export function Cotizar({ idioma }: { idioma: Idioma }) {
               <b />
               <ul />
             </div>
-            <fieldset className="campo servicio" data-campo="service" data-ancho="" id="quote-service">
+            <fieldset className="campo servicio-campo" data-campo="service" data-ancho="" id="quote-service">
               <legend>
                 {t.fields.service.label} <Obligatorio />
               </legend>
-              <div className="servicio-opciones">
-                {juguetes(idioma).map((j) => (
-                  <label key={j.cual} className="servicio-opcion pulsa" data-mundo={j.mundo}>
-                    <input id={`quote-service-${j.cual}`} type="radio" name="service" value={j.cual === "medida" ? "otro" : j.cual} data-nombre={j.nombre} aria-describedby={describe("service")} />
-                    <span className="servicio-foto">
-                      <Imagen nombre={`img/servicio-${j.cual}.webp`} ancho={j.foto[0]} alto={j.foto[1]} />
+              <div className="estampillas">
+                {estampillas.map((e, i) => (
+                  <label key={e.cual} className="servicio-opcion estampilla" data-mundo={e.mundo} style={v({ "--i": i })}>
+                    <input id={`quote-service-${e.cual}`} type="radio" name="service" value={e.valor} data-nombre={e.nombre} aria-describedby={describe("service")} />
+                    <span className="estampilla-papel">
+                      <span className="estampilla-foto">
+                        <Imagen nombre={`img/sello-${e.cual}.webp`} ancho={300} alto={300} />
+                      </span>
+                      <b>{e.nombre}</b>
+                      <small>{e.precio}</small>
                     </span>
-                    <span>{j.nombre}</span>
+                    <Matasellos />
                   </label>
                 ))}
               </div>
@@ -99,7 +132,7 @@ export function Cotizar({ idioma }: { idioma: Idioma }) {
               </legend>
               <div className="fichas">
                 {Object.entries(t.budgets).map(([valor, nombre]) => (
-                  <label key={valor} className="ficha pulsa">
+                  <label key={valor} className="ficha-opcion">
                     <input id={`quote-budget-${valor}`} type="radio" name="budget" value={valor} data-nombre={nombre} aria-describedby={describe("budget")} />
                     <span>{nombre}</span>
                   </label>
@@ -111,7 +144,7 @@ export function Cotizar({ idioma }: { idioma: Idioma }) {
               <legend>{t.fields.language.label}</legend>
               <div className="fichas">
                 {LENGUAS.map((l) => (
-                  <label key={l} className="ficha pulsa">
+                  <label key={l} className="ficha-opcion">
                     <input id={`quote-language-${l}`} type="radio" name="language" value={l} data-nombre={t.languages[l]} defaultChecked={l === idioma} lang={IDIOMAS[l].html} />
                     <span>{t.languages[l]}</span>
                   </label>
@@ -119,13 +152,13 @@ export function Cotizar({ idioma }: { idioma: Idioma }) {
               </div>
             </fieldset>
             <Campo nombre="description" titulo={t.fields.description.label} ancho>
-              <textarea id="quote-description" name="description" rows={4} maxLength={1200} placeholder={t.fields.description.placeholder} aria-describedby={describe("description")} required />
+              <textarea id="quote-description" name="description" rows={5} maxLength={1200} placeholder={t.fields.description.placeholder} aria-describedby={describe("description")} required />
               <span className="contador" aria-hidden="true">
                 <i />
               </span>
             </Campo>
             <div className="campo" data-campo="privacy" data-ancho="">
-              <label className="casilla pulsa">
+              <label className="casilla">
                 <input id="quote-privacy" name="privacy" type="checkbox" aria-describedby={describe("privacy")} required />
                 <i aria-hidden="true">
                   <Icono nombre="visto" />
@@ -139,7 +172,7 @@ export function Cotizar({ idioma }: { idioma: Idioma }) {
               <p className="campo-error" id={describe("privacy")} hidden />
             </div>
             <div className="enviar" data-ancho="">
-              <button type="submit" className="boton grande ola">
+              <button type="submit" className="boton grande">
                 <span className="boton-dentro">
                   <IconoWhatsapp /> {t.submit}
                 </span>
@@ -148,17 +181,22 @@ export function Cotizar({ idioma }: { idioma: Idioma }) {
             </div>
           </form>
           <div className="enviado" hidden tabIndex={-1}>
-            <div className="enviado-anillo" aria-hidden="true">
-              <Anillo n={12} colores={["azul", "amarillo", "rojo", "celeste", "naranja", "verde"]} dentro={34} fuera={48} rendija={3} />
-              <Icono nombre="visto" />
+            <div className="sobre" aria-hidden="true">
+              <span className="sobre-atras" />
+              <span className="sobre-carta" />
+              <span className="sobre-frente" />
+              <span className="sobre-tapa" />
+              <span className="sobre-sello">
+                <Logo />
+              </span>
             </div>
-            <h3>{t.sent.title}</h3>
+            <h3 className="titulo-2">{t.sent.title}</h3>
             <p data-bien="">{t.sent.body}</p>
             <p data-mal="" hidden>
               {t.sent.blocked}
             </p>
             <p className="acciones">
-              <a className="boton ola" data-abrir="" target="_blank" rel="noopener noreferrer" href="#cotizar">
+              <a className="boton" data-abrir="" target="_blank" rel="noopener noreferrer" href="#cotizar">
                 <span className="boton-dentro">
                   <IconoWhatsapp /> {t.sent.open}
                 </span>
@@ -169,20 +207,18 @@ export function Cotizar({ idioma }: { idioma: Idioma }) {
             </p>
           </div>
         </div>
-        <aside className="previa" aria-hidden="true">
-          <div className="avance">
-            <div className="avance-anillo">
-              <Anillo n={8} colores={["amarillo", "celeste", "verde", "naranja", "azul", "amarilloClaro", "verde", "celeste"]} dentro={34} fuera={48} rendija={3.4} />
-              <svg viewBox="0 0 100 100" className="avance-a">
-                <path d={A.d} fill="none" stroke="currentColor" strokeWidth={A.trazo} strokeLinecap="round" strokeLinejoin="round" />
-                <circle cx={BOLA.x} cy={BOLA.y} r={BOLA.r} fill="var(--bola)" />
-              </svg>
-            </div>
-            <p data-avance={extra.progress}>{extra.progress.replace("{n}", "0")}</p>
-          </div>
+
+        <aside className="previa" aria-hidden="true" data-quieto="">
           <p className="previa-titulo">{extra.preview}</p>
-          <div className="previa-globo">
+          <div className="postal-previa blanca">
             <p data-previa="" />
+            <div className="postal-lado">
+              <span className="postal-sello">
+                <Logo />
+              </span>
+              <b>Aurora Studios</b>
+              <span>{common.location}</span>
+            </div>
           </div>
         </aside>
       </div>

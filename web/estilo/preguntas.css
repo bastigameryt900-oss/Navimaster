@@ -1,0 +1,161 @@
+/* ---------- Preguntas: notas dobladas sobre un cuaderno de puntos ---------- */
+.preguntas {
+  --recorte: var(--azul);
+  --punto: color-mix(in srgb, var(--azul) 34%, transparent);
+  position: relative;
+  padding-block: clamp(110px, 12vw, 180px) clamp(90px, 10vw, 150px);
+  background: radial-gradient(var(--punto) 1.6px, #0000 2px) 50% 0 / 26px 26px;
+}
+html[data-theme="dark"] .preguntas {
+  --recorte: var(--celeste);
+}
+.preguntas-dentro {
+  display: grid;
+  gap: 40px 70px;
+}
+.preguntas header {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+  gap: 16px;
+}
+.signo {
+  --mx: 0;
+  --my: 0;
+  width: clamp(120px, 23vw, 330px);
+  height: auto;
+  margin: 10px 0 0 clamp(0px, 4vw, 70px);
+  overflow: visible;
+}
+.signo-capa {
+  transform: translate(calc(var(--mx) * (var(--i) - 2) * -2.6px), calc(var(--my) * (var(--i) - 2) * 3.4px));
+}
+.js .signo-capa > g {
+  transform-box: fill-box;
+  transform-origin: 50% 60%;
+  transition: scale 0.9s var(--muelle) calc(var(--i) * 0.09s);
+}
+.js .signo:not(.visto) .signo-capa > g {
+  scale: 0;
+}
+.notas {
+  display: grid;
+  gap: 16px;
+}
+.pregunta {
+  perspective: 1200px;
+  rotate: calc(0.5deg * sin(var(--i) * 2.3 + 0.8));
+}
+.pregunta summary {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 76px;
+  padding: 16px 22px 18px 26px;
+  font: 900 clamp(1.35rem, 1.1rem + 0.75vw, 1.8rem) / 1.05 var(--letra-titular);
+  list-style: none;
+  cursor: pointer;
+  box-shadow: var(--sombra-2);
+  transition: translate 0.35s var(--muelle);
+}
+.pregunta summary::-webkit-details-marker {
+  display: none;
+}
+@media (hover: hover) {
+  .pregunta:not(.abierta) summary:hover {
+    translate: 0 -4px;
+  }
+}
+.pregunta summary i {
+  position: relative;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff var(--grano);
+  box-shadow: var(--sombra-1);
+  transition: rotate 0.6s var(--muelle);
+}
+.pregunta summary i::before,
+.pregunta summary i::after {
+  content: "";
+  position: absolute;
+  inset: 20px 11px;
+  border-radius: 3px;
+  background: var(--noche);
+}
+.pregunta summary i::after {
+  rotate: 90deg;
+  transition: rotate 0.4s var(--muelle);
+}
+.pregunta:is(.abierta, html:not(.js) [open]) summary i {
+  rotate: 180deg;
+}
+.pregunta:is(.abierta, html:not(.js) [open]) summary i::after {
+  rotate: 0deg;
+}
+.pregunta > div {
+  overflow: clip;
+  overflow-clip-margin: 24px;
+}
+.respuesta {
+  position: relative;
+  display: grid;
+  gap: 10px;
+  margin-inline: 9px;
+  padding: 24px clamp(18px, 2.4vw, 34px) 28px;
+  font-size: 1.12rem;
+  box-shadow: var(--sombra-2);
+  transform-origin: 50% 0;
+}
+/* La sombra que deja la nota de arriba sobre la que asoma, y la marca del doblez. */
+.respuesta::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(#0b10464d, #0b104600 16px), linear-gradient(#0b104600 calc(50% - 1px), #0b10461f 50%, #0b104600 calc(50% + 14px));
+  pointer-events: none;
+}
+.js .respuesta {
+  transition: transform 0.75s var(--muelle-suave);
+}
+.js .pregunta:not(.abierta) .respuesta {
+  transform: rotateX(-82deg);
+}
+.mas-preguntas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px 22px;
+  margin-top: 22px;
+}
+.mas-preguntas b {
+  flex-basis: 100%;
+  font-size: 1.2rem;
+}
+@media (max-width: 899px) {
+  .preguntas header {
+    grid-template-columns: 1fr auto;
+  }
+  .preguntas header .entrada {
+    grid-column: 1;
+  }
+  .signo {
+    grid-area: 1 / 2 / 3;
+    align-self: center;
+    margin: 0 6px 0 0;
+  }
+}
+@media (min-width: 900px) {
+  .preguntas-dentro {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.45fr);
+  }
+  .preguntas header {
+    position: sticky;
+    top: 110px;
+    align-self: start;
+  }
+}

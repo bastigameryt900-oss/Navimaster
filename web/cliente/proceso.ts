@@ -1,11 +1,13 @@
-import { $, $$, alBajar, alVer, entre, mientrasSeVe, quieto } from "./comun";
+import { $, $$, alBajar, alVer, entre, mezcla, mientrasSeVe, quieto } from "./comun";
 import { avion, HOJA, type EstadoAvion } from "./papel/avion";
 import { luzDe } from "./papel/ciudad";
 import { montar, pedir } from "./papel/escenas";
 import type { Luz } from "./papel/pincel";
 import { camara } from "./papel/solo";
 
-const deFrente = (l: Luz): Luz => ({ ...l, sol: l.sol.map((x) => x * 1.22) as Luz["sol"], cielo: l.cielo.map((x) => x * 1.12) as Luz["cielo"] });
+/** De frente a la luz el papel se ve un poco más claro que de pie; de noche, además, lo alumbra una lámpara. */
+const LAMPARA = { sol: [0.68, 0.58, 0.44], cielo: [0.31, 0.3, 0.35] };
+const deFrente = (l: Luz, dia: number): Luz => ({ ...l, sol: l.sol.map((x, i) => mezcla(LAMPARA.sol[i], x * 1.22, dia)) as Luz["sol"], cielo: l.cielo.map((x, i) => mezcla(LAMPARA.cielo[i], x * 1.12, dia)) as Luz["cielo"] });
 
 /** La hoja se queda en la mesa mientras pasan los cuatro pasos, y a cada uno le toca algo: dibujarse, marcarse, doblarse y volar. */
 export function proceso() {
@@ -38,12 +40,12 @@ export function proceso() {
       corta: () => (a ??= avion()).figura,
       imprime: () => a!.imprime(),
       repinta: () => a!.repinta(e),
-      cuadro({ t, dt, dia, ancho, alto }) {
-        if (llego >= 0) llego += dt;
+      cuadro({ t, dt, real, dia, ancho, alto }) {
+        if (llego >= 0) llego += dt && real;
         // Nunca más rápido que lo que se alcanza a ver.
-        const k = dt ? 1 - Math.exp(-dt * 5) : 1;
+        const k = dt ? 1 - Math.exp(-real * 5) : 1;
         const paso = (meta - e.p) * k;
-        e.p += dt ? entre(paso, -dt * 3.2, dt * 2.4) : paso;
+        e.p += dt ? entre(paso, -real * 3.2, real * 2.4) : paso;
         const alLado = innerWidth >= 900;
         const ve = alLado ? Math.max(6.6, (HOJA.ancho * 2.05 * alto) / (ancho * 0.5)) : Math.max(5.5, (4.7 * alto) / ancho);
         Object.assign(e, { llego: Math.max(0, llego), s: t, dt, alto: ve, ancho: (ve * ancho) / alto });
@@ -52,8 +54,7 @@ export function proceso() {
         const [x, y] = [e.ancho, e.alto];
         return {
           matrices: a!.mover(e),
-          // De frente a la luz el papel se ve un poco más claro que de pie.
-          cuadro: { vista, ojo, luz: deFrente(luzDe(dia)), caja: a!.caja(e), blanda: 0.5, atrapa: { puntas: [[-x, -y, 0], [x, -y, 0], [x, y, 0], [-x, y, 0]], fuerza: 0.4 } },
+          cuadro: { vista, ojo, luz: deFrente(luzDe(dia), dia), caja: a!.caja(e), blanda: 0.5, atrapa: { puntas: [[-x, -y, 0], [x, -y, 0], [x, y, 0], [-x, y, 0]], fuerza: 0.4 } },
         };
       },
     },

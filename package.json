@@ -8,6 +8,7 @@
     "lint": "eslint",
     "web": "node web/construir.mjs",
     "web:ver": "node web/servir.mjs",
+    "web:fotos": "node web/fotos/fotos.mjs",
     "iconos": "node scripts/generar-iconos.mjs",
     "laminas": "node scripts/generar-laminas.mjs",
     "logos": "node --experimental-strip-types --no-warnings scripts/logos/logos.mjs",

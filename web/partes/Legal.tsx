@@ -1,4 +1,4 @@
-import { con, FECHAS, IDIOMAS, MUNDO_DE, TEXTOS, type Idioma } from "../datos";
+import { con, FECHAS, IDIOMAS, MUNDO_DE, TEXTOS, type Idioma, type Mundo } from "../datos";
 import { ruta } from "../sitio";
 import { Borde, Icono, Titulo, v } from "./piezas";
 
@@ -8,6 +8,8 @@ const DOCUMENTOS = [["terminos", "terms"], ["privacidad", "privacy"], ["cookies"
 /** Lo único que el sitio deja en el navegador, en el orden en que lo explica la política. */
 const GUARDADO = ["aurora-lang", "aurora-theme", "aurora-prefs", "aurora-lang-suggest-dismissed", "aurora-cookies-ok"];
 
+const COLOR_DE: Mundo[] = ["azul", "rojo", "amarillo", "verde", "naranja", "celeste"];
+
 /** Términos, privacidad y cookies: el mismo texto de siempre, con índice y secciones numeradas. */
 export function Legal({ idioma, pagina }: { idioma: Idioma; pagina: "terminos" | "cookies" | "privacidad" }) {
   const t = TEXTOS[idioma].legal;
@@ -16,7 +18,7 @@ export function Legal({ idioma, pagina }: { idioma: Idioma; pagina: "terminos" |
   const fecha = new Intl.DateTimeFormat(IDIOMAS[idioma].html, { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(FECHAS[pagina]));
   return (
     <>
-      <header className="legal-cabeza color" data-mundo={MUNDO_DE[pagina]}>
+      <header className="legal-cabeza hoja" data-mundo={MUNDO_DE[pagina]}>
         <div className="ancho">
           <a className="plano" href={ruta("inicio", idioma)}>
             <Icono nombre="flecha" className="al-reves" /> {t.back}
@@ -30,9 +32,10 @@ export function Legal({ idioma, pagina }: { idioma: Idioma; pagina: "terminos" |
             </p>
           ))}
         </div>
-        <Borde de="azul" corte="roto" />
       </header>
-      <div className="legal ancho">
+      <div className="legal-cuerpo hoja" data-mundo="blanco">
+        <Borde de={MUNDO_DE[pagina]} corte="roto" />
+        <div className="legal ancho">
         <nav className="indice" aria-label={t.contents}>
           <h2>{t.contents}</h2>
           <ol>
@@ -56,8 +59,11 @@ export function Legal({ idioma, pagina }: { idioma: Idioma; pagina: "terminos" |
         <article>
           {doc.sections.map((s, i) => (
             <section key={s.title} id={`s${i + 1}`} data-entra="sube">
-              <h2 style={v({ "--c": `var(--${["azul", "rojo", "verde-hondo", "naranja", "celeste"][i % 5]})` })}>
-                <span aria-hidden="true">{i + 1}</span> <span>{s.title}</span>
+              <h2 style={v({ "--i": i })}>
+                <span aria-hidden="true" data-mundo={COLOR_DE[i % 6]}>
+                  {i + 1}
+                </span>{" "}
+                <span>{s.title}</span>
               </h2>
               {s.before?.map((p) => (
                 <p key={p}>{p}</p>
@@ -102,6 +108,7 @@ export function Legal({ idioma, pagina }: { idioma: Idioma; pagina: "terminos" |
             </section>
           ))}
         </article>
+        </div>
       </div>
     </>
   );

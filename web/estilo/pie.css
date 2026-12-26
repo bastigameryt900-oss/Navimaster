@@ -1,0 +1,159 @@
+/* ---------- El pie: la contratapa del libro ---------- */
+.pie {
+  --papel-noche: #0b1046;
+  --mundo: var(--noche);
+  --sobre-mundo: #fff;
+  position: relative;
+  padding: clamp(70px, 8vw, 120px) var(--margen) calc(96px + var(--abajo));
+  overflow: clip;
+}
+.pie-dentro {
+  position: relative;
+  display: grid;
+  gap: 36px 30px;
+  max-width: var(--tope);
+  margin-inline: auto;
+}
+.pie-marca {
+  display: grid;
+  align-content: start;
+  gap: 12px;
+  max-width: 19rem;
+}
+.pie-marca .logo {
+  width: 96px;
+}
+.pie-marca .logo-gajos {
+  transform-origin: 50px 50px;
+  rotate: calc(var(--rueda, 0deg) * -1);
+}
+.pie h2 {
+  margin-bottom: 6px;
+  font-size: 1.4rem;
+}
+.pie :is(ul, .plano) + h2 {
+  margin-top: 20px;
+}
+.pie li a:not(.idiomas a),
+.pie-lugar {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 40px;
+}
+.pie li a:not(.idiomas a) {
+  text-decoration: none;
+}
+.pie .plano {
+  text-align: left;
+}
+.pie li .icono {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  color: inherit;
+}
+.pie nav li a::before {
+  content: "";
+  width: 0;
+  height: 13px;
+  margin-right: -9px;
+  background: var(--mundo) var(--grano);
+  transition:
+    width 0.4s var(--muelle),
+    margin 0.4s var(--muelle);
+}
+@media (hover: hover) {
+  .pie li a:not(.idiomas a):hover {
+    text-decoration: underline;
+  }
+  .pie nav li a:hover::before {
+    width: 13px;
+    margin-right: 0;
+  }
+}
+.pie .idiomas {
+  margin-bottom: 8px;
+}
+/* El nombre, enorme, con una cartulina por letra. */
+.pie-firma {
+  max-width: var(--tope);
+  margin: clamp(30px, 4vw, 60px) auto 0;
+  font: 900 min(14.4vw, 14.4rem) / 0.86 var(--letra-titular);
+  text-align: center;
+  white-space: nowrap;
+}
+.pie-firma .letra {
+  color: var(--c);
+}
+@media (max-width: 699px) {
+  .pie-firma {
+    font-size: 29.5vw;
+    line-height: 0.8;
+  }
+  .pie-firma .palabra {
+    display: block;
+  }
+}
+.pie-derechos {
+  max-width: var(--tope);
+  margin: 26px auto 0;
+  text-align: center;
+}
+@media (min-width: 340px) and (max-width: 999px) {
+  .pie-dentro {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 36px 18px;
+  }
+  .pie-marca {
+    grid-column: 1 / -1;
+  }
+}
+@media (min-width: 1000px) {
+  .pie-dentro {
+    grid-template-columns: 1.5fr repeat(4, 1fr);
+  }
+}
+/* La última ola del puerto pisa el principio del pie; de noche, con el mismo azul que le da la luna. */
+.pie > .borde {
+  --papel-noche: #0e20c4;
+}
+html:not([data-pagina="inicio"]) .pie > .borde {
+  --papel-noche: #12195c;
+}
+.pie-firma .letra:nth-child(6n + 1) {
+  --c: var(--rojo);
+}
+.pie-firma .letra:nth-child(6n + 2) {
+  --c: var(--amarillo);
+}
+.pie-firma .letra:nth-child(6n + 3) {
+  --c: var(--celeste);
+}
+.pie-firma .letra:nth-child(6n + 4) {
+  --c: var(--naranja);
+}
+.pie-firma .letra:nth-child(6n + 5) {
+  --c: var(--verde);
+}
+.pie-firma .letra:nth-child(6n) {
+  --c: #fff;
+}
+.pie-firma .palabra + .palabra .letra:nth-child(6n + 1) {
+  --c: #fff;
+}
+.pie-firma .palabra + .palabra .letra:nth-child(6n + 2) {
+  --c: var(--celeste);
+}
+.pie-firma .palabra + .palabra .letra:nth-child(6n + 3) {
+  --c: var(--rojo);
+}
+.pie-firma .palabra + .palabra .letra:nth-child(6n + 4) {
+  --c: var(--amarillo);
+}
+.pie-firma .palabra + .palabra .letra:nth-child(6n + 5) {
+  --c: var(--verde);
+}
+.pie-firma .palabra + .palabra .letra:nth-child(6n) {
+  --c: var(--naranja);
+}

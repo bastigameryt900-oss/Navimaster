@@ -1,9 +1,9 @@
-import { confeti } from "@/lib/movimiento";
 import { $, $$, quieto } from "./comun";
+import { papelitos } from "./papelitos";
 
 /**
  * El formulario de cotización. No envía ni guarda nada: arma el mensaje y abre WhatsApp.
- * Cada dato completo enciende un gajo del anillo, y el mensaje se va escribiendo al lado.
+ * Cada dato completo hace avanzar el avión una escala, y el mensaje se va escribiendo en la postal.
  */
 type Campo = "name" | "email" | "whatsapp" | "service" | "budget" | "language" | "description" | "privacy";
 const ORDEN: Exclude<Campo, "language">[] = ["name", "email", "whatsapp", "service", "budget", "description", "privacy"];
@@ -25,8 +25,8 @@ export function cotizar() {
   const t = JSON.parse($("[data-textos]", seccion)!.textContent!) as Textos;
   const enviado = $(".enviado", seccion)!;
   const errores = $(".errores", f)!;
-  const [anillo, cuenta] = [$(".avance-anillo", seccion)!, $("[data-avance]", seccion)!];
-  const gajos = $$(".avance-anillo [data-gajo]", seccion);
+  const [vuelo, cuenta] = [$(".avance-anillo", seccion)!, $("[data-avance]", seccion)!];
+  const escalas = $$(".avance-anillo [data-gajo]", seccion);
   const previa = $("[data-previa]", seccion)!;
   let intentado = false;
   let sucio = false;
@@ -93,21 +93,21 @@ export function cotizar() {
     previa.replaceChildren(...trozos);
   };
 
-  /** Cada campo tiene su gajo: se enciende al quedar bien y se apaga si deja de estarlo. */
+  /** En el mismo orden en que se leen. El avión lleva la cuenta de los que ya están bien. */
   const TODOS: Campo[] = ["service", "name", "email", "whatsapp", "budget", "language", "description", "privacy"];
   const avanzar = () => {
     const bien = TODOS.map((c) => !falla(c));
     bien.forEach((b, i) => {
-      gajos[i].classList.toggle("lleno", b);
       caja(TODOS[i]).classList.toggle("bien", b && TODOS[i] !== "language" && TODOS[i] !== "privacy");
     });
     const n = bien.filter(Boolean).length;
     $<HTMLElement>(".contador", f)!.style.setProperty("--lleno", Math.min(1, valor("description").length / 20).toFixed(2));
     if (n !== listos) {
-      anillo.style.setProperty("--listos", String(n));
+      escalas.forEach((e, i) => e.classList.toggle("lleno", i < n));
+      vuelo.style.setProperty("--listos", String(n));
       cuenta.textContent = n === 8 ? t.listo : cuenta.dataset.avance!.replace("{n}", String(n));
-      anillo.classList.toggle("todo", n === 8);
-      if (n === 8 && listos < 8 && !quieto()) confeti(anillo, 22);
+      vuelo.classList.toggle("todo", n === 8);
+      if (n === 8 && listos < 8) papelitos(vuelo, 20);
       listos = n;
     }
     pintarPrevia();
@@ -119,7 +119,7 @@ export function cotizar() {
     sucio = true;
     if (intentado || !$(".campo-error", caja(c))?.hidden) mostrar(c, falla(c));
     avanzar();
-    if (e.type === "change" && c === "service" && !quieto()) confeti((e.target as Element).closest(".servicio-opcion")!, 9);
+    if (e.type === "change" && c === "service") papelitos((e.target as Element).closest(".servicio-opcion")!, 9);
   };
   f.addEventListener("input", alCambiar);
   f.addEventListener("change", alCambiar);
@@ -172,7 +172,8 @@ export function cotizar() {
     $<HTMLAnchorElement>("[data-abrir]", enviado)!.href = url;
     enviado.focus({ preventScroll: true });
     enviado.scrollIntoView({ block: "center", behavior: quieto() ? "instant" : "smooth" });
-    if (!quieto()) for (const [i, n] of [16, 22, 18].entries()) setTimeout(() => confeti($(".enviado-anillo", enviado)!, n), 420 + i * 260);
+    // Los recortes saltan cuando el sobre queda sellado.
+    setTimeout(() => papelitos($(".sobre", enviado)!, 26), 1900);
   });
   $("[data-otra]", enviado)!.addEventListener("click", () => {
     f.reset();

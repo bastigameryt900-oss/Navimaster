@@ -51,12 +51,12 @@ const ICONOS = {
   visto: <path pathLength={1} d="m4.5 12.8 4.8 4.7L19.5 7" />,
   play: <path d="M8 5.5v13l10.5-6.5z" fill="currentColor" />,
   pausa: <path d="M8.5 6v12M15.5 6v12" strokeWidth="3.6" />,
-  otra: <path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4.5v4.500h4.500" />,
+  otra: <path d="M4.5 12a7.5 7.5 0 1 0 2.4-5.5M4.5 4.5v4.5h4.5" />,
   sonido: (
     <>
-      <path d="M4 9.5v5h3.500l4.500 4v-13l-4.5 4z" fill="currentColor" />
-      <path className="onda" d="M15.500 9.2a4 4 0 0 1 0 5.6M18 6.5a8 8 0 0 1 0 11" />
-      <path className="tacha" pathLength={1} d="m15.500 9.5 5 5M20.500 9.5l-5 5" />
+      <path d="M4 9.5v5h3.5l4.5 4v-13l-4.5 4z" fill="currentColor" />
+      <path className="onda" d="M15.5 9.2a4 4 0 0 1 0 5.6M18 6.5a8 8 0 0 1 0 11" />
+      <path className="tacha" pathLength={1} d="m15.5 9.5 5 5M20.5 9.5l-5 5" />
     </>
   ),
   ajustes: (

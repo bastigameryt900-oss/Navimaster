@@ -74,8 +74,8 @@ export function servicios() {
     {
       corta: () => (grande ??= mesa(cuales)).figura,
       imprime: () => grande!.estampa,
-      cuadro({ t, dt, dia, ancho, alto }) {
-        const k = dt ? 1 - Math.exp(-dt * 6.5) : 1;
+      cuadro({ t, dt, real, dia, ancho, alto }) {
+        const k = dt ? 1 - Math.exp(-real * 6.5) : 1;
         e.p += (meta - e.p) * k;
         for (const i of [0, 1] as const) e.gesto.mira[i] += ([quiere.x, quiere.y][i] - e.gesto.mira[i]) * (dt ? 1 - Math.exp(-dt * 5) : 1);
         avanzar(e.gesto, dt);

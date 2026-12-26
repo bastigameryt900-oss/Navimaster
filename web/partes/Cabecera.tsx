@@ -3,16 +3,17 @@ import { ruta } from "../sitio";
 import { saludo } from "./Documento";
 import { Boton, Icono, IconoWhatsapp, Logo, v } from "./piezas";
 
+type Clave = "servicios" | "proyectos" | "proceso" | "nosotros" | "app" | "preguntas" | "contacto";
 /** Las secciones de la portada y el color del banderín que lleva a cada una. */
-export const SECCIONES: { id: string; clave: "servicios" | "proyectos" | "nosotros" | "app" | "preguntas" | "contacto"; mundo: Mundo }[] = [
+export const SECCIONES: { id: string; clave: Clave; mundo: Mundo }[] = [
   { id: "servicios", clave: "servicios", mundo: "verde" },
   { id: "proyectos", clave: "proyectos", mundo: "amarillo" },
   { id: "nosotros", clave: "nosotros", mundo: "rojo" },
   { id: "app", clave: "app", mundo: "naranja" },
-  { id: "preguntas", clave: "preguntas", mundo: "celeste" },
-  { id: "contacto", clave: "contacto", mundo: "azul" },
+  { id: "preguntas", clave: "preguntas", mundo: "azul" },
+  { id: "contacto", clave: "contacto", mundo: "celeste" },
 ];
-export const nombreDe = (idioma: Idioma, clave: (typeof SECCIONES)[number]["clave"]) => (clave === "app" ? TEXTOS[idioma].extra.app.nav : TEXTOS[idioma].nav.items[clave]);
+export const nombreDe = (idioma: Idioma, clave: Clave) => (clave === "app" ? TEXTOS[idioma].extra.app.nav : clave === "proceso" ? TEXTOS[idioma].services.seeProcess : TEXTOS[idioma].nav.items[clave]);
 type Datos = { idioma: Idioma; pagina: Pagina | "404" };
 
 /** Dentro de la portada se baja hasta la sección; desde otra página, se vuelve a ella. */
@@ -40,11 +41,11 @@ export function CambiarModo({ idioma }: { idioma: Idioma }) {
       <svg className="astro" viewBox="0 0 40 40" aria-hidden="true">
         <g className="astro-sol">
           {Array.from({ length: 10 }, (_, i) => (
-            <path key={i} d="M16.600 6.5 20 .8l3.400 5.7z" transform={`rotate(${i * 36} 20 20)`} />
+            <path key={i} d="M16.6 6.5 20 .8l3.4 5.7z" transform={`rotate(${i * 36} 20 20)`} />
           ))}
           <circle cx="20" cy="20" r="11.5" />
         </g>
-        <path className="astro-luna" d="M25.500 3.8a16.500 16.5 0 1 0 10.7 21.4A13.500 13.5 0 0 1 25.5 3.8z" />
+        <path className="astro-luna" d="M25.5 3.8a16.5 16.5 0 1 0 10.7 21.4A13.5 13.5 0 0 1 25.5 3.8z" />
       </svg>
     </button>
   );
@@ -116,6 +117,7 @@ export function Flotantes({ idioma }: { idioma: Idioma }) {
     <aside className="flotantes" aria-label={t.extra.quick}>
       <a className="subir" href="#contenido" aria-label={t.floating.top}>
         <svg viewBox="0 0 64 64" aria-hidden="true">
+          <path d="M32 4 6 54l22-9 1 15 3-9 3 9 1-15 22 9z" fill="none" stroke="#fff" strokeWidth="6" strokeLinejoin="round" />
           <path d="M32 4 6 54l22-9z" className="avion-a" />
           <path d="M32 4 58 54l-22-9z" className="avion-b" />
           <path d="M32 4 28 45l1 15 3-9z" className="avion-c" />

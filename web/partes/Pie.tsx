@@ -2,17 +2,18 @@ import { ESTUDIO, INSTAGRAM, SERVICIOS, TEXTOS, WHATSAPP, type Idioma, type Pagi
 import { ruta } from "../sitio";
 import { hacia, Idiomas, nombreDe, SECCIONES } from "./Cabecera";
 import { saludo } from "./Documento";
-import { Icono, IconoWhatsapp, Logo } from "./piezas";
+import { Borde, Icono, IconoWhatsapp, Logo } from "./piezas";
 
+/** La contratapa: todo lo del sitio a mano, y el nombre recortado letra por letra. */
 export function Pie({ idioma, pagina }: { idioma: Idioma; pagina: Pagina | "404" }) {
   const t = TEXTOS[idioma];
   const aqui = { idioma, pagina };
   return (
-    <footer className="pie noche" aria-label={t.nav.footerLabel}>
+    <footer className="pie hoja" aria-label={t.nav.footerLabel}>
+      <Borde de={pagina === "inicio" ? "azul" : pagina === "404" ? "celeste" : "blanco"} corte={pagina === "inicio" ? "ola" : "roto"} />
       <div className="pie-dentro">
         <div className="pie-marca">
           <Logo />
-          <p className="pie-nombre">Aurora Studios</p>
           <p>{t.footer.tagline}</p>
         </div>
         <nav aria-label={t.footer.navTitle}>
@@ -26,7 +27,7 @@ export function Pie({ idioma, pagina }: { idioma: Idioma; pagina: Pagina | "404"
               </li>
             ))}
             <li>
-              <a href={hacia(aqui, "proceso")} data-mundo="amarillo">
+              <a href={hacia(aqui, "proceso")} data-mundo="azul">
                 {nombreDe(idioma, "proceso")}
               </a>
             </li>
@@ -85,6 +86,9 @@ export function Pie({ idioma, pagina }: { idioma: Idioma; pagina: Pagina | "404"
           </ul>
         </div>
       </div>
+      <p className="pie-firma" data-letras="" aria-hidden="true">
+        Aurora Studios
+      </p>
       <p className="pie-derechos">
         © {new Date().getFullYear()} {ESTUDIO}. {t.footer.rights}
       </p>
