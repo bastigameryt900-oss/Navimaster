@@ -1,8 +1,9 @@
 import type { ReactNode } from "react";
 import { IDIOMAS, LENGUAS, pesos, SERVICIOS, TEXTOS, type Idioma } from "../datos";
 import { ruta } from "../sitio";
-import { Anillo, Grada, Icono, IconoWhatsapp, Imagen, Titulo } from "./piezas";
+import { Anillo, Boton, Grada, Icono, IconoWhatsapp, Imagen, Titulo } from "./piezas";
 import { A, BOLA } from "../../lib/logo";
+import { saludo } from "./Documento";
 import { juguetes } from "./Portada";
 
 /**
@@ -10,7 +11,7 @@ import { juguetes } from "./Portada";
  * Cada dato completo enciende un gajo del anillo, y al lado se ve cómo va quedando el mensaje.
  */
 export function Cotizar({ idioma }: { idioma: Idioma }) {
-  const { quote: t, services, extra } = TEXTOS[idioma];
+  const { quote: t, services, extra, hero, common } = TEXTOS[idioma];
   const Campo = ({ nombre, children, ancho = false, titulo }: { nombre: "name" | "email" | "whatsapp" | "description"; children: ReactNode; ancho?: boolean; titulo: string }) => (
     <div className="campo" data-campo={nombre} data-ancho={ancho || undefined}>
       <label htmlFor={`quote-${nombre}`}>
@@ -51,7 +52,14 @@ export function Cotizar({ idioma }: { idioma: Idioma }) {
           </div>
         </header>
         <div className="cotizar-tarjeta" data-entra="pieza">
-          <form noValidate data-cotizar="" aria-labelledby="cotizar-title">
+          <div className="sin-js">
+            <p>{extra.direct}</p>
+            <Boton href={saludo(idioma)} className="boton grande" afuera={common.newTab}>
+              <IconoWhatsapp /> {hero.ctaWhatsapp}
+            </Boton>
+          </div>
+          {/* `dialog` fuera de un diálogo no manda nada: si el guion no carga, los datos no salen de aquí. */}
+          <form method="dialog" noValidate data-cotizar="" aria-labelledby="cotizar-title">
             <div className="errores" role="alert" tabIndex={-1} hidden>
               <b />
               <ul />

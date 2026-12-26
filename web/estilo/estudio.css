@@ -543,7 +543,7 @@
   transform-origin: 50% 90%;
 }
 .js .signo:not(.visto) i {
-  transform: translateY(-900%);
+  opacity: 0;
 }
 .signo.visto i {
   animation: cae-punto 1.5s linear;

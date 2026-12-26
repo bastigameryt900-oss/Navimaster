@@ -54,8 +54,22 @@
     linear-gradient(#0000, #000 var(--filo) calc(100% - var(--filo)), #0000);
   mask-composite: intersect;
 }
-html[data-theme="daltonic"] .bucle {
-  --filo: 26%;
+/* Sin JavaScript el navegador le pone controles al bucle: también va la imagen. */
+html:is([data-theme="daltonic"], :not(.js)) .bucle {
+  visibility: hidden;
+}
+html:is([data-theme="daltonic"], :not(.js)) .panel-escena::before {
+  content: "";
+  position: absolute;
+  inset: 12% 10% 16%;
+  background: var(--foto) center / contain no-repeat;
+}
+html.js[data-theme="daltonic"] .panel-escena::before {
+  transition: scale 1.1s var(--muelle);
+  animation: flota 3.4s ease-in-out infinite alternate;
+}
+html.js[data-theme="daltonic"] .panel-escena:not(.visto)::before {
+  scale: 0;
 }
 .js .panel-escena:not(.visto) .bucle {
   scale: 0.4;
@@ -178,7 +192,8 @@ html[data-theme="daltonic"] .bucle {
   display: block;
   white-space: pre;
   font-style: normal;
-  translate: 0 calc(var(--n) * -1.08em);
+  /* En partes de su propio alto: Safari redondea el de cada renglón. */
+  translate: 0 calc(-100% * var(--n) / (var(--n) + 1));
   transition: translate 1.1s var(--muelle-suave) calc(var(--k) * 70ms);
 }
 .js .precios:not(.visto) .cifra i {

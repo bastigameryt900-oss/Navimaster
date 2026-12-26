@@ -2,7 +2,7 @@
   position: fixed;
   z-index: 40;
   inset: 0 0 auto;
-  padding: calc(10px + var(--arriba)) max(10px, calc((100vw - 1400px) / 2), var(--costados)) 0;
+  padding: calc(10px + var(--arriba)) max(10px, calc((100vw - var(--tope)) / 2 - 24px), var(--costados)) 0;
   pointer-events: none;
   transition: translate 0.55s var(--muelle-suave);
 }
@@ -10,7 +10,7 @@
   display: flex;
   align-items: center;
   gap: 10px;
-  height: 66px;
+  height: max(66px, 3.9rem);
   padding: 0 10px 0 14px;
   border-radius: 22px;
   color: var(--sobre-pagina);
@@ -19,7 +19,7 @@
     background-color 0.3s,
     box-shadow 0.3s;
 }
-html:is([data-bajado], [data-pagina="terminos"], [data-pagina="privacidad"], [data-pagina="cookies"]) .cabecera-dentro {
+html:is([data-bajado], :not(.js), [data-pagina="terminos"], [data-pagina="privacidad"], [data-pagina="cookies"]) .cabecera-dentro {
   background: var(--pagina);
   box-shadow: 0 14px 34px -16px #0b10468c;
 }

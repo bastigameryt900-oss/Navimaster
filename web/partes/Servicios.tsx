@@ -3,7 +3,7 @@ import { recurso } from "../sitio";
 import { Anillo, Boton, Grada, Icono, IconoWhatsapp, Titulo, v } from "./piezas";
 import { VerExplicacion } from "./Relato";
 
-/** El bucle 3D de un servicio. Su suelo es del mismo color que la sección: no se le ve el borde. */
+/** El bucle 3D de un servicio. Su suelo es del mismo color que la sección: no se le ve el borde. En modo daltónico, donde la sección cambia de color, va su imagen recortada. */
 const Bucle = ({ cual }: { cual: string }) => (
   <video className="bucle" width={720} height={720} muted loop playsInline preload="none" poster={recurso(`media/${cual}.webp`)} data-bucle="" aria-hidden="true" tabIndex={-1}>
     <source src={recurso(`media/${cual}.mp4`)} type="video/mp4" />
@@ -45,7 +45,7 @@ export function Servicios({ idioma }: { idioma: Idioma }) {
             <article key={s.id} className="panel color" data-mundo={s.mundo} aria-labelledby={`svc-${s.id}`} style={v({ "--i": i })}>
               <Grada desde={i * 5} />
               <div className="panel-dentro ancho">
-                <div className="panel-escena">
+                <div className="panel-escena" style={v({ "--foto": `url(${recurso(`img/servicio-${s.id}.webp`)})` })}>
                   <Bucle cual={s.id} />
                   <VerExplicacion idioma={idioma} servicio={s.id} />
                 </div>
@@ -103,7 +103,7 @@ export function Servicios({ idioma }: { idioma: Idioma }) {
         <article className="panel color" data-mundo="naranja" aria-labelledby="svc-custom" style={v({ "--i": SERVICIOS.length })}>
           <Grada desde={2} />
           <div className="panel-dentro ancho">
-            <div className="panel-escena">
+            <div className="panel-escena" style={v({ "--foto": `url(${recurso("img/servicio-medida.webp")})` })}>
               <Bucle cual="medida" />
               <VerExplicacion idioma={idioma} servicio="medida" />
             </div>

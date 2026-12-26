@@ -122,7 +122,7 @@ export function Menu({ idioma, pagina }: Datos) {
 export function Flotantes({ idioma }: { idioma: Idioma }) {
   const t = TEXTOS[idioma];
   return (
-    <div className="flotantes">
+    <aside className="flotantes" aria-label={t.extra.quick}>
       <a className="subir" href="#contenido" aria-label={t.floating.top}>
         <svg viewBox="0 0 48 48" aria-hidden="true">
           <circle cx="24" cy="24" r="20" className="subir-pista" />
@@ -136,6 +136,6 @@ export function Flotantes({ idioma }: { idioma: Idioma }) {
           <b>{t.extra.write}</b>
         </span>
       </a>
-    </div>
+    </aside>
   );
 }

@@ -1001,6 +1001,8 @@
     "preview": "This is how your message will look",
     "write": "Message us",
     "sound": "With sound",
-    "sent": "Done!"
+    "sent": "Done!",
+    "quick": "Quick links",
+    "direct": "Tell us your idea on WhatsApp and we’ll reply with a clear quote."
   }
 }

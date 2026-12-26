@@ -203,14 +203,14 @@
 .pie-dentro {
   display: grid;
   gap: 36px 30px;
-  max-width: 1320px;
+  max-width: var(--tope);
   margin-inline: auto;
 }
 .pie-marca {
   display: grid;
   align-content: start;
   gap: 12px;
-  max-width: 290px;
+  max-width: 18rem;
 }
 .pie-marca .logo {
   width: 92px;
@@ -280,7 +280,7 @@
   margin-left: -4px;
 }
 .pie-derechos {
-  max-width: 1320px;
+  max-width: var(--tope);
   margin: 44px auto 0;
   color: var(--suave);
   font-size: 0.95rem;

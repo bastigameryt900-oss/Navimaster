@@ -96,6 +96,7 @@ export function Documento({ idioma, pagina, titulo, descripcion, children }: Dat
         <meta name="twitter:card" content="summary_large_image" />
         {pagina in FECHAS && <meta property="article:modified_time" content={FECHAS[pagina as keyof typeof FECHAS]} />}
         <link rel="icon" href={recurso("favicon.svg")} type="image/svg+xml" />
+        <link rel="icon" href={recurso("favicon-32.png")} type="image/png" sizes="32x32" />
         <link rel="icon" href={recurso("icon-192.png")} type="image/png" sizes="192x192" />
         <link rel="apple-touch-icon" href={recurso("apple-touch-icon.png")} />
         {!AJUSTES.vistaPrevia && <link rel="manifest" href="/site.webmanifest" />}

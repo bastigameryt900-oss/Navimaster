@@ -11,7 +11,7 @@
   display: grid;
   justify-items: start;
   gap: clamp(16px, 2.3vh, 26px);
-  width: min(100% - 2 * var(--margen), 1320px);
+  width: min(100% - 2 * var(--margen), var(--tope));
   margin-inline: auto;
   padding-top: calc(104px + var(--arriba));
   pointer-events: none;
@@ -22,12 +22,17 @@
 .portada-titulo {
   position: relative;
   /* En un teléfono, el tamaño justo para que «que impulsa» quepa en una línea. */
-  font-size: clamp(1.8rem, 10.5vw, 4.6rem);
+  font-size: calc(var(--k, 1) * clamp(1.8rem, 10.5vw, 4.6rem));
   font-stretch: 122%;
   line-height: 0.96;
 }
-html:is(:lang(en), :lang(pt)) .portada-titulo {
+html:lang(en) .portada-titulo {
   font-stretch: 113%;
+}
+/* «que impulsiona» es más largo. */
+html:lang(pt) .portada-titulo {
+  --k: 0.93;
+  font-stretch: 104%;
 }
 /* La bola que salta por las palabras y termina siendo el punto final. */
 .bola-titulo {
@@ -267,7 +272,7 @@ html:is(:lang(en), :lang(pt)) .portada-titulo {
 
 @media (min-width: 900px) {
   .portada {
-    min-height: min(100svh, 1000px);
+    min-height: min(100svh, 62.5rem);
     justify-content: center;
     padding-bottom: clamp(96px, 13vh, 150px);
   }
@@ -279,7 +284,7 @@ html:is(:lang(en), :lang(pt)) .portada-titulo {
   }
   .portada-titulo {
     max-width: 62%;
-    font-size: clamp(3.3rem, min(6.05vw, 12vh), 6.9rem);
+    font-size: calc(var(--k, 1) * clamp(3.3rem, min(6.05vw, 12vh), 5.45rem));
   }
   .portada .entrada {
     max-width: min(47%, 27em);
@@ -300,7 +305,7 @@ html:is(:lang(en), :lang(pt)) .portada-titulo {
   .portada-baja {
     position: absolute;
     z-index: 3;
-    left: max(var(--margen), calc((100% - 1320px) / 2));
+    left: max(var(--margen), calc((100% - var(--tope)) / 2));
     bottom: clamp(60px, 9vh, 104px);
     display: flex;
     align-items: center;

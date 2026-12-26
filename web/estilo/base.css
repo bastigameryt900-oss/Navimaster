@@ -64,6 +64,7 @@
   --abajo: env(safe-area-inset-bottom, 0px);
   --costados: max(env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px));
   --margen: max(20px, 4.4vw, var(--costados));
+  --tope: 82.5rem;
   --cabecera: 88px;
 
   --muelle: cubic-bezier(0.34, 1.56, 0.64, 1);
@@ -179,6 +180,9 @@ html[data-theme="daltonic"] [data-mundo="rojo"] {
 [data-mundo="rojo"].color {
   --sobre-principal: #0b1046;
 }
+html[data-theme="daltonic"] [data-mundo="rojo"].color {
+  --sobre-principal: #fff;
+}
 /* Siempre de noche, también en modo claro. */
 .noche {
   --fondo: #0b1046;
@@ -203,13 +207,15 @@ html[data-theme="daltonic"] [data-mundo="rojo"] {
 html {
   color-scheme: light;
   background: var(--fondo);
+  /* En un monitor grande todo crece a la vez: la letra y el ancho de las secciones. */
+  font-size: calc(var(--letra, 1) * clamp(100%, min(0.69rem + 0.35vw, 1.9vh), 125%));
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
   -webkit-tap-highlight-color: transparent;
   scroll-padding-top: 96px;
 }
 html[data-text="large"] {
-  font-size: 112.5%;
+  --letra: 1.125;
 }
 body {
   margin: 0;
@@ -347,12 +353,15 @@ label {
   white-space: nowrap;
 }
 .ancho {
-  width: min(100% - 2 * var(--margen), 1320px);
+  width: min(100% - 2 * var(--margen), var(--tope));
   margin-inline: auto;
 }
 .de-noche {
   opacity: calc(1 - var(--dia));
 }
-html:not(.js) :is([data-modo], .abre-menu, [data-abre], .portada-asa, .portada-pista, .robot-asa, .cine-play, .discord-comandos, .juguetes, .muestra, .propio-muestras, .avance, .previa) {
+html:not(.js) :is([data-modo], .abre-menu, [data-abre], .portada-asa, .portada-pista, .robot-asa, .cine-play, .discord-comandos, .juguetes, .muestra, .propio-muestras, .avance, .previa, [data-cotizar]) {
+  display: none;
+}
+.js .sin-js {
   display: none;
 }
