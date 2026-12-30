@@ -42,3 +42,6 @@ next-env.d.ts
 
 # lecturas de precios (se regeneran con npm run precios)
 /scripts/precios/.cache
+
+# versión de una sola página (se arma con npm run artefacto)
+/dist-artefacto

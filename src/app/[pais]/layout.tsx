@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { BarraInferior, BotonJusto, Cabecera } from "@/componentes/Cabecera";
+import { BarraInferior, Cabecera } from "@/componentes/Cabecera";
 import { Paneles } from "@/componentes/Paneles";
 import { Pie } from "@/componentes/Pie";
 import { ProveedorCatalogo } from "@/lib/contexto";
@@ -32,7 +32,6 @@ export default async function PaisLayout({ children, params }: LayoutProps<"/[pa
       <main id="contenido" className="flex-1">{children}</main>
       <Pie />
       <BarraInferior />
-      <BotonJusto />
       <Paneles />
     </ProveedorCatalogo>
   );

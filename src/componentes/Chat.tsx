@@ -5,7 +5,7 @@ import { ganadoras, minimo } from "@/lib/calculos";
 import { useCanasta } from "@/lib/canasta";
 import { useCatalogo } from "@/lib/contexto";
 import { lista, sinCortar } from "@/lib/formato";
-import { borrarCharla, preguntar, useCharla, type Mensaje } from "@/lib/justo/charla";
+import { borrarCharla, guardarBorrador, leerBorrador, preguntar, useCharla, type Mensaje } from "@/lib/justo/charla";
 import { LARGO_MAXIMO } from "@/lib/justo/reglas";
 import type { Accion } from "@/lib/justo/tipos";
 import { Enlace } from "@/lib/nav";
@@ -77,7 +77,11 @@ export function Chat() {
   const { catalogo, pais } = useCatalogo();
   const { items } = useCanasta(pais.id);
   const { mensajes, pensando } = useCharla(pais.id);
-  const [texto, setTexto] = useState("");
+  const [texto, setTextoVisible] = useState(leerBorrador);
+  const setTexto = (x: string) => {
+    guardarBorrador(x);
+    setTextoVisible(x);
+  };
   const final = useRef<HTMLDivElement>(null);
   const caja = useRef<HTMLTextAreaElement>(null);
   const enviar = (x: string) => void preguntar(catalogo, pais, items, x);

@@ -129,14 +129,23 @@ function Respuesta({ planes, par, lineas, total }: { planes: PlanTienda[]; par: 
   const caro = completos.at(-1);
   const dif = caro && !mejor.falta.length ? caro.total - mejor.total : 0;
   const extra = par && par.falta.length <= mejor.falta.length && !mejor.falta.length ? mejor.total - par.total : 0;
+  const [copiado, setCopiado] = useState<"si" | "no" | null>(null);
+  const texto = textoParaCompartir(pais, lineas, mejor);
   const compartir = async () => {
-    const texto = textoParaCompartir(pais, lineas, mejor);
-    try {
-      if (navigator.share) return await navigator.share({ text: texto });
-    } catch (e) {
-      if ((e as Error).name === "AbortError") return;
+    if (navigator.canShare?.({ text: texto })) {
+      try {
+        return await navigator.share({ text: texto });
+      } catch (e) {
+        if ((e as Error).name === "AbortError") return;
+      }
     }
-    window.open(`https://wa.me/?text=${encodeURIComponent(texto)}`, "_blank", "noopener,noreferrer");
+    // Sin menú para compartir se copia, y de inmediato: Safari solo lo permite dentro del mismo toque.
+    try {
+      await navigator.clipboard.writeText(texto);
+      setCopiado("si");
+    } catch {
+      setCopiado("no");
+    }
   };
   return (
     <div>
@@ -150,7 +159,11 @@ function Respuesta({ planes, par, lineas, total }: { planes: PlanTienda[]; par: 
         </p>
         {extra > 0 && <p className="mt-3 border-t-[1.5px] border-dashed border-tinta/35 pt-3 font-semibold leading-snug">Repartiendo entre {tienda(par!.a).nombre} y {tienda(par!.b).nombre} bajas <b className="font-black">{precio(pais, extra)}</b> más.</p>}
       </div>
-      <button type="button" className="boton mt-3 w-full" onClick={compartir}><Icono nombre="compartir" tamano={19} /> Compartir lista</button>
+      <div className="mt-3 flex gap-2.5">
+        <button type="button" className="boton flex-1 whitespace-nowrap" onClick={compartir}><Icono nombre="compartir" tamano={19} /> Compartir lista</button>
+        <a href={`https://wa.me/?text=${encodeURIComponent(texto)}`} target="_blank" rel="noopener noreferrer" className="boton boton-claro">WhatsApp</a>
+      </div>
+      <p role="status" className={copiado ? "sube mt-3 font-semibold" : "sr-only"}>{copiado === "si" ? "Lista copiada. Pégala en un mensaje." : copiado === "no" ? "No se pudo copiar. Prueba con WhatsApp." : ""}</p>
       <p className="mt-3 text-sm text-texto-2">{total} {total === 1 ? "unidad" : "unidades"}, precios del {fecha(pais, catalogo.leido)}. Precio Justo no vende: compras en el sitio o en el local de cada súper.</p>
     </div>
   );

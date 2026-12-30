@@ -4,6 +4,7 @@ import { Canvas, useFrame, type RootState } from "@react-three/fiber";
 import { Component, useEffect, useRef, useState, type ReactNode } from "react";
 import { NeutralToneMapping, PMREMGenerator } from "three";
 import { RoomEnvironment } from "three/examples/jsm/environments/RoomEnvironment.js";
+import { usePanel } from "@/lib/panel";
 
 /** Reflejos suaves de estudio, sin bajar ninguna imagen. */
 function ponerReflejos({ gl, scene }: RootState) {
@@ -38,6 +39,8 @@ class SinRomper extends Component<{ alFallar?: () => void; children: ReactNode }
 export function Lienzo({ children, className = "", fov = 28, distancia = 11, luz = 0.55, alFallar, tocar = "pan-y" }: { children: ReactNode; className?: string; fov?: number; distancia?: number; luz?: number; alFallar?: () => void; tocar?: "pan-y" | "auto" }) {
   const caja = useRef<HTMLDivElement>(null);
   const [visible, setVisible] = useState(false);
+  // Con un panel encima no se dibuja: el teléfono queda libre para la cámara o el chat.
+  const tapado = usePanel().cual !== null;
   useEffect(() => {
     const o = new IntersectionObserver(([e]) => setVisible(e.isIntersecting), { rootMargin: "80px" });
     if (caja.current) o.observe(caja.current);
@@ -49,7 +52,7 @@ export function Lienzo({ children, className = "", fov = 28, distancia = 11, luz
         <Canvas
           shadows="percentage"
           dpr={[1, 1.75]}
-          frameloop={visible ? "always" : "never"}
+          frameloop={visible && !tapado ? "always" : "never"}
           camera={{ fov, position: [0, 0, distancia], near: 0.5, far: 60 }}
           gl={{ alpha: true, antialias: true, powerPreference: "high-performance", toneMapping: NeutralToneMapping }}
           style={{ touchAction: tocar }}

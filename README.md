@@ -14,8 +14,8 @@ Necesita Node 22.18 o más nuevo.
 
 - **Portada en 3D**: una columna por súper y el producto parado en la más barata.
 - **Ficha de producto**: precio en cada súper, precio por kilo o litro y botón para volver a consultarlo en el momento.
-- **Buscador** con sinónimos, errores de tipeo, sugerencias con foto y lector de código de barras. Lo que no está en la lista se puede buscar en vivo en las tiendas.
-- **Canasta**: suma la compra completa en cada súper, y dice cuánto baja si se reparte entre dos. Se comparte con un enlace.
+- **Buscador** con sinónimos, errores de tipeo, sugerencias con foto y lector de código de barras (con la cámara o desde una foto). Lo que no está en la lista se puede buscar en vivo en las tiendas.
+- **Canasta**: suma la compra completa en cada súper, y dice cuánto baja si se reparte entre dos. Se comparte con un enlace, copiada o por WhatsApp.
 - **Ranking de supermercados**, total y por pasillo.
 - **Justo**, el asistente del chat.
 - Tema claro y oscuro, instalable en el teléfono, y sin animaciones para quien las tiene desactivadas.
@@ -74,6 +74,16 @@ ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.co
 
 Algunos modelos exigen que la cuenta permita guardar los datos 30 días.
 
+## Versión de una sola página
+
+```bash
+npm run artefacto      # queda en dist-artefacto/
+```
+
+La misma app sin servidor: sirve para publicarla como artefacto de Claude o en cualquier hosting de archivos. No puede
+consultar precios en el momento ni usar la cámara en vivo (lee el código desde una foto). Dentro de Claude, el chat puede
+usar la cuenta de quien mira para las preguntas que las reglas no entienden, y pide permiso antes.
+
 ## Carpetas
 
 ```
@@ -85,6 +95,7 @@ src/lib/justo            el asistente y sus reglas
 src/lib/tiendas          cómo se lee cada tienda
 src/data/precios         los precios guardados
 scripts/precios          lectura, comparación y fotos
+scripts/artefacto        la versión de una sola página
 ```
 
 ## Pruebas

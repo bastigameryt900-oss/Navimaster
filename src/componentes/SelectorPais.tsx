@@ -11,7 +11,11 @@ import { Icono } from "./Iconos";
 
 /** Se guarda en una cookie para que la próxima visita abra directo en ese país. */
 export const recordarPais = (id: PaisId) => {
-  document.cookie = `pais=${id}; path=/; max-age=31536000; samesite=lax`;
+  try {
+    document.cookie = `pais=${id}; path=/; max-age=31536000; samesite=lax`;
+  } catch {
+    // Dentro de un marco sin permisos no hay cookies: la próxima visita parte en Chile.
+  }
 };
 
 export function SelectorPais() {

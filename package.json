@@ -8,8 +8,9 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "precios": "node scripts/precios/leer.ts && node scripts/precios/cruzar.ts && node scripts/precios/fotos.ts",
-    "mapa": "node scripts/mapa.ts"
+    "precios": "node --no-warnings scripts/precios/leer.ts && node --no-warnings scripts/precios/cruzar.ts && node --no-warnings scripts/precios/fotos.ts",
+    "mapa": "node --no-warnings scripts/mapa.ts",
+    "artefacto": "node --no-warnings scripts/artefacto/armar.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.25.0",
@@ -30,6 +31,7 @@
     "esbuild": "^0.28.2",
     "eslint": "^9",
     "eslint-config-next": "16.5.3",
+    "postcss": "^8.5.35",
     "tailwindcss": "^4",
     "topojson-client": "^3.1.0",
     "typescript": "^5",

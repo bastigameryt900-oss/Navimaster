@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef } from "react";
-import { ahorroPct } from "@/lib/calculos";
+import { caraDe } from "@/lib/calculos";
 import { useCatalogo } from "@/lib/contexto";
 import { rutaFoto } from "@/lib/fotos";
 import { Enlace } from "@/lib/nav";
@@ -15,8 +15,7 @@ export function Pasillos() {
     () =>
       CATEGORIAS.map((c) => {
         const suyos = catalogo.productos.filter((p) => p.cat === c.id);
-        const foto = [...suyos].sort((a, b) => b.popular + ahorroPct(b) - a.popular - ahorroPct(a))[0];
-        return { ...c, cuantos: suyos.length, foto };
+        return { ...c, cuantos: suyos.length, foto: caraDe(suyos) };
       }).filter((c) => c.cuantos),
     [catalogo],
   );

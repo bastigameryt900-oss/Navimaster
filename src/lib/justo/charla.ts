@@ -32,6 +32,20 @@ export const useCharla = (pais: PaisId): Charla =>
     () => VACIA,
   );
 
+/** Lo que quedó a medio escribir, por si la persona cierra el panel sin querer. */
+let borrador = "";
+export const leerBorrador = () => borrador;
+export const guardarBorrador = (x: string) => {
+  borrador = x;
+};
+
+/** Copia de lo conversado y cómo reponerla, para cuando la página se recarga sola por una versión nueva. */
+export const copiarCharlas = () => [...charlas].map(([pais, x]) => [pais, x.mensajes] as const);
+export function reponerCharlas(copia: ReturnType<typeof copiarCharlas>) {
+  for (const [pais, mensajes] of copia) charlas.set(pais, { mensajes, pensando: false });
+  siguiente = Math.max(0, ...copia.flatMap(([, m]) => m.map((x) => x.id))) + 1;
+}
+
 export const borrarCharla = (pais: PaisId) => cambiar(pais, () => VACIA);
 
 const esperar = (ms: number) => new Promise((r) => setTimeout(r, ms));

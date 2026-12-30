@@ -8,18 +8,49 @@ import { EN_VIVO, useIr } from "@/lib/nav";
 import { cerrar } from "@/lib/panel";
 import { Icono } from "./Iconos";
 
-type Detector = { detect: (v: HTMLVideoElement) => Promise<{ rawValue: string }[]> };
+type Detector = { detect: (v: HTMLVideoElement | ImageBitmap) => Promise<{ rawValue: string }[]> };
 type ConDetector = { BarcodeDetector?: new (o: { formats: string[] }) => Detector };
+
+function lectorDelTelefono(): Detector | null {
+  const Nativo = (window as ConDetector).BarcodeDetector;
+  try {
+    return Nativo ? new Nativo({ formats: ["ean_13", "ean_8", "upc_a"] }) : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Busca el código en una foto, donde puede venir lejos, corrido o de lado. */
+async function leerFoto(archivo: Blob): Promise<string | null> {
+  const foto = await createImageBitmap(archivo);
+  const directo = await lectorDelTelefono()?.detect(foto).catch(() => []);
+  const listo = directo?.map((r) => r.rawValue).find(digitoOk);
+  if (listo) return listo;
+  const c = document.createElement("canvas");
+  const x = c.getContext("2d", { willReadFrequently: true })!;
+  const votos = new Map<string, number>();
+  for (const largo of [1100, 1800, 700])
+    for (const deLado of [false, true]) {
+      const k = Math.min(1, largo / Math.max(foto.width, foto.height));
+      const [w, h] = [Math.round(foto.width * k), Math.round(foto.height * k)];
+      [c.width, c.height] = deLado ? [h, w] : [w, h];
+      if (deLado) x.setTransform(0, 1, -1, 0, h, 0);
+      x.drawImage(foto, 0, 0, w, h);
+      const franja = Math.max(24, Math.round(c.height / 7));
+      for (let y = 0; y + franja <= c.height; y += Math.round(franja / 2)) {
+        const ean = leerImagen(x.getImageData(0, y, c.width, franja).data, c.width, franja);
+        if (!ean) continue;
+        // Dos franjas que dicen lo mismo bastan; una sola podría ser casualidad.
+        votos.set(ean, (votos.get(ean) ?? 0) + 1);
+        if (votos.get(ean)! > 1) return ean;
+      }
+    }
+  return [...votos.keys()][0] ?? null;
+}
 
 /** Lee el código con el lector del teléfono si lo trae y, si no, con el propio (lib/ean13). */
 function crearLector(): (v: HTMLVideoElement) => Promise<string | null> {
-  const Nativo = (window as ConDetector).BarcodeDetector;
-  let nativo: Detector | null = null;
-  try {
-    nativo = Nativo ? new Nativo({ formats: ["ean_13", "ean_8", "upc_a"] }) : null;
-  } catch {
-    nativo = null;
-  }
+  let nativo = lectorDelTelefono();
   const c = document.createElement("canvas");
   [c.width, c.height] = [720, 180];
   const x = c.getContext("2d", { willReadFrequently: true })!;
@@ -44,12 +75,22 @@ export function Escaner() {
   const video = useRef<HTMLVideoElement>(null);
   const [camara, setCamara] = useState<"abriendo" | "mirando" | "no">(EN_VIVO ? "abriendo" : "no");
   const [aviso, setAviso] = useState("");
+  const [leyendo, setLeyendo] = useState(false);
 
   const encontrado = (ean: string) => {
     const [p] = buscarProductos(catalogo.productos, ean);
     navigator.vibrate?.(40);
     cerrar();
     ir(p ? `/${pais.id}/producto/${p.id}` : `/${pais.id}/buscar?q=${ean}`, "va-adelante");
+  };
+  const conFoto = async (archivo: File | undefined) => {
+    if (!archivo) return;
+    setAviso("");
+    setLeyendo(true);
+    const ean = await leerFoto(archivo).catch(() => null);
+    setLeyendo(false);
+    if (ean) encontrado(ean);
+    else setAviso("No alcancé a leer el código en esa foto. Acércate más, con el código derecho y con luz.");
   };
   const alEncontrar = useRef(encontrado);
   useEffect(() => {
@@ -104,6 +145,22 @@ export function Escaner() {
           <p className="absolute inset-x-0 bottom-3 text-center text-sm font-semibold text-white">{camara === "abriendo" ? "Abriendo la cámara…" : "Pon el código de barras dentro del marco"}</p>
         </div>
       )}
+      {camara === "no" && (
+        <label className="boton mb-5 w-full cursor-pointer focus-within:outline-3 focus-within:outline-offset-2 focus-within:outline-current">
+          <Icono nombre="codigo" /> {leyendo ? "Leyendo la foto…" : "Tomar foto del código"}
+          <input
+            type="file"
+            accept="image/*"
+            capture="environment"
+            disabled={leyendo}
+            className="sr-only"
+            onChange={(e) => {
+              void conFoto(e.target.files?.[0]);
+              e.target.value = "";
+            }}
+          />
+        </label>
+      )}
       <form
         onSubmit={(e) => {
           e.preventDefault();
@@ -113,7 +170,7 @@ export function Escaner() {
         }}
       >
         <label className="block font-semibold">
-          {camara === "no" ? "Escribe el número que está debajo de las barras" : "¿No lo lee? Escribe el número"}
+          {camara === "no" ? "O escribe el número que está debajo de las barras" : "¿No lo lee? Escribe el número"}
           <span className="mt-2 flex h-14 items-center rounded-lg pl-4 pr-1.5" style={{ boxShadow: "inset 0 0 0 2px var(--texto)" }}>
             <input name="ean" inputMode="numeric" autoComplete="off" maxLength={20} placeholder="7801234567890" onChange={() => setAviso("")} className="h-full min-w-0 flex-1 bg-transparent text-lg font-bold tabular-nums tracking-wide outline-none placeholder:font-medium placeholder:text-texto-2/70" />
             <button type="submit" className="grid h-11 w-11 place-items-center rounded-md" style={{ background: "var(--marca-fondo)", color: "var(--marca-texto)" }} aria-label="Buscar"><Icono nombre="derecha" /></button>
@@ -121,7 +178,7 @@ export function Escaner() {
         </label>
         <p className="mt-2 min-h-6 text-sm font-semibold text-acento" role="alert">{aviso}</p>
       </form>
-      {EN_VIVO && <p className="text-sm text-texto-2">La imagen de la cámara se revisa en tu teléfono y no se guarda ni se envía.</p>}
+      <p className="text-sm text-texto-2">La imagen se revisa en tu teléfono y no se guarda ni se envía.</p>
     </div>
   );
 }

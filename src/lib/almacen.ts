@@ -13,6 +13,14 @@ export type Almacen<T> = {
   inicial: T;
 };
 
+/** Copia de todo lo abierto en esta visita y con qué partir: sirve donde el navegador no deja guardar nada. */
+const abiertos = new Map<string, () => unknown>();
+let respaldo: Record<string, unknown> = {};
+export const copiarAlmacenes = () => Object.fromEntries([...abiertos].map(([clave, leer]) => [clave, leer()]));
+export const reponerAlmacenes = (copia: Record<string, unknown>) => {
+  respaldo = copia;
+};
+
 export function crearAlmacen<T>(clave: string, inicial: T, valido: (x: unknown) => boolean): Almacen<T> {
   let valor = inicial;
   let cargado = false;
@@ -30,11 +38,13 @@ export function crearAlmacen<T>(clave: string, inicial: T, valido: (x: unknown) 
   const leer = () => {
     if (!cargado) {
       cargado = true;
+      let crudo: string | null = null;
       try {
-        valor = interpretar(localStorage.getItem(clave));
+        crudo = localStorage.getItem(clave);
       } catch {
         // Sin permiso para guardar (modo privado): funciona igual, pero no se recuerda.
       }
+      valor = interpretar(crudo ?? JSON.stringify(respaldo[clave] ?? null));
     }
     return valor;
   };
@@ -43,6 +53,7 @@ export function crearAlmacen<T>(clave: string, inicial: T, valido: (x: unknown) 
     valor = interpretar(e.newValue);
     avisos.forEach((f) => f());
   };
+  abiertos.set(clave, leer);
   return {
     inicial,
     leer,

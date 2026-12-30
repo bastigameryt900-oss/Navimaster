@@ -9,6 +9,9 @@ export const ahorroPct = (p: Producto) => (maximo(p).p ? ahorro(p) / maximo(p).p
 export const ganadoras = (precios: Precio[]) => precios.filter((x) => x.p === precios[0]?.p).map((x) => x.t);
 export const precioEn = (p: Producto, tienda: string) => p.precios.find((x) => x.t === tienda);
 
+/** El producto que pone la foto en el letrero de su pasillo: buscado y con buena diferencia de precio. */
+export const caraDe = (productos: Producto[]): Producto | undefined => [...productos].sort((a, b) => b.popular + ahorroPct(b) - a.popular - ahorroPct(a))[0];
+
 /**
  * Productos estrella: donde más conviene comparar. Tienen que estar en casi todas las tiendas
  * y no se repite más de dos veces el mismo pasillo ni la misma marca.

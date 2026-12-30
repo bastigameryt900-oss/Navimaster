@@ -1,5 +1,6 @@
 "use client";
 
+import type { ReactNode } from "react";
 import { useCanasta } from "@/lib/canasta";
 import { useCatalogo } from "@/lib/contexto";
 import { Enlace, useRuta } from "@/lib/nav";
@@ -12,7 +13,7 @@ import { Logo } from "./Logo";
 
 const mayuscula = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-export function Cabecera() {
+export function Cabecera({ children }: { children?: ReactNode }) {
   const { pais } = useCatalogo();
   const { total } = useCanasta(pais.id);
   const ruta = useRuta();
@@ -37,6 +38,11 @@ export function Cabecera() {
         <button type="button" onClick={(e) => cambiarTema(e.currentTarget.getBoundingClientRect())} className="redondo hover:bg-black/8" aria-label="Cambiar entre tema claro y oscuro">
           <Icono nombre="luna" className="oscuro:hidden" />
           <Icono nombre="sol" className="hidden oscuro:block" />
+        </button>
+        {children}
+        <button type="button" onClick={() => abrir("chat")} className="group hidden min-h-11 items-center gap-2 rounded-md px-2.5 font-bold [font-stretch:92%] hover:bg-black/8 lg:inline-flex">
+          <span className="transition-transform duration-300 group-hover:-rotate-12 group-hover:scale-110"><Justo tamano={34} contorno /></span>
+          Pregúntale a Justo
         </button>
         <Enlace a={`/${pais.id}/canasta`} rumbo="va-adelante" data-canasta className="boton hidden min-h-11 lg:inline-flex" aria-label={`${mayuscula(pais.palabras.canasta)}, ${total} productos`}>
           <Icono nombre="canasta" /> {mayuscula(pais.palabras.canasta)}
@@ -78,14 +84,5 @@ export function BarraInferior() {
         {lugar(`${base}/supermercados`, "tienda", "Súper")}
       </div>
     </nav>
-  );
-}
-
-export function BotonJusto() {
-  return (
-    <button type="button" onClick={() => abrir("chat")} aria-label="Pregúntale a Justo" className="group fixed bottom-7 right-7 z-40 hidden items-center gap-3 rounded-full bg-tinta py-2 pl-2.5 pr-6 font-bold text-white shadow-[0_16px_34px_-14px_rgb(0_0_0/.8)] ring-1 ring-white/12 transition-transform hover:-translate-y-1 lg:flex" style={{ viewTransitionName: "barra-inferior" }}>
-      <span className="transition-transform duration-300 group-hover:-rotate-12"><Justo tamano={48} /></span>
-      Pregúntale a Justo
-    </button>
   );
 }
