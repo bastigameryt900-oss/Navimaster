@@ -1,0 +1,2614 @@
+{
+ "pais": "cr",
+ "leido": "2026-12-30T02:46:43.284Z",
+ "tiendas": [
+  "cr-walmart",
+  "cr-masxmenos"
+ ],
+ "productos": [
+  {
+   "id": "arroz-tio-pelon-99-grano-entero-enriquecido-1-8-kg",
+   "nombre": "Arroz Tío Pelón 99% grano entero enriquecido 1,8 kg",
+   "marca": "Tío Pelón",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 1800,
+    "pack": 1
+   },
+   "ean": "7441006022390",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 1470,
+     "n": null,
+     "u": "https://www.walmart.co.cr/arroz-tio-pelon-entero-99-1800gr/p",
+     "s": "2223",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 1470,
+     "n": null,
+     "u": "https://www.masxmenos.cr/arroz-tio-pelon-entero-99-1800gr/p",
+     "s": "2223",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "arroz-tio-pelon-99-grano-entero-4-kg",
+   "nombre": "Arroz Tío Pelón 99% grano entero 4 kg",
+   "marca": "Tío Pelón",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 4000,
+    "pack": 1
+   },
+   "ean": "7441006002279",
+   "popular": 2.45,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 3250,
+     "n": null,
+     "u": "https://www.walmart.co.cr/arroz-tio-pelon-99-grano-entero-4000-g/p",
+     "s": "10476",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 3250,
+     "n": null,
+     "u": "https://www.masxmenos.cr/arroz-tio-pelon-99-grano-entero-4000-g/p",
+     "s": "10476",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "arroz-luisiana-99-5-grano-entero-enriquecido-1-8-kg",
+   "nombre": "Arroz Luisiana 99.5 grano entero enriquecido 1,8 kg",
+   "marca": "Luisiana",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 1800,
+    "pack": 1
+   },
+   "ean": "7441000724269",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 1740,
+     "n": null,
+     "u": "https://www.walmart.co.cr/arroz-luisiana-99-5-grano-entero-enriquecido-1800-g/p",
+     "s": "2417",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 1740,
+     "n": null,
+     "u": "https://www.masxmenos.cr/arroz-luisiana-99-5-grano-entero-enriquecido-1800-g/p",
+     "s": "2417",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "frijoles-molidos-santa-cruz-rojo-sin-picante-227-g",
+   "nombre": "Frijoles molidos Santa Cruz Rojo sin Picante 227 g",
+   "marca": "Santa Cruz",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 227,
+    "pack": 1
+   },
+   "ean": "796500003411",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 500,
+     "n": 600,
+     "u": "https://www.walmart.co.cr/frijol-santa-cruz-molido-rojo-sin-picar-227gr-4/p",
+     "s": "8745",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 650,
+     "n": null,
+     "u": "https://www.masxmenos.cr/frijol-santa-cruz-molido-rojo-sin-picar-227gr-4/p",
+     "s": "8745",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "aceite-de-girasol-clover-sin-colesterol-900-ml",
+   "nombre": "Aceite de girasol Clover sin colesterol 900 ml",
+   "marca": "Clover",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "ml",
+    "valor": 900,
+    "pack": 1
+   },
+   "ean": "751963314474",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 1420,
+     "n": null,
+     "u": "https://www.walmart.co.cr/aceite-marca-clover-girasol-900ml/p",
+     "s": "59590",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 1500,
+     "n": null,
+     "u": "https://www.masxmenos.cr/aceite-marca-clover-girasol-900ml/p",
+     "s": "59590",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "aceite-clover-de-soya-900-ml",
+   "nombre": "Aceite Clover de Soya 900 ml",
+   "marca": "Clover",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "ml",
+    "valor": 900,
+    "pack": 1
+   },
+   "ean": "751963311268",
+   "popular": 2.45,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 1250,
+     "n": null,
+     "u": "https://www.walmart.co.cr/aceite-marca-clover-soya-900ml/p",
+     "s": "59589",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 1260,
+     "n": null,
+     "u": "https://www.masxmenos.cr/aceite-marca-clover-soya-900ml/p",
+     "s": "59589",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "azucar-dona-maria-2-kg",
+   "nombre": "Azúcar Doña María 2 kg",
+   "marca": "Doña María",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 2000,
+    "pack": 1
+   },
+   "ean": "7441042699624",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 1470,
+     "n": null,
+     "u": "https://www.walmart.co.cr/azucar-dona-maria-regular-blanca-2000gr/p",
+     "s": "6799",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 1470,
+     "n": null,
+     "u": "https://www.masxmenos.cr/azucar-dona-maria-regular-blanca-2000gr/p",
+     "s": "6799",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "pasta-caracolitos-roma-enriquecida-250-g",
+   "nombre": "Pasta caracolitos Roma enriquecida 250 g",
+   "marca": "Roma",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 250,
+    "pack": 1
+   },
+   "ean": "731701001279",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 630,
+     "n": null,
+     "u": "https://www.walmart.co.cr/pasta-caracolitos-roma-enrriquecida-250-g-3/p",
+     "s": "5254",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 640,
+     "n": null,
+     "u": "https://www.masxmenos.cr/pasta-caracolitos-roma-enrriquecida-250-g-3/p",
+     "s": "5254",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "pasta-espagueti-roma-no-7-250-g",
+   "nombre": "Pasta Espagueti Roma No.7 250 g",
+   "marca": "Roma",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 250,
+    "pack": 1
+   },
+   "ean": "731701001040",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 670,
+     "n": null,
+     "u": "https://www.walmart.co.cr/pasta-espagueti-roma-enriquecida-250-g-0/p",
+     "s": "7419",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 680,
+     "n": null,
+     "u": "https://www.masxmenos.cr/pasta-espagueti-roma-enriquecida-250-g-0/p",
+     "s": "7419",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "atun-sardimar-trozos-en-agua-295-g",
+   "nombre": "Atún Sardimar trozos en agua 295 g",
+   "marca": "Sardimar",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 295,
+    "pack": 1
+   },
+   "ean": "7441002652614",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 1320,
+     "n": 2200,
+     "u": "https://www.walmart.co.cr/atun-sardimar-light-295gr/p",
+     "s": "63137",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 1320,
+     "n": 2200,
+     "u": "https://www.masxmenos.cr/atun-sardimar-light-295gr/p",
+     "s": "63137",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "atun-sardimar-trozos-en-aceite-de-soya-con-vegetales-295-g",
+   "nombre": "Atún Sardimar trozos en aceite de soya con vegetales 295 g",
+   "marca": "Sardimar",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 295,
+    "pack": 1
+   },
+   "ean": "7441002653017",
+   "popular": 2.48,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 1290,
+     "n": 2150,
+     "u": "https://www.walmart.co.cr/atun-sdm-vegetales-en-aceite-295gr/p",
+     "s": "63140",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 1290,
+     "n": 2150,
+     "u": "https://www.masxmenos.cr/atun-sdm-vegetales-en-aceite-295gr/p",
+     "s": "63140",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "salsa-lizano-vegetales-y-condimentos-naturales-400-g",
+   "nombre": "Salsa Lizano vegetales y condimentos naturales 400 g",
+   "marca": "Lizano",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 400,
+    "pack": 1
+   },
+   "ean": "7411000345023",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 1110,
+     "n": null,
+     "u": "https://www.walmart.co.cr/salsa-lizano-regular-doypack-400gr-4/p",
+     "s": "8133",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 1130,
+     "n": null,
+     "u": "https://www.masxmenos.cr/salsa-lizano-regular-doypack-400gr-4/p",
+     "s": "8133",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "mayonesa-banquete-con-limon-400-g",
+   "nombre": "Mayonesa Banquete con Limón 400 g",
+   "marca": "Banquete",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 400,
+    "pack": 1
+   },
+   "ean": "735051003969",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 1250,
+     "n": null,
+     "u": "https://www.walmart.co.cr/mayonesa-banquete-limon-400gr-2/p",
+     "s": "7164",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 1260,
+     "n": null,
+     "u": "https://www.masxmenos.cr/mayonesa-banquete-limon-400gr-2/p",
+     "s": "7164",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "salsa-suli-de-tomate-ranchera-90-g",
+   "nombre": "Salsa Suli de Tomate Ranchera 90 g",
+   "marca": "Sabemas",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 90,
+    "pack": 1
+   },
+   "ean": "7441078261666",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 230,
+     "n": null,
+     "u": "https://www.walmart.co.cr/salsa-sabemas-tomate-ranchera-90gr-3/p",
+     "s": "90384",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 240,
+     "n": null,
+     "u": "https://www.masxmenos.cr/salsa-sabemas-tomate-ranchera-90gr-3/p",
+     "s": "90384",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "harina-nacarina-de-trigo-1-kg",
+   "nombre": "Harina Nacarina de trigo 1 kg",
+   "marca": "Nacarina",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7441010400108",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-masxmenos",
+     "p": 960,
+     "n": null,
+     "u": "https://www.masxmenos.cr/harina-nacarina-trigo-1000gr-4/p",
+     "s": "7758",
+     "m": "ean"
+    },
+    {
+     "t": "cr-walmart",
+     "p": 1000,
+     "n": null,
+     "u": "https://www.walmart.co.cr/harina-nacarina-trigo-1000gr-4/p",
+     "s": "7758",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "leche-semidescremada-dos-pinos-liquida-1-gal",
+   "nombre": "Leche Semidescremada Dos Pinos Liquida 1 gal",
+   "marca": "Dos Pinos",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "ml",
+    "valor": 3785,
+    "pack": 1
+   },
+   "ean": "7441001601002",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 2750,
+     "n": null,
+     "u": "https://www.walmart.co.cr/leche-dos-pinos-liquida-homogenizada-2-grasa-3785ml/p",
+     "s": "6506",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 2750,
+     "n": null,
+     "u": "https://www.masxmenos.cr/leche-dos-pinos-liquida-homogenizada-2-grasa-3785ml/p",
+     "s": "6506",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "leche-dos-pinos-delactomy-0-grasa-946-ml",
+   "nombre": "Leche Dos Pinos delactomy 0% grasa 946 ml",
+   "marca": "Dos Pinos",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "ml",
+    "valor": 946,
+    "pack": 1
+   },
+   "ean": "7441001698644",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 1053,
+     "n": 1170,
+     "u": "https://www.walmart.co.cr/leche-dos-pinos-delactomy-descremada-946-ml/p",
+     "s": "4315",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 1062,
+     "n": 1180,
+     "u": "https://www.masxmenos.cr/leche-dos-pinos-delactomy-descremada-946-ml/p",
+     "s": "4315",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "natilla-dos-pinos-delactomy-liviana-libre-de-lactosa-con-sal-400-g",
+   "nombre": "Natilla Dos Pinos Delactomy Liviana Libre de Lactosa, con Sal 400 g",
+   "marca": "Dos Pinos",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 400,
+    "pack": 1
+   },
+   "ean": "7441001614996",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 1580,
+     "n": null,
+     "u": "https://www.walmart.co.cr/natilla-dos-pinos-delactomy-doy-pack-400gr-2/p",
+     "s": "898",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 1580,
+     "n": null,
+     "u": "https://www.masxmenos.cr/natilla-dos-pinos-delactomy-doy-pack-400gr-2/p",
+     "s": "898",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "queso-crema-dos-pinos-original-210-g",
+   "nombre": "Queso Crema Dos Pinos Original 210 g",
+   "marca": "Dos Pinos",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 210,
+    "pack": 1
+   },
+   "ean": "7441001607363",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 1330,
+     "n": null,
+     "u": "https://www.walmart.co.cr/queso-dos-pinos-crema-americano-210gr/p",
+     "s": "11491",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 1350,
+     "n": null,
+     "u": "https://www.masxmenos.cr/queso-dos-pinos-crema-americano-210gr/p",
+     "s": "11491",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "yogurt-lula-sabor-fresa-sin-lactosa-100-ml",
+   "nombre": "Yogurt Lula sabor fresa sin lactosa 100 ml",
+   "marca": "Dos Pinos",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "ml",
+    "valor": 100,
+    "pack": 1
+   },
+   "ean": "7441001643408",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 320,
+     "n": null,
+     "u": "https://www.walmart.co.cr/yogurt-dp-lula-fresa-deslactosado-100ml/p",
+     "s": "67949",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 320,
+     "n": null,
+     "u": "https://www.masxmenos.cr/yogurt-dp-lula-fresa-deslactosado-100ml/p",
+     "s": "67949",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "cafe-molido-1820-clasico-500-g",
+   "nombre": "Café molido 1820 clásico 500 g",
+   "marca": "Café 1820",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7441006818283",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-masxmenos",
+     "p": 4000,
+     "n": null,
+     "u": "https://www.masxmenos.cr/cafe-1820-molido-clasico-500gr/p",
+     "s": "5031",
+     "m": "ean"
+    },
+    {
+     "t": "cr-walmart",
+     "p": 4080,
+     "n": null,
+     "u": "https://www.walmart.co.cr/cafe-1820-molido-clasico-500gr/p",
+     "s": "5031",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "cafe-rey-mezcla-verde-500-g",
+   "nombre": "Café Rey Mezcla Verde 500 g",
+   "marca": "Rey",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "748366123536",
+   "popular": 2.45,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 3500,
+     "n": null,
+     "u": "https://www.walmart.co.cr/cafe-rey-mezcla-verde-500gr/p",
+     "s": "10780",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 3540,
+     "n": null,
+     "u": "https://www.masxmenos.cr/cafe-rey-mezcla-verde-500gr/p",
+     "s": "10780",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "hojuelas-de-avena-quaker-nutremas-mosh-900-g",
+   "nombre": "Hojuelas de Avena Quaker Nutremas Mosh 900 g",
+   "marca": "Quaker",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 900,
+    "pack": 1
+   },
+   "ean": "803275305562",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-masxmenos",
+     "p": 1500,
+     "n": 2000,
+     "u": "https://www.masxmenos.cr/avena-quaker-nutremas-mosh-900-g-8/p",
+     "s": "82633",
+     "m": "ean"
+    },
+    {
+     "t": "cr-walmart",
+     "p": 2060,
+     "n": null,
+     "u": "https://www.walmart.co.cr/avena-quaker-nutremas-mosh-900-g-8/p",
+     "s": "82633",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "galletas-pozuelo-chiky-chocolate-480-g",
+   "nombre": "Galletas Pozuelo Chiky Chocolate 480 g",
+   "marca": "Chiky",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 480,
+    "pack": 1
+   },
+   "ean": "86581010881",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 2000,
+     "n": 2230,
+     "u": "https://www.walmart.co.cr/galletas-chiky-pozuelo-sabor-chocolate-480-g-8/p",
+     "s": "155",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 2000,
+     "n": 2250,
+     "u": "https://www.masxmenos.cr/galletas-chiky-pozuelo-sabor-chocolate-480-g-8/p",
+     "s": "155",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "galletas-yipy-pozuelo-338-g",
+   "nombre": "Galletas Yipy Pozuelo 338 g",
+   "marca": "Pozuelo",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 338,
+    "pack": 1
+   },
+   "ean": "86581010867",
+   "popular": 2.45,
+   "precios": [
+    {
+     "t": "cr-masxmenos",
+     "p": 1560,
+     "n": null,
+     "u": "https://www.masxmenos.cr/galleta-riviana-pozuelo-yipy-338gr-2/p",
+     "s": "10074",
+     "m": "ean"
+    },
+    {
+     "t": "cr-walmart",
+     "p": 2000,
+     "n": null,
+     "u": "https://www.walmart.co.cr/galleta-riviana-pozuelo-yipy-338gr-2/p",
+     "s": "10074",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "galletas-oreo-sabor-original-12-pack-432-g",
+   "nombre": "Galletas Oreo Sabor Original 12 Pack 432 g",
+   "marca": "Nabisco",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 432,
+    "pack": 1
+   },
+   "ean": "7590011151110",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-masxmenos",
+     "p": 1820,
+     "n": null,
+     "u": "https://www.masxmenos.cr/galleta-nabisco-oreo-regular-432gr/p",
+     "s": "2785",
+     "m": "ean"
+    },
+    {
+     "t": "cr-walmart",
+     "p": 2000,
+     "n": null,
+     "u": "https://www.walmart.co.cr/galleta-nabisco-oreo-regular-432gr/p",
+     "s": "2785",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "pan-blanco-bimbo-xg-720-g",
+   "nombre": "Pan Blanco Bimbo XG 720 g",
+   "marca": "Bimbo",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 720,
+    "pack": 1
+   },
+   "ean": "7441029556773",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 2000,
+     "n": 2130,
+     "u": "https://www.walmart.co.cr/pan-blanco-bimbo-sandwich-xg-720-g/p",
+     "s": "973",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 2110,
+     "n": null,
+     "u": "https://www.masxmenos.cr/pan-blanco-bimbo-sandwich-xg-720-g/p",
+     "s": "973",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "cereal-kellogg-s-corn-flakes-500-g",
+   "nombre": "Cereal Kellogg's Corn Flakes 500 g",
+   "marca": "Kellogg's",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7501008041000",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 2770,
+     "n": null,
+     "u": "https://www.walmart.co.cr/cereal-kelloggs-corn-flakes-sabor-original-500-g-1/p",
+     "s": "43536",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 2850,
+     "n": null,
+     "u": "https://www.masxmenos.cr/cereal-kelloggs-corn-flakes-sabor-original-500-g-1/p",
+     "s": "43536",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "gaseosa-coca-cola-regular-600-ml",
+   "nombre": "Gaseosa Coca-Cola Regular 600 ml",
+   "marca": "Coca-Cola",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 600,
+    "pack": 1
+   },
+   "ean": "7441003500488",
+   "popular": 2.38,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 800,
+     "n": null,
+     "u": "https://www.walmart.co.cr/refresc-coca-cola-gaseosa-original-pet-600ml/p",
+     "s": "8962",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 800,
+     "n": null,
+     "u": "https://www.masxmenos.cr/refresc-coca-cola-gaseosa-original-pet-600ml/p",
+     "s": "8962",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "gaseosa-coca-cola-regular-1-5-l",
+   "nombre": "Gaseosa Coca-Cola Regular 1,5 L",
+   "marca": "Coca-Cola",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1500,
+    "pack": 1
+   },
+   "ean": "7441003500723",
+   "popular": 2.29,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 1230,
+     "n": null,
+     "u": "https://www.walmart.co.cr/refresco-coca-cola-gaseoso-pet-1500ml/p",
+     "s": "319",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 1250,
+     "n": null,
+     "u": "https://www.masxmenos.cr/refresco-coca-cola-gaseoso-pet-1500ml/p",
+     "s": "319",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "agua-de-manantial-cristal-6-l",
+   "nombre": "Agua de manantial Cristal 6 L",
+   "marca": "Cristal",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 6000,
+    "pack": 1
+   },
+   "ean": "764009203410",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-masxmenos",
+     "p": 2575,
+     "n": null,
+     "u": "https://www.masxmenos.cr/agua-cristal-manantial-pet-6000ml-4/p",
+     "s": "8929",
+     "m": "ean"
+    },
+    {
+     "t": "cr-walmart",
+     "p": 2690,
+     "n": null,
+     "u": "https://www.walmart.co.cr/agua-cristal-manantial-pet-6000ml-4/p",
+     "s": "8929",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "refresco-tropical-cero-te-limon-2-5-l",
+   "nombre": "Refresco Tropical Cero Té Limón 2,5 L",
+   "marca": "Tropical",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 2500,
+    "pack": 1
+   },
+   "ean": "764009040336",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 1000,
+     "n": 1420,
+     "u": "https://www.walmart.co.cr/te-tropical-limon-cero-pet-2-5ml-4/p",
+     "s": "18995",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 1000,
+     "n": 1160,
+     "u": "https://www.masxmenos.cr/te-tropical-limon-cero-pet-2-5ml-4/p",
+     "s": "18995",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "salchichon-cinta-azul-parrillero-500-g",
+   "nombre": "Salchichón Cinta Azul Parrillero 500 g",
+   "marca": "Cinta Azul",
+   "cat": "carnes",
+   "medida": {
+    "tipo": "g",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7441000406073",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 2000,
+     "n": 2160,
+     "u": "https://www.walmart.co.cr/salchichon-cinta-azul-parrillero-500-g/p",
+     "s": "9535",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 2270,
+     "n": null,
+     "u": "https://www.masxmenos.cr/salchichon-cinta-azul-parrillero-500-g/p",
+     "s": "9535",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "detergente-fort3-manzana-4-5-kg",
+   "nombre": "Detergente Fort3 Manzana 4,5 kg",
+   "marca": "Irex",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "g",
+    "valor": 4500,
+    "pack": 1
+   },
+   "ean": "748928013473",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-masxmenos",
+     "p": 4790,
+     "n": null,
+     "u": "https://www.masxmenos.cr/detergente-fort3-manzana-4500g-1060-6-1/p",
+     "s": "121113",
+     "m": "ean"
+    },
+    {
+     "t": "cr-walmart",
+     "p": 4850,
+     "n": null,
+     "u": "https://www.walmart.co.cr/detergente-fort3-manzana-4500g-1060-6-1/p",
+     "s": "121113",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "detergente-xedex-en-polvo-maximo-poder-limon-800-g",
+   "nombre": "Detergente Xedex en Polvo Máximo poder Limón 800 g",
+   "marca": "Xedex",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "g",
+    "valor": 800,
+    "pack": 1
+   },
+   "ean": "7401001693582",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 1000,
+     "n": 1160,
+     "u": "https://www.walmart.co.cr/det-polvo-xedex-mpoder-limon-800g-5132-6-7/p",
+     "s": "115979",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 1000,
+     "n": 1160,
+     "u": "https://www.masxmenos.cr/det-polvo-xedex-mpoder-limon-800g-5132-6-7/p",
+     "s": "115979",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "cloro-clorox-fragancia-original-galon-triple-accion-3785-ml",
+   "nombre": "Cloro Clorox Fragancia Original Galón, Triple Acción 3785 ml",
+   "marca": "Clorox",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "ml",
+    "valor": 3785,
+    "pack": 1
+   },
+   "ean": "7441000312046",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 1740,
+     "n": null,
+     "u": "https://www.walmart.co.cr/clorox-cloro-original-3785ml/p",
+     "s": "2173",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 1760,
+     "n": null,
+     "u": "https://www.masxmenos.cr/clorox-cloro-original-3785ml/p",
+     "s": "2173",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "lavaplatos-axion-arranca-grasa-aroma-limon-en-pasta-425-g",
+   "nombre": "Lavaplatos Axion Arranca Grasa Aroma Limón en Pasta 425 g",
+   "marca": "Axion",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "g",
+    "valor": 425,
+    "pack": 1
+   },
+   "ean": "99176263913",
+   "popular": 2.48,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 860,
+     "n": null,
+     "u": "https://www.walmart.co.cr/lavaplatos-axion-arrasagrasa-aroma-limon-en-pasta-425-g/p",
+     "s": "4108",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 870,
+     "n": null,
+     "u": "https://www.masxmenos.cr/lavaplatos-axion-arrasagrasa-aroma-limon-en-pasta-425-g/p",
+     "s": "4108",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "suavizante-de-telas-suavitel-cuidado-superior-fresca-primavera-850-ml",
+   "nombre": "Suavizante de Telas Suavitel Cuidado Superior Fresca Primavera 850 ml",
+   "marca": "Suavitel",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "ml",
+    "valor": 850,
+    "pack": 1
+   },
+   "ean": "99176232223",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 1240,
+     "n": null,
+     "u": "https://www.walmart.co.cr/suavizante-de-ropa-suavitel-primavera-botella-850ml/p",
+     "s": "3076",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 1260,
+     "n": null,
+     "u": "https://www.masxmenos.cr/suavizante-de-ropa-suavitel-primavera-botella-850ml/p",
+     "s": "3076",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "papel-higienico-supermax-doble-hoja-12-rollos",
+   "nombre": "Papel Higiénico Supermax Doble Hoja 12 Rollos",
+   "marca": "Supermax",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "un",
+    "valor": 12,
+    "pack": 1
+   },
+   "ean": "7441078230020",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 2650,
+     "n": null,
+     "u": "https://www.walmart.co.cr/sm-papel-higienico-5/p",
+     "s": "9130",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 2700,
+     "n": null,
+     "u": "https://www.masxmenos.cr/sm-papel-higienico-5/p",
+     "s": "9130",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "papel-higienico-supermax-6-rollos-1000-hojas",
+   "nombre": "Papel Higiénico Supermax 6 Rollos 1000 Hojas",
+   "marca": "Supermax",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "un",
+    "valor": 6,
+    "pack": 1
+   },
+   "ean": "7406131002297",
+   "popular": 2.45,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 1850,
+     "n": null,
+     "u": "https://www.walmart.co.cr/papel-higienico-supermax-6r-1000-hojas-4/p",
+     "s": "3185",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 1900,
+     "n": null,
+     "u": "https://www.masxmenos.cr/papel-higienico-supermax-6r-1000-hojas-4/p",
+     "s": "3185",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "pasta-dental-colgate-doble-frescura-75-ml",
+   "nombre": "Pasta Dental Colgate Doble Frescura 75 ml",
+   "marca": "Colgate",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "ml",
+    "valor": 75,
+    "pack": 1
+   },
+   "ean": "99176300397",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 1220,
+     "n": null,
+     "u": "https://www.walmart.co.cr/crema-dental-colgate-doble-frescura-75ml-4/p",
+     "s": "18990",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 1240,
+     "n": null,
+     "u": "https://www.masxmenos.cr/crema-dental-colgate-doble-frescura-75ml-4/p",
+     "s": "18990",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "shampoo-head-shoulders-anti-comezon-control-caspa-180-ml",
+   "nombre": "Shampoo Head & Shoulders Anti-comezón Control Caspa 180 ml",
+   "marca": "Head & Shoulders",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "ml",
+    "valor": 180,
+    "pack": 1
+   },
+   "ean": "7500435231244",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 2580,
+     "n": null,
+     "u": "https://www.walmart.co.cr/hs-sh-anti-comezon-180ml-12it/p",
+     "s": "79975",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 2610,
+     "n": null,
+     "u": "https://www.masxmenos.cr/hs-sh-anti-comezon-180ml-12it/p",
+     "s": "79975",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "jabon-en-barra-protex-hidra-protect-cremoso-6-pack-600-g",
+   "nombre": "Jabón en Barra Protex Hidra Protect Cremoso 6 Pack 600 g",
+   "marca": "Protex",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "g",
+    "valor": 600,
+    "pack": 1
+   },
+   "ean": "7509546693002",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 2500,
+     "n": 3000,
+     "u": "https://www.walmart.co.cr/jabon-protex-hidra-protect-cremoso-6-pack-600-g/p",
+     "s": "78891",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 2500,
+     "n": 3000,
+     "u": "https://www.masxmenos.cr/jabon-protex-hidra-protect-cremoso-6-pack-600-g/p",
+     "s": "78891",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "panales-huggies-soft-comfort-etapa-5-xxg-100-un",
+   "nombre": "Pañales Huggies Soft Comfort Etapa 5/XXG 100 un.",
+   "marca": "Huggies",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "un",
+    "valor": 100,
+    "pack": 1
+   },
+   "ean": "7441008104100",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 12900,
+     "n": null,
+     "u": "https://www.walmart.co.cr/panal-huggies-soft-comf-giant-2xg-100-un-403-6-1/p",
+     "s": "114942",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 13150,
+     "n": null,
+     "u": "https://www.masxmenos.cr/panal-huggies-soft-comf-giant-2xg-100-un-403-6-1/p",
+     "s": "114942",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "alimento-humedo-para-perro-purina-dog-chow-pollo-y-carne-100-g",
+   "nombre": "Alimento húmedo para perro Purina Dog Chow pollo y carne 100 g",
+   "marca": "Dog Chow",
+   "cat": "mascotas",
+   "medida": {
+    "tipo": "g",
+    "valor": 100,
+    "pack": 1
+   },
+   "ean": "7501072210296",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 570,
+     "n": null,
+     "u": "https://www.walmart.co.cr/alimento-humedo-purina-dog-chow-para-perro-adulto-todos-los-tamanos-sabor-pollo-y-carne-100-g/p",
+     "s": "10566",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 580,
+     "n": null,
+     "u": "https://www.masxmenos.cr/alimento-humedo-purina-dog-chow-para-perro-adulto-todos-los-tamanos-sabor-pollo-y-carne-100-g/p",
+     "s": "10566",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "aceite-de-oliva-great-value-extra-virgen-en-aerosol-198-g",
+   "nombre": "Aceite de Oliva Great Value Extra Virgen en Aerosol 198 g",
+   "marca": "Great Value",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 198,
+    "pack": 1
+   },
+   "ean": "7441078285808",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 2000,
+     "n": null,
+     "u": "https://www.walmart.co.cr/aceite-oliva-extra-virgen-aerosol-198g-8/p",
+     "s": "99187",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 2000,
+     "n": null,
+     "u": "https://www.masxmenos.cr/aceite-oliva-extra-virgen-aerosol-198g-8/p",
+     "s": "99187",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "vinagre-great-value-blanco-946-ml",
+   "nombre": "Vinagre Great Value Blanco 946 ml",
+   "marca": "Great Value",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "ml",
+    "valor": 946,
+    "pack": 1
+   },
+   "ean": "78742351995",
+   "popular": 1.99,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 1820,
+     "n": null,
+     "u": "https://www.walmart.co.cr/vinagregreat-value-blanco-946ml-4/p",
+     "s": "6919",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 1840,
+     "n": null,
+     "u": "https://www.masxmenos.cr/vinagregreat-value-blanco-946ml-4/p",
+     "s": "6919",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "sopa-maggi-de-pollo-con-fideos-sobre-55-g",
+   "nombre": "Sopa Maggi de Pollo con Fideos Sobre 55 g",
+   "marca": "Maggi",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 55,
+    "pack": 1
+   },
+   "ean": "7613035396203",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 450,
+     "n": null,
+     "u": "https://www.walmart.co.cr/maggi-sopa-pollo-con-fideos-sobre-55g-2/p",
+     "s": "1456",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 450,
+     "n": null,
+     "u": "https://www.masxmenos.cr/maggi-sopa-pollo-con-fideos-sobre-55g-2/p",
+     "s": "1456",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "lentejas-indiana-empacadas-400-g",
+   "nombre": "Lentejas Indiana empacadas 400 g",
+   "marca": "Indiana",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 400,
+    "pack": 1
+   },
+   "ean": "7441078262571",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 630,
+     "n": null,
+     "u": "https://www.walmart.co.cr/lentejas-indiana-400g-5847-6-6/p",
+     "s": "104948",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 630,
+     "n": null,
+     "u": "https://www.masxmenos.cr/lentejas-indiana-400g-5847-6-6/p",
+     "s": "104948",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "leche-dos-pinos-condensada-pinito-397-g",
+   "nombre": "Leche Dos Pinos condensada Pinito 397 g",
+   "marca": "Dos Pinos",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 397,
+    "pack": 1
+   },
+   "ean": "7441001637452",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 1120,
+     "n": null,
+     "u": "https://www.walmart.co.cr/leche-condensada-dos-pinos-pinito-lata-397-g-6/p",
+     "s": "55433",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 1140,
+     "n": null,
+     "u": "https://www.masxmenos.cr/leche-condensada-dos-pinos-pinito-lata-397-g-6/p",
+     "s": "55433",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "leche-descremada-dos-pinos-mas-proteina-946-ml",
+   "nombre": "Leche Descremada Dos Pinos más Proteina 946 ml",
+   "marca": "Dos Pinos",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "ml",
+    "valor": 946,
+    "pack": 1
+   },
+   "ean": "7441001626142",
+   "popular": 2.36,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 1305,
+     "n": 1450,
+     "u": "https://www.walmart.co.cr/leche-dos-pinos-descremada-mas-proteina-1000ml/p",
+     "s": "10905",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 1305,
+     "n": 1450,
+     "u": "https://www.masxmenos.cr/leche-dos-pinos-descremada-mas-proteina-1000ml/p",
+     "s": "10905",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "yogurt-dos-pinos-kefir-naranja-pina-deslactosado-con-probioticos-100-ml",
+   "nombre": "Yogurt Dos Pinos Kéfir Naranja-Piña, Deslactosado con Probióticos 100 ml",
+   "marca": "Dos Pinos",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "ml",
+    "valor": 100,
+    "pack": 1
+   },
+   "ean": "7441001644030",
+   "popular": 2.45,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 570,
+     "n": null,
+     "u": "https://www.walmart.co.cr/yogurt-kefir-naranja-pina-dp-100ml/p",
+     "s": "67417",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 570,
+     "n": null,
+     "u": "https://www.masxmenos.cr/yogurt-kefir-naranja-pina-dp-100ml/p",
+     "s": "67417",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "yogurt-dos-pinos-kefir-vainilla-deslactosado-con-probioticos-100-ml",
+   "nombre": "Yogurt Dos Pinos Kéfir Vainilla, Deslactosado con Probióticos 100 ml",
+   "marca": "Dos Pinos",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "ml",
+    "valor": 100,
+    "pack": 1
+   },
+   "ean": "7441001643613",
+   "popular": 2.41,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 570,
+     "n": null,
+     "u": "https://www.walmart.co.cr/yogurt-kefir-vainilla-dp-100ml/p",
+     "s": "67415",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 570,
+     "n": null,
+     "u": "https://www.masxmenos.cr/yogurt-kefir-vainilla-dp-100ml/p",
+     "s": "67415",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "queso-mozzarella-great-value-semidescremado-rallado-2-27-kg",
+   "nombre": "Queso Mozzarella Great Value semidescremado rallado 2,27 kg",
+   "marca": "Great Value",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 2270,
+    "pack": 1
+   },
+   "ean": "78742049809",
+   "popular": 2.43,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 6700,
+     "n": null,
+     "u": "https://www.walmart.co.cr/queso-mozzarella-great-value-semidescremado-rallado-2-27-kg/p",
+     "s": "55032",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 6700,
+     "n": null,
+     "u": "https://www.masxmenos.cr/queso-mozzarella-great-value-semidescremado-rallado-2-27-kg/p",
+     "s": "55032",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "queso-dos-pinos-zarcero-fresco-500-g",
+   "nombre": "Queso Dos Pinos Zarcero fresco 500 g",
+   "marca": "Zarcero",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7441001628405",
+   "popular": 2.45,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 2450,
+     "n": null,
+     "u": "https://www.walmart.co.cr/queso-dos-pinos-zarcero-fresco-500-g-3/p",
+     "s": "3123",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 2450,
+     "n": null,
+     "u": "https://www.masxmenos.cr/queso-dos-pinos-zarcero-fresco-500-g-3/p",
+     "s": "3123",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "mantequilla-dos-pinos-en-barra-115-g",
+   "nombre": "Mantequilla Dos Pinos en barra 115 g",
+   "marca": "Dos Pinos",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 115,
+    "pack": 1
+   },
+   "ean": "7441001605048",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-masxmenos",
+     "p": 1360,
+     "n": null,
+     "u": "https://www.masxmenos.cr/mantequilla-dos-pinos-en-barra-115-g-2/p",
+     "s": "6526",
+     "m": "ean"
+    },
+    {
+     "t": "cr-walmart",
+     "p": 1370,
+     "n": null,
+     "u": "https://www.walmart.co.cr/mantequilla-dos-pinos-en-barra-115-g-2/p",
+     "s": "6526",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "gelatina-en-polvo-royal-sabor-a-fresa-sobre-80-g",
+   "nombre": "Gelatina en Polvo Royal Sabor a Fresa Sobre 80 g",
+   "marca": "Royal",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 80,
+    "pack": 1
+   },
+   "ean": "7622300718848",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 660,
+     "n": null,
+     "u": "https://www.walmart.co.cr/gelatina-royal-fresa-80gr/p",
+     "s": "7170",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 670,
+     "n": null,
+     "u": "https://www.masxmenos.cr/gelatina-royal-fresa-80gr/p",
+     "s": "7170",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "galleta-pozuelo-mantequilla-312-g",
+   "nombre": "Galleta Pozuelo Mantequilla 312 g",
+   "marca": "Pozuelo",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 312,
+    "pack": 1
+   },
+   "ean": "86581007317",
+   "popular": 2.45,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 1630,
+     "n": null,
+     "u": "https://www.walmart.co.cr/galleta-pozuelo-mantequilla-312-g-5/p",
+     "s": "9301",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 1660,
+     "n": null,
+     "u": "https://www.masxmenos.cr/galleta-pozuelo-mantequilla-312-g-5/p",
+     "s": "9301",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "galletas-tosh-maria-sin-azucar-168-g",
+   "nombre": "Galletas Tosh María sin azúcar 168 g",
+   "marca": "Pozuelo",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 168,
+    "pack": 1
+   },
+   "ean": "7441163415998",
+   "popular": 2.38,
+   "precios": [
+    {
+     "t": "cr-masxmenos",
+     "p": 960,
+     "n": null,
+     "u": "https://www.masxmenos.cr/gta-tosh-maria-sin-azucar-bs-x8-168gr-0/p",
+     "s": "87799",
+     "m": "ean"
+    },
+    {
+     "t": "cr-walmart",
+     "p": 1000,
+     "n": null,
+     "u": "https://www.walmart.co.cr/gta-tosh-maria-sin-azucar-bs-x8-168gr-0/p",
+     "s": "87799",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "barras-jack-s-cris-crispas-sabor-chocolate-de-6-un-120-g",
+   "nombre": "Barras Jack's Cris Crispas Sabor Chocolate de 6 un. 120 g",
+   "marca": "Jack's",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 120,
+    "pack": 1
+   },
+   "ean": "7441001008764",
+   "popular": 2.08,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 740,
+     "n": null,
+     "u": "https://www.walmart.co.cr/6-ack-barra-jacks-chocolate-cris-crispas-120gr/p",
+     "s": "47072",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 740,
+     "n": null,
+     "u": "https://www.masxmenos.cr/6-ack-barra-jacks-chocolate-cris-crispas-120gr/p",
+     "s": "47072",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "cereal-jack-s-trijuelas-miel-ziploc-500-g",
+   "nombre": "Cereal Jack's Trijuelas Miel Ziploc 500 g",
+   "marca": "Jack's",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7441001007002",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 2500,
+     "n": 2620,
+     "u": "https://www.walmart.co.cr/cereal-jacks-trijuelasbolsa-500gr-4/p",
+     "s": "7540",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 2620,
+     "n": null,
+     "u": "https://www.masxmenos.cr/cereal-jacks-trijuelasbolsa-500gr-4/p",
+     "s": "7540",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "papas-fritas-lay-s-original-190-g",
+   "nombre": "Papas Fritas Lay's Original 190 g",
+   "marca": "Frito-Lay",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 190,
+    "pack": 1
+   },
+   "ean": "721282406679",
+   "popular": 2.41,
+   "precios": [
+    {
+     "t": "cr-masxmenos",
+     "p": 970,
+     "n": null,
+     "u": "https://www.masxmenos.cr/papas-fritolay-lays-original-190gr-4/p",
+     "s": "43574",
+     "m": "ean"
+    },
+    {
+     "t": "cr-walmart",
+     "p": 1500,
+     "n": 2000,
+     "u": "https://www.walmart.co.cr/papas-fritolay-lays-original-190gr-4/p",
+     "s": "43574",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "refresco-tropical-te-melocoton-3-l",
+   "nombre": "Refresco Tropical Té Melocotón 3 L",
+   "marca": "Tropical",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "ml",
+    "valor": 3000,
+    "pack": 1
+   },
+   "ean": "764009026835",
+   "popular": 2.22,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 1280,
+     "n": 1640,
+     "u": "https://www.walmart.co.cr/refresco-tropical-te-melocoton-3000ml/p",
+     "s": "11273",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 1300,
+     "n": 1400,
+     "u": "https://www.masxmenos.cr/refresco-tropical-te-melocoton-3000ml/p",
+     "s": "11273",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "cafe-1820-molido-clasico-100-puro-tueste-oscuro-1-kg",
+   "nombre": "Café 1820 Molido Clásico 100% Puro Tueste Oscuro 1 kg",
+   "marca": "Café 1820",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7441006818306",
+   "popular": 2.45,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 6500,
+     "n": 7240,
+     "u": "https://www.walmart.co.cr/cafe-1820-puro-molido-clasico-1000gr/p",
+     "s": "7427",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 6500,
+     "n": 7500,
+     "u": "https://www.masxmenos.cr/cafe-1820-puro-molido-clasico-1000gr/p",
+     "s": "7427",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "bebida-energetica-jet-en-botella-600-ml",
+   "nombre": "Bebida Energética Jet en Botella 600 ml",
+   "marca": "Jet",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 600,
+    "pack": 1
+   },
+   "ean": "764009004574",
+   "popular": 2.43,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 720,
+     "n": null,
+     "u": "https://www.walmart.co.cr/bebida-energizante-maxxx-energy-jet-pet-600ml-4/p",
+     "s": "318",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 810,
+     "n": null,
+     "u": "https://www.masxmenos.cr/bebida-energizante-maxxx-energy-jet-pet-600ml-4/p",
+     "s": "318",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "agua-cristal-en-botella-con-tapa-plana-1-75-l",
+   "nombre": "Agua Cristal en Botella con Tapa Plana 1,75 L",
+   "marca": "Cristal",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1750,
+    "pack": 1
+   },
+   "ean": "764009204011",
+   "popular": 2.27,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 1180,
+     "n": null,
+     "u": "https://www.walmart.co.cr/cristal-agua-tapa-plana-1-75l-4/p",
+     "s": "19937",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 1190,
+     "n": null,
+     "u": "https://www.masxmenos.cr/cristal-agua-tapa-plana-1-75l-4/p",
+     "s": "19937",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "jugo-de-naranja-dos-pinos-fuente-de-vitamina-c-2-2-l",
+   "nombre": "Jugo de Naranja Dos Pinos Fuente de Vitamina C 2,2 L",
+   "marca": "Dos Pinos",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 2200,
+    "pack": 1
+   },
+   "ean": "7441001604447",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 1930,
+     "n": null,
+     "u": "https://www.walmart.co.cr/jugo-de-naranja-dos-pinos-fuente-de-vitamina-c-2-2-l/p",
+     "s": "10677",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 1950,
+     "n": null,
+     "u": "https://www.masxmenos.cr/jugo-de-naranja-dos-pinos-fuente-de-vitamina-c-2-2-l/p",
+     "s": "10677",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "bebida-gaseosa-pepsi-cola-2-5-l",
+   "nombre": "Bebida Gaseosa Pepsi Cola 2,5 L",
+   "marca": "Pepsi",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 2500,
+    "pack": 1
+   },
+   "ean": "7441009010158",
+   "popular": 2.43,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 1000,
+     "n": 1130,
+     "u": "https://www.walmart.co.cr/refresco-pepsi-gaseoso-pet-2500ml-4/p",
+     "s": "11257",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 1000,
+     "n": 1200,
+     "u": "https://www.masxmenos.cr/refresco-pepsi-gaseoso-pet-2500ml-4/p",
+     "s": "11257",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "nuggets-pipasa-pechuga-de-pollo-650-g",
+   "nombre": "Nuggets Pipasa pechuga de pollo 650 g",
+   "marca": "Pipasa",
+   "cat": "carnes",
+   "medida": {
+    "tipo": "g",
+    "valor": 650,
+    "pack": 1
+   },
+   "ean": "7441011094610",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 5500,
+     "n": null,
+     "u": "https://www.walmart.co.cr/nuggets-pipasa-pechuga-de-pollo-650-g/p",
+     "s": "2778",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 5500,
+     "n": null,
+     "u": "https://www.masxmenos.cr/nuggets-pipasa-pechuga-de-pollo-650-g/p",
+     "s": "2778",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "salchicha-de-pavo-cinta-azul-ahumada-480-g",
+   "nombre": "Salchicha de Pavo Cinta Azul Ahumada 480 g",
+   "marca": "Cinta Azul",
+   "cat": "carnes",
+   "medida": {
+    "tipo": "g",
+    "valor": 480,
+    "pack": 1
+   },
+   "ean": "7441000407094",
+   "popular": 2.43,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 1750,
+     "n": 1910,
+     "u": "https://www.walmart.co.cr/salchicha-de-pavo-cinta-azul-ahumada-480-g-0/p",
+     "s": "9541",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 1750,
+     "n": 1940,
+     "u": "https://www.masxmenos.cr/salchicha-de-pavo-cinta-azul-ahumada-480-g-0/p",
+     "s": "9541",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "jamon-pechuga-de-pavo-cinta-azul-light-454-g",
+   "nombre": "Jamon Pechuga de Pavo Cinta Azul Light 454 g",
+   "marca": "Cinta Azul",
+   "cat": "carnes",
+   "medida": {
+    "tipo": "g",
+    "valor": 454,
+    "pack": 1
+   },
+   "ean": "7441000410117",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 3500,
+     "n": 4500,
+     "u": "https://www.walmart.co.cr/jamon-pechuga-de-pavo-cinta-azul-light-454-g-0/p",
+     "s": "97496",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 3500,
+     "n": 4500,
+     "u": "https://www.masxmenos.cr/jamon-pechuga-de-pavo-cinta-azul-light-454-g-0/p",
+     "s": "97496",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "helado-dos-pinos-trits-540-g",
+   "nombre": "Helado Dos Pinos Trits 540 g",
+   "marca": "Dos Pinos",
+   "cat": "carnes",
+   "medida": {
+    "tipo": "g",
+    "valor": 540,
+    "pack": 1
+   },
+   "ean": "7441001618680",
+   "popular": 2.27,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 2200,
+     "n": null,
+     "u": "https://www.walmart.co.cr/helado-dos-pinos-trits-540-g-2-3-8-6-8-2/p",
+     "s": "3626",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 2200,
+     "n": null,
+     "u": "https://www.masxmenos.cr/helado-dos-pinos-trits-540-g-2-3-8-6-8-2/p",
+     "s": "3626",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "servilletas-great-value-tipo-dispensador-100-un",
+   "nombre": "Servilletas Great Value Tipo Dispensador 100 un.",
+   "marca": "Great Value",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "un",
+    "valor": 100,
+    "pack": 1
+   },
+   "ean": "7406131009043",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 442,
+     "n": 520,
+     "u": "https://www.walmart.co.cr/servilletas-great-value-tipo-dispensador-100-unidades-7/p",
+     "s": "8403",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 442,
+     "n": 520,
+     "u": "https://www.masxmenos.cr/servilletas-great-value-tipo-dispensador-100-unidades-7/p",
+     "s": "8403",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "toalla-de-papel-desechable-scott-multi-absorb-80-hojas-3-rollos",
+   "nombre": "Toalla de Papel Desechable Scott Multi Absorb 80 Hojas 3 Rollos",
+   "marca": "Scott",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "un",
+    "valor": 80,
+    "pack": 1
+   },
+   "ean": "7441008175735",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-masxmenos",
+     "p": 1350,
+     "n": null,
+     "u": "https://www.masxmenos.cr/toallas-de-papel-desechable-scott-esencial-3-rollos/p",
+     "s": "44225",
+     "m": "ean"
+    },
+    {
+     "t": "cr-walmart",
+     "p": 1390,
+     "n": null,
+     "u": "https://www.walmart.co.cr/toallas-de-papel-desechable-scott-esencial-3-rollos/p",
+     "s": "44225",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "insecticida-baygon-total-mata-insectos-voladores-y-rastreros-en-aerosol-400-ml",
+   "nombre": "Insecticida Baygon Total Mata Insectos Voladores y Rastreros en Aerosol 400 ml",
+   "marca": "Baygon",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "ml",
+    "valor": 400,
+    "pack": 1
+   },
+   "ean": "7501032905347",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 2500,
+     "n": 3500,
+     "u": "https://www.walmart.co.cr/insecticida-aerosol-total-marca-baygon-400ml/p",
+     "s": "59278",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 2500,
+     "n": 3570,
+     "u": "https://www.masxmenos.cr/insecticida-aerosol-total-marca-baygon-400ml/p",
+     "s": "59278",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "acondicionador-herbal-essences-suavidad-rosa-mosqueta-mayor-brillo-400-ml",
+   "nombre": "Acondicionador Herbal Essences Suavidad Rosa Mosqueta Mayor Brillo 400 ml",
+   "marca": "Herbal Essences",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "ml",
+    "valor": 400,
+    "pack": 1
+   },
+   "ean": "381519180767",
+   "popular": 2.31,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 3705,
+     "n": 3900,
+     "u": "https://www.walmart.co.cr/acondicionador-herbal-essences-suavidad-rosa-mosqueta-400-ml/p",
+     "s": "56231",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 4000,
+     "n": null,
+     "u": "https://www.masxmenos.cr/acondicionador-herbal-essences-suavidad-rosa-mosqueta-400-ml/p",
+     "s": "56231",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "enjuague-bucal-colgate-plax-ice-1-l",
+   "nombre": "Enjuague Bucal Colgate Plax Ice 1 L",
+   "marca": "Colgate",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7891024136119",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 4710,
+     "n": null,
+     "u": "https://www.walmart.co.cr/enjuague-bucal-colgate-plax-ice-1l/p",
+     "s": "3459",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 4760,
+     "n": null,
+     "u": "https://www.masxmenos.cr/enjuague-bucal-colgate-plax-ice-1l/p",
+     "s": "3459",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "toallas-humedas-huggies-manitos-y-carita-80-un",
+   "nombre": "Toallas Húmedas Huggies Manitos y Carita 80 un.",
+   "marca": "Huggies",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "un",
+    "valor": 80,
+    "pack": 1
+   },
+   "ean": "7702425804821",
+   "popular": 2.27,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 1970,
+     "n": null,
+     "u": "https://www.walmart.co.cr/toalla-huggies-manitas-carita-80-unidades-2/p",
+     "s": "298",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 1990,
+     "n": null,
+     "u": "https://www.masxmenos.cr/toalla-huggies-manitas-carita-80-unidades-2/p",
+     "s": "298",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "desodorante-rexona-caballero-v8-rollon-30-ml",
+   "nombre": "Desodorante Rexona Caballero V8 Rollon 30 ml",
+   "marca": "Rexona",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "ml",
+    "valor": 30,
+    "pack": 1
+   },
+   "ean": "78930841",
+   "popular": 2.45,
+   "precios": [
+    {
+     "t": "cr-masxmenos",
+     "p": 990,
+     "n": null,
+     "u": "https://www.masxmenos.cr/desodor-rexona-roll-on-men-v8-30-ml/p",
+     "s": "3462",
+     "m": "ean"
+    },
+    {
+     "t": "cr-walmart",
+     "p": 1000,
+     "n": null,
+     "u": "https://www.walmart.co.cr/desodor-rexona-roll-on-men-v8-30-ml/p",
+     "s": "3462",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "toallas-femeninas-saba-buenas-noches-ultra-invisible-con-alas-flujo-super-abunda",
+   "nombre": "Toallas Femeninas Saba Buenas Noches ultra invisible con alas flujo super abundante 22 Pzas",
+   "marca": "Saba",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "un",
+    "valor": 22,
+    "pack": 1
+   },
+   "ean": "7501019040719",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-masxmenos",
+     "p": 3000,
+     "n": 3800,
+     "u": "https://www.masxmenos.cr/toall-saba-ultra-invisible-nocturna-con-alas-22-uds-6-4-0-0-6-1-4/p",
+     "s": "42774",
+     "m": "ean"
+    },
+    {
+     "t": "cr-walmart",
+     "p": 3600,
+     "n": null,
+     "u": "https://www.walmart.co.cr/toall-saba-ultra-invisible-nocturna-con-alas-22-uds-6-4-0-0-6-1-4/p",
+     "s": "42774",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "protector-solar-eucerin-oil-control-50-fps-50-ml",
+   "nombre": "Protector Solar Eucerin oil control 50 fps 50 ml",
+   "marca": "Eucerin",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "ml",
+    "valor": 50,
+    "pack": 1
+   },
+   "ean": "4005900140906",
+   "popular": 2.48,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 10890,
+     "n": 14550,
+     "u": "https://www.walmart.co.cr/protector-solar-eucerin-facial-en-gel-toque-seco-fps-50-50-ml-8/p",
+     "s": "9716",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 10890,
+     "n": 14550,
+     "u": "https://www.masxmenos.cr/protector-solar-eucerin-facial-en-gel-toque-seco-fps-50-50-ml-8/p",
+     "s": "9716",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "arena-fresh-step-para-gato-7-lb",
+   "nombre": "Arena Fresh Step para gato 7 lb",
+   "marca": "Fresh Step",
+   "cat": "mascotas",
+   "medida": {
+    "tipo": "g",
+    "valor": 3175,
+    "pack": 1
+   },
+   "ean": "44600020013",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-masxmenos",
+     "p": 3500,
+     "n": null,
+     "u": "https://www.masxmenos.cr/arena-fresh-step-para-gato-7-lb-2/p",
+     "s": "13376",
+     "m": "ean"
+    },
+    {
+     "t": "cr-walmart",
+     "p": 4130,
+     "n": null,
+     "u": "https://www.walmart.co.cr/arena-fresh-step-para-gato-7-lb-2/p",
+     "s": "13376",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "alimento-humedo-para-gatos-felix-salmon-en-salsa-85-g",
+   "nombre": "Alimento húmedo para Gatos Felix salmón en salsa 85 g",
+   "marca": "Felix",
+   "cat": "mascotas",
+   "medida": {
+    "tipo": "g",
+    "valor": 85,
+    "pack": 1
+   },
+   "ean": "7501072209849",
+   "popular": 2.45,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 620,
+     "n": null,
+     "u": "https://www.walmart.co.cr/alimento-gato-adulto-purina-felix-salmon-85-g/p",
+     "s": "10572",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 630,
+     "n": null,
+     "u": "https://www.masxmenos.cr/alimento-gato-adulto-purina-felix-salmon-85-g/p",
+     "s": "10572",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "alimento-pedigree-para-perro-razas-pequenas-de-res-en-filete-100-g",
+   "nombre": "Alimento Pedigree para perro razas pequeñas de res en filete 100 g",
+   "marca": "Pedigree",
+   "cat": "mascotas",
+   "medida": {
+    "tipo": "g",
+    "valor": 100,
+    "pack": 1
+   },
+   "ean": "706460249484",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cr-walmart",
+     "p": 590,
+     "n": null,
+     "u": "https://www.walmart.co.cr/alimento-pedigree-para-perro-razas-pequenas-de-res-en-filete-100-g/p",
+     "s": "10686",
+     "m": "ean"
+    },
+    {
+     "t": "cr-masxmenos",
+     "p": 600,
+     "n": null,
+     "u": "https://www.masxmenos.cr/alimento-pedigree-para-perro-razas-pequenas-de-res-en-filete-100-g/p",
+     "s": "10686",
+     "m": "ean"
+    }
+   ]
+  }
+ ]
+}

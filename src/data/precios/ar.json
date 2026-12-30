@@ -1,0 +1,5838 @@
+{
+ "pais": "ar",
+ "leido": "2026-12-30T02:46:34.691Z",
+ "tiendas": [
+  "ar-carrefour",
+  "ar-dia",
+  "ar-jumbo",
+  "ar-vea",
+  "ar-masonline"
+ ],
+ "productos": [
+  {
+   "id": "arroz-largo-fino-00000-lucchetti-1-kg",
+   "nombre": "Arroz largo fino 00000 Lucchetti 1 kg",
+   "marca": "Lucchetti",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7790070431486",
+   "popular": 3.95,
+   "precios": [
+    {
+     "t": "ar-vea",
+     "p": 2190,
+     "n": null,
+     "u": "https://www.vea.com.ar/arroz-largo-fino-luchetti-1-kg/p",
+     "s": "403661",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 2400,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/arroz-largo-fino-00000-lucchetti-1-kg-726297/p",
+     "s": "157203",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 2439,
+     "n": null,
+     "u": "https://www.masonline.com.ar/arroz-largo-fino-lucchetti-1kg-2-2/p",
+     "s": "213741",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 2442,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/arroz-largo-fino-luchetti-1-kg-299671/p",
+     "s": "299671",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 2450,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/arroz-largo-fino-luchetti-1-kg/p",
+     "s": "403661",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "arroz-gallo-doble-carolina-seleccion-1-kg",
+   "nombre": "Arroz Gallo Doble Carolina Selección 1 kg",
+   "marca": "Gallo",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7790070431578",
+   "popular": 3.57,
+   "precios": [
+    {
+     "t": "ar-masonline",
+     "p": 4949,
+     "n": null,
+     "u": "https://www.masonline.com.ar/arroz-gallo-doble-carolina-seleccion-1kg-2/p",
+     "s": "213270",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 4990,
+     "n": null,
+     "u": "https://www.vea.com.ar/arroz-gallo-doble-carolina-selec-x1kg/p",
+     "s": "396733",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 5000,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/arroz-doble-carolina-gallo-en-caja-1-kg-722813/p",
+     "s": "150482",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 5000,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/arroz-gallo-doble-carolina-selec-x1kg/p",
+     "s": "396733",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "arroz-doble-gallo-500-g",
+   "nombre": "Arroz doble Gallo 500 g",
+   "marca": "Gallo",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7790070431431",
+   "popular": 4.13,
+   "precios": [
+    {
+     "t": "ar-dia",
+     "p": 1690,
+     "n": 2225,
+     "u": "https://diaonline.supermercadosdia.com.ar/arroz-doble-carolina-gallo-500-gr-85234/p",
+     "s": "85234",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 2225,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/arroz-doble-gallo-500-g-726294/p",
+     "s": "157206",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 2390,
+     "n": null,
+     "u": "https://www.vea.com.ar/arroz-doble-carolina-gallo-500-gr/p",
+     "s": "403656",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 2429,
+     "n": null,
+     "u": "https://www.masonline.com.ar/arroz-doble-carolina-gallo-500gr-2/p",
+     "s": "213740",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 2450,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/arroz-doble-carolina-gallo-500-gr/p",
+     "s": "403656",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "fideos-spaghetti-matarazzo-500-g",
+   "nombre": "Fideos spaghetti Matarazzo 500 g",
+   "marca": "Matarazzo",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7790070336309",
+   "popular": 3.94,
+   "precios": [
+    {
+     "t": "ar-vea",
+     "p": 2190,
+     "n": null,
+     "u": "https://www.vea.com.ar/fideos-matarazzo-spaghetti-n7-500gr/p",
+     "s": "407198",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 2199,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/fideos-spaghetti-n3-matarazzo-500-g-729399/p",
+     "s": "164397",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 2309,
+     "n": null,
+     "u": "https://www.masonline.com.ar/spaghetti-n-3-matarazzo-500gr-2/p",
+     "s": "215586",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 2310,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/fideos-spaghetti-n3-matarazzo-500-gr-38576/p",
+     "s": "38576",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 2350,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/fideos-matarazzo-spaghetti-n7-500gr/p",
+     "s": "407198",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "fideos-matarazzo-tirabuzon-500-g",
+   "nombre": "Fideos Matarazzo Tirabuzón 500 g",
+   "marca": "Matarazzo",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7790070336293",
+   "popular": 3.88,
+   "precios": [
+    {
+     "t": "ar-vea",
+     "p": 2190,
+     "n": null,
+     "u": "https://www.vea.com.ar/fideos-matarazzo-tirabuzon-n28-x500g-2/p",
+     "s": "407211",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 2199,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/fideos-tirabuzones-n28-matarazzo-500-g-729402/p",
+     "s": "164382",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 2309,
+     "n": null,
+     "u": "https://www.masonline.com.ar/fideos-tirabuzon-n-28-matarazzo-500gr-2/p",
+     "s": "215594",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 2310,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/fideos-tirabuzon-n28-matarazzo-500-gr-38574/p",
+     "s": "38574",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 2350,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/fideos-matarazzo-tirabuzon-n28-x500g-2/p",
+     "s": "407211",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "fideos-lucchetti-nutrivit-tallarin-500-g",
+   "nombre": "Fideos Lucchetti Nutrivit Tallarin 500 g",
+   "marca": "Lucchetti",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7790070336118",
+   "popular": 3.55,
+   "precios": [
+    {
+     "t": "ar-carrefour",
+     "p": 1849,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/fideos-tallarin-n5-lucchetti-500-g-726311/p",
+     "s": "157189",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 1890,
+     "n": null,
+     "u": "https://www.vea.com.ar/fideos-lucchetti-tallarin-n5-x500g-2/p",
+     "s": "403669",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 1949,
+     "n": null,
+     "u": "https://www.masonline.com.ar/fideos-lucchetti-tallarin-500-g-2/p",
+     "s": "214730",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 2000,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/fideos-lucchetti-tallarin-n5-x500g-2/p",
+     "s": "403669",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "fideos-lucchetti-tirabuzon-500-g",
+   "nombre": "Fideos Lucchetti Tirabuzón 500 g",
+   "marca": "Lucchetti",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7790070336026",
+   "popular": 3.44,
+   "precios": [
+    {
+     "t": "ar-carrefour",
+     "p": 1849,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/fideos-tirabuzon-n28-lucchetti-500-g-726310/p",
+     "s": "157222",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 1890,
+     "n": null,
+     "u": "https://www.vea.com.ar/fideos-guiser-lucchetti-tirabuzon-500gr/p",
+     "s": "403667",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 1949,
+     "n": null,
+     "u": "https://www.masonline.com.ar/fideos-lucchetti-tirabuzon-500-g-2/p",
+     "s": "214729",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 2000,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/fideos-guiser-lucchetti-tirabuzon-500gr/p",
+     "s": "403667",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "aceite-de-girasol-natura-1-5-l",
+   "nombre": "Aceite de girasol Natura 1,5 L",
+   "marca": "Natura",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1500,
+    "pack": 1
+   },
+   "ean": "7790272001029",
+   "popular": 4.11,
+   "precios": [
+    {
+     "t": "ar-dia",
+     "p": 5965,
+     "n": 7460,
+     "u": "https://diaonline.supermercadosdia.com.ar/aceite-de-girasol-natura-15-lt-78856/p",
+     "s": "78856",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 7460,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/aceite-de-girasol1-5-l-natura/p",
+     "s": "247337",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 7469,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/aceite-de-girasol-natura-1-5-lts/p",
+     "s": "9423",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 7469,
+     "n": null,
+     "u": "https://www.masonline.com.ar/aceite-de-girasol-natura-1-5-lt-2/p",
+     "s": "13745",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 7490,
+     "n": null,
+     "u": "https://www.vea.com.ar/aceite-de-girasol1-5-l-natura/p",
+     "s": "247337",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "aceite-de-girasol-cocinero-1-5-l",
+   "nombre": "Aceite de girasol Cocinero 1,5 L",
+   "marca": "Cocinero",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1500,
+    "pack": 1
+   },
+   "ean": "7790060023684",
+   "popular": 4.08,
+   "precios": [
+    {
+     "t": "ar-vea",
+     "p": 6890,
+     "n": null,
+     "u": "https://www.vea.com.ar/aceite-de-girasol-cocinero-1-5-l/p",
+     "s": "244750",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 6925,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/aceite-de-girasol-cocinero-1-5-lts-6307/p",
+     "s": "41078",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 6925,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/aceite-de-girasol-cocinero-15-lt-25338/p",
+     "s": "25338",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 6929,
+     "n": null,
+     "u": "https://www.masonline.com.ar/aceite-de-girasol-cocinero-1-5-lt-2/p",
+     "s": "13289",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 7350,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/aceite-de-girasol-cocinero-1-5-l/p",
+     "s": "244750",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "aceite-de-girasol-canuelas-1-5-l",
+   "nombre": "Aceite de girasol Cañuelas 1,5 L",
+   "marca": "Cañuelas",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1500,
+    "pack": 1
+   },
+   "ean": "7792180001665",
+   "popular": 4.05,
+   "precios": [
+    {
+     "t": "ar-carrefour",
+     "p": 6985,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/aceite-de-girasol-canuelas-1-5-lts-244757/p",
+     "s": "41392",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 6985,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/aceite-de-girasol-canuelas-15-lt-73552/p",
+     "s": "73552",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 6989,
+     "n": null,
+     "u": "https://www.masonline.com.ar/aceite-de-girasol-canuelas-1-5-lt-2/p",
+     "s": "14810",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 6990,
+     "n": null,
+     "u": "https://www.vea.com.ar/aceite-de-girasol-1-5-l-canuelas/p",
+     "s": "247018",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 7250,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/aceite-de-girasol-1-5-l-canuelas/p",
+     "s": "247018",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "azucar-ledesma-molida-superior-bolsa-1-kg",
+   "nombre": "Azúcar Ledesma molida superior bolsa 1 kg",
+   "marca": "Ledesma",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7792540250450",
+   "popular": 4.13,
+   "precios": [
+    {
+     "t": "ar-vea",
+     "p": 1590,
+     "n": null,
+     "u": "https://www.vea.com.ar/azucar-ledesma-superior-x/p",
+     "s": "3065721",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 1600,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/azucar-ledesma-molida-superior-bolsa-1-kg/p",
+     "s": "73256",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 1635,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/azucar-ledesma-refinado-superior-1-kg-129208/p",
+     "s": "129208",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 1639,
+     "n": null,
+     "u": "https://www.masonline.com.ar/azucar-superior-ledesma-1-kg-2/p",
+     "s": "34042",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 1762,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/azucar-ledesma-superior-x/p",
+     "s": "3065721",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "harina-leudante-blancaflor-1-kg",
+   "nombre": "Harina leudante Blancaflor 1 kg",
+   "marca": "Blancaflor",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7790070562180",
+   "popular": 4.13,
+   "precios": [
+    {
+     "t": "ar-dia",
+     "p": 1640,
+     "n": 2349,
+     "u": "https://diaonline.supermercadosdia.com.ar/harina-leudante-fortificada-blancaflor-1-kg-300778/p",
+     "s": "300778",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 2290,
+     "n": null,
+     "u": "https://www.vea.com.ar/harina-leudante-fort-blancaflor-1-kg/p",
+     "s": "409619",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 2349,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/harina-leudante-blancaflor-1-kg-732163/p",
+     "s": "171077",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 2349,
+     "n": null,
+     "u": "https://www.masonline.com.ar/harina-leudante-blancaflor-1-kg-2-2/p",
+     "s": "220043",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 2350,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/harina-leudante-fort-blancaflor-1-kg/p",
+     "s": "409619",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "harina-de-trigo-000-favorita-con-vitaminas-1-kg",
+   "nombre": "Harina de trigo 000 Favorita con vitaminas 1 kg",
+   "marca": "Favorita",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7790070562258",
+   "popular": 3.83,
+   "precios": [
+    {
+     "t": "ar-vea",
+     "p": 1290,
+     "n": null,
+     "u": "https://www.vea.com.ar/harina-000-vit-x-1-kg-favorita/p",
+     "s": "409673",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 1299,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/harina-de-trigo-000-favorita-con-vitaminas-1-kg-732147/p",
+     "s": "171055",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 1299,
+     "n": null,
+     "u": "https://www.masonline.com.ar/harina-de-trigo-favorita-000-1-kg-2/p",
+     "s": "221485",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 1300,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/harina-000-con-vitaminas-favorita-1-kg-300780/p",
+     "s": "300780",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 1400,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/harina-000-vit-x-1-kg-favorita/p",
+     "s": "409673",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "harina-leudante-pureza-con-vitamina-d-1-kg",
+   "nombre": "Harina leudante Pureza con vitamina D 1 kg",
+   "marca": "Pureza",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7792180140708",
+   "popular": 3.5,
+   "precios": [
+    {
+     "t": "ar-carrefour",
+     "p": 2019,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/harina-leudante-pureza-con-vitamina-d-1-kg-694963/p",
+     "s": "88725",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 2155,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/harina-leudante-vitamina-d-pureza-1-kg-57371/p",
+     "s": "57371",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 2159,
+     "n": null,
+     "u": "https://www.masonline.com.ar/harina-leudante-pureza-1-kg-3/p",
+     "s": "14833",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 2200,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/harina-pureza-leudante-para-reposteria-ulta-refinada/p",
+     "s": "345514",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "yerba-mate-playadito-suave-con-palo-1-kg",
+   "nombre": "Yerba mate Playadito suave con palo 1 kg",
+   "marca": "Playadito",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7793704000928",
+   "popular": 4.14,
+   "precios": [
+    {
+     "t": "ar-masonline",
+     "p": 3699,
+     "n": 5559,
+     "u": "https://www.masonline.com.ar/yerba-mate-suave-playadito-1kg-2/p",
+     "s": "152791",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 4425,
+     "n": 5208,
+     "u": "https://diaonline.supermercadosdia.com.ar/yerba-mate-playadito-suave-1-kg-269577/p",
+     "s": "269577",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 5190,
+     "n": null,
+     "u": "https://www.vea.com.ar/yerba-mate-playadito-suave-1-kg/p",
+     "s": "315800",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 5209,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/yerba-mate-playadito-suave-con-palo-1-kg/p",
+     "s": "25341",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 5341,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/yerba-mate-playadito-suave-1-kg/p",
+     "s": "315800",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "yerba-mate-playadito-con-palo-500-g",
+   "nombre": "Yerba mate Playadito con palo 500 g",
+   "marca": "Playadito",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7793704000911",
+   "popular": 4.01,
+   "precios": [
+    {
+     "t": "ar-carrefour",
+     "p": 2790,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/yerba-mate-playadito-con-palo-500-g/p",
+     "s": "25324",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 2790,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/yerba-mate-playadito-suave-500-gr-269578/p",
+     "s": "269578",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 2790,
+     "n": null,
+     "u": "https://www.vea.com.ar/yerba-mate-suave-playadito-500-gr/p",
+     "s": "315804",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 2842,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/yerba-mate-suave-playadito-500-gr/p",
+     "s": "315804",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 2969,
+     "n": null,
+     "u": "https://www.masonline.com.ar/yerba-mate-suave-playadito-500gr-2/p",
+     "s": "152792",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "yerba-mate-mananita-bajo-polvo-1-kg",
+   "nombre": "Yerba mate Mañanita bajo polvo 1 kg",
+   "marca": "Mañanita",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7790387015317",
+   "popular": 3.89,
+   "precios": [
+    {
+     "t": "ar-masonline",
+     "p": 3699,
+     "n": 6149,
+     "u": "https://www.masonline.com.ar/yerba-mate-4f-mananita-1kg-2/p",
+     "s": "150787",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 5748,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/yerba-mate-mananita-4-flex-1-kg-269667/p",
+     "s": "269667",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 5749,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/yerba-mate-mananita-bajo-polvo-4flex-1-kg/p",
+     "s": "35002",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 5890,
+     "n": null,
+     "u": "https://www.vea.com.ar/yerba-mate-4flex-mananita-1-kg/p",
+     "s": "314524",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 6100,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/yerba-mate-4flex-mananita-1-kg/p",
+     "s": "314524",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "yerba-mate-mananita-bajo-polvo-500-g",
+   "nombre": "Yerba mate Mañanita bajo polvo 500 g",
+   "marca": "Mañanita",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7790387015324",
+   "popular": 3.82,
+   "precios": [
+    {
+     "t": "ar-carrefour",
+     "p": 2325,
+     "n": 3100,
+     "u": "https://www.carrefour.com.ar/yerba-mate-mananita-bajo-polvo-4flex-500-g/p",
+     "s": "35111",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 2390,
+     "n": 3280,
+     "u": "https://diaonline.supermercadosdia.com.ar/yerba-mate-mananita-4-flex-500-gr-269665/p",
+     "s": "269665",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 2990,
+     "n": null,
+     "u": "https://www.vea.com.ar/yerba-mate-4flex-500-grs-mananita/p",
+     "s": "314525",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 3279,
+     "n": null,
+     "u": "https://www.masonline.com.ar/yerba-mate-4f-mananita-500gr-2/p",
+     "s": "150786",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 3300,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/yerba-mate-4flex-500-grs-mananita/p",
+     "s": "314525",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "yerba-mate-sabor-hierbas-buenas-y-santas-500-g",
+   "nombre": "Yerba mate sabor hierbas Buenas y Santas 500 g",
+   "marca": "Buenas y Santas",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7790387800197",
+   "popular": 3.71,
+   "precios": [
+    {
+     "t": "ar-dia",
+     "p": 2790,
+     "n": 3965,
+     "u": "https://diaonline.supermercadosdia.com.ar/yerba-mate-con-hierbas-buenas-y-santas-500-gr-3131/p",
+     "s": "3131",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 3550,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/yerba-mate-sabor-hierbas-buenas-y-santas-500-grs-718429/p",
+     "s": "139011",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 3690,
+     "n": null,
+     "u": "https://www.vea.com.ar/yerba-hierbas-reales-buenas-y-santas-500-gr/p",
+     "s": "392237",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 3900,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/yerba-hierbas-reales-buenas-y-santas-500-gr/p",
+     "s": "392237",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 3969,
+     "n": null,
+     "u": "https://www.masonline.com.ar/yerba-mate-buenas-y-santas-sabor-con-hierbas-reales-500-g-2/p",
+     "s": "219267",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "pure-de-tomate-arcor-brik-520-g",
+   "nombre": "Puré de tomate Arcor brik 520 g",
+   "marca": "Arcor",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 520,
+    "pack": 1
+   },
+   "ean": "7790580146115",
+   "popular": 4.11,
+   "precios": [
+    {
+     "t": "ar-vea",
+     "p": 1190,
+     "n": null,
+     "u": "https://www.vea.com.ar/pure-de-tomate-arcor-x-520-gr/p",
+     "s": "414571",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 1279,
+     "n": null,
+     "u": "https://www.masonline.com.ar/pure-de-tomatate-arcor-520-g-2/p",
+     "s": "221488",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 1281,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/pure-de-tomate-arcor-x-520-gr/p",
+     "s": "414571",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 1299,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/pure-de-tomate-arcor-520-gr-56121/p",
+     "s": "56121",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 1300,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/pure-de-tomate-arcor-brik-520-g-739689/p",
+     "s": "188614",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "tomate-perita-arcor-400-g",
+   "nombre": "Tomate perita Arcor 400 g",
+   "marca": "Arcor",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 400,
+    "pack": 1
+   },
+   "ean": "7790580567903",
+   "popular": 4.02,
+   "precios": [
+    {
+     "t": "ar-vea",
+     "p": 1590,
+     "n": null,
+     "u": "https://www.vea.com.ar/tomate-perita-en-lata-arcor-400-gr/p",
+     "s": "19771",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 1689,
+     "n": null,
+     "u": "https://www.masonline.com.ar/tomate-perita-pelado-entero-arcor-400-gr-2/p",
+     "s": "14316",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 1690,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/tomate-perita-arcor-400-gr-54949/p",
+     "s": "54949",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 1700,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/tomate-perita-arcor-400-g/p",
+     "s": "40492",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 1750,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/tomate-perita-en-lata-arcor-400-gr/p",
+     "s": "19771",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "salsa-filetto-arcor-340-g",
+   "nombre": "Salsa filetto Arcor 340 g",
+   "marca": "Arcor",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 340,
+    "pack": 1
+   },
+   "ean": "7790580133184",
+   "popular": 3.57,
+   "precios": [
+    {
+     "t": "ar-vea",
+     "p": 1490,
+     "n": null,
+     "u": "https://www.vea.com.ar/salsa-arcor-filetto-x340g-2/p",
+     "s": "336618",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 1500,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/salsa-filetto-arcor-doy-pack-340-g/p",
+     "s": "71962",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 1599,
+     "n": null,
+     "u": "https://www.masonline.com.ar/salsa-filetto-arcor-340gr-2/p",
+     "s": "163309",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 1650,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/salsa-arcor-filetto-x340g-2/p",
+     "s": "336618",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "lomito-de-atun-al-natural-la-campagnola-170-g",
+   "nombre": "Lomito de atún al natural La Campagnola 170 g",
+   "marca": "La Campagnola",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 170,
+    "pack": 1
+   },
+   "ean": "7790580131364",
+   "popular": 4.12,
+   "precios": [
+    {
+     "t": "ar-dia",
+     "p": 4205.5,
+     "n": 6470,
+     "u": "https://diaonline.supermercadosdia.com.ar/atun-al-natural-la-campagnola-170-gr-14797/p",
+     "s": "14797",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 4399,
+     "n": 6469,
+     "u": "https://www.masonline.com.ar/at-n-lomito-la-campagnola-170g-2/p",
+     "s": "185265",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 6161,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/atun-al-natural-170-gr-la-campagnola/p",
+     "s": "348071",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 6190,
+     "n": null,
+     "u": "https://www.vea.com.ar/atun-al-natural-170-gr-la-campagnola/p",
+     "s": "348071",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 6500,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/lomito-de-atun-al-natural-la-campagnola-170-grs-699550/p",
+     "s": "95673",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "mayonesa-liviana-hellmann-s-237-g",
+   "nombre": "Mayonesa liviana Hellmann's 237 g",
+   "marca": "Hellmann's",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 237,
+    "pack": 1
+   },
+   "ean": "7794000007093",
+   "popular": 3.97,
+   "precios": [
+    {
+     "t": "ar-vea",
+     "p": 1790,
+     "n": null,
+     "u": "https://www.vea.com.ar/mayonesa-hellmann-s-liviana-doypack-237-gr/p",
+     "s": "386228",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 1799,
+     "n": null,
+     "u": "https://www.masonline.com.ar/mayonesa-hellmanns-light-237gr-doypack-2/p",
+     "s": "176241",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 1900,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/moyonesa-liviana-hellmanns-doypack-237-g-714824/p",
+     "s": "121494",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 1925,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/mayonesa-hellmanns-liviana-doypack-237-gr-46854/p",
+     "s": "46854",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 1950,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/mayonesa-hellmann-s-liviana-doypack-237-gr/p",
+     "s": "386228",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "mayonesa-clasica-hellmann-s-237-g",
+   "nombre": "Mayonesa clásica Hellmann's 237 g",
+   "marca": "Hellmann's",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 237,
+    "pack": 1
+   },
+   "ean": "7794000006065",
+   "popular": 3.97,
+   "precios": [
+    {
+     "t": "ar-vea",
+     "p": 1790,
+     "n": null,
+     "u": "https://www.vea.com.ar/mayonesa-hellmann-s-clasica-sin-tacc-doypack-237-gr/p",
+     "s": "344529",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 1799,
+     "n": null,
+     "u": "https://www.masonline.com.ar/mayonesa-hellmanns-clasica-doypack-237-g-2/p",
+     "s": "158769",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 1900,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/mayonesa-clasica-hellmanns-sin-tacc-doypack-237-g-694754/p",
+     "s": "87801",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 1925,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/mayonesa-clasica-hellmanns-sin-tacc-doypack-237-gr-283567/p",
+     "s": "283567",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 1950,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/mayonesa-hellmann-s-clasica-sin-tacc-doypack-237-gr/p",
+     "s": "344529",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "ketchup-hellmann-s-regular-500-g",
+   "nombre": "Ketchup Hellmann's regular 500 g",
+   "marca": "Hellmann's",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7794000006164",
+   "popular": 4.14,
+   "precios": [
+    {
+     "t": "ar-masonline",
+     "p": 4699,
+     "n": null,
+     "u": "https://www.masonline.com.ar/ketchup-hellmann-s-regular-500-g-2/p",
+     "s": "157789",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 4890,
+     "n": null,
+     "u": "https://www.vea.com.ar/ketchup-hellmann-s-regular-doypack-500-gr/p",
+     "s": "352159",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 4980,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/ketchup-hellmanns-regular-doypack-500-gr-269664/p",
+     "s": "269664",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 5000,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/ketchup-hellmanns-regular-doypack-500-g-710571/p",
+     "s": "114746",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 5000,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/ketchup-hellmann-s-regular-doypack-500-gr/p",
+     "s": "352159",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "sal-fina-celusal-paquete-500-g",
+   "nombre": "Sal fina Celusal paquete 500 g",
+   "marca": "Celusal",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7790072001014",
+   "popular": 4.14,
+   "precios": [
+    {
+     "t": "ar-dia",
+     "p": 1340,
+     "n": 1790,
+     "u": "https://diaonline.supermercadosdia.com.ar/sal-fina-en-paquete-celusal-500-gr-47582/p",
+     "s": "47582",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 1790,
+     "n": null,
+     "u": "https://www.vea.com.ar/sal-fina-celusal-500-gr/p",
+     "s": "40423",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 1799,
+     "n": null,
+     "u": "https://www.masonline.com.ar/sal-fina-celusal-paquete-500-gr-2/p",
+     "s": "13480",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 1800,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/sal-fina-celusal-paquete-500-g/p",
+     "s": "3953",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 1800,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/sal-fina-celusal-500-gr/p",
+     "s": "40423",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "caldo-de-verduras-knorr-cero-sodio-96-g",
+   "nombre": "Caldo de Verduras Knorr Cero Sodio 96 g",
+   "marca": "Knorr",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 96,
+    "pack": 1
+   },
+   "ean": "7794000008274",
+   "popular": 4.02,
+   "precios": [
+    {
+     "t": "ar-masonline",
+     "p": 3999,
+     "n": null,
+     "u": "https://www.masonline.com.ar/caldo-de-verduras-knorr-cero-sodio-96-g-2/p",
+     "s": "221931",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 4190,
+     "n": null,
+     "u": "https://www.vea.com.ar/caldo-de-verdura-cero-sodio-en-cubos-12-un-knorr/p",
+     "s": "413807",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 4200,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/caldo-de-verdura-knorr-cero-sodio-12-uni-739356/p",
+     "s": "187995",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 4205,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/caldo-knorr-de-verduras-cero-sodio-12-cubos-96-gr-37507/p",
+     "s": "37507",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 4250,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/caldo-de-verdura-cero-sodio-en-cubos-12-un-knorr/p",
+     "s": "413807",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "lentejas-secas-egran-bolsa-400-g",
+   "nombre": "Lentejas secas Egran Bolsa 400 g",
+   "marca": "Egran",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 400,
+    "pack": 1
+   },
+   "ean": "7791476034011",
+   "popular": 3.39,
+   "precios": [
+    {
+     "t": "ar-carrefour",
+     "p": 2799,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/lentejas-secas-egran-bolsa-400-g/p",
+     "s": "45688",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 2990,
+     "n": null,
+     "u": "https://www.vea.com.ar/lentejas-egran-400-gr/p",
+     "s": "44662",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 3100,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/lentejas-egran-400-gr/p",
+     "s": "44662",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 3269,
+     "n": null,
+     "u": "https://www.masonline.com.ar/lentejas-super-rapidas-egran-400gr-2/p",
+     "s": "14596",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "dulce-de-leche-clasico-la-serenisima-400-g",
+   "nombre": "Dulce de leche clásico La Serenísima 400 g",
+   "marca": "La Serenísima",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 400,
+    "pack": 1
+   },
+   "ean": "7790742625304",
+   "popular": 4.03,
+   "precios": [
+    {
+     "t": "ar-masonline",
+     "p": 2716.35,
+     "n": 4179,
+     "u": "https://www.masonline.com.ar/dulce-de-leche-clasico-la-serenisima-400gr-2-2/p",
+     "s": "159134",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 4175,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/dulce-de-leche-clasico-la-serenisima-400-g/p",
+     "s": "48863",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 4175,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/dulce-de-leche-la-serenisima-clasico-400-gr-273372/p",
+     "s": "273372",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 4190,
+     "n": null,
+     "u": "https://www.vea.com.ar/dulce-de-leche-la-serenisima-clasico-400g-2/p",
+     "s": "322154",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 4450,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/dulce-de-leche-la-serenisima-clasico-400g-2/p",
+     "s": "322154",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "dulce-de-leche-la-serenisima-colonial-400-g",
+   "nombre": "Dulce de leche La Serenísima colonial 400 g",
+   "marca": "La Serenísima",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 400,
+    "pack": 1
+   },
+   "ean": "7790742625205",
+   "popular": 3.74,
+   "precios": [
+    {
+     "t": "ar-masonline",
+     "p": 3249.35,
+     "n": 4999,
+     "u": "https://www.masonline.com.ar/dulce-de-leche-colonial-la-serenisima-400gr-2/p",
+     "s": "159135",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 4990,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/dulce-de-leche-la-serenisima-colonial-400-g-678862/p",
+     "s": "48891",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 4990,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/dulce-de-leche-la-serenisima-colonial-400-gr-273373/p",
+     "s": "273373",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 4990,
+     "n": null,
+     "u": "https://www.vea.com.ar/dulce-de-leche-la-serenisima-colonial-400-g/p",
+     "s": "320423",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 4992,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/dulce-de-leche-la-serenisima-colonial-400-g/p",
+     "s": "320423",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "mermelada-arcor-de-ciruela-454-g",
+   "nombre": "Mermelada Arcor de ciruela 454 g",
+   "marca": "Arcor",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 454,
+    "pack": 1
+   },
+   "ean": "7790580123437",
+   "popular": 4.04,
+   "precios": [
+    {
+     "t": "ar-vea",
+     "p": 3290,
+     "n": null,
+     "u": "https://www.vea.com.ar/mermelada-arcor-ciruela-454gr/p",
+     "s": "337045",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 3579,
+     "n": null,
+     "u": "https://www.masonline.com.ar/mermelada-arcor-de-ciruela-454gr-2/p",
+     "s": "164083",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 3580,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/mermelada-arcor-ciruela-454-gr-277845/p",
+     "s": "277845",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 3600,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/mermelada-arcor-de-ciruela-454-g-684409/p",
+     "s": "84185",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 3650,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/mermelada-arcor-ciruela-454gr/p",
+     "s": "337045",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "leche-la-serenisima-larga-vida-zero-lactosa-1-l",
+   "nombre": "Leche La Serenísima Larga Vida Zero Lactosa 1 L",
+   "marca": "La Serenísima",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7790742333605",
+   "popular": 4.14,
+   "precios": [
+    {
+     "t": "ar-masonline",
+     "p": 2436.75,
+     "n": 3249,
+     "u": "https://www.masonline.com.ar/leche-larga-vida-la-serenisima-zero-lactosa-1-l-2/p",
+     "s": "215386",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 3200,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/leche-uat-zero-lactosa-la-serenisima-1l-654827/p",
+     "s": "12542",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 3245,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/leche-uat-zero-lactosa-la-serenisima-1-lt-34226/p",
+     "s": "34226",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 3290,
+     "n": null,
+     "u": "https://www.vea.com.ar/leche-la-serenisima-zerolact-bot-1l-2/p",
+     "s": "300652",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 3500,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/leche-la-serenisima-zerolact-bot-1l-2/p",
+     "s": "300652",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "leche-descremada-la-serenisima-larga-vida-liviana-1-l",
+   "nombre": "Leche Descremada La Serenísima Larga Vida Liviana 1 L",
+   "marca": "La Serenísima",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7790742363107",
+   "popular": 4.12,
+   "precios": [
+    {
+     "t": "ar-dia",
+     "p": 1970,
+     "n": 3030,
+     "u": "https://diaonline.supermercadosdia.com.ar/leche-larga-vida-liviana-1--la-serenisima-1-lt-295998/p",
+     "s": "295998",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 2990,
+     "n": null,
+     "u": "https://www.vea.com.ar/leche-uat-la-serenisima-1-1-lt/p",
+     "s": "392452",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 3030,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/leche-la-serenisima-liviana-1-1l-720720/p",
+     "s": "144371",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 3031,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/leche-uat-la-serenisima-1-1-lt/p",
+     "s": "392452",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 3039,
+     "n": null,
+     "u": "https://www.masonline.com.ar/leche-la-serenisima-larga-vida-livana-1-l-2/p",
+     "s": "192651",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "leche-la-serenisima-clasica-3-1-l",
+   "nombre": "Leche La Serenísima clásica 3% 1 L",
+   "marca": "La Serenísima",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7790742363008",
+   "popular": 4.08,
+   "precios": [
+    {
+     "t": "ar-dia",
+     "p": 1970,
+     "n": 3030,
+     "u": "https://diaonline.supermercadosdia.com.ar/leche-larga-vida-clasica-3--la-serenisima-1-lt-295999/p",
+     "s": "295999",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 2990,
+     "n": null,
+     "u": "https://www.vea.com.ar/leche-uat-serenisima-3-1-lt/p",
+     "s": "392453",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 3030,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/leche-la-serenisima-clasica-3-1l-720719/p",
+     "s": "144373",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 3031,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/leche-uat-serenisima-3-1-lt/p",
+     "s": "392453",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 3039,
+     "n": null,
+     "u": "https://www.masonline.com.ar/leche-la-serenisima-larga-vida-clasica-1-l-2/p",
+     "s": "192652",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "nesquik-original-cacao-en-polvo-360-g",
+   "nombre": "Nesquik original cacao en polvo 360 g",
+   "marca": "Nesquik",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 360,
+    "pack": 1
+   },
+   "ean": "8445291121881",
+   "popular": 4.13,
+   "precios": [
+    {
+     "t": "ar-dia",
+     "p": 4655,
+     "n": 6650,
+     "u": "https://diaonline.supermercadosdia.com.ar/original-cacao-en-polvo-nesquik-x-360-gr-85387/p",
+     "s": "85387",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 6190,
+     "n": null,
+     "u": "https://www.vea.com.ar/cacao-polvo-360-grs-nesquik/p",
+     "s": "1360511",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 6200,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/nesquik-original-cacao-en-polvo-360-grs-742402/p",
+     "s": "197962",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 6427,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/cacao-polvo-360-grs-nesquik/p",
+     "s": "1360511",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 6649,
+     "n": null,
+     "u": "https://www.masonline.com.ar/cacao-en-polvo-fortificado-nesquik-360gr-2/p",
+     "s": "216331",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "manteca-la-serenisima-extra-para-untar-200-g",
+   "nombre": "Manteca La Serenísima extra para untar 200 g",
+   "marca": "La Serenísima",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 200,
+    "pack": 1
+   },
+   "ean": "7793940054006",
+   "popular": 4.08,
+   "precios": [
+    {
+     "t": "ar-vea",
+     "p": 5190,
+     "n": null,
+     "u": "https://www.vea.com.ar/manteca-ls-bienestar-animal-200-g/p",
+     "s": "5575",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 5210,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/manteca-la-serenisima-extra-para-untar-200-g/p",
+     "s": "3899",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 5210,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/manteca-la-serenisima-200-gr-14938/p",
+     "s": "14938",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 5211,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/manteca-ls-bienestar-animal-200-g/p",
+     "s": "5575",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 5219,
+     "n": null,
+     "u": "https://www.masonline.com.ar/manteca-la-serenisima-200-gr-2/p",
+     "s": "28907",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "queso-crema-casancrem-clasico-500-g",
+   "nombre": "Queso crema Casancrem clásico 500 g",
+   "marca": "Casancrem",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7791337061491",
+   "popular": 4.05,
+   "precios": [
+    {
+     "t": "ar-dia",
+     "p": 6290,
+     "n": 9679,
+     "u": "https://diaonline.supermercadosdia.com.ar/queso-crema-clasico-casancrem-500-gr-2797/p",
+     "s": "2797",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 9590,
+     "n": null,
+     "u": "https://www.vea.com.ar/queso-crema-clasico-500-gr-casancrem/p",
+     "s": "1367146",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 9679,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/queso-crema-casancrem-clasico-500-grs-748003/p",
+     "s": "207028",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 9679,
+     "n": null,
+     "u": "https://www.masonline.com.ar/queso-crema-casancrem-clasico-500-g/p",
+     "s": "226515",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 9680,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/queso-crema-clasico-500-gr-casancrem/p",
+     "s": "1367146",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "queso-blanco-casancrem-balance-500-g",
+   "nombre": "Queso blanco Casancrem Balance 500 g",
+   "marca": "Casancrem",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7791337061507",
+   "popular": 3.91,
+   "precios": [
+    {
+     "t": "ar-dia",
+     "p": 6290,
+     "n": 9679,
+     "u": "https://diaonline.supermercadosdia.com.ar/queso-blanco-balance-casancrem-500-gr-2798/p",
+     "s": "2798",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 9590,
+     "n": null,
+     "u": "https://www.vea.com.ar/queso-blanco-balance-500-gr-casancrem/p",
+     "s": "1367144",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 9679,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/queso-blanco-casancrem-balance-500-grs-748001/p",
+     "s": "207035",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 9679,
+     "n": null,
+     "u": "https://www.masonline.com.ar/queso-crema-casancrem-balance-500-g/p",
+     "s": "226514",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 9680,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/queso-blanco-balance-500-gr-casancrem/p",
+     "s": "1367144",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "yogur-griego-bebible-natural-yogurisimo-900-g",
+   "nombre": "Yogur griego bebible natural Yogurísimo 900 g",
+   "marca": "Yogurísimo",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 900,
+    "pack": 1
+   },
+   "ean": "7791337010871",
+   "popular": 3.87,
+   "precios": [
+    {
+     "t": "ar-vea",
+     "p": 6690,
+     "n": null,
+     "u": "https://www.vea.com.ar/yogur-griego-bebible-natural-900g-yogurisimo/p",
+     "s": "3089640",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 6709,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/yogur-griego-bebible-natural-yogurisimo-900-grs-783315/p",
+     "s": "300233",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 6709,
+     "n": null,
+     "u": "https://www.masonline.com.ar/yogur-bebible-yogurisimo-griego-natural-900g/p",
+     "s": "250338",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 6710,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/yogurisimo-griego-bebible-natural-900-gr-313872/p",
+     "s": "313872",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 6900,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/yogur-griego-bebible-natural-900g-yogurisimo/p",
+     "s": "3089640",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "huevos-blancos-medianos-30-un",
+   "nombre": "Huevos Blancos Medianos 30 un.",
+   "marca": "Doña Lala",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "un",
+    "valor": 30,
+    "pack": 1
+   },
+   "ean": "724751045003",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "ar-vea",
+     "p": 7990,
+     "n": null,
+     "u": "https://www.vea.com.ar/huevos-blancos-dona-lala-maple-x-30-u/p",
+     "s": "342148",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 8500,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/huevos-blancos-dona-lala-maple-x-30-u/p",
+     "s": "342148",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "nescafe-gold-95-g",
+   "nombre": "Nescafé Gold 95 g",
+   "marca": "Nescafé",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 95,
+    "pack": 1
+   },
+   "ean": "8445291738775",
+   "popular": 4.08,
+   "precios": [
+    {
+     "t": "ar-carrefour",
+     "p": 15378.3,
+     "n": 21969,
+     "u": "https://www.carrefour.com.ar/nescafe-gold-95-grs-761202/p",
+     "s": "240959",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 15689,
+     "n": 22409,
+     "u": "https://www.masonline.com.ar/cafe-instantaneo-nescafe-gold-95-g/p",
+     "s": "234094",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 16475,
+     "n": 21969,
+     "u": "https://diaonline.supermercadosdia.com.ar/nescafe-gold-x-95-gr-308897/p",
+     "s": "308897",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 22409,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/cafe-signature-ar-95-grs-nescafe-gold/p",
+     "s": "3071503",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 22490,
+     "n": null,
+     "u": "https://www.vea.com.ar/cafe-signature-ar-95-grs-nescafe-gold/p",
+     "s": "3071503",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "cafe-instantaneo-la-virginia-clasico-especial-170-g",
+   "nombre": "Café instantáneo La Virginia clásico especial 170 g",
+   "marca": "La Virginia",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 170,
+    "pack": 1
+   },
+   "ean": "7790150100462",
+   "popular": 3.98,
+   "precios": [
+    {
+     "t": "ar-carrefour",
+     "p": 8519,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/cafe-instantaneo-la-virginia-clasico-especial-dp-170-g/p",
+     "s": "73405",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 8519,
+     "n": null,
+     "u": "https://www.masonline.com.ar/cafe-instantaneo-clasico-doy-pack-la-virginia-170-gr-2/p",
+     "s": "163691",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 8525,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/cafe-instantaneo-clasico-la-virginia-170-gr-300737/p",
+     "s": "300737",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 8890,
+     "n": null,
+     "u": "https://www.vea.com.ar/cafe-la-virginia-clasico-espuma-dpx170g/p",
+     "s": "336452",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 9200,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/cafe-la-virginia-clasico-espuma-dpx170g/p",
+     "s": "336452",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "te-comun-la-virginia-saquitos-50-un",
+   "nombre": "Té Común La Virginia Saquitos 50 un.",
+   "marca": "La Virginia",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 100,
+    "pack": 1
+   },
+   "ean": "7790150211939",
+   "popular": 4.02,
+   "precios": [
+    {
+     "t": "ar-masonline",
+     "p": 1429,
+     "n": 2039,
+     "u": "https://www.masonline.com.ar/te-comun-la-virginia-50saq-2/p",
+     "s": "163473",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 1750,
+     "n": 2040,
+     "u": "https://diaonline.supermercadosdia.com.ar/te-comun-la-virginia-saquitos-50-ud-276572/p",
+     "s": "276572",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 1990,
+     "n": null,
+     "u": "https://www.vea.com.ar/te-naturalidad-intacta-la-virginia-50-saquitos/p",
+     "s": "336664",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 2039,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/te-negro-molienda-controlada-la-virginia-x-50-uni-683978/p",
+     "s": "61569",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 2200,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/te-naturalidad-intacta-la-virginia-50-saquitos/p",
+     "s": "336664",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "leche-chocolatada-nesquik-200-ml",
+   "nombre": "Leche Chocolatada Nesquik 200 ml",
+   "marca": "Nesquik",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "ml",
+    "valor": 200,
+    "pack": 1
+   },
+   "ean": "8445291395961",
+   "popular": 4.07,
+   "precios": [
+    {
+     "t": "ar-vea",
+     "p": 1990,
+     "n": null,
+     "u": "https://www.vea.com.ar/leche-chocolotada-200ml-nesquik/p",
+     "s": "3068761",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 2190,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/leche-chocolatada-nesquik-200-ml-297410/p",
+     "s": "297410",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 2200,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/leche-chocolatada-nesquik-200-ml-756480/p",
+     "s": "224699",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 2239,
+     "n": null,
+     "u": "https://www.masonline.com.ar/chocolatada-nesquik-original-200-ml-2/p",
+     "s": "223817",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 2350,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/leche-chocolotada-200ml-nesquik/p",
+     "s": "3068761",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "galletitas-oreo-mini-original-50-g",
+   "nombre": "Galletitas Oreo Mini Original 50 g",
+   "marca": "Oreo",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 50,
+    "pack": 1
+   },
+   "ean": "7622201761288",
+   "popular": 4.11,
+   "precios": [
+    {
+     "t": "ar-dia",
+     "p": 1230,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/galletitas-oreo-mini-rellenas-con-crema-sabor-original-50-gr-175320/p",
+     "s": "175320",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 1300,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/galletitas-oreo-mini-rellenas-con-crema-sabor-original-50-g-720547/p",
+     "s": "143707",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 1319,
+     "n": null,
+     "u": "https://www.masonline.com.ar/mini-oreo-50-gr-2/p",
+     "s": "214751",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 1390,
+     "n": null,
+     "u": "https://www.vea.com.ar/galletitas-oreo-mini-rellenas-sabor-original-50-gr-2/p",
+     "s": "395234",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 1450,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/galletitas-oreo-mini-rellenas-sabor-original-50-gr-2/p",
+     "s": "395234",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "galletitas-crackers-criollitas-499-g",
+   "nombre": "Galletitas Crackers Criollitas 499 g",
+   "marca": "Criollitas",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 499,
+    "pack": 1
+   },
+   "ean": "7790040139015",
+   "popular": 3.03,
+   "precios": [
+    {
+     "t": "ar-masonline",
+     "p": 3389,
+     "n": null,
+     "u": "https://www.masonline.com.ar/galletitas-crackers-criollitas-499gr-2/p",
+     "s": "177337",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 3590,
+     "n": null,
+     "u": "https://www.vea.com.ar/galletitas-criollitas-499-gr-2/p",
+     "s": "350307",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 3750,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/galletitas-criollitas-499-gr-2/p",
+     "s": "350307",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "galletitas-rellenas-de-chocolate-chocolinas-77-g",
+   "nombre": "Galletitas rellenas de chocolate Chocolinas 77 g",
+   "marca": "Chocolinas",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 77,
+    "pack": 1
+   },
+   "ean": "7790040154445",
+   "popular": 4.04,
+   "precios": [
+    {
+     "t": "ar-masonline",
+     "p": 1789,
+     "n": null,
+     "u": "https://www.masonline.com.ar/galletitas-dulces-chocolinas-rellenas-77-g/p",
+     "s": "248178",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 1790,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/galletitas-rellenas-sabor-chocolate-chocolinas-77-gr-313370/p",
+     "s": "313370",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 1790,
+     "n": null,
+     "u": "https://www.vea.com.ar/galletitas-chocolinas-rellenas-chocolate-77gr/p",
+     "s": "3086965",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 1800,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/galletitas-rellenas-de-chocolate-chocolinas-77-grs-783363/p",
+     "s": "300212",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 1850,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/galletitas-chocolinas-rellenas-chocolate-77gr/p",
+     "s": "3086965",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "pan-blanco-en-rodajas-finas-lactal-bolsa-550-g",
+   "nombre": "Pan blanco en rodajas finas Lactal bolsa 550 g",
+   "marca": "Lactal",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 550,
+    "pack": 1
+   },
+   "ean": "7793890262476",
+   "popular": 4.08,
+   "precios": [
+    {
+     "t": "ar-dia",
+     "p": 3400,
+     "n": 5265,
+     "u": "https://diaonline.supermercadosdia.com.ar/pan-blanco-lactal-x-550-gr-245473/p",
+     "s": "245473",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 5259,
+     "n": null,
+     "u": "https://www.masonline.com.ar/pan-lactal-blanco-550g/p",
+     "s": "251964",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 5263.7,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/pan-blanco-en-rojas-finas-lactal-bolsa-550-grs-786866/p",
+     "s": "312176",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 5300,
+     "n": null,
+     "u": "https://www.vea.com.ar/pan-lactal-blanco-x-550-gr/p",
+     "s": "3093726",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 5550,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/pan-lactal-blanco-x-550-gr/p",
+     "s": "3093726",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "gaseosa-cola-coca-cola-zero-2-5-l",
+   "nombre": "Gaseosa cola Coca-Cola Zero 2,5 L",
+   "marca": "Coca-Cola",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 2500,
+    "pack": 1
+   },
+   "ean": "7790895068096",
+   "popular": 4.14,
+   "precios": [
+    {
+     "t": "ar-vea",
+     "p": 6290,
+     "n": null,
+     "u": "https://www.vea.com.ar/coca-cola-zero-2-5-lt/p",
+     "s": "237174",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 6349,
+     "n": null,
+     "u": "https://www.masonline.com.ar/gaseosa-coca-cola-sin-azucares-2-5-lt-2/p",
+     "s": "35895",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 6350,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/gaseosa-cola-coca-cola-zero-25-lts-405998/p",
+     "s": "4011",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 6350,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/gaseosa-coca-cola-zero-25-lt-114912/p",
+     "s": "114912",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 6350,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/coca-cola-zero-2-5-lt/p",
+     "s": "237174",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "gaseosa-coca-cola-sabor-original-menos-azucares-2-25-l",
+   "nombre": "Gaseosa Coca-Cola Sabor Original Menos Azúcares 2,25 L",
+   "marca": "Coca-Cola",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 2250,
+    "pack": 1
+   },
+   "ean": "7790895000997",
+   "popular": 4.13,
+   "precios": [
+    {
+     "t": "ar-vea",
+     "p": 6290,
+     "n": null,
+     "u": "https://www.vea.com.ar/gaseosa-coca-cola-sabor-original-2-25-l/p",
+     "s": "246613",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 6349,
+     "n": null,
+     "u": "https://www.masonline.com.ar/gaseosa-coca-cola-sabor-original-2-25-lt-2/p",
+     "s": "1281",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 6350,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/gaseosa-cola-coca-cola-sabor-original-225-lts-30138/p",
+     "s": "3807",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 6350,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/gaseosa-coca-cola-sabor-original-225-lt-14837/p",
+     "s": "14837",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 6350,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/gaseosa-coca-cola-sabor-original-2-25-l/p",
+     "s": "246613",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "gaseosa-cola-coca-cola-zero-1-25-l",
+   "nombre": "Gaseosa cola Coca-Cola Zero 1,25 L",
+   "marca": "Coca-Cola",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1250,
+    "pack": 1
+   },
+   "ean": "7790895012273",
+   "popular": 4.08,
+   "precios": [
+    {
+     "t": "ar-masonline",
+     "p": 3025.15,
+     "n": 3559,
+     "u": "https://www.masonline.com.ar/gaseosa-coca-cola-sin-azucares-1-25-lt-2/p",
+     "s": "136758",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 3490,
+     "n": null,
+     "u": "https://www.vea.com.ar/gaseosa-coca-cola-sin-azucar-1-25lt/p",
+     "s": "296205",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 3550,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/gaseosa-cola-coca-cola-zero-125-lts-649300/p",
+     "s": "26876",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 3550,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/coca-cola-zero-125-lt-260615/p",
+     "s": "260615",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 3650,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/gaseosa-coca-cola-sin-azucar-1-25lt/p",
+     "s": "296205",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "gaseosa-lima-limon-sprite-2-25-l",
+   "nombre": "Gaseosa lima limón Sprite 2,25 L",
+   "marca": "Sprite",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 2250,
+    "pack": 1
+   },
+   "ean": "7790895001000",
+   "popular": 4.08,
+   "precios": [
+    {
+     "t": "ar-vea",
+     "p": 5990,
+     "n": null,
+     "u": "https://www.vea.com.ar/gaseosa-sprite-lima-limon-2-25-lt/p",
+     "s": "247620",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 6349,
+     "n": null,
+     "u": "https://www.masonline.com.ar/gaseosa-lima-limon-sprite-2-25-lt-2/p",
+     "s": "400",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 6350,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/gaseosa-lima-limon-sprite-225-lts-17427/p",
+     "s": "3802",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 6350,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/gaseosa-sprite-lima-limon-225-lt-14847/p",
+     "s": "14847",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 6350,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/gaseosa-sprite-lima-limon-2-25-lt/p",
+     "s": "247620",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "agua-mineral-sin-gas-villavicencio-2-l",
+   "nombre": "Agua mineral sin gas Villavicencio 2 L",
+   "marca": "Villavicencio",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 2000,
+    "pack": 1
+   },
+   "ean": "7799155000197",
+   "popular": 4.15,
+   "precios": [
+    {
+     "t": "ar-dia",
+     "p": 1920,
+     "n": 3200,
+     "u": "https://diaonline.supermercadosdia.com.ar/agua-sin-gas-villavicencio-2-lt-298974/p",
+     "s": "298974",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 3190,
+     "n": null,
+     "u": "https://www.vea.com.ar/agua-sin-gas-villavicencio-2-l/p",
+     "s": "405993",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 3199,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/agua-mineral-sin-gas-villavicencio-2-lts-727428/p",
+     "s": "160269",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 3249,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/agua-sin-gas-villavicencio-2-l/p",
+     "s": "405993",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 3399,
+     "n": null,
+     "u": "https://www.masonline.com.ar/agua-mineral-villavicencio-sin-gas-2-l-2/p",
+     "s": "213979",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "jugo-en-polvo-clight-naranja-dulce-7-5-g",
+   "nombre": "Jugo en Polvo Clight Naranja Dulce 7,5 g",
+   "marca": "Clight",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "g",
+    "valor": 7.5,
+    "pack": 1
+   },
+   "ean": "7622201703141",
+   "popular": 3.6,
+   "precios": [
+    {
+     "t": "ar-vea",
+     "p": 620,
+     "n": null,
+     "u": "https://www.vea.com.ar/jugo-en-polvo-naranja-dulce-7-5-grs-clight/p",
+     "s": "383848",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 625,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/jugo-en-polvo-clight-naranja-dulce-7-5-grs-711439/p",
+     "s": "115818",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 625,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/jugo-en-polvo-clight-naranja-dulce-7-5-gr-274215/p",
+     "s": "274215",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 627,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/jugo-en-polvo-naranja-dulce-7-5-grs-clight/p",
+     "s": "383848",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "salchichas-vienissima-12-un-460-g",
+   "nombre": "Salchichas Vieníssima 12 un. 460 g",
+   "marca": "Vieníssima",
+   "cat": "carnes",
+   "medida": {
+    "tipo": "g",
+    "valor": 460,
+    "pack": 1
+   },
+   "ean": "7790670052418",
+   "popular": 4.13,
+   "precios": [
+    {
+     "t": "ar-carrefour",
+     "p": 4875,
+     "n": 6500,
+     "u": "https://www.carrefour.com.ar/salchichas-vienissima-flow-pack-12-uni_729712/p",
+     "s": "166069",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 6300,
+     "n": null,
+     "u": "https://www.vea.com.ar/salchichas-vienissima-x-12-460-gr/p",
+     "s": "408062",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 6450,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/salchichas-x-12-ud-vienissima-460-gr-300138/p",
+     "s": "300138",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 6579,
+     "n": null,
+     "u": "https://www.masonline.com.ar/salchichas-vienissima-460-g-12u-2/p",
+     "s": "218048",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 6800,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/salchichas-vienissima-x-12-460-gr/p",
+     "s": "408062",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "hamburguesas-paty-de-cancha-10-un-1-25-kg",
+   "nombre": "Hamburguesas Paty de Cancha 10 un. 1,25 kg",
+   "marca": "Paty",
+   "cat": "carnes",
+   "medida": {
+    "tipo": "g",
+    "valor": 1250,
+    "pack": 1
+   },
+   "ean": "7790670052265",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "ar-vea",
+     "p": 35890,
+     "n": null,
+     "u": "https://www.vea.com.ar/hamburguesas-paty-de-cancha-10-u-1250-gr/p",
+     "s": "371031",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 37800,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/hamburguesas-paty-de-cancha-10-u-1250-gr/p",
+     "s": "371031",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "jabon-liquido-skip-ciclo-corto-limpieza-800-ml",
+   "nombre": "Jabón Líquido Skip Ciclo Corto Limpieza 800 ml",
+   "marca": "Skip",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "ml",
+    "valor": 800,
+    "pack": 1
+   },
+   "ean": "7791290796430",
+   "popular": 4.01,
+   "precios": [
+    {
+     "t": "ar-masonline",
+     "p": 11779,
+     "n": null,
+     "u": "https://www.masonline.com.ar/jabon-liquido-para-ropa-skip-concentrado-limpieza-activa-para-ciclos-cortos-800-ml-2/p",
+     "s": "235162",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 11785,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/jabon-liquido-concentrado-skip-para-ciclo-corto-limpieza-activa-doypack-800-ml-308463/p",
+     "s": "308463",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 11800,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/jabon-liquido-concentrado-skip-para-ciclo-corto-limpieza-activa-doypack-800-ml-762873/p",
+     "s": "245953",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 11990,
+     "n": null,
+     "u": "https://www.vea.com.ar/jabon-liquido-concentrado-limpieza-activa-800-ml-doypack-skip/p",
+     "s": "3071813",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 12800,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/jabon-liquido-concentrado-limpieza-activa-800-ml-doypack-skip/p",
+     "s": "3071813",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "jabon-liquido-para-ropa-ariel-platinum-3-l",
+   "nombre": "Jabón líquido para ropa Ariel Platinum 3 L",
+   "marca": "Ariel",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "ml",
+    "valor": 3000,
+    "pack": 1
+   },
+   "ean": "7790990003220",
+   "popular": 3.95,
+   "precios": [
+    {
+     "t": "ar-masonline",
+     "p": 14047.2,
+     "n": 17559,
+     "u": "https://www.masonline.com.ar/jabon-liquido-para-ropa-ariel-platinum-3-l-2/p",
+     "s": "225844",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 17290,
+     "n": null,
+     "u": "https://www.vea.com.ar/jabon-liquido-ropa-3-lts-ariel/p",
+     "s": "1363410",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 17379,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/jabon-liquido-para-ropa-ariel-platinum-doypack-3-lts-745773/p",
+     "s": "202178",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 17490,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/jabon-liquido-para-ropa-ariel-platinum-doypack-3-lt-309641/p",
+     "s": "309641",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 17517,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/jabon-liquido-ropa-3-lts-ariel/p",
+     "s": "1363410",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "detergente-magistral-ultra-limon-botella-500-ml",
+   "nombre": "Detergente Magistral Ultra Limón Botella 500 ml",
+   "marca": "Magistral",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "ml",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7790990003039",
+   "popular": 4.15,
+   "precios": [
+    {
+     "t": "ar-carrefour",
+     "p": 3578.25,
+     "n": 5505,
+     "u": "https://www.carrefour.com.ar/detergente-magistral-ultra-limon-en-botella-500-ml-741296/p",
+     "s": "195332",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 3578.25,
+     "n": 5505,
+     "u": "https://diaonline.supermercadosdia.com.ar/detergente-magistral-ultra-limon-botella-500-ml-307689/p",
+     "s": "307689",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 5490,
+     "n": null,
+     "u": "https://www.vea.com.ar/detergente-ultra-limon-500-ml-magistral/p",
+     "s": "232084",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 5507,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/detergente-ultra-limon-500-ml-magistral/p",
+     "s": "232084",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 5509,
+     "n": null,
+     "u": "https://www.masonline.com.ar/detergente-magistral-ultra-limon-en-botella-500-cc-2/p",
+     "s": "224771",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "lavandina-ayudin-original-1-l",
+   "nombre": "Lavandina Ayudín original 1 L",
+   "marca": "Ayudín",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7790132098459",
+   "popular": 4.13,
+   "precios": [
+    {
+     "t": "ar-carrefour",
+     "p": 1455,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/lavandina-ayudin-original-1-l/p",
+     "s": "12785",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 1490,
+     "n": null,
+     "u": "https://www.vea.com.ar/lavandina-ayudin-clasica-1-l/p",
+     "s": "247633",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 1551,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/lavandina-ayudin-clasica-1-l/p",
+     "s": "247633",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 1660,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/lavandina-ayudin-original-1-lt-15128/p",
+     "s": "15128",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 1759,
+     "n": null,
+     "u": "https://www.masonline.com.ar/lavandina-tradicional-ayudin-1-lt-2/p",
+     "s": "4226",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "papel-higienico-higienol-max-hoja-simple-80-m-4-un",
+   "nombre": "Papel Higiénico Higienol Max Hoja Simple 80 M 4 un.",
+   "marca": "Higienol",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "m",
+    "valor": 320,
+    "pack": 4
+   },
+   "ean": "7790250015857",
+   "popular": 4.01,
+   "precios": [
+    {
+     "t": "ar-dia",
+     "p": 6225,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/papel-higienico-higienol-max-hoja-simple-80-m-4-ud-7582/p",
+     "s": "7582",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 6390,
+     "n": null,
+     "u": "https://www.vea.com.ar/papel-higienico-max-hoja-simple-80-m-x-4-un-higienol/p",
+     "s": "399603",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 6449,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/papel-higienico-higienol-max-hoja-simple-80-mts-4-uni-723829/p",
+     "s": "153926",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 6449,
+     "n": null,
+     "u": "https://www.masonline.com.ar/papel-higienico-higienol-max-hoja-simple-80m-4u-2/p",
+     "s": "213164",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 6950,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/papel-higienico-max-hoja-simple-80-m-x-4-un-higienol/p",
+     "s": "399603",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "papel-higienico-elite-doble-hoja-30m-4-un",
+   "nombre": "Papel Higiénico Elite Doble Hoja 30m 4 un.",
+   "marca": "Elite",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "m",
+    "valor": 120,
+    "pack": 4
+   },
+   "ean": "7790250026075",
+   "popular": 3.9,
+   "precios": [
+    {
+     "t": "ar-dia",
+     "p": 4851,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/papel-higienico-elite-ultra-suave-doble-hoja-30-m-4-ud-264570/p",
+     "s": "264570",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 5290,
+     "n": null,
+     "u": "https://www.vea.com.ar/papel-higienico-ultra-suave-doble-hoja-30-m-x-4-un-elite/p",
+     "s": "395688",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 5299,
+     "n": null,
+     "u": "https://www.masonline.com.ar/papel-higienico-elite-doble-hoja-30m-4u-2/p",
+     "s": "212762",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 5500,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/papel-higienico-elite-ultra-suave-doble-hoja-30-mts-4-uni-722670/p",
+     "s": "150383",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 5510,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/papel-higienico-ultra-suave-doble-hoja-30-m-x-4-un-elite/p",
+     "s": "395688",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "rollo-de-cocina-sussex-clasico-50-panos-3-un",
+   "nombre": "Rollo de cocina Sussex clásico 50 paños 3 un.",
+   "marca": "Sussex",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "un",
+    "valor": 50,
+    "pack": 1
+   },
+   "ean": "7790250056881",
+   "popular": 3.54,
+   "precios": [
+    {
+     "t": "ar-carrefour",
+     "p": 2015,
+     "n": 3100,
+     "u": "https://www.carrefour.com.ar/rollo-de-cocina-sussex-clasico-50-panos-3-uni-719939/p",
+     "s": "142225",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 3098,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/rollo-cocina-sussex-clasico-50-panos-3-ud-88515/p",
+     "s": "88515",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 3099,
+     "n": null,
+     "u": "https://www.masonline.com.ar/rollo-de-cocina-sussex-clasico-doble-hoja-50-panos-3u-2/p",
+     "s": "192441",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 3350,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/rollo-cocina-clasico-50-panos-3-un-sussex/p",
+     "s": "391489",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "suavizante-para-ropa-vivere-plancha-facil-900-ml",
+   "nombre": "Suavizante para ropa Vivere Plancha Fácil 900 ml",
+   "marca": "Vivere",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "ml",
+    "valor": 900,
+    "pack": 1
+   },
+   "ean": "7791290796683",
+   "popular": 4.1,
+   "precios": [
+    {
+     "t": "ar-dia",
+     "p": 3460,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/suavizante-para-ropa-vivere-plancha-facil-900-ml-309927/p",
+     "s": "309927",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 3469,
+     "n": null,
+     "u": "https://www.masonline.com.ar/suavizante-regular-vivere-plancha-facil-900-ml/p",
+     "s": "240125",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 3500,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/suavizante-para-ropa-vivere-plancha-facil-900-ml-769534/p",
+     "s": "267007",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 3690,
+     "n": null,
+     "u": "https://www.vea.com.ar/suavizante-plancha-facil-dp-900ml-vivere/p",
+     "s": "3079548",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 3850,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/suavizante-plancha-facil-dp-900ml-vivere/p",
+     "s": "3079548",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "pasta-dental-kolynos-frescura-123-90-g",
+   "nombre": "Pasta Dental Kolynos Frescura 123 90 g",
+   "marca": "Kolynos",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "g",
+    "valor": 90,
+    "pack": 1
+   },
+   "ean": "7509546665979",
+   "popular": 3.96,
+   "precios": [
+    {
+     "t": "ar-dia",
+     "p": 1785,
+     "n": 2550,
+     "u": "https://diaonline.supermercadosdia.com.ar/pasta-dental-kolynos-frescura-123-90-gr-119554/p",
+     "s": "119554",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 2490,
+     "n": null,
+     "u": "https://www.vea.com.ar/pasta-dental-kolynos-frescura-123-90-grs/p",
+     "s": "322314",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 2500,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/pasta-dental-kolynos-frescura-123-90-grs-673205/p",
+     "s": "36725",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 2549,
+     "n": null,
+     "u": "https://www.masonline.com.ar/crema-dental-kolynos-triple-123-90g-2/p",
+     "s": "155870",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 2750,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/pasta-dental-kolynos-frescura-123-90-grs/p",
+     "s": "322314",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "shampoo-sedal-crema-balance-toque-de-seda-340-ml",
+   "nombre": "Shampoo Sedal Crema Balance Toque de Seda 340 ml",
+   "marca": "Sedal",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "ml",
+    "valor": 340,
+    "pack": 1
+   },
+   "ean": "7791293045740",
+   "popular": 3.98,
+   "precios": [
+    {
+     "t": "ar-carrefour",
+     "p": 4150.25,
+     "n": 6385,
+     "u": "https://www.carrefour.com.ar/shampoo-sedal-crema-balance-toque-de-seda-340-ml-715074/p",
+     "s": "121870",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 4785,
+     "n": 6380,
+     "u": "https://diaonline.supermercadosdia.com.ar/shampoo-sedal-crema-balance-toque-de-seda-340-ml-292988/p",
+     "s": "292988",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 6389,
+     "n": null,
+     "u": "https://www.masonline.com.ar/shampoo-sedal-crema-balance-340ml-2/p",
+     "s": "188322",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 6390,
+     "n": null,
+     "u": "https://www.vea.com.ar/shampoo-crema-balance-340-ml-sedal/p",
+     "s": "394638",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 6800,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/shampoo-crema-balance-340-ml-sedal/p",
+     "s": "394638",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "jabon-en-barra-dove-original-individual-90-g",
+   "nombre": "Jabon en Barra Dove Original Individual 90 g",
+   "marca": "Dove",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "g",
+    "valor": 90,
+    "pack": 1
+   },
+   "ean": "7791293051208",
+   "popular": 3.6,
+   "precios": [
+    {
+     "t": "ar-dia",
+     "p": 2330,
+     "n": 2738,
+     "u": "https://diaonline.supermercadosdia.com.ar/jabon-en-barra-dove-original-individual-90-gr-129349/p",
+     "s": "129349",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 2690,
+     "n": null,
+     "u": "https://www.vea.com.ar/jabon-en-barra-original-90-grs-dove/p",
+     "s": "1360821",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 2700,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/jabon-en-barra-dove-original-individual-90-grs-744131/p",
+     "s": "200508",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 2738,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/jabon-en-barra-original-90-grs-dove/p",
+     "s": "1360821",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "desodorante-antitranspirante-rexona-v8-en-aerosol-250-ml",
+   "nombre": "Desodorante Antitranspirante Rexona V8 en Aerosol 250 ml",
+   "marca": "Rexona",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "ml",
+    "valor": 250,
+    "pack": 1
+   },
+   "ean": "7791293049595",
+   "popular": 4.09,
+   "precios": [
+    {
+     "t": "ar-dia",
+     "p": 5122.5,
+     "n": 6830,
+     "u": "https://diaonline.supermercadosdia.com.ar/desodorante-antitranspirante-rexona-v8-en-aerosol-250-ml-7713/p",
+     "s": "7713",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 6800,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/desodorante-antitranspirante-rexona-v8-en-aerosol-250-ml-726899/p",
+     "s": "158805",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 6812,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/desodorante-antitranspirante-aerosol-v8-250-ml-rexona/p",
+     "s": "406054",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 6829,
+     "n": null,
+     "u": "https://www.masonline.com.ar/antitranspirante-v8-rexona-250ml-2/p",
+     "s": "217102",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 7190,
+     "n": null,
+     "u": "https://www.vea.com.ar/desodorante-antitranspirante-aerosol-v8-250-ml-rexona/p",
+     "s": "406054",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "panales-pampers-premium-care-talle-m-52-un",
+   "nombre": "Pañales Pampers Premium Care Talle M 52 un.",
+   "marca": "Pampers",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "un",
+    "valor": 52,
+    "pack": 1
+   },
+   "ean": "7500435237604",
+   "popular": 3.5,
+   "precios": [
+    {
+     "t": "ar-jumbo",
+     "p": 46317,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/panales-pampers-premium-care-med-52u/p",
+     "s": "411145",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 46369,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/panales-pampers-talle-m-deluxe-52-uni-732883/p",
+     "s": "171242",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 46369,
+     "n": null,
+     "u": "https://www.masonline.com.ar/panales-pampers-deluxe-protection-m-52un-2/p",
+     "s": "217184",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 48990,
+     "n": null,
+     "u": "https://www.vea.com.ar/panales-pampers-premium-care-med-52u/p",
+     "s": "411145",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "alimento-humedo-para-perro-pedigree-100-g-adultos-carne",
+   "nombre": "Alimento húmedo para perro Pedigree 100 g adultos carne",
+   "marca": "Pedigree",
+   "cat": "mascotas",
+   "medida": {
+    "tipo": "g",
+    "valor": 100,
+    "pack": 1
+   },
+   "ean": "7797453000796",
+   "popular": 4.11,
+   "precios": [
+    {
+     "t": "ar-vea",
+     "p": 1490,
+     "n": null,
+     "u": "https://www.vea.com.ar/alimento-para-perro-pedigree-adulto-mediano-grande-carne-100gr/p",
+     "s": "7483",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 1500,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/alimento-humedo-para-perro-pedigree-100-g-adultos-carne-597820/p",
+     "s": "7489",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 1519,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/alimento-humedo-para-perros-pedigree-adulto-pouch-carne-100-gr-217091/p",
+     "s": "217091",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 1519,
+     "n": null,
+     "u": "https://www.masonline.com.ar/alimento-perro-razas-grandes-carne-pedigree-100-gr-2/p",
+     "s": "23630",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 1650,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/alimento-para-perro-pedigree-adulto-mediano-grande-carne-100gr/p",
+     "s": "7483",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "alimento-humedo-para-gato-cat-chow-85-g-pollo",
+   "nombre": "Alimento húmedo para gato Cat Chow 85 g pollo",
+   "marca": "Cat Chow",
+   "cat": "mascotas",
+   "medida": {
+    "tipo": "g",
+    "valor": 85,
+    "pack": 1
+   },
+   "ean": "7891000244074",
+   "popular": 3.52,
+   "precios": [
+    {
+     "t": "ar-carrefour",
+     "p": 1800,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/alimento-humedo-para-gato-cat-chow-85-g-pollo-639773/p",
+     "s": "7831",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 1800,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/alimento-para-gatos-cat-chow-adultos-pollo-85-gr-270254/p",
+     "s": "270254",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 1890,
+     "n": null,
+     "u": "https://www.vea.com.ar/alimento-para-gato-humedo-cat-chow-adulto-pollo-85gr/p",
+     "s": "273164",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 1950,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/alimento-para-gato-humedo-cat-chow-adulto-pollo-85gr/p",
+     "s": "273164",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "aceite-de-oliva-extra-virgen-cocinero-intenso-500-ml",
+   "nombre": "Aceite de oliva extra virgen Cocinero intenso 500 ml",
+   "marca": "Cocinero",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "ml",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7790070231864",
+   "popular": 3.94,
+   "precios": [
+    {
+     "t": "ar-masonline",
+     "p": 12289,
+     "n": 14329,
+     "u": "https://www.masonline.com.ar/aceite-oliva-ev-intenso-cocinero-500-ml-2/p",
+     "s": "162571",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 14290,
+     "n": null,
+     "u": "https://www.vea.com.ar/aceite-oliva-extra-virgen-intenso-cocinero-500-ml/p",
+     "s": "335120",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 14300,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/aceite-de-oliva-extra-virgen-cocinero-intenso-500-cc/p",
+     "s": "56892",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 14333,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/aceite-de-oliva-cocinero-extra-virgen-intenso-500-ml-276153/p",
+     "s": "276153",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 14350,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/aceite-oliva-extra-virgen-intenso-cocinero-500-ml/p",
+     "s": "335120",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "vinagre-de-alcohol-menoyo-1-l",
+   "nombre": "Vinagre de alcohol Menoyo 1 L",
+   "marca": "Menoyo",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7790130000058",
+   "popular": 4.08,
+   "precios": [
+    {
+     "t": "ar-carrefour",
+     "p": 1571.65,
+     "n": 1849,
+     "u": "https://www.carrefour.com.ar/vinagre-de-alcohol-menoyo-1-lt-181618/p",
+     "s": "9505",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 1790,
+     "n": null,
+     "u": "https://www.vea.com.ar/vinagre-de-alcohol-menoyo-1-l/p",
+     "s": "30615",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 1849,
+     "n": null,
+     "u": "https://www.masonline.com.ar/vinagre-de-alcohol-menoyo-1-lt-2/p",
+     "s": "13539",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 1950,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/vinagre-de-alcohol-menoyo-1-l/p",
+     "s": "30615",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 1965,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/vinagre-de-alcohol-menoyo-1-lt-27264/p",
+     "s": "27264",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "sopa-instantanea-knorr-quick-vegetales-5-sobres",
+   "nombre": "Sopa Instantánea Knorr Quick Vegetales 5 sobres",
+   "marca": "Knorr",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "un",
+    "valor": 5,
+    "pack": 1
+   },
+   "ean": "7794000006881",
+   "popular": 3.41,
+   "precios": [
+    {
+     "t": "ar-masonline",
+     "p": 3919,
+     "n": null,
+     "u": "https://www.masonline.com.ar/sopa-instantanea-knorr-quick-vegetales-balance-5un-2/p",
+     "s": "191037",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 4190,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/sopa-instantanea-balance-vegetales-quick-knorr-50-gr-14991/p",
+     "s": "14991",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 4200,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/sopa-instantanea-knorr-quick-vegetales-balance-5-sobres-715285/p",
+     "s": "122384",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 4200,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/sopa-knorr-instantanea-vegetales-balance-5-sobres/p",
+     "s": "387892",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "lentejas-la-campagnola-secas-remojadas-300-g",
+   "nombre": "Lentejas La Campagnola secas remojadas 300 g",
+   "marca": "La Campagnola",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 300,
+    "pack": 1
+   },
+   "ean": "7793360132445",
+   "popular": 2.82,
+   "precios": [
+    {
+     "t": "ar-carrefour",
+     "p": 2025,
+     "n": 2700,
+     "u": "https://www.carrefour.com.ar/lentejas-la-campagnola-secas-remojadas-300-g-714216/p",
+     "s": "120466",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 2790,
+     "n": null,
+     "u": "https://www.vea.com.ar/lentejas-la-campagnola-300gr/p",
+     "s": "3068941",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 2900,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/lentejas-la-campagnola-300gr/p",
+     "s": "3068941",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "leche-condensada-nestle-395-g",
+   "nombre": "Leche Condensada Nestlé 395 g",
+   "marca": "Nestlé",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 395,
+    "pack": 1
+   },
+   "ean": "8445291171138",
+   "popular": 3.05,
+   "precios": [
+    {
+     "t": "ar-masonline",
+     "p": 5789,
+     "n": null,
+     "u": "https://www.masonline.com.ar/leche-condensada-nestle-395-g-2/p",
+     "s": "218637",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 5890,
+     "n": null,
+     "u": "https://www.vea.com.ar/leche-condensada-organica-395-grs-nestle/p",
+     "s": "406473",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 6150,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/leche-condensada-organica-395-grs-nestle/p",
+     "s": "406473",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "leche-fresca-zero-lactosa-la-serenisima-1-l",
+   "nombre": "Leche fresca Zero Lactosa La Serenísima 1 L",
+   "marca": "La Serenísima",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7790742352200",
+   "popular": 3.97,
+   "precios": [
+    {
+     "t": "ar-dia",
+     "p": 2225,
+     "n": 2475,
+     "u": "https://diaonline.supermercadosdia.com.ar/leche-fresca-zero-lactosa-la-serenisima-1-lt-284901/p",
+     "s": "284901",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 2475,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/leche-fresca-zero-lactosa-la-serenisima-1l-783661/p",
+     "s": "300654",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 2479,
+     "n": null,
+     "u": "https://www.masonline.com.ar/leche-la-serenisima-zero-lactosa-sachet-1l/p",
+     "s": "250117",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 2590,
+     "n": null,
+     "u": "https://www.vea.com.ar/leche-parc-descremada-la-serenisima-zero-lactosa-sachet-1lt/p",
+     "s": "3089951",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 2750,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/leche-parc-descremada-la-serenisima-zero-lactosa-sachet-1lt/p",
+     "s": "3089951",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "yogur-firme-la-serenisima-entero-sabor-vainilla-120-g",
+   "nombre": "Yogur firme La Serenísima entero sabor vainilla 120 g",
+   "marca": "La Serenísima",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 120,
+    "pack": 1
+   },
+   "ean": "7791337010420",
+   "popular": 3.44,
+   "precios": [
+    {
+     "t": "ar-vea",
+     "p": 1390,
+     "n": null,
+     "u": "https://www.vea.com.ar/yogur-firme-ffs-entero-sabor-vainilla-120-grs-la-serenisima-2/p",
+     "s": "3082558",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 1449,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/yogur-firme-la-serenisima-entero-sabor-vainilla-120-grs-774686/p",
+     "s": "278258",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 1449,
+     "n": null,
+     "u": "https://www.masonline.com.ar/yogur-la-serenisima-clasico-firme-sabor-vainilla-120g-2/p",
+     "s": "204549",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 1550,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/yogur-firme-ffs-entero-sabor-vainilla-120-grs-la-serenisima-2/p",
+     "s": "3082558",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "yogur-griego-bebible-yogurisimo-sabor-frutilla-1-1-kg",
+   "nombre": "Yogur griego bebible Yogurísimo sabor frutilla 1,1 kg",
+   "marca": "Yogurísimo",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 1100,
+    "pack": 1
+   },
+   "ean": "7791337010895",
+   "popular": 3.32,
+   "precios": [
+    {
+     "t": "ar-carrefour",
+     "p": 7375,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/yogur-griego-bebible-yogurisimo-sabor-frutilla-1-1-kg-783314/p",
+     "s": "300205",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 7379,
+     "n": null,
+     "u": "https://www.masonline.com.ar/yogur-bebible-yogurisimo-griego-frutilla-1100g/p",
+     "s": "250328",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 7390,
+     "n": null,
+     "u": "https://www.vea.com.ar/yogur-griego-bebible-frutilla-1100g-yogurisimo/p",
+     "s": "3089637",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 7750,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/yogur-griego-bebible-frutilla-1100g-yogurisimo/p",
+     "s": "3089637",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "queso-blanco-casancrem-balance-290-g",
+   "nombre": "Queso blanco Casancrem Balance 290 g",
+   "marca": "Casancrem",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 290,
+    "pack": 1
+   },
+   "ean": "7791337061385",
+   "popular": 3.82,
+   "precios": [
+    {
+     "t": "ar-vea",
+     "p": 6190,
+     "n": null,
+     "u": "https://www.vea.com.ar/queso-blanco-light-290-gr-casancrem/p",
+     "s": "403434",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 6235,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/queso-blanco-casancrem-balance-290-grs-726374/p",
+     "s": "157278",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 6235,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/queso-blanco-balance-casancrem-290-gr-298790/p",
+     "s": "298790",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 6235,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/queso-blanco-light-290-gr-casancrem/p",
+     "s": "403434",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 6239,
+     "n": null,
+     "u": "https://www.masonline.com.ar/queso-blanco-casancrem-290-g-2/p",
+     "s": "213677",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "queso-blanco-original-la-serenisima-clasico-290-g",
+   "nombre": "Queso blanco original La Serenísima Clásico 290 g",
+   "marca": "La Serenísima",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 290,
+    "pack": 1
+   },
+   "ean": "7791337061422",
+   "popular": 3.77,
+   "precios": [
+    {
+     "t": "ar-dia",
+     "p": 2900,
+     "n": 4469,
+     "u": "https://diaonline.supermercadosdia.com.ar/queso-blanco-original-la-serenisima-clasico-290-gr-298773/p",
+     "s": "298773",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 4390,
+     "n": null,
+     "u": "https://www.vea.com.ar/queso-blanco-original-290-gr-la-serenisima-clasico/p",
+     "s": "403432",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 4469,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/queso-blanco-original-la-serenisima-clasico-290-grs-726376/p",
+     "s": "157292",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 4469,
+     "n": null,
+     "u": "https://www.masonline.com.ar/queso-blanco-la-serenisima-clasico-original-290-g-2/p",
+     "s": "213673",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 4600,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/queso-blanco-original-290-gr-la-serenisima-clasico/p",
+     "s": "403432",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "manteca-la-paulina-calidad-extra-200-g",
+   "nombre": "Manteca La Paulina calidad extra 200 g",
+   "marca": "La Paulina",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 200,
+    "pack": 1
+   },
+   "ean": "7790398100088",
+   "popular": 3.61,
+   "precios": [
+    {
+     "t": "ar-carrefour",
+     "p": 3919,
+     "n": 4900,
+     "u": "https://www.carrefour.com.ar/la-paulina-manteca-calidad-extra-200-grs-187766/p",
+     "s": "12873",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 4939,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/manteca-la-paulina-200-gr-101236/p",
+     "s": "101236",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 4949,
+     "n": null,
+     "u": "https://www.masonline.com.ar/manteca-la-paulina-200-gr-2/p",
+     "s": "11357",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 4990,
+     "n": null,
+     "u": "https://www.vea.com.ar/manteca-la-paulina/p",
+     "s": "5707",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 5300,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/manteca-la-paulina/p",
+     "s": "5707",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "gelatina-exquisita-sabor-frambuesa-25-g",
+   "nombre": "Gelatina Exquisita sabor frambuesa 25 g",
+   "marca": "Exquisita",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 25,
+    "pack": 1
+   },
+   "ean": "7790070100733",
+   "popular": 3.55,
+   "precios": [
+    {
+     "t": "ar-dia",
+     "p": 1385,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/gelatina-frambuesa-exquisita-25-gr-312749/p",
+     "s": "312749",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 1390,
+     "n": null,
+     "u": "https://www.vea.com.ar/gelatina-frambuesa-x-25-grs-exquisita/p",
+     "s": "3073998",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 1400,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/gelatina-exquisita-sabor-frambuesa-25-grs-784029/p",
+     "s": "301836",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 1450,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/gelatina-frambuesa-x-25-grs-exquisita/p",
+     "s": "3073998",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "galletitas-dulces-oreo-rellenas-con-crema-118-g",
+   "nombre": "Galletitas dulces Oreo rellenas con crema 118 g",
+   "marca": "Oreo",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 118,
+    "pack": 1
+   },
+   "ean": "7622201735296",
+   "popular": 4.09,
+   "precios": [
+    {
+     "t": "ar-dia",
+     "p": 1715,
+     "n": 2639,
+     "u": "https://diaonline.supermercadosdia.com.ar/galletitas-oreo-rellenas-con-crema-sabor-original-menos-sodio-118-gr-271629/p",
+     "s": "271629",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 2690,
+     "n": null,
+     "u": "https://www.vea.com.ar/galletitas-oreo-rellenas-con-crema-sabor-original-118-gr-2/p",
+     "s": "387750",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 2800,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/galletitas-dulce-oreo-rellenas-con-crema-118-g-715949/p",
+     "s": "126384",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 2829,
+     "n": null,
+     "u": "https://www.masonline.com.ar/gelletitas-oreo-regular-single-118g-2/p",
+     "s": "189283",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 2850,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/galletitas-oreo-rellenas-con-crema-sabor-original-118-gr-2/p",
+     "s": "387750",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "galletitas-oreo-sin-gluten-95-g",
+   "nombre": "Galletitas Oreo sin gluten 95 g",
+   "marca": "Oreo",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 95,
+    "pack": 1
+   },
+   "ean": "7622202038099",
+   "popular": 3.96,
+   "precios": [
+    {
+     "t": "ar-masonline",
+     "p": 3399,
+     "n": null,
+     "u": "https://www.masonline.com.ar/galletitas-oreo-sin-gluten-95-g-2/p",
+     "s": "221660",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 3400,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/galletitas-oreo-sin-gluten-95-g-740135/p",
+     "s": "192710",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 3400,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/galletitas-oreo-sin-gluten-95-gr-4522/p",
+     "s": "4522",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 3490,
+     "n": null,
+     "u": "https://www.vea.com.ar/galletitas-sin-tacc-95-gr-oreo/p",
+     "s": "417147",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 3650,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/galletitas-sin-tacc-95-gr-oreo/p",
+     "s": "417147",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "galletitas-chocolinas-de-chocolate-original-250-g",
+   "nombre": "Galletitas Chocolinas de Chocolate Original 250 g",
+   "marca": "Chocolinas",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 250,
+    "pack": 1
+   },
+   "ean": "7790040143234",
+   "popular": 4.15,
+   "precios": [
+    {
+     "t": "ar-vea",
+     "p": 2790,
+     "n": null,
+     "u": "https://www.vea.com.ar/galletitas-chocolinas-x250g-2/p",
+     "s": "412694",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 2825,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/galletitas-chocolina-de-chocolate-250-g-736893/p",
+     "s": "180867",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 2985,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/galletitas-chocolate-chocolinas-250-gr-47932/p",
+     "s": "47932",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 2985,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/galletitas-chocolinas-x250g-2/p",
+     "s": "412694",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 2989,
+     "n": null,
+     "u": "https://www.masonline.com.ar/galletitas-chocolinas-de-chocolate-original-250-g-2/p",
+     "s": "220364",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "galletitas-crackers-cerealitas-clasicas-212-g",
+   "nombre": "Galletitas crackers Cerealitas clásicas 212 g",
+   "marca": "Cerealitas",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 212,
+    "pack": 1
+   },
+   "ean": "7622201736033",
+   "popular": 4.03,
+   "precios": [
+    {
+     "t": "ar-dia",
+     "p": 2320,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/galletitas-crackers-clasicas-cerealitas-212-gr-147689/p",
+     "s": "147689",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 2489,
+     "n": null,
+     "u": "https://www.masonline.com.ar/galletitas-cerealitas-clasicas-212gr-2/p",
+     "s": "213336",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 2500,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/galletitas-crackers-cerealitas-clasicas-212-g-720563/p",
+     "s": "143711",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 2590,
+     "n": null,
+     "u": "https://www.vea.com.ar/galletitas-cracker-cereal-clasicas-cerealitas-212-gr-2/p",
+     "s": "392852",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 2700,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/galletitas-cracker-cereal-clasicas-cerealitas-212-gr-2/p",
+     "s": "392852",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "papas-fritas-lay-s-clasicas-85-g",
+   "nombre": "Papas Fritas Lay's Clásicas 85 g",
+   "marca": "Lay's",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 85,
+    "pack": 1
+   },
+   "ean": "7790310985458",
+   "popular": 3.32,
+   "precios": [
+    {
+     "t": "ar-dia",
+     "p": 2352,
+     "n": 4200,
+     "u": "https://diaonline.supermercadosdia.com.ar/papas-fritas-lays-clasicas-85-gr-172869/p",
+     "s": "172869",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 4190,
+     "n": null,
+     "u": "https://www.vea.com.ar/papas-fritas-lays-clasicas-85-g/p",
+     "s": "395377",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 4199,
+     "n": null,
+     "u": "https://www.masonline.com.ar/papas-fritas-lays-clasicas-85g-2/p",
+     "s": "206830",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 4450,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/papas-fritas-lays-clasicas-85-g/p",
+     "s": "395377",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "te-clasico-la-virginia-naturalidad-intacta-25-un",
+   "nombre": "Té Clásico La Virginia Naturalidad Intacta 25 un.",
+   "marca": "La Virginia",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 50,
+    "pack": 1
+   },
+   "ean": "7790150211908",
+   "popular": 3.91,
+   "precios": [
+    {
+     "t": "ar-carrefour",
+     "p": 995,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/te-negro-la-virginia-en-saquitos-x-25-uni-685100/p",
+     "s": "73319",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 1049,
+     "n": null,
+     "u": "https://www.masonline.com.ar/te-comun-la-virginia-25saq-2/p",
+     "s": "163252",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 1050,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/te-clasico-la-virginia-naturalidad-intacta-25-ud-280379/p",
+     "s": "280379",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 1190,
+     "n": null,
+     "u": "https://www.vea.com.ar/te-naturalidad-intacta-la-virginia-25-saquitos/p",
+     "s": "336663",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 1200,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/te-naturalidad-intacta-la-virginia-25-saquitos/p",
+     "s": "336663",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "cafe-molido-tostado-super-cabrales-250-g",
+   "nombre": "Café molido tostado super Cabrales 250 g",
+   "marca": "Cabrales",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 250,
+    "pack": 1
+   },
+   "ean": "7790550022234",
+   "popular": 4.07,
+   "precios": [
+    {
+     "t": "ar-carrefour",
+     "p": 16119,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/cafe-molido-tostado-super-cabrales-250-grs-706853/p",
+     "s": "105430",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 16119,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/cafe-tostado-molido-super-cabrales-250-gr-308873/p",
+     "s": "308873",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 16122,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/cafe-molido-cabrales-250-gr/p",
+     "s": "382743",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 16169,
+     "n": null,
+     "u": "https://www.masonline.com.ar/cafe-molido-cabrales-tostado-super-250g-2/p",
+     "s": "182795",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 16890,
+     "n": null,
+     "u": "https://www.vea.com.ar/cafe-molido-cabrales-250-gr/p",
+     "s": "382743",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "bebida-energizante-monster-green-energy-473-ml",
+   "nombre": "Bebida Energizante Monster Green Energy 473 ml",
+   "marca": "Monster",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 473,
+    "pack": 1
+   },
+   "ean": "7798422620014",
+   "popular": 4.04,
+   "precios": [
+    {
+     "t": "ar-vea",
+     "p": 3690,
+     "n": null,
+     "u": "https://www.vea.com.ar/bebida-energizante-energy-473-ml-monster/p",
+     "s": "255680",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 3699,
+     "n": null,
+     "u": "https://www.masonline.com.ar/energizante-monster-energy-473cc-2/p",
+     "s": "134039",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 3700,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/bebida-energizante-monster-green-en-lata-473-cc/p",
+     "s": "192918",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 3700,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/bebida-energizante-monster-energy-473-ml-260738/p",
+     "s": "260738",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 3700,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/bebida-energizante-energy-473-ml-monster/p",
+     "s": "255680",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "agua-de-mesa-sin-gas-villa-del-sur-bidon-6-2-l",
+   "nombre": "Agua de mesa sin gas Villa del Sur bidón 6,2 L",
+   "marca": "Villa del Sur",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 6200,
+    "pack": 1
+   },
+   "ean": "7799155000135",
+   "popular": 4,
+   "precios": [
+    {
+     "t": "ar-dia",
+     "p": 3672.5,
+     "n": 5650,
+     "u": "https://diaonline.supermercadosdia.com.ar/agua-sin-gas-bidon-villa-del-sur-62-lt-296104/p",
+     "s": "296104",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 5290,
+     "n": null,
+     "u": "https://www.vea.com.ar/agua-villa-del-sur-sin-gas-6-2lt/p",
+     "s": "395189",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 5299,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/agua-de-mesa-sin-gas-villa-del-sur-bidon-62-lts-720844/p",
+     "s": "144758",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 5299,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/agua-villa-del-sur-sin-gas-6-2lt/p",
+     "s": "395189",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 5649,
+     "n": null,
+     "u": "https://www.masonline.com.ar/agua-villa-del-sur-sin-gas-bidon-6-2-l-2/p",
+     "s": "205997",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "jugo-cepita-del-valle-naranja-tentacion-1-l",
+   "nombre": "Jugo Cepita del Valle Naranja Tentación 1 L",
+   "marca": "Cepita",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7790895648267",
+   "popular": 3.59,
+   "precios": [
+    {
+     "t": "ar-vea",
+     "p": 3590,
+     "n": null,
+     "u": "https://www.vea.com.ar/jugo-naranja-tentacion-1-lts-cepita-del-valle/p",
+     "s": "348111",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 3599,
+     "n": null,
+     "u": "https://www.masonline.com.ar/jugo-naranja-cepita-tetra-1-lt-2/p",
+     "s": "173866",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 3600,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/jugo-cepita-del-valle-naranja-tentacion-1-lt-698981/p",
+     "s": "93723",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 3600,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/jugo-cepita-del-valle-naranja-tentacion-1-lt-115235/p",
+     "s": "115235",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 3600,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/jugo-naranja-tentacion-1-lts-cepita-del-valle/p",
+     "s": "348111",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "gaseosa-pepsi-black-sin-azucar-2-l",
+   "nombre": "Gaseosa Pepsi Black sin Azúcar 2 L",
+   "marca": "Pepsi",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 2000,
+    "pack": 1
+   },
+   "ean": "7791813828464",
+   "popular": 4.03,
+   "precios": [
+    {
+     "t": "ar-masonline",
+     "p": 2599,
+     "n": 4549,
+     "u": "https://www.masonline.com.ar/gaseosa-pepsi-black-sin-azucar-2-l-2/p",
+     "s": "218502",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 2957.5,
+     "n": 4550,
+     "u": "https://diaonline.supermercadosdia.com.ar/gaseosa-cola-black-pepsi-2-lt-45480/p",
+     "s": "45480",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 3640,
+     "n": 4550,
+     "u": "https://www.carrefour.com.ar/gaseosa-cola-pepsi-black-pet-2-lts-746702/p",
+     "s": "203735",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 4490,
+     "n": null,
+     "u": "https://www.vea.com.ar/gaseosa-pepsi-black-2-l/p",
+     "s": "412017",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 4550,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/gaseosa-pepsi-black-2-l/p",
+     "s": "412017",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "nugget-de-pollo-granja-del-sol-400-g",
+   "nombre": "Nugget de pollo Granja del Sol 400 g",
+   "marca": "Granja del Sol",
+   "cat": "carnes",
+   "medida": {
+    "tipo": "g",
+    "valor": 400,
+    "pack": 1
+   },
+   "ean": "7790070034410",
+   "popular": 3.5,
+   "precios": [
+    {
+     "t": "ar-carrefour",
+     "p": 9375,
+     "n": 12500,
+     "u": "https://www.carrefour.com.ar/nugget-de-pollo-granja-del-sol-400-g-717208/p",
+     "s": "131075",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 11490,
+     "n": null,
+     "u": "https://www.vea.com.ar/nuggets-granja-del-sol-400-gr/p",
+     "s": "389040",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 12475,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/nuggets-de-pollo-granja-del-sol-400-gr-293859/p",
+     "s": "293859",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 12700,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/nuggets-granja-del-sol-400-gr/p",
+     "s": "389040",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "salchichas-vienissima-6-un-230-g",
+   "nombre": "Salchichas Vieníssima 6 un. 230 g",
+   "marca": "Vieníssima",
+   "cat": "carnes",
+   "medida": {
+    "tipo": "g",
+    "valor": 230,
+    "pack": 1
+   },
+   "ean": "7790670052401",
+   "popular": 4.12,
+   "precios": [
+    {
+     "t": "ar-carrefour",
+     "p": 2550,
+     "n": 3400,
+     "u": "https://www.carrefour.com.ar/salchichas-vienissima-flow-pack-6-uni_729711/p",
+     "s": "166072",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 3390,
+     "n": null,
+     "u": "https://www.vea.com.ar/salchichas-vienissima-x-6-230-gr/p",
+     "s": "408061",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 3400,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/salchichas-x-6-ud-vienissima-230-gr-300136/p",
+     "s": "300136",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 3449,
+     "n": null,
+     "u": "https://www.masonline.com.ar/salchichas-vienissima-230-g-6u-2/p",
+     "s": "217644",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 3550,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/salchichas-vienissima-x-6-230-gr/p",
+     "s": "408061",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "ravioles-la-saltena-de-jamon-y-muzzarella-en-blister-450-g",
+   "nombre": "Ravioles La Salteña de jamón y muzzarella en blister 450 g",
+   "marca": "La Salteña",
+   "cat": "carnes",
+   "medida": {
+    "tipo": "g",
+    "valor": 450,
+    "pack": 1
+   },
+   "ean": "7790070621870",
+   "popular": 3.18,
+   "precios": [
+    {
+     "t": "ar-carrefour",
+     "p": 4550,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/ravioles-la-saltena-de-jamon-y-muzzarella-en-blister-450-g-721927/p",
+     "s": "148639",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 4700,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/ravioles-jamon---muzzarela-la-saltena-450-gr-265795/p",
+     "s": "265795",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 4709,
+     "n": null,
+     "u": "https://www.masonline.com.ar/ravioles-la-saltena-de-de-jamon-y-mozzarella-450g-2/p",
+     "s": "193105",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 4890,
+     "n": null,
+     "u": "https://www.vea.com.ar/ravioles-la-saltena-jamon-y-mozzarella-450g/p",
+     "s": "394583",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "postre-helado-exquisita-dulce-de-leche-52-g",
+   "nombre": "Postre Helado Exquisita Dulce de Leche 52 g",
+   "marca": "Exquisita",
+   "cat": "carnes",
+   "medida": {
+    "tipo": "g",
+    "valor": 52,
+    "pack": 1
+   },
+   "ean": "7790070431318",
+   "popular": 3.25,
+   "precios": [
+    {
+     "t": "ar-masonline",
+     "p": 1849,
+     "n": null,
+     "u": "https://www.masonline.com.ar/postre-helado-exquisita-dulce-de-leche-52gr-2/p",
+     "s": "216266",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 1850,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/polvo-para-helado-dulce-de-leche-exquisita-52-gr-243765/p",
+     "s": "243765",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 1890,
+     "n": null,
+     "u": "https://www.vea.com.ar/helado-dulce-de-leche-exquisita-x-52gr/p",
+     "s": "396290",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 1950,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/helado-dulce-de-leche-exquisita-x-52gr/p",
+     "s": "396290",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "servilleta-de-papel-elegante-80-un",
+   "nombre": "Servilleta de Papel Elegante 80 un.",
+   "marca": "Elegante",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "un",
+    "valor": 80,
+    "pack": 1
+   },
+   "ean": "7793344902057",
+   "popular": 3.57,
+   "precios": [
+    {
+     "t": "ar-vea",
+     "p": 1690,
+     "n": null,
+     "u": "https://www.vea.com.ar/servilletas-descartables-elegante-80-u/p",
+     "s": "20718",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 1699,
+     "n": null,
+     "u": "https://www.masonline.com.ar/servilleta-de-papel-elegante-80-un-2/p",
+     "s": "168348",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 1700,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/servilletas-de-papel-elegante-33-cm-x-32-cm-80-u/p",
+     "s": "16023",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 1850,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/servilletas-descartables-elegante-80-u/p",
+     "s": "20718",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "insecticida-fuyi-mata-moscas-y-mosquitos-en-aerosol-360-ml",
+   "nombre": "Insecticida Fuyi mata moscas y mosquitos en aerosol 360 ml",
+   "marca": "Fuyi",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "ml",
+    "valor": 360,
+    "pack": 1
+   },
+   "ean": "7790520025869",
+   "popular": 4.07,
+   "precios": [
+    {
+     "t": "ar-carrefour",
+     "p": 3898.3,
+     "n": 5569,
+     "u": "https://www.carrefour.com.ar/insecticida-fuyi-mata-moscas-y-mosquitos-en-aerosol-360-ml-723885/p",
+     "s": "154003",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 4150,
+     "n": 5550,
+     "u": "https://diaonline.supermercadosdia.com.ar/insecticida-fuyi-mata-moscas-y-mosquitos-en-aerosol-360-ml-298064/p",
+     "s": "298064",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 5490,
+     "n": null,
+     "u": "https://www.vea.com.ar/insecticida-moscas-y-mosquitos-aero-360-ml-fuyi/p",
+     "s": "401454",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 5579,
+     "n": null,
+     "u": "https://www.masonline.com.ar/insecticida-fuyi-aerosol-mata-moscas-y-mosquitos-360-cc-2/p",
+     "s": "214885",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 5900,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/insecticida-moscas-y-mosquitos-aero-360-ml-fuyi/p",
+     "s": "401454",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "limpiador-vidrios-y-multiuso-cif-expert-gatillo-500-ml",
+   "nombre": "Limpiador Vidrios y Multiuso Cif Expert Gatillo 500 ml",
+   "marca": "Cif",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "ml",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7791290795617",
+   "popular": 3.52,
+   "precios": [
+    {
+     "t": "ar-dia",
+     "p": 4880,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/limpiador-vidrios-y-mulitiuso-cif-expert-500-ml-gatillo-169927/p",
+     "s": "169927",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 4900,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/limpiador-vidrios-y-multiuso-cif-expert-gatillo-500-ml-730363/p",
+     "s": "168778",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 5190,
+     "n": null,
+     "u": "https://www.vea.com.ar/limpiador-vidrios-y-mulitiuso-500-ml-gatillo-cif-expert/p",
+     "s": "408965",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 5346,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/limpiador-vidrios-y-mulitiuso-500-ml-gatillo-cif-expert/p",
+     "s": "408965",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "acondicionador-dove-reconstruccion-aminoacido-400-ml",
+   "nombre": "Acondicionador Dove Reconstrucción + Aminoácido 400 ml",
+   "marca": "Dove",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "ml",
+    "valor": 400,
+    "pack": 1
+   },
+   "ean": "7791293047508",
+   "popular": 4.14,
+   "precios": [
+    {
+     "t": "ar-dia",
+     "p": 6648,
+     "n": 11080,
+     "u": "https://diaonline.supermercadosdia.com.ar/acondicionador-dove-reconstruccion-completa-400-ml-293975/p",
+     "s": "293975",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 8590,
+     "n": null,
+     "u": "https://www.vea.com.ar/acondicionador-dove-reconstruccion-completa-400-ml-3/p",
+     "s": "391597",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 10800,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/acondicionador-dove-reconstruccion-aminoacido-400-ml-718516/p",
+     "s": "139243",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 10828,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/acondicionador-dove-reconstruccion-completa-400-ml-3/p",
+     "s": "391597",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 11079,
+     "n": null,
+     "u": "https://www.masonline.com.ar/acondicionador-dove-reconstruccion-completa-400-ml-2-2/p",
+     "s": "189213",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "enjuague-bucal-listerine-cool-mint-frescura-intensa-500-ml",
+   "nombre": "Enjuague bucal Listerine Cool Mint frescura intensa 500 ml",
+   "marca": "Listerine",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "ml",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7891010255237",
+   "popular": 3.94,
+   "precios": [
+    {
+     "t": "ar-dia",
+     "p": 8030,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/enjuague-bucal-cool-mint-intenso-listerine-500-ml-239372/p",
+     "s": "239372",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 8035,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/enjuague-bucal-listerine-cool-mint-frescura-intensa-500-ml-726978/p",
+     "s": "159145",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 8039,
+     "n": null,
+     "u": "https://www.masonline.com.ar/enjuague-bucal-listerine-cool-mint-intenso-500ml-2/p",
+     "s": "216560",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 8390,
+     "n": null,
+     "u": "https://www.vea.com.ar/enjuague-bucal-cool-mint-frescura-intensa-500-ml-listerine/p",
+     "s": "407358",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 8600,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/enjuague-bucal-cool-mint-frescura-intensa-500-ml-listerine/p",
+     "s": "407358",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "toallitas-humedas-toddler-deluxe-sin-perfume-48-un",
+   "nombre": "Toallitas Húmedas Toddler Deluxe sin Perfume 48 un.",
+   "marca": "Toddler",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "un",
+    "valor": 48,
+    "pack": 1
+   },
+   "ean": "7798311610324",
+   "popular": 4.1,
+   "precios": [
+    {
+     "t": "ar-dia",
+     "p": 3029,
+     "n": 4660,
+     "u": "https://diaonline.supermercadosdia.com.ar/toallitas-humedas-toddler-48-ud-307267/p",
+     "s": "307267",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 4669,
+     "n": null,
+     "u": "https://www.masonline.com.ar/toallitas-humedas-toddler-deluxe-sin-perfume-48-u/p",
+     "s": "232778",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 4700,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/toallitas-humedas-toddler-deluxe-sin-perfume-48-uni-hipoalergenicas-757990/p",
+     "s": "229017",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 4890,
+     "n": null,
+     "u": "https://www.vea.com.ar/toallitas-humedas-sin-perfume-x-48-un-toddler/p",
+     "s": "3073638",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 5050,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/toallitas-humedas-sin-perfume-x-48-un-toddler/p",
+     "s": "3073638",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "desodorante-antitranspirante-rexona-hombre-en-aerosol-150-ml",
+   "nombre": "Desodorante Antitranspirante Rexona Hombre en Aerosol 150 ml",
+   "marca": "Rexona",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "ml",
+    "valor": 150,
+    "pack": 1
+   },
+   "ean": "7791293049502",
+   "popular": 3.99,
+   "precios": [
+    {
+     "t": "ar-vea",
+     "p": 4490,
+     "n": null,
+     "u": "https://www.vea.com.ar/desodorante-rexona-men-150-ml/p",
+     "s": "406053",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 4560,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/desodorante-antitranspirante-rexona-hombre-en-aerosol-150-ml-298344/p",
+     "s": "298344",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 4922,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/desodorante-rexona-men-150-ml/p",
+     "s": "406053",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 5100,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/desodorante-antitranspirante-rexona-hombre-en-aerosol-150-ml-726890/p",
+     "s": "158800",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 5129,
+     "n": null,
+     "u": "https://www.masonline.com.ar/antitranspirante-hombre-rexona-150ml-2/p",
+     "s": "217096",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "toallas-femeninas-siempre-libre-especial-ultra-fina-8-un",
+   "nombre": "Toallas Femeninas Siempre Libre Especial Ultra Fina 8 un.",
+   "marca": "Siempre Libre",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "un",
+    "valor": 8,
+    "pack": 1
+   },
+   "ean": "7790010002769",
+   "popular": 3.81,
+   "precios": [
+    {
+     "t": "ar-carrefour",
+     "p": 2515,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/toallas-femeninas-siempre-libre-especial-ultrafina-8-uni-723930/p",
+     "s": "153991",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 2515,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/toallas-femeninas-siempre-libre-especial-ultrafina-suave-c-alas-x-8-ud-124890/p",
+     "s": "124890",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 2519,
+     "n": null,
+     "u": "https://www.masonline.com.ar/toallas-femeninas-siempre-libre-especial-ultra-fina-8un-2/p",
+     "s": "217892",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 2590,
+     "n": null,
+     "u": "https://www.vea.com.ar/toallas-femeninas-especial-ultrafina-x-8-un-siempre-libre/p",
+     "s": "401705",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 2750,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/toallas-femeninas-especial-ultrafina-x-8-un-siempre-libre/p",
+     "s": "401705",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "crema-corporal-hidratante-nivea-milk-nutritiva-400-ml",
+   "nombre": "Crema Corporal Hidratante Nivea Milk Nutritiva 400 ml",
+   "marca": "Nivea",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "ml",
+    "valor": 400,
+    "pack": 1
+   },
+   "ean": "4005808319695",
+   "popular": 4.09,
+   "precios": [
+    {
+     "t": "ar-dia",
+     "p": 9765,
+     "n": 13020,
+     "u": "https://diaonline.supermercadosdia.com.ar/crema-corporal-hidratante-nivea-milk-nutritiva-400-ml-101317/p",
+     "s": "101317",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 12990,
+     "n": null,
+     "u": "https://www.vea.com.ar/crema-corporal-hidrtante-milk-nutritiva-400-ml-nivea/p",
+     "s": "33290",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 13000,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/crema-corporal-hidratante-nivea-milk-nutritiva-para-piel-extra-seca-400-ml-456090/p",
+     "s": "3636",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 13029,
+     "n": null,
+     "u": "https://www.masonline.com.ar/crema-nutritiva-body-milk-nivea-400ml-2/p",
+     "s": "7990",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 14850,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/crema-corporal-hidrtante-milk-nutritiva-400-ml-nivea/p",
+     "s": "33290",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "protector-solar-nivea-sun-protect-hydrate-fps-50-200-ml",
+   "nombre": "Protector solar Nivea sun protect & hydrate FPS 50 200 ml",
+   "marca": "Nivea",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "ml",
+    "valor": 200,
+    "pack": 1
+   },
+   "ean": "4006000016719",
+   "popular": 3.55,
+   "precios": [
+    {
+     "t": "ar-carrefour",
+     "p": 29659,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/protector-solar-nivea-sun-protect---hydrate-fps-50-200-ml-729174/p",
+     "s": "163963",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 29659,
+     "n": null,
+     "u": "https://www.masonline.com.ar/protector-solar-nivea-sun-protect-hydrate-fps50-200ml-2/p",
+     "s": "214933",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 30590,
+     "n": null,
+     "u": "https://www.vea.com.ar/protector-solar-nivea-protect-hydrate-fps-50-200-ml/p",
+     "s": "407619",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 32600,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/protector-solar-nivea-protect-hydrate-fps-50-200-ml/p",
+     "s": "407619",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "alimento-humedo-para-gatitos-cat-chow-85-g-pollo",
+   "nombre": "Alimento húmedo para gatitos Cat Chow 85 g pollo",
+   "marca": "Cat Chow",
+   "cat": "mascotas",
+   "medida": {
+    "tipo": "g",
+    "valor": 85,
+    "pack": 1
+   },
+   "ean": "7891000244012",
+   "popular": 3.59,
+   "precios": [
+    {
+     "t": "ar-carrefour",
+     "p": 1800,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/alimento-humedo-para-gatitos-cat-chow-85-g-pollo-639771/p",
+     "s": "8466",
+     "m": "ean"
+    },
+    {
+     "t": "ar-dia",
+     "p": 1800,
+     "n": null,
+     "u": "https://diaonline.supermercadosdia.com.ar/alimento-para-gatos-cat-chow-gatitos-pollo-85-gr-270251/p",
+     "s": "270251",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 1809,
+     "n": null,
+     "u": "https://www.masonline.com.ar/alimento-gatitos-pollo-cat-chow-85gr-2/p",
+     "s": "128482",
+     "m": "ean"
+    },
+    {
+     "t": "ar-vea",
+     "p": 1890,
+     "n": null,
+     "u": "https://www.vea.com.ar/alimento-para-gato-humedo-cat-chow-cachorro-pollo-85gr/p",
+     "s": "273162",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 1950,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/alimento-para-gato-humedo-cat-chow-cachorro-pollo-85gr/p",
+     "s": "273162",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "alimento-humedo-perro-pouch-adulto-pedigree-100-g",
+   "nombre": "Alimento Humedo Perro Pouch Adulto Pedigree 100 g",
+   "marca": "Pedigree",
+   "cat": "mascotas",
+   "medida": {
+    "tipo": "g",
+    "valor": 100,
+    "pack": 1
+   },
+   "ean": "7797453971768",
+   "popular": 3.43,
+   "precios": [
+    {
+     "t": "ar-vea",
+     "p": 1490,
+     "n": null,
+     "u": "https://www.vea.com.ar/alimento-para-perro-pedigree-senior-mediano-grande-carne-100gr/p",
+     "s": "246292",
+     "m": "ean"
+    },
+    {
+     "t": "ar-carrefour",
+     "p": 1500,
+     "n": null,
+     "u": "https://www.carrefour.com.ar/alimento-humedo-para-perro-pedigree-100-g-mayores-7-anos-carne-628442/p",
+     "s": "7651",
+     "m": "ean"
+    },
+    {
+     "t": "ar-masonline",
+     "p": 1519,
+     "n": null,
+     "u": "https://www.masonline.com.ar/alimento-humedo-perro-pouch-adulto-pedigree-100-gr-2/p",
+     "s": "40485",
+     "m": "ean"
+    },
+    {
+     "t": "ar-jumbo",
+     "p": 1650,
+     "n": null,
+     "u": "https://www.jumbo.com.ar/alimento-para-perro-pedigree-senior-mediano-grande-carne-100gr/p",
+     "s": "246292",
+     "m": "ean"
+    }
+   ]
+  }
+ ]
+}

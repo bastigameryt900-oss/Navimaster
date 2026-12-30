@@ -1,0 +1,4198 @@
+{
+ "pais": "co",
+ "leido": "2026-12-30T02:46:41.867Z",
+ "tiendas": [
+  "co-exito",
+  "co-olimpica",
+  "co-jumbo"
+ ],
+ "productos": [
+  {
+   "id": "arroz-diana-blanco-5-kg",
+   "nombre": "Arroz Diana blanco 5 kg",
+   "marca": "Diana",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 5000,
+    "pack": 1
+   },
+   "ean": "7702511000045",
+   "popular": 2.97,
+   "precios": [
+    {
+     "t": "co-jumbo",
+     "p": 21990,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/arroz-diana-x-5-kg/p",
+     "s": "13396",
+     "m": "ean"
+    },
+    {
+     "t": "co-olimpica",
+     "p": 22100,
+     "n": null,
+     "u": "https://www.olimpica.com/arroz-diana-5-kg-7702511000045-566554/p",
+     "s": "566554",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 23660,
+     "n": null,
+     "u": "https://www.exito.com/arroz-diana-5000-gr-498671/p",
+     "s": "814670",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "arroz-diana-blanco-3-kg",
+   "nombre": "Arroz Diana blanco 3 kg",
+   "marca": "Diana",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 3000,
+    "pack": 1
+   },
+   "ean": "7702511000038",
+   "popular": 2.93,
+   "precios": [
+    {
+     "t": "co-jumbo",
+     "p": 11990,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/arroz-diana-x-3-kg/p",
+     "s": "13395",
+     "m": "ean"
+    },
+    {
+     "t": "co-olimpica",
+     "p": 13500,
+     "n": null,
+     "u": "https://www.olimpica.com/arroz-diana-3-kg-7702511000038-518233/p",
+     "s": "518233",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 14400,
+     "n": null,
+     "u": "https://www.exito.com/arroz-blanco-bolsa-x-3000g-878679/p",
+     "s": "130407",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "arroz-roa-fortiplus-blanco-3-kg",
+   "nombre": "Arroz Roa Fortiplus blanco 3 kg",
+   "marca": "Roa",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 3000,
+    "pack": 1
+   },
+   "ean": "7702552000486",
+   "popular": 3.02,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 12300,
+     "n": null,
+     "u": "https://www.olimpica.com/arroz-roa-3-kg/p",
+     "s": "516340",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 12900,
+     "n": null,
+     "u": "https://www.exito.com/arroz-blanco-fortificado-x-3000-g-480324/p",
+     "s": "694991",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 14820,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/arroz-roa-blanco-fortiplus-x3000g/p",
+     "s": "56416",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "arroz-roa-5-kg",
+   "nombre": "Arroz Roa 5 kg",
+   "marca": "Roa",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 5000,
+    "pack": 1
+   },
+   "ean": "7702552000516",
+   "popular": 3,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 20550,
+     "n": null,
+     "u": "https://www.olimpica.com/arroz-roa-5-kg/p",
+     "s": "516341",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 22000,
+     "n": 23250,
+     "u": "https://www.exito.com/arroz-fortificado-roa-bolsa-x-5000g-477380/p",
+     "s": "722262",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 22420,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/arroz-5kg-roa/p",
+     "s": "56415",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "arroz-florhuila-platino-1-kg",
+   "nombre": "Arroz Florhuila Platino 1 kg",
+   "marca": "Platino",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7702231000196",
+   "popular": 2.83,
+   "precios": [
+    {
+     "t": "co-jumbo",
+     "p": 4390,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/arroz-florhuila-platino-x-1-kg/p",
+     "s": "13401",
+     "m": "ean"
+    },
+    {
+     "t": "co-olimpica",
+     "p": 5400,
+     "n": null,
+     "u": "https://www.olimpica.com/arroz-florhuila-platino-1-kg-7702231000196-1088852/p",
+     "s": "1088852",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 5770,
+     "n": null,
+     "u": "https://www.exito.com/arroz-tipo-gourmet-352857/p",
+     "s": "397124",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "aceite-gourmet-familia-multiusos-900-ml",
+   "nombre": "Aceite Gourmet Familia Multiusos 900 ml",
+   "marca": "Gourmet",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "ml",
+    "valor": 900,
+    "pack": 1
+   },
+   "ean": "7702141966568",
+   "popular": 3.02,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 17925,
+     "n": 23900,
+     "u": "https://www.olimpica.com/aceite-gourmet-familia-multiusos-900ml/p",
+     "s": "2257814",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 21990,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/aceite-gourmet-familia-x900ml/p",
+     "s": "220183",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 23900,
+     "n": null,
+     "u": "https://www.exito.com/aceite-familia-multiusos-gourmet-900-ml-3069123/p",
+     "s": "3202788",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "aceite-premier-de-girasol-1-8-l",
+   "nombre": "Aceite Premier de Girasol 1,8 L",
+   "marca": "Premier",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1800,
+    "pack": 1
+   },
+   "ean": "7701018076423",
+   "popular": 2.94,
+   "precios": [
+    {
+     "t": "co-exito",
+     "p": 29900,
+     "n": 41990,
+     "u": "https://www.exito.com/aceite-comestible-girasol-premier-1800-ml-3139678/p",
+     "s": "3452377",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 40190,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/aceite-premier-girasol-x1800ml/p",
+     "s": "283037",
+     "m": "ean"
+    },
+    {
+     "t": "co-olimpica",
+     "p": 41090,
+     "n": null,
+     "u": "https://www.olimpica.com/aceite-premier-girasol-1800ml/p",
+     "s": "2315087",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "pasta-clasica-spaghetti-doria-1-kg",
+   "nombre": "Pasta Clásica Spaghetti Doria 1 kg",
+   "marca": "Doria",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7702085019023",
+   "popular": 3.03,
+   "precios": [
+    {
+     "t": "co-exito",
+     "p": 5350,
+     "n": 8040,
+     "u": "https://www.exito.com/pasta-clasica-spaghetti-x-1000-gr-250307/p",
+     "s": "657886",
+     "m": "ean"
+    },
+    {
+     "t": "co-olimpica",
+     "p": 6440,
+     "n": 8050,
+     "u": "https://www.olimpica.com/pasta-espag-doria-clas-1-kg/p",
+     "s": "971531",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 8040,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/pasta-clasica-spaghetti-doria-x-1000-g/p",
+     "s": "13262",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "pasta-clasica-spaghetti-doria-250-g",
+   "nombre": "Pasta Clásica Spaghetti Doria 250 g",
+   "marca": "Doria",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 250,
+    "pack": 1
+   },
+   "ean": "7702085012024",
+   "popular": 3,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 1800,
+     "n": 2250,
+     "u": "https://www.olimpica.com/pasta-espaguetti-doria-clasico-250-g/p",
+     "s": "25038",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 2250,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/pasta-clasica-spaghetti-doria-x-250-g/p",
+     "s": "13264",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 2320,
+     "n": null,
+     "u": "https://www.exito.com/pasta-clasica-spaghetti-x-250-gr-65008/p",
+     "s": "21991",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "pasta-la-muneca-espagueti-1-kg",
+   "nombre": "Pasta La Muñeca Espagueti 1 kg",
+   "marca": "La Muñeca",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7702020117012",
+   "popular": 3.05,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 5040,
+     "n": 6300,
+     "u": "https://www.olimpica.com/pasta-espag-la-munec-1-kg/p",
+     "s": "1324954",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 5810,
+     "n": null,
+     "u": "https://www.exito.com/pasta-spaguetti-1000-gr-755424/p",
+     "s": "603117",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 6990,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/pasta-spaghetti-pastas-la-muneca-x-1000g/p",
+     "s": "21802",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "azucar-manuelita-morena-1-kg",
+   "nombre": "Azúcar Manuelita Morena 1 kg",
+   "marca": "Manuelita",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7702406090335",
+   "popular": 2.97,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 4547,
+     "n": 5350,
+     "u": "https://www.olimpica.com/azucar-manuelita-morena-1-kg/p",
+     "s": "1042705",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 5890,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/azucar-manuelita-morena-x-1-kilo/p",
+     "s": "20717",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 6070,
+     "n": null,
+     "u": "https://www.exito.com/azucar-morena-bolsa-x-1kg-324458/p",
+     "s": "935824",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "azucar-incauca-2-5-kg",
+   "nombre": "Azúcar Incauca 2,5 kg",
+   "marca": "Incauca",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 2500,
+    "pack": 1
+   },
+   "ean": "7702059405029",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 10191,
+     "n": 11990,
+     "u": "https://www.olimpica.com/azucar-incauca-2-5-kg-7702059405029-26771/p",
+     "s": "26771",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 13600,
+     "n": null,
+     "u": "https://www.exito.com/azucar-blanco-in-cauca-2500-gramo-15867/p",
+     "s": "6050",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "panela-fonce-pastilla-900-g",
+   "nombre": "Panela Fonce pastilla 900 g",
+   "marca": "Fonce",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 900,
+    "pack": 1
+   },
+   "ean": "7709439551000",
+   "popular": 2.82,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 8200,
+     "n": 10250,
+     "u": "https://www.olimpica.com/panela-pastilla-fonce-x-900-gr/p",
+     "s": "2329433",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 8840,
+     "n": 10400,
+     "u": "https://www.exito.com/panela-pastilla-fonce-900-gr-774359/p",
+     "s": "1104406",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 12050,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/panela-fonce-pastilla-x900g/p",
+     "s": "91404",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "harina-p-a-n-de-maiz-blanco-1-kg",
+   "nombre": "Harina P.A.N. de Maíz Blanco 1 kg",
+   "marca": "P.A.N.",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7702084137520",
+   "popular": 3.05,
+   "precios": [
+    {
+     "t": "co-exito",
+     "p": 3350,
+     "n": null,
+     "u": "https://www.exito.com/harina-pan-maiz-blanca-x-1000-gr-370181/p",
+     "s": "200963",
+     "m": "ean"
+    },
+    {
+     "t": "co-olimpica",
+     "p": 3600,
+     "n": null,
+     "u": "https://www.olimpica.com/harina-de-maiz-blanco-pan-1-kg-7702084137520--2004701/p",
+     "s": "2004701",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 3600,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/harina-pan-blanca-x-1000-g/p",
+     "s": "13039",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "harina-haz-de-oros-tradicional-500-g",
+   "nombre": "Harina Haz de Oros Tradicional 500 g",
+   "marca": "Haz de Oros",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7702020011228",
+   "popular": 3.03,
+   "precios": [
+    {
+     "t": "co-jumbo",
+     "p": 2390,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/harina-de-trigo-tradicional-haz-de-oros-x-500g/p",
+     "s": "20724",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 2470,
+     "n": null,
+     "u": "https://www.exito.com/harina-de-trigo-50356/p",
+     "s": "13520",
+     "m": "ean"
+    },
+    {
+     "t": "co-olimpica",
+     "p": 2490,
+     "n": null,
+     "u": "https://www.olimpica.com/harina-haz-de-or-500-g/p",
+     "s": "44099",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "sal-refisal-bolsa-1-kg",
+   "nombre": "Sal Refisal bolsa 1 kg",
+   "marca": "Refisal",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7703812101202",
+   "popular": 3.05,
+   "precios": [
+    {
+     "t": "co-exito",
+     "p": 2650,
+     "n": null,
+     "u": "https://www.exito.com/sal-refinada-1000-gr-345053/p",
+     "s": "125407",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 2950,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/bolsa-sal-refisal-x-1000-g/p",
+     "s": "22118",
+     "m": "ean"
+    },
+    {
+     "t": "co-olimpica",
+     "p": 2990,
+     "n": null,
+     "u": "https://www.olimpica.com/sal-refisal-1-kg/p",
+     "s": "566495",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "atun-van-camp-s-lomitos-aceite-drenado-104-g",
+   "nombre": "Atún Van Camp's Lomitos Aceite Drenado 104 g",
+   "marca": "Van Camp's",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 104,
+    "pack": 1
+   },
+   "ean": "7702367002613",
+   "popular": 2.25,
+   "precios": [
+    {
+     "t": "co-jumbo",
+     "p": 8990,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/atun-van-camps-lomitos-aceite-drenado-104g-21381/p",
+     "s": "21381",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 9080,
+     "n": null,
+     "u": "https://www.exito.com/atun-aceite-x-160-grs-664640/p",
+     "s": "545806",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "atun-van-camp-s-lomitos-agua-drenado-104-g",
+   "nombre": "Atún Van Camp's Lomitos Agua Drenado 104 g",
+   "marca": "Van Camp's",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 104,
+    "pack": 1
+   },
+   "ean": "7702367002620",
+   "popular": 2.22,
+   "precios": [
+    {
+     "t": "co-exito",
+     "p": 8730,
+     "n": null,
+     "u": "https://www.exito.com/atun-lomitos-agua-160-grs-664639/p",
+     "s": "545798",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 8790,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/atun-van-camps-lomitos-agua-drenado-104g-21408/p",
+     "s": "21408",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "salsa-de-tomate-fruco-600-g",
+   "nombre": "Salsa de Tomate Fruco 600 g",
+   "marca": "Fruco",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 600,
+    "pack": 1
+   },
+   "ean": "7702047137994",
+   "popular": 2.77,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 12350,
+     "n": null,
+     "u": "https://www.olimpica.com/salsa-de-tomate-fruco-doy-pack-600-g-7702047137994--856919/p",
+     "s": "856919",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 15950,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/salsa-de-tomate-fruco-doypack-600g/p",
+     "s": "21567",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 16700,
+     "n": null,
+     "u": "https://www.exito.com/salsa-de-tomate-doypack-x-600g-192333/p",
+     "s": "981730",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "mayonesa-fruco-380-g",
+   "nombre": "Mayonesa Fruco 380 g",
+   "marca": "Fruco",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 380,
+    "pack": 1
+   },
+   "ean": "7702047038772",
+   "popular": 2.97,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 11960,
+     "n": 14950,
+     "u": "https://www.olimpica.com/mayonesa-fruco-doy-pack-380-g-7702047038772--2038606/p",
+     "s": "2038606",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 12400,
+     "n": null,
+     "u": "https://www.exito.com/mayonesa-doy-pack-606330/p",
+     "s": "1419124",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 13950,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/salsa-de-mayonesa-fruco-doypack-380g/p",
+     "s": "71155",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "frijol-diana-cargamanto-rojo-500-g",
+   "nombre": "Frijol Diana cargamanto rojo 500 g",
+   "marca": "Diana",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7702511003251",
+   "popular": 3.03,
+   "precios": [
+    {
+     "t": "co-exito",
+     "p": 8900,
+     "n": 9780,
+     "u": "https://www.exito.com/frijol-cargamanto-diana-500-gr-51449/p",
+     "s": "1744336",
+     "m": "ean"
+    },
+    {
+     "t": "co-olimpica",
+     "p": 8925,
+     "n": 10500,
+     "u": "https://www.olimpica.com/frijol-diana-cargamanto-rojo-500g/p",
+     "s": "2333748",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 9780,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/frijol-diana-cargamanto-rojo-x-500g/p",
+     "s": "85299",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "lenteja-san-jorge-con-zanahoria-300-g",
+   "nombre": "Lenteja San Jorge con Zanahoria 300 g",
+   "marca": "San Jorge",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 300,
+    "pack": 1
+   },
+   "ean": "7702014786095",
+   "popular": 2.93,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 6680,
+     "n": 8350,
+     "u": "https://www.olimpica.com/lenteja-san-jorge-c-zanahoria-papa-300g/p",
+     "s": "2327091",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 8440,
+     "n": null,
+     "u": "https://www.exito.com/lentejas-san-jorge-con-zanahoria-y-papa-300-gr-3178734/p",
+     "s": "3575853",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 8590,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/lentejas-san-jorge-zanahoria-papa-x300grs/p",
+     "s": "331789",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "caldo-de-gallina-maggi-desmenuzado-12-sobres-90-g",
+   "nombre": "Caldo de Gallina Maggi desmenuzado 12 sobres 90 g",
+   "marca": "Maggi",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 90,
+    "pack": 1
+   },
+   "ean": "7702024879169",
+   "popular": 2.45,
+   "precios": [
+    {
+     "t": "co-exito",
+     "p": 5040,
+     "n": null,
+     "u": "https://www.exito.com/caldo-de-gallina-desmenuzado-especias-maggi-especias-desmenuzado-90-gr-3204662/p",
+     "s": "3669641",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 5080,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/caldo-de-gallina-maggi-desmenuzado-pague-10-lleve-12-sobres-90gr-389885/p",
+     "s": "389885",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "arequipe-alpina-220-g",
+   "nombre": "Arequipe Alpina 220 g",
+   "marca": "Alpina",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 220,
+    "pack": 1
+   },
+   "ean": "7702001054718",
+   "popular": 3.05,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 7900,
+     "n": null,
+     "u": "https://www.olimpica.com/arequipe-alpina-220-g/p",
+     "s": "1011569",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 8190,
+     "n": null,
+     "u": "https://www.exito.com/arequipe-alpina-x-220-gr-514518/p",
+     "s": "104759",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 8590,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/arequipe-alpina-220g-0910567/p",
+     "s": "38078",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "crema-de-leche-alqueria-180-g",
+   "nombre": "Crema de Leche Alquería 180 g",
+   "marca": "Alquería",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 180,
+    "pack": 1
+   },
+   "ean": "7702177022337",
+   "popular": 2.77,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 4680,
+     "n": 5850,
+     "u": "https://www.olimpica.com/crem-leche-alqueria-semi-uht-180g/p",
+     "s": "2284239",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 5650,
+     "n": null,
+     "u": "https://www.exito.com/crema-leche-semi-entera-alqueria-180-gr-3096923/p",
+     "s": "3313024",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 5830,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/crema-de-leche-alqueria-180g-3541729/p",
+     "s": "236545",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "leche-colanta-entera-1-l-x6-un",
+   "nombre": "Leche Colanta Entera 1 L X6 un.",
+   "marca": "Colanta",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "ml",
+    "valor": 6000,
+    "pack": 1
+   },
+   "ean": "7702129004961",
+   "popular": 2.74,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 26080,
+     "n": 32600,
+     "u": "https://www.olimpica.com/leche-uht-colanta-entera-1000ml-x6/p",
+     "s": "2256647",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 32190,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/leche-entera-colanta-bolsa-x6-und-x1000ml-3509862/p",
+     "s": "206584",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 35350,
+     "n": null,
+     "u": "https://www.exito.com/leche-uht-entera-colanta-6000-ml-3069107/p",
+     "s": "3202769",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "leche-alpina-deslactosada-1-1-l-x6-un",
+   "nombre": "Leche Alpina Deslactosada 1,1 L X6 un.",
+   "marca": "Alpina",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "ml",
+    "valor": 6600,
+    "pack": 6
+   },
+   "ean": "7702001029716",
+   "popular": 2.8,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 29990,
+     "n": 40250,
+     "u": "https://www.olimpica.com/leche-uht-alpina-deslactosada-bolsa-11-l-x6-7702001029716-1478933/p",
+     "s": "1478933",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 42900,
+     "n": null,
+     "u": "https://www.exito.com/leche-deslactosada-sixpack-en-bolsa-x-11-litros-cu-957267/p",
+     "s": "576258",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 42900,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/leche-deslactosada-alpina-bolsa-x-6und-x-1100ml/p",
+     "s": "23444",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "leche-en-polvo-colanta-entera-900-g",
+   "nombre": "Leche en Polvo Colanta Entera 900 g",
+   "marca": "Colanta",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 900,
+    "pack": 1
+   },
+   "ean": "7702129005326",
+   "popular": 2.44,
+   "precios": [
+    {
+     "t": "co-exito",
+     "p": 31800,
+     "n": null,
+     "u": "https://www.exito.com/leche-polvo-entera-colanta-900-gr-3044588/p",
+     "s": "3119837",
+     "m": "ean"
+    },
+    {
+     "t": "co-olimpica",
+     "p": 32890,
+     "n": null,
+     "u": "https://www.olimpica.com/leche-polv-colanta-ent-bsa-900-g/p",
+     "s": "1247629",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 35990,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/leche-en-polvo-entera-colanta-900g/p",
+     "s": "212387",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "mantequilla-alpina-sin-sal-125-g",
+   "nombre": "Mantequilla Alpina sin sal 125 g",
+   "marca": "Alpina",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 125,
+    "pack": 1
+   },
+   "ean": "7702001020096",
+   "popular": 3.02,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 9000,
+     "n": 11250,
+     "u": "https://www.olimpica.com/mantequilla-alpina-sin-sal-125-g-7702001020096-2005982/p",
+     "s": "2005982",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 11250,
+     "n": null,
+     "u": "https://www.exito.com/mantequilla-sin-sal-barra-x-125-gr-61304/p",
+     "s": "20670",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 12390,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/mantequilla-alpina-sin-sal-125g-0008258/p",
+     "s": "23620",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "queso-alpina-mozarella-tajado-240-g",
+   "nombre": "Queso Alpina mozarella tajado 240 g",
+   "marca": "Alpina",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 240,
+    "pack": 1
+   },
+   "ean": "7702001121755",
+   "popular": 2.97,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 12440,
+     "n": 15550,
+     "u": "https://www.olimpica.com/queso-alpina-mozarella-tajado-240-g-7702001121755-1401102/p",
+     "s": "1401102",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 15600,
+     "n": null,
+     "u": "https://www.exito.com/queso-mozarella-x-15-tajadas-250-gr-268745/p",
+     "s": "349809",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 15600,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/queso-alpina-mozarella-tajado-240g-0098847/p",
+     "s": "52632",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "yogur-griego-alpina-natural-500-g",
+   "nombre": "Yogur griego Alpina natural 500 g",
+   "marca": "Alpina",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7702001163885",
+   "popular": 3.05,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 16472,
+     "n": 20590,
+     "u": "https://www.olimpica.com/yogur-alpina-griego-natural-500g/p",
+     "s": "2288372",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 20600,
+     "n": null,
+     "u": "https://www.exito.com/yogurt-griego-sabor-natural-alpina-471-ml-3096345/p",
+     "s": "3310405",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 20600,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/yogur-griego-alpina-natural-500g-3547539/p",
+     "s": "241957",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "huevo-santa-reyes-rojo-aa-x30-un",
+   "nombre": "Huevo Santa Reyes Rojo AA X30 un.",
+   "marca": "Santa Reyes",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "un",
+    "valor": 30,
+    "pack": 1
+   },
+   "ean": "7702420910015",
+   "popular": 2.77,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 28490,
+     "n": null,
+     "u": "https://www.olimpica.com/huevo-aa-rojo-vinipel-30-un-7702420910015/p",
+     "s": "1921715",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 28900,
+     "n": null,
+     "u": "https://www.exito.com/huevo-rojo-aa-x-30-unidades-120829/p",
+     "s": "290053",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 28900,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/huevo-aa-rojo-x30-unidades-santa-reyes/p",
+     "s": "23341",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "cafe-aguila-roja-tostado-y-molido-400-g",
+   "nombre": "Café Águila Roja Tostado y Molido 400 g",
+   "marca": "Águila Roja",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 400,
+    "pack": 1
+   },
+   "ean": "7702040885052",
+   "popular": 2.96,
+   "precios": [
+    {
+     "t": "co-exito",
+     "p": 17640,
+     "n": 22050,
+     "u": "https://www.exito.com/cafe-molido-tradicional-aguila-roja-400-gr-3113108/p",
+     "s": "3353503",
+     "m": "ean"
+    },
+    {
+     "t": "co-olimpica",
+     "p": 19800,
+     "n": null,
+     "u": "https://www.olimpica.com/cafe-aguila-roja-tostado-y-molido-400mg/p",
+     "s": "2294037",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 23790,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/cafe-aguila-roja-tradicional-x400grs/p",
+     "s": "319029",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "cafe-sello-rojo-tradicional-600-g",
+   "nombre": "Café Sello Rojo Tradicional 600 g",
+   "marca": "Sello Rojo",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 600,
+    "pack": 1
+   },
+   "ean": "7702032106691",
+   "popular": 2.74,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 28890,
+     "n": null,
+     "u": "https://www.olimpica.com/cafe-sello-roj-fuerte-600g/p",
+     "s": "1097666",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 28890,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/cafe-sello-rojo-tradicional-x-600-g/p",
+     "s": "42030",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 29250,
+     "n": null,
+     "u": "https://www.exito.com/cafe-fuerte-tostado-y-molido-x-600-gr-576815/p",
+     "s": "419396",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "cafe-aguila-roja-500-g",
+   "nombre": "Café Águila Roja 500 g",
+   "marca": "Águila Roja",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7702040047009",
+   "popular": 3.03,
+   "precios": [
+    {
+     "t": "co-exito",
+     "p": 19350,
+     "n": 27650,
+     "u": "https://www.exito.com/cafe-molido-500-gr-50368/p",
+     "s": "13528",
+     "m": "ean"
+    },
+    {
+     "t": "co-olimpica",
+     "p": 23992,
+     "n": 29990,
+     "u": "https://www.olimpica.com/cafe-aguila-roja-500-g/p",
+     "s": "570246",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 24210,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/cafe-aguila-roja-x-500g/p",
+     "s": "19327",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "cafe-instantaneo-nescafe-tradicion-85-g",
+   "nombre": "Café instantáneo Nescafé Tradición 85 g",
+   "marca": "Nescafé",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 85,
+    "pack": 1
+   },
+   "ean": "7702024005780",
+   "popular": 3.03,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 14080,
+     "n": 17600,
+     "u": "https://www.olimpica.com/cafe-nescafe-tradic-85-g/p",
+     "s": "740722",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 17500,
+     "n": null,
+     "u": "https://www.exito.com/nescafe-tradicional-x-85-gramos-118999/p",
+     "s": "561496",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 19250,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/cafe-nescafe-tradicion-x-85g/p",
+     "s": "12668",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "cobertura-corona-chips-chocolate-250-g",
+   "nombre": "Cobertura Corona Chips Chocolate 250 g",
+   "marca": "Corona",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 250,
+    "pack": 1
+   },
+   "ean": "7702007213874",
+   "popular": 2.75,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 10500,
+     "n": null,
+     "u": "https://www.olimpica.com/cobertura-corona-chips-chocolate-250-g/p",
+     "s": "13149",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 11290,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/chips-goticas-de-chocolate-corona/p",
+     "s": "20873",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 11300,
+     "n": null,
+     "u": "https://www.exito.com/chips-con-sabor-a-chocolate-x-250-gr-202329/p",
+     "s": "230216",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "bebida-achocolatada-chocolisto-bolsa-200-g",
+   "nombre": "Bebida Achocolatada Chocolisto Bolsa 200 g",
+   "marca": "Chocolisto",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 200,
+    "pack": 1
+   },
+   "ean": "7702007216127",
+   "popular": 2.97,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 8090,
+     "n": null,
+     "u": "https://www.olimpica.com/bebida-achocolatada-chocolisto-bolsa-200-g/p",
+     "s": "2006257",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 8150,
+     "n": null,
+     "u": "https://www.exito.com/bebida-chocolatada-en-bolsa-x-200-gr-50560/p",
+     "s": "13637",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 8490,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/modificador-de-leche-chocolisto-x-200-g/p",
+     "s": "12723",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "bebida-en-polvo-milo-220-g",
+   "nombre": "Bebida en polvo Milo 220 g",
+   "marca": "Milo",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 220,
+    "pack": 1
+   },
+   "ean": "7702024689027",
+   "popular": 2.97,
+   "precios": [
+    {
+     "t": "co-jumbo",
+     "p": 11230,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/bebida-achocolatada-con-malta-milo-activ-go-220g-3638498/p",
+     "s": "328881",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 11300,
+     "n": null,
+     "u": "https://www.exito.com/milo-milo-activ-go-220-gr-3175956/p",
+     "s": "3567835",
+     "m": "ean"
+    },
+    {
+     "t": "co-olimpica",
+     "p": 11950,
+     "n": null,
+     "u": "https://www.olimpica.com/bebida-en-polvo-milo-x-220g/p",
+     "s": "2323026",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "avena-quaker-hojuela-original-1-1-kg",
+   "nombre": "Avena Quaker hojuela original 1,1 kg",
+   "marca": "Quaker",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 1100,
+    "pack": 1
+   },
+   "ean": "7702193101313",
+   "popular": 3.05,
+   "precios": [
+    {
+     "t": "co-jumbo",
+     "p": 8230,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/avena-quaker-hjla-original-gtr-mas-contenidox1100g/p",
+     "s": "278109",
+     "m": "ean"
+    },
+    {
+     "t": "co-olimpica",
+     "p": 8990,
+     "n": null,
+     "u": "https://www.olimpica.com/avena-quaker-hojuela-bsa-1100g/p",
+     "s": "2313165",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 9540,
+     "n": null,
+     "u": "https://www.exito.com/avena-en-hojuela-extracontenido-quaker-q1292-3133181/p",
+     "s": "3423348",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "galleta-saltin-rojo-taco-500-g-x5-un",
+   "nombre": "Galleta Saltin Rojo Taco 500 g x5 un.",
+   "marca": "Saltin",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7702025136988",
+   "popular": 2.96,
+   "precios": [
+    {
+     "t": "co-jumbo",
+     "p": 8190,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/galletas-saltin-noel-x-500-gr-x-5-tacos/p",
+     "s": "40662",
+     "m": "ean"
+    },
+    {
+     "t": "co-olimpica",
+     "p": 8340,
+     "n": null,
+     "u": "https://www.olimpica.com/galleta-saltin-rojo-taco-x5-500g/p",
+     "s": "1229836",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 8450,
+     "n": null,
+     "u": "https://www.exito.com/gtarojot-671548/p",
+     "s": "454520",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "galletas-ducales-x-5-tacos-500-g",
+   "nombre": "Galletas Ducales x 5 tacos 500 g",
+   "marca": "Ducales",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7702025149520",
+   "popular": 3.03,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 10720,
+     "n": 13400,
+     "u": "https://www.olimpica.com/galleta-ducales-taco-x5-500g/p",
+     "s": "2312086",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 13850,
+     "n": null,
+     "u": "https://www.exito.com/galleta-taco-x-5-ducales-500-gr-3127001/p",
+     "s": "3401547",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 13850,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/galletas-ducales-x5tacos-x500g-pn/p",
+     "s": "277281",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "galleta-de-limon-festival-403-g",
+   "nombre": "Galleta de Limón Festival 403 g",
+   "marca": "Festival",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 403,
+    "pack": 1
+   },
+   "ean": "7702025103829",
+   "popular": 2.97,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 11150,
+     "n": null,
+     "u": "https://www.olimpica.com/galleta-festival-403-g--limon/p",
+     "s": "565745",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 11900,
+     "n": null,
+     "u": "https://www.exito.com/galleta-rellena-con-crema-sabor-a-limn-x-403-gr-50781/p",
+     "s": "13790",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 11990,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/galleta-de-limon-festival-x-403-g/p",
+     "s": "12785",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "galletas-oreo-cobertura-sabor-a-chocolate-blanco-262-g",
+   "nombre": "Galletas Oreo cobertura sabor a chocolate blanco 262 g",
+   "marca": "Oreo",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 262.4,
+    "pack": 1
+   },
+   "ean": "7622300722470",
+   "popular": 2.93,
+   "precios": [
+    {
+     "t": "co-exito",
+     "p": 15120,
+     "n": 18900,
+     "u": "https://www.exito.com/galleta-white-fudge-oreo-262400-gramo-172743/p",
+     "s": "714819",
+     "m": "ean"
+    },
+    {
+     "t": "co-olimpica",
+     "p": 18990,
+     "n": null,
+     "u": "https://www.olimpica.com/galleta-oreo-nav-white-fudge-262-4-g/p",
+     "s": "854862",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 20790,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/galleta-oreo-white-fudge-x-262-g/p",
+     "s": "51060",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "pan-perro-sin-ajonjoli-bimbo-205-g",
+   "nombre": "Pan perro sin Ajonjolí Bimbo 205 g",
+   "marca": "Bimbo",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 205,
+    "pack": 1
+   },
+   "ean": "7705326019301",
+   "popular": 2.77,
+   "precios": [
+    {
+     "t": "co-jumbo",
+     "p": 4190,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/pan-perro-bimbo-6-und-205g-0475555/p",
+     "s": "23760",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 4300,
+     "n": null,
+     "u": "https://www.exito.com/pan-perro-medias-noches-x6-unidades-616697/p",
+     "s": "529159",
+     "m": "ean"
+    },
+    {
+     "t": "co-olimpica",
+     "p": 4690,
+     "n": null,
+     "u": "https://www.olimpica.com/pan-perro-bimbo-media-noches-6-und-205-g-7705326019301--1566133/p",
+     "s": "1566133",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "chocolatina-jet-mini-leche-6-g-x24-un",
+   "nombre": "Chocolatina Jet Mini Leche 6 g X24 un.",
+   "marca": "Jet",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 144,
+    "pack": 1
+   },
+   "ean": "7702007002683",
+   "popular": 2.71,
+   "precios": [
+    {
+     "t": "co-exito",
+     "p": 18950,
+     "n": null,
+     "u": "https://www.exito.com/chocolates-mini-x-24-und-236474/p",
+     "s": "532015",
+     "m": "ean"
+    },
+    {
+     "t": "co-olimpica",
+     "p": 20590,
+     "n": null,
+     "u": "https://www.olimpica.com/chocolatina-jet-m-leche-6-g-x24/p",
+     "s": "877946",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 20590,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/chocolatina-mini-jet-x-144-g/p",
+     "s": "12969",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "gaseosa-coca-cola-sabor-original-2-5-l-2-un",
+   "nombre": "Gaseosa Coca-Cola Sabor Original 2,5 L 2 un.",
+   "marca": "Coca-Cola",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 5000,
+    "pack": 2
+   },
+   "ean": "7702535024515",
+   "popular": 2.99,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 16050,
+     "n": null,
+     "u": "https://www.olimpica.com/gaseosa-coca-cola-2-5l-x2/p",
+     "s": "2265391",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 16450,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/gaseosa-coca-cola-sabor-original-2-5lt-x-2unds-c-u/p",
+     "s": "260498",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 16500,
+     "n": null,
+     "u": "https://www.exito.com/of-duopack-gaseosa-original-coca-cola-5000-ml-3122148/p",
+     "s": "3381681",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "gaseosa-coca-cola-sabor-original-1-5-l",
+   "nombre": "Gaseosa Coca-Cola Sabor Original 1,5 L",
+   "marca": "Coca-Cola",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1500,
+    "pack": 1
+   },
+   "ean": "7702535024423",
+   "popular": 2.97,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 5560,
+     "n": 6950,
+     "u": "https://www.olimpica.com/gaseosa-coca-cola-original-1-5l/p",
+     "s": "2087831",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 6136,
+     "n": 7670,
+     "u": "https://www.exito.com/bebida-gaseosa-original-316451/p",
+     "s": "1554892",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 6950,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/gaseosa-coca-cola-sabor-original-1-5l/p",
+     "s": "93184",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "gaseosa-colombiana-1-5-l",
+   "nombre": "Gaseosa Colombiana 1,5 L",
+   "marca": "Colombiana",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1500,
+    "pack": 1
+   },
+   "ean": "7707151754952",
+   "popular": 3.02,
+   "precios": [
+    {
+     "t": "co-exito",
+     "p": 3700,
+     "n": 4700,
+     "u": "https://www.exito.com/colombiana-15-litros-963456/p",
+     "s": "840597",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 5690,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/gaseosa-colombiana-pet-x-1500ml-375464/p",
+     "s": "375464",
+     "m": "ean"
+    },
+    {
+     "t": "co-olimpica",
+     "p": 5900,
+     "n": null,
+     "u": "https://www.olimpica.com/gaseosa-postobon-colombiana-1-5l/p",
+     "s": "2329292",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "gaseosa-manzana-postobon-1-5-l",
+   "nombre": "Gaseosa Manzana Postobón 1,5 L",
+   "marca": "Postobón",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1500,
+    "pack": 1
+   },
+   "ean": "7702090029512",
+   "popular": 2.77,
+   "precios": [
+    {
+     "t": "co-exito",
+     "p": 3700,
+     "n": 4700,
+     "u": "https://www.exito.com/manzana-15-litros-963447/p",
+     "s": "836180",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 5590,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/gaseosa-manzana-postobon-pet-x-1500-ml-manzana-0551743/p",
+     "s": "13647",
+     "m": "ean"
+    },
+    {
+     "t": "co-olimpica",
+     "p": 5900,
+     "n": null,
+     "u": "https://www.olimpica.com/gaseosa-postobon-manz-1-5-l/p",
+     "s": "1643910",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "agua-cristal-300-ml-x24-un",
+   "nombre": "Agua Cristal 300 ml X24 un.",
+   "marca": "Cristal",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 7200,
+    "pack": 24
+   },
+   "ean": "7702090044294",
+   "popular": 3.02,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 19900,
+     "n": null,
+     "u": "https://www.olimpica.com/agua-cristal-300ml-x24-un/p",
+     "s": "1527636",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 19990,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/agua-cristal-x24und-x-300ml-c-u/p",
+     "s": "57959",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 20150,
+     "n": null,
+     "u": "https://www.exito.com/agua-ahorra-pack-pet-845228/p",
+     "s": "1140185",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "refresco-hit-100-premium-jugo-de-naranja-tetrapack-x-1-l",
+   "nombre": "Refresco Hit 100% Premium Jugo de naranja Tetrapack x 1 L",
+   "marca": "Hit",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7707133069616",
+   "popular": 2.79,
+   "precios": [
+    {
+     "t": "co-jumbo",
+     "p": 8190,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/refresco-hit-100-premium-jugo-de-naranja-tetrapack-x-1-litro-hit-3669365/p",
+     "s": "358982",
+     "m": "ean"
+    },
+    {
+     "t": "co-olimpica",
+     "p": 8800,
+     "n": null,
+     "u": "https://www.olimpica.com/refresc-hit-buenos-naranja-tetra-1l/p",
+     "s": "2323704",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 8950,
+     "n": null,
+     "u": "https://www.exito.com/hit-buenos-dias-1-litro-398467/p",
+     "s": "224880",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "palito-zenu-salchicha-540-g",
+   "nombre": "Palito Zenú Salchicha 540 g",
+   "marca": "Zenú",
+   "cat": "carnes",
+   "medida": {
+    "tipo": "g",
+    "valor": 540,
+    "pack": 1
+   },
+   "ean": "7701101361535",
+   "popular": 2.71,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 27115,
+     "n": 31900,
+     "u": "https://www.olimpica.com/palito-salchia-zenu-540g/p",
+     "s": "2319412",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 31290,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/palito-zenu-salchicha-540g-310222/p",
+     "s": "310222",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 32550,
+     "n": null,
+     "u": "https://www.exito.com/palitos-salchicha-zenu-540-gr-3158796/p",
+     "s": "3526224",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "jamon-zenu-sandwich-450-g",
+   "nombre": "Jamón Zenú Sandwich 450 g",
+   "marca": "Zenú",
+   "cat": "carnes",
+   "medida": {
+    "tipo": "g",
+    "valor": 450,
+    "pack": 1
+   },
+   "ean": "7701101280645",
+   "popular": 3.05,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 21300,
+     "n": null,
+     "u": "https://www.olimpica.com/jamon-zenu-sanduche-450-g-7701101280645-1149613/p",
+     "s": "1149613",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 21600,
+     "n": null,
+     "u": "https://www.exito.com/jamon-sanduche-x-450g-255284/p",
+     "s": "370434",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 21790,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/jamon-sanduche-zenu-x-450-g/p",
+     "s": "11576",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "detergente-en-polvo-ariel-triple-poder-5-kg-jabon-para-ropa",
+   "nombre": "Detergente en Polvo Ariel Triple Poder 5 kg Jabón para Ropa",
+   "marca": "Ariel",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "g",
+    "valor": 5000,
+    "pack": 1
+   },
+   "ean": "7500435140669",
+   "popular": 3.05,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 42990,
+     "n": 54990,
+     "u": "https://www.olimpica.com/detergente-en-polvo-ariel-triple-poder-para-ropa-blanca-y-de-color-5kg/p",
+     "s": "2029537",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 59800,
+     "n": null,
+     "u": "https://www.exito.com/detergente-regular-p3-llv5-kg-146968/p",
+     "s": "1413539",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 62300,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/detergente-en-polvo-ariel-triple-poder-5kg/p",
+     "s": "71115",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "detergente-polvo-fab-ultra-flash-5-kg",
+   "nombre": "Detergente Polvo Fab Ultra flash 5 kg",
+   "marca": "Fab",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "g",
+    "valor": 5000,
+    "pack": 1
+   },
+   "ean": "7702191164389",
+   "popular": 2.94,
+   "precios": [
+    {
+     "t": "co-exito",
+     "p": 38950,
+     "n": 60700,
+     "u": "https://www.exito.com/detergente-pvo-ultra-fab-5000-gr-3134948/p",
+     "s": "3430343",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 43090,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/detergente-fab-ultra-flash-en-poltvo-5kg-3585513/p",
+     "s": "278103",
+     "m": "ean"
+    },
+    {
+     "t": "co-olimpica",
+     "p": 60090,
+     "n": null,
+     "u": "https://www.olimpica.com/deterg-polv-fab-floral-p-esp-5000gr/p",
+     "s": "2314365",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "lavaplatos-axion-limon-desengrasante-crema-450-g-x2-un",
+   "nombre": "Lavaplatos Axion Limón Desengrasante Crema 450 g X2 un.",
+   "marca": "Axion",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "g",
+    "valor": 900,
+    "pack": 1
+   },
+   "ean": "7702010880797",
+   "popular": 3.02,
+   "precios": [
+    {
+     "t": "co-exito",
+     "p": 9345,
+     "n": 13350,
+     "u": "https://www.exito.com/axion-limon-2-unds-p-especial-x-450-gr-675540/p",
+     "s": "441781",
+     "m": "ean"
+    },
+    {
+     "t": "co-olimpica",
+     "p": 9345,
+     "n": 13350,
+     "u": "https://www.olimpica.com/lavaloza-crema-axion-limon-450g-x2-p-esp-7702010880797--1245291/p",
+     "s": "1245291",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 14490,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/lavaplatos-en-crema-axion-limon-450g-x-2und-0883793/p",
+     "s": "14750",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "blanqueador-clorox-original-botella-3-8-l",
+   "nombre": "Blanqueador Clorox Original Botella 3,8 L",
+   "marca": "Clorox",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "ml",
+    "valor": 3800,
+    "pack": 1
+   },
+   "ean": "7702137624625",
+   "popular": 2.99,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 17650,
+     "n": null,
+     "u": "https://www.olimpica.com/blanq-clorox-regular-3-8-l/p",
+     "s": "14133",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 19090,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/blanqueador-clorox-original-botella-3-8-lt/p",
+     "s": "15094",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 20000,
+     "n": null,
+     "u": "https://www.exito.com/blanqueador-regular-x-3800-ml-517398/p",
+     "s": "865726",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "suavizante-suavitel-cuidado-superior-fresca-primavera-2-3-l",
+   "nombre": "Suavizante Suavitel Cuidado Superior Fresca Primavera 2,3 L",
+   "marca": "Suavitel",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "ml",
+    "valor": 2300,
+    "pack": 1
+   },
+   "ean": "7509546667683",
+   "popular": 3.03,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 19990,
+     "n": null,
+     "u": "https://www.olimpica.com/suavisante-suavitel-fresca-primavera-2-3l-7509546667683-2173640/p",
+     "s": "2173640",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 19990,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/suavizante-suavitel-cuidado-superior-fresca-primavera-2-3-lt-3422426/p",
+     "s": "141343",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 20200,
+     "n": null,
+     "u": "https://www.exito.com/suavizante-fresca-primavera-colgate-61010510-3004054/p",
+     "s": "3006256",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "papel-higienico-familia-acolchamax-megarollo-12-rollos",
+   "nombre": "Papel higiénico Familia Acolchamax megarollo 12 rollos",
+   "marca": "Familia",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "un",
+    "valor": 12,
+    "pack": 1
+   },
+   "ean": "7702026148492",
+   "popular": 2.94,
+   "precios": [
+    {
+     "t": "co-exito",
+     "p": 22200,
+     "n": 29600,
+     "u": "https://www.exito.com/papel-acolchamax-mega-familia-3552-mts-3117835/p",
+     "s": "3373997",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 26000,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/papelhig-familia-acolchamax-meg-x12rl-x29-64m-c-u/p",
+     "s": "260500",
+     "m": "ean"
+    },
+    {
+     "t": "co-olimpica",
+     "p": 28900,
+     "n": null,
+     "u": "https://www.olimpica.com/p-higuienico-familia-acmax-mega-ca-29-6m-x12/p",
+     "s": "2303890",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "papel-higienico-scott-cuidado-completo-triple-hoja-12-rollos",
+   "nombre": "Papel Higiénico Scott Cuidado Completo Triple Hoja 12 rollos",
+   "marca": "Scott",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "m",
+    "valor": 360,
+    "pack": 12
+   },
+   "ean": "7702425485488",
+   "popular": 2.91,
+   "precios": [
+    {
+     "t": "co-exito",
+     "p": 18120,
+     "n": 22650,
+     "u": "https://www.exito.com/papel-scott-triple-hoja-cuidado-12-unidad-3206441/p",
+     "s": "3678550",
+     "m": "ean"
+    },
+    {
+     "t": "co-olimpica",
+     "p": 22650,
+     "n": null,
+     "u": "https://www.olimpica.com/p-hig-scott-tri-hoj-30m-x12-unidades/p",
+     "s": "2329418",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 22650,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/papel-higienico-scott-cuidado-completo-triple-hoja-12-rollos-365961/p",
+     "s": "365961",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "papel-higienico-suave-gold-triple-hoja-12-un-x32m",
+   "nombre": "Papel higiénico Suave Gold triple hoja 12 un. x32m",
+   "marca": "Suave",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "m",
+    "valor": 384,
+    "pack": 12
+   },
+   "ean": "7702120012743",
+   "popular": 2.77,
+   "precios": [
+    {
+     "t": "co-exito",
+     "p": 28950,
+     "n": 35900,
+     "u": "https://www.exito.com/papel-higienico-triple-hoja-suave-gold-soft-care-384-mts-3103604/p",
+     "s": "3333394",
+     "m": "ean"
+    },
+    {
+     "t": "co-olimpica",
+     "p": 35900,
+     "n": null,
+     "u": "https://www.olimpica.com/papel-higienico-suave-gold-triple-hoja-32-metros-x-12-unds/p",
+     "s": "2297416",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 35900,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/papel-higienico-suave-gold-trip-hoja-x12rolx32mc-u/p",
+     "s": "247686",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "servilleta-familia-x200-un",
+   "nombre": "Servilleta Familia X200 un.",
+   "marca": "Familia",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "un",
+    "valor": 200,
+    "pack": 1
+   },
+   "ean": "7702026020507",
+   "popular": 2.99,
+   "precios": [
+    {
+     "t": "co-exito",
+     "p": 10700,
+     "n": null,
+     "u": "https://www.exito.com/servilletas-familia-acolchamax-normal-x-200-und-844332/p",
+     "s": "682723",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 10990,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/servilletas-familia-acolchamax-normal-x200/p",
+     "s": "12586",
+     "m": "ean"
+    },
+    {
+     "t": "co-olimpica",
+     "p": 11600,
+     "n": null,
+     "u": "https://www.olimpica.com/servilleta-familia-x-200-7702026020507--371079/p",
+     "s": "371079",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "crema-dental-colgate-triple-accion-125-ml-x3-un",
+   "nombre": "Crema Dental Colgate Triple Acción 125 ml X3 un.",
+   "marca": "Colgate",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "ml",
+    "valor": 375,
+    "pack": 1
+   },
+   "ean": "7509546652016",
+   "popular": 3.05,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 23317,
+     "n": 31090,
+     "u": "https://www.olimpica.com/crem-dent-colgate-tripl-accion-125ml--x3/p",
+     "s": "2118376",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 31090,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/crema-dental-colgate-triple-accion-125ml-x3-und/p",
+     "s": "103805",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 32000,
+     "n": null,
+     "u": "https://www.exito.com/crema-triple-accion-x3und-981291/p",
+     "s": "1621155",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "shampoo-savital-multivitaminas-510-ml",
+   "nombre": "Shampoo Savital Multivitaminas 510 ml",
+   "marca": "Savital",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "ml",
+    "valor": 510,
+    "pack": 1
+   },
+   "ean": "7702006208420",
+   "popular": 2.74,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 15675,
+     "n": 20900,
+     "u": "https://www.olimpica.com/savital--shampoo--multivitaminas--510ml/p",
+     "s": "2309684",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 17050,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/shampoo-savital-multivitaminas-sabila-x510ml/p",
+     "s": "298118",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 19300,
+     "n": null,
+     "u": "https://www.exito.com/shampoo-multivitaminas-y-sabila-savital-510-ml-3131757/p",
+     "s": "3417519",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "jabon-antibacterial-protex-avena-110-g-x3-un",
+   "nombre": "Jabón Antibacterial Protex Avena 110 g X3 un.",
+   "marca": "Protex",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "g",
+    "valor": 330,
+    "pack": 1
+   },
+   "ean": "7702010920615",
+   "popular": 3.02,
+   "precios": [
+    {
+     "t": "co-exito",
+     "p": 9200,
+     "n": null,
+     "u": "https://www.exito.com/jabon-avena-barra-x3-unds-protex-330-gr-3040864/p",
+     "s": "3105415",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 12160,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/jabon-antibacterial-protex-avena-110g-x3-und/p",
+     "s": "182837",
+     "m": "ean"
+    },
+    {
+     "t": "co-olimpica",
+     "p": 13050,
+     "n": null,
+     "u": "https://www.olimpica.com/jab-protex-avena-110g-x3/p",
+     "s": "2226779",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "desodorante-rexona-barra-women-soft-clinical-48-g",
+   "nombre": "Desodorante Rexona Barra Women Soft Clinical 48 g",
+   "marca": "Rexona",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "g",
+    "valor": 48,
+    "pack": 1
+   },
+   "ean": "79400052926",
+   "popular": 2.79,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 24000,
+     "n": null,
+     "u": "https://www.olimpica.com/desodorante-rexona-barra-women-soft-clinical-48g-79400052926--1594290/p",
+     "s": "1594290",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 27500,
+     "n": null,
+     "u": "https://www.exito.com/desodorante-rexona-clinical-cream-women-x-48-gr-111798/p",
+     "s": "202181",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 27990,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/desodorante-rexona-clinical-women-x48grs/p",
+     "s": "15928",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "panal-winny-pants-etapa-5-x30-un",
+   "nombre": "Pañal Winny Pants Etapa 5 X30 un.",
+   "marca": "Winny",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "un",
+    "valor": 30,
+    "pack": 1
+   },
+   "ean": "7701021116666",
+   "popular": 2.94,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 45992,
+     "n": 57490,
+     "u": "https://www.olimpica.com/panal-winny-pants-etapa-5-x-30-unidades-7701021116666--2167110/p",
+     "s": "2167110",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 57200,
+     "n": null,
+     "u": "https://www.exito.com/panales-pants-etapa-5-winny-30-unidad-3003704/p",
+     "s": "3005885",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 57490,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/panales-winny-panst-etapa-5-xxg-x30und-3427544/p",
+     "s": "145428",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "dog-chow-adulto-todos-tamanos-2-kg",
+   "nombre": "Dog Chow Adulto Todos Tamaños 2 kg",
+   "marca": "Dog Chow",
+   "cat": "mascotas",
+   "medida": {
+    "tipo": "g",
+    "valor": 2000,
+    "pack": 1
+   },
+   "ean": "7702521047238",
+   "popular": 2.97,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 19492,
+     "n": 25990,
+     "u": "https://www.olimpica.com/alim-perro-dog-chow-adult-nutr-2kg/p",
+     "s": "2343036",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 24990,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/dog-chow-adulto-todos-tamanos-2kg-431159/p",
+     "s": "431159",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 26000,
+     "n": null,
+     "u": "https://www.exito.com/alimento-para-perro-purina-dog-chow-todos-los-tamanos-2000-gr-3250400/p",
+     "s": "3839380",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "alimento-humedo-para-gatos-felix-pescado-y-atun-en-salsa-156-g",
+   "nombre": "Alimento húmedo para gatos Felix pescado y atún en salsa 156 g",
+   "marca": "Felix",
+   "cat": "mascotas",
+   "medida": {
+    "tipo": "g",
+    "valor": 156,
+    "pack": 1
+   },
+   "ean": "50000290598",
+   "popular": 2.72,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 4342,
+     "n": 5790,
+     "u": "https://www.olimpica.com/alimento-humedo-gatos-adulto-felix-pate-pescado-atun-lata-x-156-g-50000290598--910171/p",
+     "s": "910171",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 4632,
+     "n": 5790,
+     "u": "https://www.jumbocolombia.com/alimento-humedo-para-gato-lt-x-156g-felix-originalpez-atun/p",
+     "s": "5466",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 5660,
+     "n": null,
+     "u": "https://www.exito.com/felix-pate-pescado-y-atun-x-156-gr-273207/p",
+     "s": "922460",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "aceite-premier-de-oliva-extra-virgen-250-ml",
+   "nombre": "Aceite Premier de Oliva Extra Virgen 250 ml",
+   "marca": "Premier",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "ml",
+    "valor": 250,
+    "pack": 1
+   },
+   "ean": "7701018065854",
+   "popular": 2.44,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 21637,
+     "n": 28850,
+     "u": "https://www.olimpica.com/aceite-oliva-premier-e-virg-250-ml/p",
+     "s": "1440758",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 28370,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/aceite-de-oliva-extra-virgen-premier-x-250ml/p",
+     "s": "22340",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 29000,
+     "n": null,
+     "u": "https://www.exito.com/aceite-de-oliva-premier-250-ml-3152379/p",
+     "s": "3498352",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "vinagreta-aderezos-original-270-g",
+   "nombre": "Vinagreta Aderezos Original 270 g",
+   "marca": "Aderezos",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 270,
+    "pack": 1
+   },
+   "ean": "7702889000746",
+   "popular": 2.21,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 9360,
+     "n": 11700,
+     "u": "https://www.olimpica.com/vinagreta-aderezos-270-g-7702889000746--695106/p",
+     "s": "695106",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 11200,
+     "n": null,
+     "u": "https://www.exito.com/vinagreta-original-x-270-gr-783769/p",
+     "s": "103149",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 11890,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/salsa-aderezos-vinagreta-x-270-g/p",
+     "s": "21474",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "sopa-instantanea-aji-no-men-con-fideos-y-pollo-80-g",
+   "nombre": "Sopa instantánea Aji-No-Men con fideos y pollo 80 g",
+   "marca": "Aji-No-Men",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 80,
+    "pack": 1
+   },
+   "ean": "7754487001687",
+   "popular": 3.02,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 2617,
+     "n": 3490,
+     "u": "https://www.olimpica.com/sopa-instantanea-ajinomen-fideo-pollo-80g-7754487001687--1224680/p",
+     "s": "1224680",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 3560,
+     "n": null,
+     "u": "https://www.exito.com/sopa-instantanea-fideos-y-pollo-432229/p",
+     "s": "28386",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 3630,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/sopa-instantanea-con-fideos-pollo-ajinomen-x-80g/p",
+     "s": "21969",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "leche-condensada-la-lechera-320-g",
+   "nombre": "Leche condensada La Lechera 320 g",
+   "marca": "La Lechera",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 320,
+    "pack": 1
+   },
+   "ean": "7702024075011",
+   "popular": 2.91,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 7720,
+     "n": 9650,
+     "u": "https://www.olimpica.com/leche-condensada-la-lechera-econo-pack-320-g-7702024075011--1544579/p",
+     "s": "1544579",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 9530,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/leche-condensada-la-lechera-doypack-x-320-g/p",
+     "s": "58731",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 9920,
+     "n": null,
+     "u": "https://www.exito.com/leche-condensada-la-lechera-econopack-bolsa-x-320-gr-929405/p",
+     "s": "1301115",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "leche-alpina-deslactosada-1-l-x4-un",
+   "nombre": "Leche Alpina Deslactosada 1 L X4 un.",
+   "marca": "Alpina",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "ml",
+    "valor": 4000,
+    "pack": 4
+   },
+   "ean": "7702001027576",
+   "popular": 2.66,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 26632,
+     "n": 33290,
+     "u": "https://www.olimpica.com/leche-uht-alpina-deslactosada-caja-1-l-x4-7702001027576-840249/p",
+     "s": "840249",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 33290,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/leche-deslactosada-alpina-x-4und-x-1000cm3/p",
+     "s": "23517",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 34450,
+     "n": null,
+     "u": "https://www.exito.com/leche-deslactosada-paq-x-4-unidades-x-1-litro-cu-98821/p",
+     "s": "224181",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "yogur-alpina-150-g-x-5",
+   "nombre": "Yogur Alpina 150 g x 5",
+   "marca": "Alpina",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 750,
+    "pack": 5
+   },
+   "ean": "7702001050420",
+   "popular": 2.94,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 11640,
+     "n": 14550,
+     "u": "https://www.olimpica.com/yogur-alpina-150-g-x-5-7702001050420-742594/p",
+     "s": "742594",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 14500,
+     "n": null,
+     "u": "https://www.exito.com/yogurt-pack-x5-unidades-x-150-gr-3669/p",
+     "s": "299167",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 14500,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/yogur-alpina-150g-x-5-0609408/p",
+     "s": "22695",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "yogur-griego-alpina-natural-1-kg",
+   "nombre": "Yogur griego Alpina natural 1 kg",
+   "marca": "Alpina",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7702001163892",
+   "popular": 2.93,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 30712,
+     "n": 38390,
+     "u": "https://www.olimpica.com/yogur-alpina-griego-natural-1000g/p",
+     "s": "2288373",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 40750,
+     "n": null,
+     "u": "https://www.exito.com/yogurt-griego-sabor-natural-alpina-942-ml-3096359/p",
+     "s": "3310419",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 41690,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/yogur-griego-alpina-natural-1000g-3547530/p",
+     "s": "241948",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "queso-colanta-crema-400-g",
+   "nombre": "Queso Colanta Crema 400 g",
+   "marca": "Colanta",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 400,
+    "pack": 1
+   },
+   "ean": "7702129025157",
+   "popular": 3.02,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 9760,
+     "n": 12200,
+     "u": "https://www.olimpica.com/qso-colanta-crem-400-g/p",
+     "s": "80788",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 11000,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/queso-crema-colanta-x-400g/p",
+     "s": "24147",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 12600,
+     "n": null,
+     "u": "https://www.exito.com/queso-crema-x-400g-101497/p",
+     "s": "895557",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "queso-colanta-crema-230-g",
+   "nombre": "Queso Colanta Crema 230 g",
+   "marca": "Colanta",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 230,
+    "pack": 1
+   },
+   "ean": "7702129025201",
+   "popular": 2.99,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 5432,
+     "n": 6790,
+     "u": "https://www.olimpica.com/qso-crem-colanta-230-g/p",
+     "s": "80787",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 6086,
+     "n": 7160,
+     "u": "https://www.exito.com/queso-crema-x-230g-101525/p",
+     "s": "896135",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 7540,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/queso-crema-colanta-x-230g/p",
+     "s": "24148",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "mantequilla-alpina-con-sal-250-g",
+   "nombre": "Mantequilla Alpina con sal 250 g",
+   "marca": "Alpina",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 250,
+    "pack": 1
+   },
+   "ean": "7702001020393",
+   "popular": 3,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 15880,
+     "n": 19850,
+     "u": "https://www.olimpica.com/mantequilla-alpina-con-sal-250-g-7702001020393-595913/p",
+     "s": "595913",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 21100,
+     "n": null,
+     "u": "https://www.exito.com/mantequilla-c-sal-752444/p",
+     "s": "1054130",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 23590,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/mantequilla-alpina-con-sal-250g-0008275/p",
+     "s": "49078",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "gelatina-boggy-fresa-108-g-x4",
+   "nombre": "Gelatina Boggy fresa 108 g x4",
+   "marca": "Boggy",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 432,
+    "pack": 4
+   },
+   "ean": "7702001117017",
+   "popular": 2.52,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 8236,
+     "n": 9690,
+     "u": "https://www.olimpica.com/gelatina-boggy-fresa-108g-x4-7702001117017-1366501/p",
+     "s": "1366501",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 9520,
+     "n": null,
+     "u": "https://www.exito.com/gelatina-fresa-vaso-fourpack-740517/p",
+     "s": "1027839",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 9690,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/gelatina-boggy-fresa-108g-x4-0956932/p",
+     "s": "42781",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "galletas-navidad-noel-bolsa-200-g",
+   "nombre": "Galletas Navidad Noel Bolsa 200 g",
+   "marca": "Noel",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 200,
+    "pack": 1
+   },
+   "ean": "7702025150168",
+   "popular": 2.93,
+   "precios": [
+    {
+     "t": "co-exito",
+     "p": 3893,
+     "n": 5990,
+     "u": "https://www.exito.com/galleta-noel-bolsa-200-gr-3183799/p",
+     "s": "3594403",
+     "m": "ean"
+    },
+    {
+     "t": "co-olimpica",
+     "p": 6050,
+     "n": null,
+     "u": "https://www.olimpica.com/galleta-noel-navidad-bs-200g/p",
+     "s": "2324313",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 6690,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/galletas-navidad-noel-bolsa-200g-340636/p",
+     "s": "340636",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "galleta-waffer-noel-432-g-vainilla",
+   "nombre": "Galleta Waffer Noel 432 g Vainilla",
+   "marca": "Noel",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 432,
+    "pack": 1
+   },
+   "ean": "7702025186440",
+   "popular": 2.86,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 8312,
+     "n": 10390,
+     "u": "https://www.olimpica.com/galleta-waffer-noel-432-g--vainil/p",
+     "s": "1071502",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 9800,
+     "n": null,
+     "u": "https://www.exito.com/galleta-wafer-de-vainilla-x-490-gr-347086/p",
+     "s": "522833",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 9940,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/galletas-vainilla-wafer-noel-x-432-g/p",
+     "s": "12792",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "milo-nuggets-con-chocolate-40-g",
+   "nombre": "Milo Nuggets con chocolate 40 g",
+   "marca": "Milo",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 40,
+    "pack": 1
+   },
+   "ean": "7702024056010",
+   "popular": 2.58,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 4500,
+     "n": null,
+     "u": "https://www.olimpica.com/chocolate-milo-nugget-sobre-40-g-7702024056010--503274/p",
+     "s": "503274",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 4780,
+     "n": null,
+     "u": "https://www.exito.com/milo-nuggets-1und-744556/p",
+     "s": "578801",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 5190,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/milo-nuggets-trozos-con-malta-cubiertos-sabor-chocolate-40g-0127186/p",
+     "s": "13000",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "cereal-kelloggs-zucaritas-610-g",
+   "nombre": "Cereal Kelloggs Zucaritas 610 g",
+   "marca": "Zucaritas",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 610,
+    "pack": 1
+   },
+   "ean": "7702103123565",
+   "popular": 2.96,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 28900,
+     "n": null,
+     "u": "https://www.olimpica.com/zucaritas-610gr/p",
+     "s": "2319188",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 28990,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/cereal-zucaritas-x610g/p",
+     "s": "310025",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 29950,
+     "n": null,
+     "u": "https://www.exito.com/hojuelas-maiz-azucaradas-zucaritas-610-gr-3157053/p",
+     "s": "3518883",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "papas-fritas-pringles-crema-y-cebolla-124-g",
+   "nombre": "Papas Fritas Pringles Crema y Cebolla 124 g",
+   "marca": "Pringles",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 124,
+    "pack": 1
+   },
+   "ean": "38000184949",
+   "popular": 2.47,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 12700,
+     "n": null,
+     "u": "https://www.olimpica.com/pringles-crema---cebolla-124gr/p",
+     "s": "1499020",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 15300,
+     "n": null,
+     "u": "https://www.exito.com/papas-crema-y-cebolla-901874/p",
+     "s": "1252939",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 15300,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/papas-pringles-crema-cebolla-x-124-gr/p",
+     "s": "58642",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "te-en-polvo-suntea-durazno-rinde-2-l-12-g",
+   "nombre": "Te en Polvo Suntea Durazno Rinde 2 L 12 g",
+   "marca": "Suntea",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "ml",
+    "valor": 2000,
+    "pack": 1
+   },
+   "ean": "7702354955373",
+   "popular": 2.63,
+   "precios": [
+    {
+     "t": "co-jumbo",
+     "p": 1490,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/te-en-polvo-suntea-durazno-rinde-2lt-x12grs/p",
+     "s": "310002",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 1630,
+     "n": null,
+     "u": "https://www.exito.com/mezcla-polvo-bebida-durazno-suntea-12-gr-3159887/p",
+     "s": "3529496",
+     "m": "ean"
+    },
+    {
+     "t": "co-olimpica",
+     "p": 1660,
+     "n": null,
+     "u": "https://www.olimpica.com/te-suntea-durazno-2l-12g/p",
+     "s": "2320308",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "cafe-tostao-selecto-454-g",
+   "nombre": "Café Tostao Selecto 454 g",
+   "marca": "Tostao",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 454,
+    "pack": 1
+   },
+   "ean": "7708024204611",
+   "popular": 2.99,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 18480,
+     "n": 26400,
+     "u": "https://www.olimpica.com/cafe-tostao-selecto-454g/p",
+     "s": "2322784",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 21990,
+     "n": null,
+     "u": "https://www.exito.com/cafe-tostao-tostado-y-molido-454-gr-3178996/p",
+     "s": "3576787",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 27890,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/cafe-tostao-selectotostado-molido-x454grs/p",
+     "s": "331861",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "bebida-energizante-amper-mango-473-ml",
+   "nombre": "Bebida Energizante Amper Mango 473 ml",
+   "marca": "Amper",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 473,
+    "pack": 1
+   },
+   "ean": "7702354959401",
+   "popular": 2.65,
+   "precios": [
+    {
+     "t": "co-jumbo",
+     "p": 2990,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/bebida-energizante-amper-mango-x473ml-411848/p",
+     "s": "411848",
+     "m": "ean"
+    },
+    {
+     "t": "co-olimpica",
+     "p": 3000,
+     "n": null,
+     "u": "https://www.olimpica.com/beb-energizante-amper-mango-lata-473ml/p",
+     "s": "2340517",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 3120,
+     "n": null,
+     "u": "https://www.exito.com/bebida-amper-energizante-mango-473-ml-3236846/p",
+     "s": "3789360",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "agua-saborizada-brisa-con-gas-manzana-1-5-l",
+   "nombre": "Agua Saborizada Brisa con Gas Manzana 1,5 L",
+   "marca": "Brisa",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1500,
+    "pack": 1
+   },
+   "ean": "7702535027868",
+   "popular": 3.03,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 2975,
+     "n": 4250,
+     "u": "https://www.olimpica.com/agua-brisa-saborizada-manzana-15l-7702535027868-2172933/p",
+     "s": "2172933",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 3337,
+     "n": 4450,
+     "u": "https://www.exito.com/bebida-saborizada-manzana-brisa-1500-mililitro-3002638/p",
+     "s": "3003705",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 4480,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/agua-saborizada-brisa-con-gas-manzana-1-5l/p",
+     "s": "151439",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "jugo-frutto-naranja-1-l",
+   "nombre": "Jugo Frutto Naranja 1 L",
+   "marca": "Frutto",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7702001158072",
+   "popular": 2.52,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 8542,
+     "n": 10050,
+     "u": "https://www.olimpica.com/jugo-futto-naranja-1000ml-7702001158072-2178700/p",
+     "s": "2178700",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 10400,
+     "n": null,
+     "u": "https://www.exito.com/jugo-naranja-frutto-1000-mililitro-3009775/p",
+     "s": "3014125",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 12390,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/jugo-frutto-naranja-100--natural-bolsa-x1l/p",
+     "s": "151430",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "gaseosa-coca-cola-zero-1-5-l",
+   "nombre": "Gaseosa Coca-Cola Zero 1,5 L",
+   "marca": "Coca-Cola",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1500,
+    "pack": 1
+   },
+   "ean": "7702535011799",
+   "popular": 2.91,
+   "precios": [
+    {
+     "t": "co-exito",
+     "p": 5352,
+     "n": 6690,
+     "u": "https://www.exito.com/coca-cola-zero-1500-ml-594203/p",
+     "s": "185260",
+     "m": "ean"
+    },
+    {
+     "t": "co-olimpica",
+     "p": 5850,
+     "n": null,
+     "u": "https://www.olimpica.com/gaseosa-coca-cola-zero-15-l-7702535011799-697667/p",
+     "s": "697667",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 7490,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/gaseosa-coca-cola-zero-1-5l/p",
+     "s": "11750",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "salchicha-zenu-duo-viena-300-g",
+   "nombre": "Salchicha Zenú Dúo Viena 300 g",
+   "marca": "Zenú",
+   "cat": "carnes",
+   "medida": {
+    "tipo": "g",
+    "valor": 300,
+    "pack": 1
+   },
+   "ean": "7701101363713",
+   "popular": 2.65,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 8245,
+     "n": 16490,
+     "u": "https://www.olimpica.com/salchicha-zenu-viena-nav-duo-300g/p",
+     "s": "2349929",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 12375,
+     "n": 16500,
+     "u": "https://www.exito.com/duo-viena-navidad-x300g-zenu-salchicha-duo-viena-farolitos-300-gr-3271172/p",
+     "s": "3915713",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 16990,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/salchicha-zenu-duo-viena-300g-465828/p",
+     "s": "465828",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "jamon-zenu-sandwich-230-g",
+   "nombre": "Jamón Zenú Sandwich 230 g",
+   "marca": "Zenú",
+   "cat": "carnes",
+   "medida": {
+    "tipo": "g",
+    "valor": 230,
+    "pack": 1
+   },
+   "ean": "7701101280638",
+   "popular": 3,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 10300,
+     "n": null,
+     "u": "https://www.olimpica.com/jamon-zenu-sanduche-230-g-7701101280638-1149617/p",
+     "s": "1149617",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 10690,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/jamon-sanduche-zenu-x-230-gr/p",
+     "s": "11575",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 10700,
+     "n": null,
+     "u": "https://www.exito.com/jamon-sanduche-x-230g-257904/p",
+     "s": "179680",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "helado-popsy-vainilla-gourmet-600-g",
+   "nombre": "Helado Popsy Vainilla Gourmet 600 g",
+   "marca": "Popsy",
+   "cat": "carnes",
+   "medida": {
+    "tipo": "g",
+    "valor": 600,
+    "pack": 1
+   },
+   "ean": "7705890010445",
+   "popular": 2.32,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 42900,
+     "n": null,
+     "u": "https://www.olimpica.com/helado-popsy-suppremium-600-g-vainilla-7705890010445-159149/p",
+     "s": "159149",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 43450,
+     "n": null,
+     "u": "https://www.exito.com/vainilla-gourmet-lt-590616/p",
+     "s": "729792",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 45290,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/helado-popsy-vainilla-gourmet-x-1-litro/p",
+     "s": "23041",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "servilleta-familia-acolchamax-normal-x100-un",
+   "nombre": "Servilleta Familia Acolchamax Normal X100 un.",
+   "marca": "Familia",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "un",
+    "valor": 100,
+    "pack": 1
+   },
+   "ean": "7702026020156",
+   "popular": 2.89,
+   "precios": [
+    {
+     "t": "co-jumbo",
+     "p": 5790,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/servilleta-familia-normal-100-und-12582/p",
+     "s": "12582",
+     "m": "ean"
+    },
+    {
+     "t": "co-olimpica",
+     "p": 6300,
+     "n": null,
+     "u": "https://www.olimpica.com/servilleta-familia-100-un-7702026020156--22277/p",
+     "s": "22277",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 6370,
+     "n": null,
+     "u": "https://www.exito.com/servilletas-familia-acolchamax-normal-x-100-und-51068/p",
+     "s": "13977",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "toalla-de-papel-desechable-scott-mega-absorb-2-rollos",
+   "nombre": "Toalla de Papel Desechable Scott Mega Absorb 2 rollos",
+   "marca": "Scott",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "un",
+    "valor": 2,
+    "pack": 1
+   },
+   "ean": "7702425014374",
+   "popular": 2.63,
+   "precios": [
+    {
+     "t": "co-exito",
+     "p": 19912,
+     "n": 26550,
+     "u": "https://www.exito.com/of-toalla-cocina-mega-absorb-scott-2-und-3072641/p",
+     "s": "3214862",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 25390,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/toalla-de-papel-desechable-scott-mega-absorb-2-rollos-135h-3522944/p",
+     "s": "218693",
+     "m": "ean"
+    },
+    {
+     "t": "co-olimpica",
+     "p": 26250,
+     "n": null,
+     "u": "https://www.olimpica.com/toalla-scott-pap-mega-abs-135h-x2un-p-es/p",
+     "s": "2271674",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "insecticida-raid-aerosol-mata-insectos-voladores-400-ml",
+   "nombre": "Insecticida Raid aerosol mata insectos voladores 400 ml",
+   "marca": "Raid",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "ml",
+    "valor": 400,
+    "pack": 1
+   },
+   "ean": "7501032926168",
+   "popular": 2.96,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 16900,
+     "n": null,
+     "u": "https://www.olimpica.com/insect-raid-elimina-volador-400ml/p",
+     "s": "2141284",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 16900,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/insecticida-raid-zancudos-moscas-x400cm3/p",
+     "s": "119401",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 19900,
+     "n": null,
+     "u": "https://www.exito.com/insecticida-elimi-volador-raid-400-mililitro-125514/p",
+     "s": "1729809",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "limpiavidrios-bufalo-kristal-500-ml",
+   "nombre": "Limpiavidrios Búfalo kristal 500 ml",
+   "marca": "Búfalo",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "ml",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7702377584208",
+   "popular": 2.82,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 5990,
+     "n": null,
+     "u": "https://www.olimpica.com/l-vidrio-bufalo-kristal-500ml/p",
+     "s": "2077449",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 7670,
+     "n": null,
+     "u": "https://www.exito.com/limpiavidrios-x-500-ml-232360/p",
+     "s": "1543053",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 7890,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/limpiavidrios-bufalo-kristal-x500ml/p",
+     "s": "277493",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "acondicionador-alma-de-romero-argan-500-ml",
+   "nombre": "Acondicionador Alma de Romero Argan 500 ml",
+   "marca": "Alma de Romero",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "ml",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7702354961459",
+   "popular": 2.24,
+   "precios": [
+    {
+     "t": "co-jumbo",
+     "p": 24990,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/acondicionador-alma-de-romero-argan-x500ml-437128/p",
+     "s": "437128",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 25250,
+     "n": null,
+     "u": "https://www.exito.com/acondicionador-alma-de-romero-anticaida-crec-argan-500-ml-3261139/p",
+     "s": "3876561",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "enjuague-bucal-listerine-coolmint-frescura-intensa-500-ml",
+   "nombre": "Enjuague Bucal Listerine Coolmint Frescura Intensa 500 ml",
+   "marca": "Listerine",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "ml",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7702035432339",
+   "popular": 3,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 26800,
+     "n": null,
+     "u": "https://www.olimpica.com/enjuague-bucal-listerine-cool-mint-500-ml-7702035432339/p",
+     "s": "95695",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 28350,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/enjuague-bucal-listerine-r-coolmint-frescura-intensa-500ml-0010056/p",
+     "s": "15716",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 28650,
+     "n": null,
+     "u": "https://www.exito.com/enjuague-bucal-listerine-coolmint-x-500ml-684710/p",
+     "s": "761212",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "toallitas-humedas-huggies-manitos-y-carita-desechables-80-un",
+   "nombre": "Toallitas Húmedas Huggies Manitos y Carita Desechables 80 un.",
+   "marca": "Huggies",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "un",
+    "valor": 80,
+    "pack": 1
+   },
+   "ean": "7702425804821",
+   "popular": 2.66,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 7417,
+     "n": 9890,
+     "u": "https://www.olimpica.com/toalla-hum-huggies-manitos-y-carit-x8/p",
+     "s": "2158346",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 9690,
+     "n": null,
+     "u": "https://www.exito.com/paitos-manitos-y-caritas-huggies-80-unidad-15441/p",
+     "s": "1742604",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 9890,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/toallitas-humedas-huggies-manitos-y-carita-desechables-80u-3402243/p",
+     "s": "123231",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "desodorante-rexona-v8-aerosol-hombre-90-g-x2-un",
+   "nombre": "Desodorante Rexona V8 Aerosol Hombre 90 g X2 un.",
+   "marca": "Rexona",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "g",
+    "valor": 178,
+    "pack": 1
+   },
+   "ean": "7702006200981",
+   "popular": 2.72,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 25990,
+     "n": null,
+     "u": "https://www.olimpica.com/desodorante--aerosol-hombre-rexona-v8-90g--150ml---2-unidades-de-90g-c-u---oferta-/p",
+     "s": "1370059",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 34000,
+     "n": null,
+     "u": "https://www.exito.com/of-desodorante-aerosol-v8-771034/p",
+     "s": "1095415",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 34000,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/desodorante-antitranspirante-rexona-men-motion-v8-x2-und-x150-ml/p",
+     "s": "44421",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "toallas-femeninas-kotex-comfort-y-proteccion-maxi-24-un",
+   "nombre": "Toallas Femeninas Kotex Comfort y Protección Maxi 24 un.",
+   "marca": "Kotex",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "un",
+    "valor": 24,
+    "pack": 1
+   },
+   "ean": "7702425698345",
+   "popular": 2.93,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 12600,
+     "n": null,
+     "u": "https://www.olimpica.com/toallas-kotex-femeninas-m-pack-x24-p-esp/p",
+     "s": "2347234",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 13090,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/toallas-femeninas-kotex-comfort-y-proteccion-maxi-24-unidades-436366/p",
+     "s": "436366",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 13100,
+     "n": null,
+     "u": "https://www.exito.com/precio-especial-toallas-kotex-confortproteccion-24-und-3257548/p",
+     "s": "3864310",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "crema-hidratante-cerave-para-piel-seca-454-g",
+   "nombre": "Crema Hidratante CeraVe para Piel Seca 454 g",
+   "marca": "CeraVe",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "g",
+    "valor": 454,
+    "pack": 1
+   },
+   "ean": "3337875597388",
+   "popular": 1.61,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 117850,
+     "n": null,
+     "u": "https://www.olimpica.com/cerave-crema-hidratante-x-454-gr/p",
+     "s": "2245041",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 117900,
+     "n": null,
+     "u": "https://www.exito.com/crema-hidratante---cerave-123697126/p",
+     "s": "123699550",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "protector-solar-pond-s-facial-fps-50-40-g",
+   "nombre": "Protector Solar Pond's Facial FPS 50 40 g",
+   "marca": "Pond's",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "g",
+    "valor": 40,
+    "pack": 1
+   },
+   "ean": "7506306254916",
+   "popular": 2.36,
+   "precios": [
+    {
+     "t": "co-jumbo",
+     "p": 62090,
+     "n": null,
+     "u": "https://www.jumbocolombia.com/protector-solar-ponds-facial-milag-50fps-40g-384714/p",
+     "s": "384714",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 62600,
+     "n": null,
+     "u": "https://www.exito.com/crema-facial-ponds-uso-diario-40-gr-3215652/p",
+     "s": "3713488",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "arena-unikat-para-gatos-lavanda-4-kg",
+   "nombre": "Arena Unikat para Gatos Lavanda 4 kg",
+   "marca": "Unikat",
+   "cat": "mascotas",
+   "medida": {
+    "tipo": "g",
+    "valor": 4000,
+    "pack": 1
+   },
+   "ean": "7702084057422",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 11475,
+     "n": 15300,
+     "u": "https://www.olimpica.com/arena-unikat-p-gatos-lavanda-4kg/p",
+     "s": "2315685",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 16600,
+     "n": null,
+     "u": "https://www.exito.com/arena-gato-3-super-poderes-lavanda-unikat-arena-unikat-aroma-lavand-4kg-6und-3144218/p",
+     "s": "3470333",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "alimento-para-gato-felix-salmon-trocitos-jugosos-85-g",
+   "nombre": "Alimento para Gato Felix Salmón Trocitos Jugosos 85 g",
+   "marca": "Felix",
+   "cat": "mascotas",
+   "medida": {
+    "tipo": "g",
+    "valor": 85,
+    "pack": 1
+   },
+   "ean": "7501072209849",
+   "popular": 2.54,
+   "precios": [
+    {
+     "t": "co-olimpica",
+     "p": 2467,
+     "n": 3290,
+     "u": "https://www.olimpica.com/alim-gato-felix-humed-salmon-85g/p",
+     "s": "2262407",
+     "m": "ean"
+    },
+    {
+     "t": "co-jumbo",
+     "p": 2632,
+     "n": 3290,
+     "u": "https://www.jumbocolombia.com/alimento--felix-gato-salmon-salsa-85g/p",
+     "s": "212689",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 3290,
+     "n": null,
+     "u": "https://www.exito.com/alimento-humedo-salmon-felix-85-gr-3071029/p",
+     "s": "3208191",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "alimento-perro-dog-chow-adultos-triple-proteina-2-kg",
+   "nombre": "Alimento Perro Dog Chow Adultos Triple Proteina 2 kg",
+   "marca": "Dog Chow",
+   "cat": "mascotas",
+   "medida": {
+    "tipo": "g",
+    "valor": 2000,
+    "pack": 1
+   },
+   "ean": "7702521565770",
+   "popular": 2.43,
+   "precios": [
+    {
+     "t": "co-jumbo",
+     "p": 21200,
+     "n": 26500,
+     "u": "https://www.jumbocolombia.com/alimdogchow-tripleproteina-todos-los-tama-os2kg/p",
+     "s": "221674",
+     "m": "ean"
+    },
+    {
+     "t": "co-olimpica",
+     "p": 22537,
+     "n": 30050,
+     "u": "https://www.olimpica.com/alim-perro-dog-chow-tri-prot-adulto-2kg/p",
+     "s": "2274225",
+     "m": "ean"
+    },
+    {
+     "t": "co-exito",
+     "p": 28600,
+     "n": null,
+     "u": "https://www.exito.com/alimento-sin-colorantes-dog-chow-2-kg-3088953/p",
+     "s": "3280451",
+     "m": "ean"
+    }
+   ]
+  }
+ ]
+}

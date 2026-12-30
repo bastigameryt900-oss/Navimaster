@@ -1,0 +1,8241 @@
+{
+ "pais": "cl",
+ "leido": "2026-12-30T02:42:29.938Z",
+ "tiendas": [
+  "cl-jumbo",
+  "cl-santaisabel",
+  "cl-tottus",
+  "cl-acuenta"
+ ],
+ "productos": [
+  {
+   "id": "arroz-grado-2-tucapel-gran-seleccion-grano-largo-y-ancho-1-kg",
+   "nombre": "Arroz Grado 2 Tucapel Gran Selección Grano Largo y Ancho 1 kg",
+   "marca": "Tucapel",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7801420220138",
+   "popular": 2.94,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 1790,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/arroz-grado-2-grano-largo-bolsa-1-kg-tucapel-2413",
+     "s": "2413",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 2000,
+     "n": null,
+     "u": "https://www.santaisabel.cl/arroz-grado-2-tucapel-1-kg-gran-seleccion-grano-largo-y-ancho/p",
+     "s": "282",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 2130,
+     "n": null,
+     "u": "https://www.jumbo.cl/arroz-grado-2-tucapel-1-kg-gran-seleccion-grano-largo-y-ancho/p",
+     "s": "1628",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "arroz-grado-2-tucapel-blue-grano-largo-y-delgado-1-kg",
+   "nombre": "Arroz Grado 2 Tucapel Blue Grano Largo y Delgado 1 kg",
+   "marca": "Tucapel",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7801420210139",
+   "popular": 2.89,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 1690,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/arroz-grado-2-grano-largo-bolsa-1-kg-tucapel-2411",
+     "s": "2411",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 1890,
+     "n": null,
+     "u": "https://www.jumbo.cl/arroz-grado-2-tucapel-1-kg-blue-bonnet-grano-largo-y-delgado/p",
+     "s": "1626",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 1900,
+     "n": null,
+     "u": "https://www.santaisabel.cl/arroz-grado-2-tucapel-1-kg-blue-bonnet-grano-largo-y-delgado/p",
+     "s": "281",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "arroz-grado-1-miraflores-grano-largo-y-ancho-1-kg",
+   "nombre": "Arroz Grado 1 Miraflores Grano Largo y Ancho 1 kg",
+   "marca": "Miraflores",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7802615006551",
+   "popular": 2.91,
+   "precios": [
+    {
+     "t": "cl-jumbo",
+     "p": 1990,
+     "n": 2550,
+     "u": "https://www.jumbo.cl/arroz-grado-1-miraflores-1-kg-grano-largo-y-ancho/p",
+     "s": "1598",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 2350,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/arroz-grado-1-grano-largo-bolsa-1-kg-miraflores-2405",
+     "s": "2405",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 2550,
+     "n": null,
+     "u": "https://www.santaisabel.cl/arroz-grado-1-miraflores-1-kg-grano-largo-y-ancho/p",
+     "s": "277",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "pasta-spaghetti-n-5-carozzi-400-g",
+   "nombre": "Pasta Spaghetti N°5 Carozzi 400 g",
+   "marca": "Carozzi",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 400,
+    "pack": 1
+   },
+   "ean": "7802575004437",
+   "popular": 3.57,
+   "precios": [
+    {
+     "t": "cl-tottus",
+     "p": 790,
+     "n": 1050,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110617430/fideo-spaghetti-5-400-grs",
+     "s": "110617431",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 980,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/fideo-pasta-spaghetti-n°5-bolsa-400-g-carozzi-2713",
+     "s": "2713",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 1050,
+     "n": null,
+     "u": "https://www.jumbo.cl/spaghetti-n-5-carozzi-bolsa-400-g-2/p",
+     "s": "2327",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 1050,
+     "n": null,
+     "u": "https://www.santaisabel.cl/spaghetti-n-5-carozzi-bolsa-400-g-2/p",
+     "s": "422",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "spaghetti-n-5-lucchetti-400-g",
+   "nombre": "Spaghetti N°5 Lucchetti 400 g",
+   "marca": "Lucchetti",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 400,
+    "pack": 1
+   },
+   "ean": "7802500000053",
+   "popular": 3.43,
+   "precios": [
+    {
+     "t": "cl-tottus",
+     "p": 790,
+     "n": 1030,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110613737/fideo-spaghetti-5-400-grs",
+     "s": "110613740",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 970,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/fideo-pasta-spaghetti-n°5-bolsa-400-g-lucchetti-10703",
+     "s": "10703",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 990,
+     "n": null,
+     "u": "https://www.santaisabel.cl/spaghetti-n-5-lucchetti-bolsa-400-g/p",
+     "s": "435",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 1060,
+     "n": null,
+     "u": "https://www.jumbo.cl/spaghetti-n-5-lucchetti-bolsa-400-g/p",
+     "s": "2394",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "pasta-tallarin-n-87-carozzi-400-g",
+   "nombre": "Pasta Tallarín N°87 Carozzi 400 g",
+   "marca": "Carozzi",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 400,
+    "pack": 1
+   },
+   "ean": "7802575004635",
+   "popular": 3.05,
+   "precios": [
+    {
+     "t": "cl-tottus",
+     "p": 790,
+     "n": 1050,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110618277/fideo-tallarin-87-400-grs",
+     "s": "110618279",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 980,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/fideo-pasta-tallarines-n°87-bolsa-400-g-carozzi-2717",
+     "s": "2717",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 1050,
+     "n": null,
+     "u": "https://www.santaisabel.cl/tallarines-n-87-carozzi-bolsa-400-g-2/p",
+     "s": "424",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 1090,
+     "n": null,
+     "u": "https://www.jumbo.cl/tallarines-n-87-carozzi-bolsa-400-g-2/p",
+     "s": "2330",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "espirales-lucchetti-proslow-400-g",
+   "nombre": "Espirales Lucchetti Proslow 400 g",
+   "marca": "Lucchetti",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 400,
+    "pack": 1
+   },
+   "ean": "7802500001081",
+   "popular": 2.97,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 970,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/fideo-pasta-espirales-n°56-bolsa-400-g-lucchetti-296751",
+     "s": "296751",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 990,
+     "n": null,
+     "u": "https://www.santaisabel.cl/espirales-lucchetti-bolsa-400-g/p",
+     "s": "428",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 1060,
+     "n": null,
+     "u": "https://www.jumbo.cl/espirales-lucchetti-bolsa-400-g/p",
+     "s": "2374",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "aceite-de-maravilla-chef-1-l",
+   "nombre": "Aceite de Maravilla Chef 1 L",
+   "marca": "Chef",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7802810002099",
+   "popular": 3,
+   "precios": [
+    {
+     "t": "cl-tottus",
+     "p": 2890,
+     "n": 3490,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110621059/aceite-maravilla-1-lt-chef",
+     "s": "110621061",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 3090,
+     "n": 3490,
+     "u": "https://www.jumbo.cl/aceite-maravilla-chef-1-l/p",
+     "s": "13591",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 3190,
+     "n": 3560,
+     "u": "https://www.santaisabel.cl/aceite-maravilla-chef-1-l/p",
+     "s": "1662",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "aceite-vegetal-natura-900-ml",
+   "nombre": "Aceite Vegetal Natura 900 ml",
+   "marca": "Natura",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "ml",
+    "valor": 900,
+    "pack": 1
+   },
+   "ean": "7790272008318",
+   "popular": 2.58,
+   "precios": [
+    {
+     "t": "cl-tottus",
+     "p": 2790,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/120492489/aceite-vegetal-natura-900-ml",
+     "s": "120492490",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 2930,
+     "n": null,
+     "u": "https://www.santaisabel.cl/aceite-vegetal-900-ml-1893648/p",
+     "s": "14451",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 2950,
+     "n": null,
+     "u": "https://www.jumbo.cl/aceite-vegetal-900-ml/p",
+     "s": "104142",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "aceite-de-canola-belmont-900-ml",
+   "nombre": "Aceite de Canola Belmont 900 ml",
+   "marca": "Belmont",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "ml",
+    "valor": 900,
+    "pack": 1
+   },
+   "ean": "7802810009272",
+   "popular": 2.68,
+   "precios": [
+    {
+     "t": "cl-tottus",
+     "p": 3090,
+     "n": 3890,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110620388/aceite-belmont-canola-900-ml",
+     "s": "110620390",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 3290,
+     "n": 3950,
+     "u": "https://www.jumbo.cl/aceite-de-canola-belmont-1-l-100-vegetal/p",
+     "s": "16470",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 3850,
+     "n": null,
+     "u": "https://www.santaisabel.cl/aceite-de-canola-belmont-1-l-100-vegetal/p",
+     "s": "1781",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "azucar-blanca-iansa-1-kg",
+   "nombre": "Azúcar Blanca Iansa 1 kg",
+   "marca": "Iansa",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7801505231912",
+   "popular": 3.02,
+   "precios": [
+    {
+     "t": "cl-jumbo",
+     "p": 1390,
+     "n": 1450,
+     "u": "https://www.jumbo.cl/azucar-blanca-granulada-iansa-1-kg/p",
+     "s": "1638",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 1450,
+     "n": null,
+     "u": "https://www.santaisabel.cl/azucar-blanca-granulada-iansa-1-kg/p",
+     "s": "286",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 1490,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110614955/azucar-iansa-1kg",
+     "s": "110614960",
+     "m": "nombre"
+    }
+   ]
+  },
+  {
+   "id": "sal-lobos-fina-1-kg",
+   "nombre": "Sal Lobos Fina 1 kg",
+   "marca": "Lobos",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7803600031275",
+   "popular": 3,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 490,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/sal-de-mesa-bolsa-1-kg-lobos-637027",
+     "s": "637027",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 580,
+     "n": null,
+     "u": "https://www.santaisabel.cl/sal-fina-lobos-1-kg/p",
+     "s": "606",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 600,
+     "n": null,
+     "u": "https://www.jumbo.cl/sal-fina-lobos-1-kg/p",
+     "s": "3345",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "harina-selecta-sin-polvos-de-hornear-1-kg",
+   "nombre": "Harina Selecta sin Polvos de Hornear 1 kg",
+   "marca": "Selecta",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7802615005202",
+   "popular": 3.5,
+   "precios": [
+    {
+     "t": "cl-tottus",
+     "p": 1290,
+     "n": 1590,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110618983/harina-selecta-fina-sp-1-kl",
+     "s": "110618985",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 1350,
+     "n": 1690,
+     "u": "https://www.jumbo.cl/harina-sin-polvos-de-hornear-selecta-1-kg-2/p",
+     "s": "4286",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 1450,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/harina-sin-polvos-de-hornear-bolsa-1-kg-selecta-3035",
+     "s": "3035",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 1650,
+     "n": null,
+     "u": "https://www.santaisabel.cl/harina-sin-polvos-de-hornear-selecta-1-kg-2/p",
+     "s": "813",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "harina-mont-blanc-sin-polvos-de-hornear-1-kg",
+   "nombre": "Harina Mont Blanc sin Polvos de Hornear 1 kg",
+   "marca": "Mont Blanc",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7802615005615",
+   "popular": 3.44,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 1250,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/harina-sin-polvos-de-hornear-bolsa-1-kg-mont-blanc-297219",
+     "s": "297219",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 1290,
+     "n": null,
+     "u": "https://www.jumbo.cl/harina-sin-polvos-de-hornear-mont-blanc-bolsa-1-kg/p",
+     "s": "4272",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 1290,
+     "n": null,
+     "u": "https://www.santaisabel.cl/harina-sin-polvos-de-hornear-mont-blanc-bolsa-1-kg/p",
+     "s": "809",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 1310,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/112651961/harina-mont-blanc-sp-1-kl",
+     "s": "112651962",
+     "m": "nombre"
+    }
+   ]
+  },
+  {
+   "id": "salsa-de-tomate-carozzi-toscana-bolonesa-200-g",
+   "nombre": "Salsa de Tomate Carozzi Toscana Boloñesa 200 g",
+   "marca": "Carozzi",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 200,
+    "pack": 1
+   },
+   "ean": "7802575341136",
+   "popular": 3.5,
+   "precios": [
+    {
+     "t": "cl-jumbo",
+     "p": 742,
+     "n": 990,
+     "u": "https://www.jumbo.cl/salsa-de-tomate-toscana-carozzi-doypack-200-g-a-la-bolognesa/p",
+     "s": "3356",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 750,
+     "n": 950,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110616424/salsa-toscana-a-la-bolognessa-200-grs",
+     "s": "110616425",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 940,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/salsa-de-tomate-toscana-bolognesa-doypack-200-g-carozzi-295139",
+     "s": "295139",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 980,
+     "n": null,
+     "u": "https://www.santaisabel.cl/salsa-de-tomate-toscana-carozzi-doypack-200-g-a-la-bolognesa/p",
+     "s": "613",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "salsa-de-tomate-carozzi-toscana-al-pesto-200-g",
+   "nombre": "Salsa de Tomate Carozzi Toscana al Pesto 200 g",
+   "marca": "Carozzi",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 200,
+    "pack": 1
+   },
+   "ean": "7802575341143",
+   "popular": 3.33,
+   "precios": [
+    {
+     "t": "cl-jumbo",
+     "p": 742,
+     "n": 990,
+     "u": "https://www.jumbo.cl/salsa-de-tomate-toscana-carozzi-doypack-200-g-al-pesto/p",
+     "s": "3357",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 750,
+     "n": 950,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110614785/salsa-toscana-al-pesto-200-grs",
+     "s": "110614786",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 940,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/salsa-de-tomate-toscana-al-pesto-doypack-200-g-carozzi-295101",
+     "s": "295101",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 980,
+     "n": null,
+     "u": "https://www.santaisabel.cl/salsa-de-tomate-toscana-carozzi-doypack-200-g-al-pesto/p",
+     "s": "614",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "salsa-de-tomate-carozzi-toscana-arrabbiata-200-g",
+   "nombre": "Salsa de Tomate Carozzi Toscana Arrabbiata 200 g",
+   "marca": "Carozzi",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 200,
+    "pack": 1
+   },
+   "ean": "7802575341150",
+   "popular": 2.82,
+   "precios": [
+    {
+     "t": "cl-jumbo",
+     "p": 742,
+     "n": 990,
+     "u": "https://www.jumbo.cl/salsa-de-tomate-toscana-carozzi-doypack-200-g-arrabiata/p",
+     "s": "3358",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 750,
+     "n": 950,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110619492/salsa-toscana-arrabiata-200-grs",
+     "s": "110619493",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 940,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/salsa-de-tomate-toscana-arrabbiata-doypack-200-g-carozzi-295115",
+     "s": "295115",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "atun-lomitos-en-agua-cuisine-co-91-g-drenado",
+   "nombre": "Atún Lomitos en Agua Cuisine & Co 91 g drenado",
+   "marca": "Cuisine & Co",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 91,
+    "pack": 1
+   },
+   "ean": "7807910048510",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 1250,
+     "n": null,
+     "u": "https://www.santaisabel.cl/atun-cuisine-and-co-lomitos-en-agua-91-g-drenado-140-g-neto-2017687/p",
+     "s": "35468",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 1290,
+     "n": null,
+     "u": "https://www.jumbo.cl/atun-cuisine-and-co-lomitos-en-agua-91-g-drenado-140-g-neto-2017687/p",
+     "s": "147797",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "atun-lomitos-en-aceite-cuisine-co-91-g-drenado",
+   "nombre": "Atún Lomitos en Aceite Cuisine & Co 91 g drenado",
+   "marca": "Cuisine & Co",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 91,
+    "pack": 1
+   },
+   "ean": "7807910048503",
+   "popular": 2.45,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 1250,
+     "n": null,
+     "u": "https://www.santaisabel.cl/atun-cuisine-and-co-lomitos-en-aceite-91-g-drenado-140-g-neto-2017688/p",
+     "s": "35467",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 1290,
+     "n": null,
+     "u": "https://www.jumbo.cl/atun-cuisine-and-co-lomitos-en-aceite-91-g-drenado-140-g-neto-2017688/p",
+     "s": "147798",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "lentejas-banquete-6-mm-1-kg",
+   "nombre": "Lentejas Banquete 6 mm 1 kg",
+   "marca": "Banquete",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7803110108252",
+   "popular": 3.47,
+   "precios": [
+    {
+     "t": "cl-jumbo",
+     "p": 3000,
+     "n": 4390,
+     "u": "https://www.jumbo.cl/lentejas-banquete-bolsa-1-kg-6mm/p",
+     "s": "2656",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 3890,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/lentejas-6-mm-bolsa-1-kg-banquete-314221",
+     "s": "314221",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 4250,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110609233/lentejas-6-mm-1-kl-banquete",
+     "s": "110609236",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 4430,
+     "n": null,
+     "u": "https://www.santaisabel.cl/lentejas-banquete-bolsa-1-kg-6mm/p",
+     "s": "509",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "garbanzos-iansa-agro-pelados-1-kg",
+   "nombre": "Garbanzos Iansa Agro Pelados 1 kg",
+   "marca": "Iansa Agro",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7801505003014",
+   "popular": 2.74,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 3390,
+     "n": 4150,
+     "u": "https://www.santaisabel.cl/garbanzo-sin-piel-1-kg/p",
+     "s": "9056",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 3490,
+     "n": 4130,
+     "u": "https://www.jumbo.cl/garbanzo-sin-piel-iansagro-1kg-1883625/p",
+     "s": "102612",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 3990,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/garbanzos-sin-piel-bolsa-1-kg-iansa-agro-1052970",
+     "s": "1052970",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "porotos-blancos-iansa-agro-1-kg",
+   "nombre": "Porotos Blancos Iansa Agro 1 kg",
+   "marca": "Iansa Agro",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7801505002970",
+   "popular": 2.63,
+   "precios": [
+    {
+     "t": "cl-jumbo",
+     "p": 2990,
+     "n": 4270,
+     "u": "https://www.jumbo.cl/poroto-blanco-iansagro-1883622/p",
+     "s": "102605",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 2990,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/poroto-blanco-bolsa-1-kg-iansa-agro-1052972",
+     "s": "1052972",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 4160,
+     "n": null,
+     "u": "https://www.santaisabel.cl/porotos-blancos-1-kg/p",
+     "s": "9053",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "mayonesa-hellmann-s-supreme-artesana-frasco-735-g",
+   "nombre": "Mayonesa Hellmann's Supreme Artesana Frasco 735 g",
+   "marca": "Hellmann's",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 735,
+    "pack": 1
+   },
+   "ean": "7805000321550",
+   "popular": 3.39,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 4990,
+     "n": 5990,
+     "u": "https://www.santaisabel.cl/hellmann-s-supreme-artesana-frasco-735gr/p",
+     "s": "10029",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 4990,
+     "n": 6090,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110615853/ok-mayonesa-artesana-hellmans-nog-735-ml",
+     "s": "110615855",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 5490,
+     "n": 6230,
+     "u": "https://www.jumbo.cl/hellmann-s-supreme-artesana-frasco-735gr-1888093/p",
+     "s": "105212",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 5690,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/mayonesa-supreme-frasco-735-g-hellmanns-1194789",
+     "s": "1194789",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "mayonesa-kraft-real-mayo-regular-frasco-789-g",
+   "nombre": "Mayonesa Kraft Real Mayo Regular Frasco 789 g",
+   "marca": "Kraft",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 789,
+    "pack": 1
+   },
+   "ean": "21000026326",
+   "popular": 3.05,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 5890,
+     "n": 7030,
+     "u": "https://www.santaisabel.cl/mayonesa-kraft-pote-794-g/p",
+     "s": "535",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 6190,
+     "n": 6990,
+     "u": "https://www.jumbo.cl/mayonesa-kraft-pote-794-g/p",
+     "s": "2794",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 6590,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/mayonesa-regular-frasco-789-g-kraft-280661",
+     "s": "280661",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "mayonesa-kraft-real-mayo-regular-frasco-394-g",
+   "nombre": "Mayonesa Kraft Real Mayo Regular Frasco 394 g",
+   "marca": "Kraft",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 394,
+    "pack": 1
+   },
+   "ean": "21000026968",
+   "popular": 2.68,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 4490,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/mayonesa-regular-frasco-394-g-kraft-5915",
+     "s": "5915",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 4650,
+     "n": null,
+     "u": "https://www.santaisabel.cl/mayonesa-kraft-frasco-397-g/p",
+     "s": "531",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 4690,
+     "n": null,
+     "u": "https://www.jumbo.cl/mayonesa-kraft-frasco-397-g/p",
+     "s": "2788",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "ketchup-heinz-regular-900-g",
+   "nombre": "Kétchup Heinz Regular 900 g",
+   "marca": "Heinz",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 900,
+    "pack": 1
+   },
+   "ean": "608875007713",
+   "popular": 3.44,
+   "precios": [
+    {
+     "t": "cl-tottus",
+     "p": 2990,
+     "n": 3950,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/113419942/ketchup-doypack-900-grs",
+     "s": "113419943",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 3390,
+     "n": 3950,
+     "u": "https://www.jumbo.cl/ketchup-heinz-doypack-900-g/p",
+     "s": "46397",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 3690,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/ketchup-regular-doypack-900-g-heinz-880429",
+     "s": "880429",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 4030,
+     "n": null,
+     "u": "https://www.santaisabel.cl/ketchup-heinz-doypack-900-g/p",
+     "s": "2284",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "ketchup-hellmann-s-regular-500-g",
+   "nombre": "Kétchup Hellmann's Regular 500 g",
+   "marca": "Hellmann's",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7802640720538",
+   "popular": 3.24,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 2390,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/ketchup-regular-doypack-500-g-hellmanns-5675",
+     "s": "5675",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 2450,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110614762/ketchup-hellmanns-500-ml",
+     "s": "110614764",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 2630,
+     "n": null,
+     "u": "https://www.jumbo.cl/ketchup-hellmanns-regular-doypack-500g-271172/p",
+     "s": "2636",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 2650,
+     "n": null,
+     "u": "https://www.santaisabel.cl/ketchup-hellmanns-regular-doypack-500g-271172/p",
+     "s": "501",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "mostaza-jb-regular-botella-240-g",
+   "nombre": "Mostaza JB Regular Botella 240 g",
+   "marca": "JB",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 240,
+    "pack": 1
+   },
+   "ean": "7802640400287",
+   "popular": 3.38,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 1550,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/mostaza-squeeze-240-g-jb-2775",
+     "s": "2775",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 1590,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/112643265/mostaza-jb-barril-240-grs",
+     "s": "112643266",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 1690,
+     "n": null,
+     "u": "https://www.santaisabel.cl/mostaza-jb-regular-botella-240g-271559/p",
+     "s": "546",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 1710,
+     "n": null,
+     "u": "https://www.jumbo.cl/mostaza-jb-regular-botella-240g-271559/p",
+     "s": "2868",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "pure-de-papas-hoffmann-250-g",
+   "nombre": "Puré de Papas Hoffmann 250 g",
+   "marca": "Hoffmann",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 250,
+    "pack": 1
+   },
+   "ean": "7803960000379",
+   "popular": 3.53,
+   "precios": [
+    {
+     "t": "cl-tottus",
+     "p": 1790,
+     "n": 2090,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110612947/pure-papas-instantaneo-250gr",
+     "s": "110612948",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 1890,
+     "n": 2130,
+     "u": "https://www.santaisabel.cl/pure-de-papashoffmann-con-leche-8-porciones-caja-250-g-2/p",
+     "s": "4190",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 1990,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/pure-de-papas-instantaneo-caja-250-g-hoffmann-286535",
+     "s": "286535",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 2190,
+     "n": null,
+     "u": "https://www.jumbo.cl/pure-de-papashoffmann-con-leche-8-porciones-caja-250-g-2/p",
+     "s": "1938",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "caldo-sabor-gallina-maggi-12-tabletas-132-g",
+   "nombre": "Caldo Sabor Gallina Maggi 12 Tabletas 132 g",
+   "marca": "Maggi",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 132,
+    "pack": 1
+   },
+   "ean": "7802950005943",
+   "popular": 3.54,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 820,
+     "n": 1550,
+     "u": "https://www.santaisabel.cl/caldo-sabor-gallina-132-g-501719002/p",
+     "s": "7793",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 1190,
+     "n": 1510,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110619218/caldo-maggi-ave-12x11-gr",
+     "s": "110619221",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 1450,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/caldo-sabor-gallina-12-tabletas-caja-132-g-maggi-299339",
+     "s": "299339",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 1590,
+     "n": null,
+     "u": "https://www.jumbo.cl/caldo-de-gallina-maggi-132-g-caja-12-unid/p",
+     "s": "1790",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "choclo-en-granos-frutos-del-maipo-500-g",
+   "nombre": "Choclo en Granos Frutos del Maipo 500 g",
+   "marca": "Frutos del Maipo",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7801300301049",
+   "popular": 3.02,
+   "precios": [
+    {
+     "t": "cl-jumbo",
+     "p": 1690,
+     "n": 2050,
+     "u": "https://www.jumbo.cl/choclo-frutos-del-maipo-bolsa-500-g-congelado-2/p",
+     "s": "1381",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 1990,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110623761/choclo-grano-f-maipo-500-gr",
+     "s": "110623762",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 2130,
+     "n": null,
+     "u": "https://www.santaisabel.cl/choclo-frutos-del-maipo-bolsa-500-g-congelado-2/p",
+     "s": "247",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "duraznos-aconcagua-en-mitades-340-g-drenado",
+   "nombre": "Duraznos Aconcagua en Mitades 340 g drenado",
+   "marca": "Aconcagua",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 340,
+    "pack": 1
+   },
+   "ean": "7801800100364",
+   "popular": 2.88,
+   "precios": [
+    {
+     "t": "cl-jumbo",
+     "p": 1840,
+     "n": 2390,
+     "u": "https://www.jumbo.cl/duraznos-mitades-aconcagua-590-g/p",
+     "s": "2458",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 1840,
+     "n": 2330,
+     "u": "https://www.santaisabel.cl/duraznos-mitades-aconcagua-590-g/p",
+     "s": "458",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 2150,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/duraznos-mitades-tarro-drenado-340-g-neto-580-g-aconcagua-268132",
+     "s": "268132",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "mermelada-watt-s-mora-225-g",
+   "nombre": "Mermelada Watt's Mora 225 g",
+   "marca": "Watt's",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 225,
+    "pack": 1
+   },
+   "ean": "7802810031037",
+   "popular": 3.5,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 950,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/mermelada-mora-225-g-watts-2821",
+     "s": "2821",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 990,
+     "n": 1250,
+     "u": "https://www.santaisabel.cl/mermelada-de-mora-watts-bolsa-250-g-con-trozos-de-fruta/p",
+     "s": "830",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 990,
+     "n": 1270,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110615054/mermelada-mora-watts-225-gr",
+     "s": "110615056",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 1250,
+     "n": null,
+     "u": "https://www.jumbo.cl/mermelada-de-mora-watts-bolsa-250-g-con-trozos-de-fruta/p",
+     "s": "4360",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "mermelada-watt-s-frutilla-225-g",
+   "nombre": "Mermelada Watt's Frutilla 225 g",
+   "marca": "Watt's",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 225,
+    "pack": 1
+   },
+   "ean": "7802810031075",
+   "popular": 3.41,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 950,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/mermelada-frutilla-225-g-watts-2825",
+     "s": "2825",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 990,
+     "n": 1250,
+     "u": "https://www.santaisabel.cl/mermelada-de-frutilla-watts-bolsa-250-g-con-trozos-de-fruta/p",
+     "s": "829",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 990,
+     "n": 1270,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110615837/mermelada-frutilla-watts-225-gr",
+     "s": "110615840",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 1330,
+     "n": null,
+     "u": "https://www.jumbo.cl/mermelada-de-frutilla-watts-bolsa-250-g-con-trozos-de-fruta/p",
+     "s": "4358",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "mermelada-watt-s-damasco-225-g",
+   "nombre": "Mermelada Watt's Damasco 225 g",
+   "marca": "Watt's",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 225,
+    "pack": 1
+   },
+   "ean": "7802810031013",
+   "popular": 3.3,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 950,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/mermelada-damasco-225-g-watts-2819",
+     "s": "2819",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 990,
+     "n": 1250,
+     "u": "https://www.santaisabel.cl/mermelada-de-damasco-watts-bolsa-250-g-con-trozos-de-fruta/p",
+     "s": "825",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 990,
+     "n": 1270,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110620324/mermelada-damasco-watts-225-gr",
+     "s": "110620327",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 1250,
+     "n": null,
+     "u": "https://www.jumbo.cl/mermelada-de-damasco-watts-bolsa-250-g-con-trozos-de-fruta/p",
+     "s": "4355",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "manjar-colun-400-g",
+   "nombre": "Manjar Colun 400 g",
+   "marca": "Colun",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 400,
+    "pack": 1
+   },
+   "ean": "7802920221328",
+   "popular": 2.99,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 2000,
+     "n": 2530,
+     "u": "https://www.santaisabel.cl/manjar-colun-pote-400-g-2/p",
+     "s": "939",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 2000,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/manjar-tradicional-pote-400-g-colun-3123",
+     "s": "3123",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 2650,
+     "n": null,
+     "u": "https://www.jumbo.cl/manjar-colun-pote-400-g-2/p",
+     "s": "6845",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "manjar-colun-tradicional-bolsa-1-kg",
+   "nombre": "Manjar Colun Tradicional Bolsa 1 kg",
+   "marca": "Colun",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7802920221458",
+   "popular": 2.89,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 3550,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/manjar-tradicional-bolsa-1-kg-colun-3115",
+     "s": "3115",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 3890,
+     "n": 4750,
+     "u": "https://www.santaisabel.cl/manjar-colun-bolsa-1-kg/p",
+     "s": "12",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 4730,
+     "n": null,
+     "u": "https://www.jumbo.cl/manjar-colun-bolsa-1-kg/p",
+     "s": "149",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "leche-condensada-nestle-azucarada-tarro-397-g",
+   "nombre": "Leche Condensada Nestlé Azucarada Tarro 397 g",
+   "marca": "Nestlé",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 397,
+    "pack": 1
+   },
+   "ean": "7613030049883",
+   "popular": 3.03,
+   "precios": [
+    {
+     "t": "cl-tottus",
+     "p": 2050,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110614694/leche-condensada-nestle-397-gr",
+     "s": "110614695",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 2070,
+     "n": null,
+     "u": "https://www.jumbo.cl/leche-condensada-nestle-lata-397-g/p",
+     "s": "6752",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 2150,
+     "n": null,
+     "u": "https://www.santaisabel.cl/leche-condensada-nestle-lata-397-g/p",
+     "s": "898",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "leche-colun-entera-1-l",
+   "nombre": "Leche Colun Entera 1 L",
+   "marca": "Colun",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7802920777542",
+   "popular": 3.43,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 1080,
+     "n": 1350,
+     "u": "https://www.santaisabel.cl/leche-entera-colun-caja-1-l-natural/p",
+     "s": "875",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 1090,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/leche-entera-natural-caja-1-l-1-l-colun-5101",
+     "s": "5101",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 1190,
+     "n": 1390,
+     "u": "https://www.jumbo.cl/leche-entera-colun-caja-1-l-natural/p",
+     "s": "6697",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 1190,
+     "n": 1350,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/112737597/leche-natural-colun-st-1-lt",
+     "s": "112737598",
+     "m": "nombre"
+    }
+   ]
+  },
+  {
+   "id": "leche-loncoleche-entera-sin-lactosa-1-l",
+   "nombre": "Leche Loncoleche Entera sin Lactosa 1 L",
+   "marca": "Loncoleche",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7802910000971",
+   "popular": 3.29,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 1150,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/leche-entera-natural-sin-lactosa-1-l-loncoleche-300847",
+     "s": "300847",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 1300,
+     "n": 1390,
+     "u": "https://www.jumbo.cl/leche-loncoleche-natural-sin-lactosa-1-l/p",
+     "s": "6721",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 1380,
+     "n": null,
+     "u": "https://www.santaisabel.cl/leche-loncoleche-natural-sin-lactosa-1-l/p",
+     "s": "884",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 1390,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/113076057/leche-sin-lactosa-natural-1-lt",
+     "s": "113076058",
+     "m": "nombre"
+    }
+   ]
+  },
+  {
+   "id": "leche-colun-semidescremada-1-l",
+   "nombre": "Leche Colun Semidescremada 1 L",
+   "marca": "Colun",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7802920000091",
+   "popular": 3.27,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 1080,
+     "n": 1350,
+     "u": "https://www.santaisabel.cl/leche-colun-semi-descremada-1-litro/p",
+     "s": "872",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 1090,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/leche-semidescremada-natural-caja-1-l-1-l-colun-5105",
+     "s": "5105",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 1190,
+     "n": 1390,
+     "u": "https://www.jumbo.cl/leche-colun-semi-descremada-1-litro/p",
+     "s": "6690",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 1190,
+     "n": 1350,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/113076066/leche-semidescremada-colun-st-1-lt",
+     "s": "113076067",
+     "m": "nombre"
+    }
+   ]
+  },
+  {
+   "id": "leche-loncoleche-semidescremada-sin-lactosa-1-l",
+   "nombre": "Leche Loncoleche Semidescremada sin Lactosa 1 L",
+   "marca": "Loncoleche",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7802910000223",
+   "popular": 3.27,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 1150,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/leche-semidescremada-sin-lactosa-1-l-loncoleche-3105",
+     "s": "3105",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 1300,
+     "n": 1430,
+     "u": "https://www.jumbo.cl/leche-semidescremada-loncoleche-1-l-sin-lactosa-natural-caja-tapa-rosca/p",
+     "s": "6722",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 1325,
+     "n": null,
+     "u": "https://www.santaisabel.cl/leche-semidescremada-loncoleche-1-l-sin-lactosa-natural-caja-tapa-rosca/p",
+     "s": "883",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 1390,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/113348973/leche-semidescremada-sin-lactosa-1-lt",
+     "s": "113348974",
+     "m": "nombre"
+    }
+   ]
+  },
+  {
+   "id": "leche-loncoleche-descremada-sin-lactosa-1-l",
+   "nombre": "Leche Loncoleche Descremada sin Lactosa 1 L",
+   "marca": "Loncoleche",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7802910083509",
+   "popular": 3.17,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 1150,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/leche-descremada-natural-sin-lactosa-1-l-loncoleche-291629",
+     "s": "291629",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 1300,
+     "n": 1430,
+     "u": "https://www.jumbo.cl/leche-descremada-loncoleche-1-l-sin-lactosa-caja-tapa-rosca/p",
+     "s": "6715",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 1325,
+     "n": null,
+     "u": "https://www.santaisabel.cl/leche-descremada-loncoleche-1-l-sin-lactosa-caja-tapa-rosca/p",
+     "s": "880",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 1390,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/112781857/leche-descremada-sin-lactosa-1-lt",
+     "s": "112781860",
+     "m": "nombre"
+    }
+   ]
+  },
+  {
+   "id": "leche-condensada-nestle-sin-lactosa-tarro-397-g",
+   "nombre": "Leche Condensada Nestlé sin Lactosa Tarro 397 g",
+   "marca": "Nestlé",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 397,
+    "pack": 1
+   },
+   "ean": "7613287156143",
+   "popular": 2.89,
+   "precios": [
+    {
+     "t": "cl-tottus",
+     "p": 3090,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110619506/l-conden-sin-lactosa-nestle-0-397-kl",
+     "s": "110619507",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 3290,
+     "n": null,
+     "u": "https://www.santaisabel.cl/leche-condensada-sin-lactosa-377-g-1857616/p",
+     "s": "7803",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 3490,
+     "n": null,
+     "u": "https://www.jumbo.cl/leche-condensada-nestle-sin-lactosa-397g/p",
+     "s": "96672",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "leche-en-polvo-colun-entera-900-g",
+   "nombre": "Leche en Polvo Colun Entera 900 g",
+   "marca": "Colun",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 900,
+    "pack": 1
+   },
+   "ean": "7802920009803",
+   "popular": 3.5,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 8290,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/leche-polvo-entera-bolsa-900-g-colun-686945",
+     "s": "686945",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 8690,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110615130/lp-entera-bolsa-colun-900-grs",
+     "s": "110615131",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 8990,
+     "n": null,
+     "u": "https://www.santaisabel.cl/leche-en-polvo-entera-colun-900-g/p",
+     "s": "3270",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 9190,
+     "n": null,
+     "u": "https://www.jumbo.cl/leche-en-polvo-entera-colun-900-g/p",
+     "s": "89572",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "leche-en-polvo-nido-entera-1-35-kg",
+   "nombre": "Leche en Polvo Nido Entera 1,35 kg",
+   "marca": "Nido",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 1350,
+    "pack": 1
+   },
+   "ean": "8445290262387",
+   "popular": 3.38,
+   "precios": [
+    {
+     "t": "cl-jumbo",
+     "p": 13450,
+     "n": 16780,
+     "u": "https://www.jumbo.cl/leche-en-polvo-entera-nido-1-35kg-1932750/p",
+     "s": "115906",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 16190,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/leche-en-polvo-entera-instantanea-1350g-nido-4682417",
+     "s": "4682417",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 16390,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/119831703/leche-entera-nido-1-35-kl",
+     "s": "119831704",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 16450,
+     "n": null,
+     "u": "https://www.santaisabel.cl/leche-en-polvo-entera-nido-1-35kg-1932750/p",
+     "s": "17166",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "mantequilla-soprole-con-sal-250-g",
+   "nombre": "Mantequilla Soprole con Sal 250 g",
+   "marca": "Soprole",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 250,
+    "pack": 1
+   },
+   "ean": "7802900121013",
+   "popular": 3.31,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 2750,
+     "n": 3090,
+     "u": "https://www.santaisabel.cl/mantequilla-con-sal-soprole-250-g/p",
+     "s": "958",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 2750,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/mantequilla-con-sal-250-g-soprole-2077",
+     "s": "2077",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 2790,
+     "n": 3090,
+     "u": "https://www.jumbo.cl/mantequilla-con-sal-soprole-250-g/p",
+     "s": "6885",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 3090,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110613755/mantequilla-soprole-cs-pan-250-grs",
+     "s": "110613756",
+     "m": "nombre"
+    }
+   ]
+  },
+  {
+   "id": "mantequilla-colun-con-sal-250-g",
+   "nombre": "Mantequilla Colun con Sal 250 g",
+   "marca": "Colun",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 250,
+    "pack": 1
+   },
+   "ean": "7802920203300",
+   "popular": 3.12,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 2850,
+     "n": 3290,
+     "u": "https://www.santaisabel.cl/mantequilla-con-sal-colun-250-g/p",
+     "s": "950",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 2890,
+     "n": 3550,
+     "u": "https://www.jumbo.cl/mantequilla-con-sal-colun-250-g/p",
+     "s": "6870",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 2890,
+     "n": 3290,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110623711/mantequilla-colun-cs-pan-250-grs",
+     "s": "110623712",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 2950,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/mantequilla-con-sal-250-g-colun-2071",
+     "s": "2071",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "margarina-surena-con-mantequilla-900-g",
+   "nombre": "Margarina Sureña con Mantequilla 900 g",
+   "marca": "Sureña",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 900,
+    "pack": 1
+   },
+   "ean": "7802810021229",
+   "popular": 3.23,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 4290,
+     "n": 6390,
+     "u": "https://www.santaisabel.cl/margarina-surena-1-kg-con-mantequilla-del-sur/p",
+     "s": "974",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 4650,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/margarina-tradicional-900-g-surena-291155",
+     "s": "291155",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 4990,
+     "n": 6090,
+     "u": "https://www.jumbo.cl/margarina-surena-1-kg-con-mantequilla-del-sur/p",
+     "s": "6920",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 5790,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/115847321/margarina-surena-pote-900gr",
+     "s": "115847322",
+     "m": "nombre"
+    }
+   ]
+  },
+  {
+   "id": "queso-gauda-colun-laminado-500-g",
+   "nombre": "Queso Gauda Colun Laminado 500 g",
+   "marca": "Colun",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7802920777498",
+   "popular": 3.05,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 5390,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/queso-gauda-laminado-500-g-colun-4281",
+     "s": "4281",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 7290,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/118678058/queso-gouda-laminado-500-grs",
+     "s": "118678059",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 7390,
+     "n": null,
+     "u": "https://www.jumbo.cl/queso-gouda-colun-500-g-2/p",
+     "s": "10795",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 7410,
+     "n": null,
+     "u": "https://www.santaisabel.cl/queso-gouda-colun-500-g-2/p",
+     "s": "1435",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "queso-gauda-soprole-envasado-laminado-500-g",
+   "nombre": "Queso Gauda Soprole Envasado Laminado 500 g",
+   "marca": "Soprole",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7802900001179",
+   "popular": 2.8,
+   "precios": [
+    {
+     "t": "cl-tottus",
+     "p": 4790,
+     "n": 5990,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110612489/queso-gauda-laminado-500-gr-resellable",
+     "s": "110612492",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 5290,
+     "n": 6890,
+     "u": "https://www.jumbo.cl/queso-gouda-soproles-500-g-2/p",
+     "s": "10805",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 5290,
+     "n": 6790,
+     "u": "https://www.santaisabel.cl/queso-gouda-soproles-500-g-2/p",
+     "s": "1437",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "yogurt-batido-soprole-frutilla-120-g",
+   "nombre": "Yogurt Batido Soprole Frutilla 120 g",
+   "marca": "Soprole",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 120,
+    "pack": 1
+   },
+   "ean": "7802900230227",
+   "popular": 3,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 270,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/yoghurt-batido-sabor-frutilla-pote-120-g-soprole-2149",
+     "s": "2149",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 300,
+     "n": null,
+     "u": "https://www.santaisabel.cl/yoghurt-batido-soprole-120-g-frutilla/p",
+     "s": "1043",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 330,
+     "n": null,
+     "u": "https://www.jumbo.cl/yoghurt-batido-soprole-120-g-frutilla/p",
+     "s": "7162",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "yogurt-batido-soprole-vainilla-120-g",
+   "nombre": "Yogurt Batido Soprole Vainilla 120 g",
+   "marca": "Soprole",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 120,
+    "pack": 1
+   },
+   "ean": "7802900230258",
+   "popular": 2.75,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 270,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/yoghurt-batido-sabor-vainilla-pote-120-g-soprole-2147",
+     "s": "2147",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 300,
+     "n": null,
+     "u": "https://www.santaisabel.cl/yoghurt-batido-soprole-vainilla-120-g-2/p",
+     "s": "1053",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 330,
+     "n": null,
+     "u": "https://www.jumbo.cl/yoghurt-batido-soprole-vainilla-120-g-2/p",
+     "s": "7183",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "yogurt-batido-soprole-platano-120-g",
+   "nombre": "Yogurt Batido Soprole Plátano 120 g",
+   "marca": "Soprole",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 120,
+    "pack": 1
+   },
+   "ean": "7802900230296",
+   "popular": 2.65,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 270,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/yoghurt-batido-sabor-platano-pote-120-g-soprole-5831",
+     "s": "5831",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 300,
+     "n": null,
+     "u": "https://www.santaisabel.cl/yoghurt-batido-soprole-platano-120-g-2/p",
+     "s": "1054",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 330,
+     "n": null,
+     "u": "https://www.jumbo.cl/yoghurt-batido-soprole-platano-120-g-2/p",
+     "s": "7182",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "yogurt-soprole-proteina-frutilla-155-g",
+   "nombre": "Yogurt Soprole Proteína Frutilla 155 g",
+   "marca": "Soprole",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 155,
+    "pack": 1
+   },
+   "ean": "7802900001407",
+   "popular": 3.06,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 680,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/yoghurt-protein-sabor-frutilla-pote-155-g-soprole-916654",
+     "s": "916654",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 690,
+     "n": null,
+     "u": "https://www.jumbo.cl/yoghurt-protein-frutilla-155-g/p",
+     "s": "81002",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 690,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110612352/yoghurt-frutilla-protein-soprole-155-gr",
+     "s": "110612353",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 700,
+     "n": null,
+     "u": "https://www.santaisabel.cl/yoghurt-protein-frutilla-155-g/p",
+     "s": "2978",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "yogurt-soprole-proteina-frutilla-y-arandano-155-g",
+   "nombre": "Yogurt Soprole Proteína Frutilla y Arándano 155 g",
+   "marca": "Soprole",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 155,
+    "pack": 1
+   },
+   "ean": "7802900004408",
+   "popular": 3.02,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 840,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/yoghurt-protein-con-trozos-sabor-arandano-y-frutilla-pote-155-g-soprole-4733053",
+     "s": "4733053",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 850,
+     "n": null,
+     "u": "https://www.santaisabel.cl/yogurt-prot-tro-soprole-frut-aran-155gr-2026149/p",
+     "s": "35310",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 850,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/140882853/yoghurt-aran-frut-protein-soprole-155-gr",
+     "s": "140882855",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 920,
+     "n": null,
+     "u": "https://www.jumbo.cl/yogurt-prot-tro-soprole-frut-aran-155gr-2026149/p",
+     "s": "146820",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "yogurt-con-cereal-soprole-1-1-zucaritas-140-g",
+   "nombre": "Yogurt con Cereal Soprole 1+1 Zucaritas 140 g",
+   "marca": "Soprole",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 140,
+    "pack": 1
+   },
+   "ean": "7802900332402",
+   "popular": 3.03,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 750,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/yoghurt-con-cereal-11-zucaritas-140-g-soprole-11743",
+     "s": "11743",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 760,
+     "n": null,
+     "u": "https://www.santaisabel.cl/yoghurt-1-1-soprole-140-g-zucaritas-con-cuchara/p",
+     "s": "1066",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 780,
+     "n": null,
+     "u": "https://www.jumbo.cl/yoghurt-1-1-soprole-140-g-zucaritas-con-cuchara/p",
+     "s": "7229",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "yogurt-nestle-goodnes-protein-natural-endulzado-140-g",
+   "nombre": "Yogurt Nestlé Goodnes Protein Natural Endulzado 140 g",
+   "marca": "Nestlé",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 140,
+    "pack": 1
+   },
+   "ean": "8445291285477",
+   "popular": 2.82,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 650,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/yoghurt-proteina-natural-endulzado-pote-140-g-goodnes-4620406",
+     "s": "4620406",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 680,
+     "n": null,
+     "u": "https://www.jumbo.cl/yog-goodnes-protein-140g-nat-endul-1993776002/p",
+     "s": "136046",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 690,
+     "n": null,
+     "u": "https://www.santaisabel.cl/yog-goodnes-protein-140g-nat-endul-1993776002/p",
+     "s": "32129",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "yogurt-nestle-goodnes-protein-frutilla-140-g",
+   "nombre": "Yogurt Nestlé Goodnes Protein Frutilla 140 g",
+   "marca": "Nestlé",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 140,
+    "pack": 1
+   },
+   "ean": "8445291285637",
+   "popular": 2.75,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 650,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/yoghurt-proteina-sabor-frutilla-pote-140-g-goodnes-4620403",
+     "s": "4620403",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 680,
+     "n": null,
+     "u": "https://www.jumbo.cl/yog-goodnes-protein-140g-frutilla-1993776001/p",
+     "s": "135993",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 690,
+     "n": null,
+     "u": "https://www.santaisabel.cl/yog-goodnes-protein-140g-frutilla-1993776001/p",
+     "s": "32099",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "leche-colun-descremada-1-l",
+   "nombre": "Leche Colun Descremada 1 L",
+   "marca": "Colun",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7802920000084",
+   "popular": 3.15,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 1080,
+     "n": 1310,
+     "u": "https://www.santaisabel.cl/leche-descremada-colun-1-l-2/p",
+     "s": "874",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 1090,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/leche-descremada-natural-caja-1-l-1-l-colun-5103",
+     "s": "5103",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 1190,
+     "n": 1320,
+     "u": "https://www.jumbo.cl/leche-descremada-colun-1-l-2/p",
+     "s": "6692",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 1190,
+     "n": 1350,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/112737839/leche-descremada-colun-st-1-lt",
+     "s": "112737840",
+     "m": "nombre"
+    }
+   ]
+  },
+  {
+   "id": "leche-colun-semidescremada-chocolate-1-l",
+   "nombre": "Leche Colun Semidescremada Chocolate 1 L",
+   "marca": "Colun",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7802920801087",
+   "popular": 3.04,
+   "precios": [
+    {
+     "t": "cl-tottus",
+     "p": 1550,
+     "n": 1750,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/112737663/leche-chocolate-colun-st-1-lt",
+     "s": "112737664",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 1590,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/leche-semidescremada-chocolate-1-l-colun-3107",
+     "s": "3107",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 1620,
+     "n": 1880,
+     "u": "https://www.santaisabel.cl/leche-colun-semi-descremada-chocolate-1-litro/p",
+     "s": "912",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 1690,
+     "n": 1850,
+     "u": "https://www.jumbo.cl/leche-colun-semi-descremada-chocolate-1-litro/p",
+     "s": "6787",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "queso-crema-colun-envasado-200-g",
+   "nombre": "Queso Crema Colun Envasado 200 g",
+   "marca": "Colun",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 200,
+    "pack": 1
+   },
+   "ean": "7802920460208",
+   "popular": 3.43,
+   "precios": [
+    {
+     "t": "cl-jumbo",
+     "p": 1650,
+     "n": 1890,
+     "u": "https://www.jumbo.cl/queso-crema-colun-200-g/p",
+     "s": "10602",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 1790,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/queso-crema-1-un-colun-4181",
+     "s": "4181",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 1820,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110624653/queso-crema-colun-tripa-200-gr",
+     "s": "110624654",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 1900,
+     "n": null,
+     "u": "https://www.santaisabel.cl/queso-crema-colun-200-g/p",
+     "s": "1410",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "postre-soprole-manjarate-original-80-g",
+   "nombre": "Postre Soprole Manjarate Original 80 g",
+   "marca": "Soprole",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 80,
+    "pack": 1
+   },
+   "ean": "7802900401016",
+   "popular": 3.38,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 740,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/postre-manjarate-chocolate-receta-original-pote-80-g-soprole-2105",
+     "s": "2105",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 750,
+     "n": null,
+     "u": "https://www.jumbo.cl/manjarate-soprole-manjar-chocolate-80-g/p",
+     "s": "6973",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 760,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110609767/postre-manjarate-80-grs",
+     "s": "110609770",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 790,
+     "n": null,
+     "u": "https://www.santaisabel.cl/manjarate-soprole-manjar-chocolate-80-g/p",
+     "s": "997",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "postre-soprole-leche-asada-120-g",
+   "nombre": "Postre Soprole Leche Asada 120 g",
+   "marca": "Soprole",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 120,
+    "pack": 1
+   },
+   "ean": "7802900202019",
+   "popular": 3.25,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 690,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/postre-leche-asada-pote-120-g-soprole-2161",
+     "s": "2161",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 700,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110609220/leche-asada-soprole",
+     "s": "110609222",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 730,
+     "n": null,
+     "u": "https://www.santaisabel.cl/leche-asada-soprole-pote-120-g-2/p",
+     "s": "996",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 750,
+     "n": null,
+     "u": "https://www.jumbo.cl/leche-asada-soprole-pote-120-g-2/p",
+     "s": "6971",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "crema-de-leche-nestle-tarro-157-g",
+   "nombre": "Crema de Leche Nestlé Tarro 157 g",
+   "marca": "Nestlé",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 157,
+    "pack": 1
+   },
+   "ean": "7613032414580",
+   "popular": 3.46,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 1250,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/crema-de-leche-tarro-157g-nestle-2057",
+     "s": "2057",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 1290,
+     "n": null,
+     "u": "https://www.santaisabel.cl/crema-de-leche-nestle-lata-157-g-2/p",
+     "s": "858",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 1290,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110616261/crema-nestle-157-grs",
+     "s": "110616263",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 1390,
+     "n": null,
+     "u": "https://www.jumbo.cl/crema-de-leche-nestle-lata-157-g-2/p",
+     "s": "6637",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "huevos-yemita-blancos-grandes-12-un",
+   "nombre": "Huevos Yemita Blancos Grandes 12 un.",
+   "marca": "Yemita",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "un",
+    "valor": 12,
+    "pack": 1
+   },
+   "ean": "7804100102106",
+   "popular": 3.55,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 2890,
+     "n": 3990,
+     "u": "https://www.santaisabel.cl/huevos-blancos-grandes-12-un-302670/p",
+     "s": "15888",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 3290,
+     "n": 3990,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110621676/huevos-blanco-grande-12-un-yem",
+     "s": "110621678",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 3490,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/huevos-grande-blanco-12-un-yemita-10755",
+     "s": "10755",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 4190,
+     "n": null,
+     "u": "https://www.jumbo.cl/huevo-grande-blanco-12-un-yemita/p",
+     "s": "88148",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "huevos-santa-marta-grandes-blancos-12-un",
+   "nombre": "Huevos Santa Marta Grandes Blancos 12 un.",
+   "marca": "Santa Marta",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "un",
+    "valor": 12,
+    "pack": 1
+   },
+   "ean": "7804122000022",
+   "popular": 2.75,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 3350,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/huevos-tradicionales-grande-blanco-12-un-santa-marta-1348768",
+     "s": "1348768",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 4430,
+     "n": null,
+     "u": "https://www.santaisabel.cl/huevos-grandes-blancos-santa-marta-bandeja-12-unid/p",
+     "s": "870",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 4590,
+     "n": null,
+     "u": "https://www.jumbo.cl/huevos-grandes-blancos-santa-marta-bandeja-12-unid/p",
+     "s": "6679",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "huevos-medianos-santa-marta-30-un",
+   "nombre": "Huevos Medianos Santa Marta 30 un.",
+   "marca": "Santa Marta",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "un",
+    "valor": 30,
+    "pack": 1
+   },
+   "ean": "7804122001548",
+   "popular": 2.45,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 6900,
+     "n": null,
+     "u": "https://www.santaisabel.cl/huevos-medianos-santa-marta-30un-2055538/p",
+     "s": "39617",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 7350,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/huevo-mediano-blanco-30-un-santa-marta-5174744",
+     "s": "5174744",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "cafe-instantaneo-nescafe-tradicion-tarro-170-g",
+   "nombre": "Café Instantáneo Nescafé Tradición Tarro 170 g",
+   "marca": "Nescafé",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 170,
+    "pack": 1
+   },
+   "ean": "7802950002126",
+   "popular": 2.97,
+   "precios": [
+    {
+     "t": "cl-jumbo",
+     "p": 8150,
+     "n": null,
+     "u": "https://www.jumbo.cl/cafe-instantaneo-nescafe-tradicion-170-g/p",
+     "s": "1735",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 8150,
+     "n": null,
+     "u": "https://www.santaisabel.cl/cafe-instantaneo-nescafe-tradicion-170-g/p",
+     "s": "314",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 8190,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110618079/nescafe-tradicional-170-grs",
+     "s": "110618081",
+     "m": "nombre"
+    }
+   ]
+  },
+  {
+   "id": "cafe-instantaneo-nescafe-tradicion-tarro-50-g",
+   "nombre": "Café Instantáneo Nescafé Tradición Tarro 50 g",
+   "marca": "Nescafé",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 50,
+    "pack": 1
+   },
+   "ean": "7802950002119",
+   "popular": 2.96,
+   "precios": [
+    {
+     "t": "cl-tottus",
+     "p": 2890,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/115878868/nescafe-tradicional-50-grs",
+     "s": "115878869",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 3050,
+     "n": null,
+     "u": "https://www.jumbo.cl/cafe-instantaneo-nescafe-lata-50-g-tradicion/p",
+     "s": "1736",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 3190,
+     "n": null,
+     "u": "https://www.santaisabel.cl/cafe-instantaneo-nescafe-lata-50-g-tradicion/p",
+     "s": "315",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "cafe-liofilizado-nescafe-fina-seleccion-frasco-200-g",
+   "nombre": "Café Liofilizado Nescafé Fina Selección Frasco 200 g",
+   "marca": "Nescafé",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 200,
+    "pack": 1
+   },
+   "ean": "8801055709274",
+   "popular": 3.46,
+   "precios": [
+    {
+     "t": "cl-tottus",
+     "p": 11690,
+     "n": 12690,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110616920/nescafe-fina-selemlion-200g-cl",
+     "s": "110616921",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 12490,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/cafe-liofilizado-fina-seleccion-frasco-200-g-nescafe-1005973",
+     "s": "1005973",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 12650,
+     "n": null,
+     "u": "https://www.jumbo.cl/cafe-instantaneo-nescafe-200-g-fina-seleccion/p",
+     "s": "78027",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 13490,
+     "n": null,
+     "u": "https://www.santaisabel.cl/cafe-instantaneo-nescafe-200-g-fina-seleccion/p",
+     "s": "2922",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "te-ceylan-supremo-premium-200-g-100-un",
+   "nombre": "Té Ceylán Supremo Premium 200 g 100 un.",
+   "marca": "Supremo",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 200,
+    "pack": 1
+   },
+   "ean": "7801875047137",
+   "popular": 3,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 4890,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/te-ceylan-premium-caja-100-un-supremo-307191",
+     "s": "307191",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 5190,
+     "n": null,
+     "u": "https://www.jumbo.cl/te-ceylan-supremo-premium-200-g-100-unid/p",
+     "s": "3519",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 5190,
+     "n": null,
+     "u": "https://www.santaisabel.cl/te-ceylan-supremo-premium-200-g-100-unid/p",
+     "s": "655",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "te-club-classic-20-bolsitas",
+   "nombre": "Té Club Classic 20 Bolsitas",
+   "marca": "Club",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "un",
+    "valor": 20,
+    "pack": 1
+   },
+   "ean": "7802420011924",
+   "popular": 2.48,
+   "precios": [
+    {
+     "t": "cl-jumbo",
+     "p": 990,
+     "n": null,
+     "u": "https://www.jumbo.cl/te-club-classic-2088454/p",
+     "s": "169730",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 1050,
+     "n": null,
+     "u": "https://www.santaisabel.cl/te-club-classic-2088454/p",
+     "s": "43876",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "cereal-milo-sabor-chocolate-700-g",
+   "nombre": "Cereal Milo Sabor Chocolate 700 g",
+   "marca": "Milo",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 700,
+    "pack": 1
+   },
+   "ean": "7613287354082",
+   "popular": 3.43,
+   "precios": [
+    {
+     "t": "cl-tottus",
+     "p": 4990,
+     "n": 6350,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110619600/cereal-milo-0-7-kl",
+     "s": "110619603",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 5990,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/cereal-sabor-chocolate-700-g-milo-913552",
+     "s": "913552",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 6450,
+     "n": null,
+     "u": "https://www.santaisabel.cl/cereal-milo-700g/p",
+     "s": "11017",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 6480,
+     "n": null,
+     "u": "https://www.jumbo.cl/cereal-milo-700-gr-1860646/p",
+     "s": "98860",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "cereal-milo-sabor-chocolate-30-g",
+   "nombre": "Cereal Milo Sabor Chocolate 30 g",
+   "marca": "Milo",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 30,
+    "pack": 1
+   },
+   "ean": "7613031291489",
+   "popular": 3.39,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 488,
+     "n": 610,
+     "u": "https://www.santaisabel.cl/cereal-nestle-bolsa-30-g-milo-2/p",
+     "s": "343",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 620,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/cereal-sabor-chocolate-30-g-milo-5873",
+     "s": "5873",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 640,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/113419780/cereal-milo-30-grs",
+     "s": "113419782",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 680,
+     "n": null,
+     "u": "https://www.jumbo.cl/cereal-nestle-bolsa-30-g-milo-2/p",
+     "s": "1866",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "avena-instantanea-quaker-700-g",
+   "nombre": "Avena Instantánea Quaker 700 g",
+   "marca": "Quaker",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 700,
+    "pack": 1
+   },
+   "ean": "7802000014130",
+   "popular": 3.53,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 2590,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/avena-integral-instantanea-700-g-quaker-1015660",
+     "s": "1015660",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 2650,
+     "n": null,
+     "u": "https://www.jumbo.cl/avena-instantanea-quaker-900-g-2/p",
+     "s": "1885",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 2650,
+     "n": null,
+     "u": "https://www.santaisabel.cl/avena-instantanea-quaker-900-g-2/p",
+     "s": "347",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 2650,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/121667494/avena-instantanea-quaker-700gr",
+     "s": "121667497",
+     "m": "nombre"
+    }
+   ]
+  },
+  {
+   "id": "cereal-chocapic-receta-original-640-g",
+   "nombre": "Cereal Chocapic Receta Original 640 g",
+   "marca": "Chocapic",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 640,
+    "pack": 1
+   },
+   "ean": "8445291691674",
+   "popular": 2.89,
+   "precios": [
+    {
+     "t": "cl-tottus",
+     "p": 4990,
+     "n": 6650,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/140882647/cereal-original-chocapic-640-gr",
+     "s": "140882648",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 6990,
+     "n": null,
+     "u": "https://www.jumbo.cl/cereal-chocapic-receta-original-700gr-1932088/p",
+     "s": "114170",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 7150,
+     "n": null,
+     "u": "https://www.santaisabel.cl/cereal-chocapic-receta-original-700gr-1932088/p",
+     "s": "16050",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "cereal-kellogg-s-zucaritas-350-g",
+   "nombre": "Cereal Kellogg's Zucaritas 350 g",
+   "marca": "Kellogg's",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 350,
+    "pack": 1
+   },
+   "ean": "7702103130112",
+   "popular": 2.99,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 3090,
+     "n": 3870,
+     "u": "https://www.santaisabel.cl/cereal-kelloggs-2055628/p",
+     "s": "39796",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 3250,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/cereal-zucaritas-350-g-kelloggs-4827892",
+     "s": "4827892",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 3650,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/148981064/cereal-zucaritas-kelloggs-350gr",
+     "s": "148981067",
+     "m": "nombre"
+    }
+   ]
+  },
+  {
+   "id": "cereal-chocapic-receta-original-310-g",
+   "nombre": "Cereal Chocapic Receta Original 310 g",
+   "marca": "Chocapic",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 310,
+    "pack": 1
+   },
+   "ean": "8445291702189",
+   "popular": 3.33,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 2890,
+     "n": 3750,
+     "u": "https://www.santaisabel.cl/cereal-chocapic-receta-original-310-g/p",
+     "s": "2900",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 3450,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/cereal-receta-original-310g-nestle-1217892",
+     "s": "1217892",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 3590,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/140882649/cereal-original-chocapic-310-gr",
+     "s": "140882650",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 3790,
+     "n": null,
+     "u": "https://www.jumbo.cl/cereal-chocapic-receta-original-310-g/p",
+     "s": "77155",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "cereal-milo-sabor-chocolate-300-g",
+   "nombre": "Cereal Milo Sabor Chocolate 300 g",
+   "marca": "Milo",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 300,
+    "pack": 1
+   },
+   "ean": "7613287593283",
+   "popular": 3.03,
+   "precios": [
+    {
+     "t": "cl-jumbo",
+     "p": 2890,
+     "n": 3850,
+     "u": "https://www.jumbo.cl/cereal-milo-330-g/p",
+     "s": "35076",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 2890,
+     "n": 3580,
+     "u": "https://www.santaisabel.cl/cereal-milo-330-g/p",
+     "s": "2079",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 3550,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/cereal-sabor-chocolate-300g-milo-592302",
+     "s": "592302",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "papas-fritas-marco-polo-rusticas-sal-de-mar-185-g",
+   "nombre": "Papas Fritas Marco Polo Rústicas Sal de Mar 185 g",
+   "marca": "Marco Polo",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 185,
+    "pack": 1
+   },
+   "ean": "7802420002182",
+   "popular": 3.22,
+   "precios": [
+    {
+     "t": "cl-jumbo",
+     "p": 1990,
+     "n": 2650,
+     "u": "https://www.jumbo.cl/papas-fritas-marco-polo-rusticas-sal-de-mar-200-g-2/p",
+     "s": "3083",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 1990,
+     "n": 2830,
+     "u": "https://www.santaisabel.cl/papas-fritas-marco-polo-rusticas-sal-de-mar-200-g-2/p",
+     "s": "582",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 2000,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/papas-fritas-rusticas-sal-de-mar-185-g-marco-polo-815753",
+     "s": "815753",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 2290,
+     "n": 2690,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110616498/p-f-rusticas-sal-de-mar-marco-polo-185g",
+     "s": "110616500",
+     "m": "nombre"
+    }
+   ]
+  },
+  {
+   "id": "papas-fritas-kryzpo-original-130-g",
+   "nombre": "Papas Fritas Kryzpo Original 130 g",
+   "marca": "Kryzpo",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 130,
+    "pack": 1
+   },
+   "ean": "7802800533565",
+   "popular": 2.75,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 1540,
+     "n": 2190,
+     "u": "https://www.santaisabel.cl/papas-fritas-kryzpo-140-g-sabor-original/p",
+     "s": "565",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 1590,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/papas-fritas-tarro-original-130-g-kryzpo-690513",
+     "s": "690513",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 1690,
+     "n": 2230,
+     "u": "https://www.jumbo.cl/papas-fritas-kryzpo-140-g-sabor-original/p",
+     "s": "3026",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "snack-ramitas-marco-polo-saladas-230-g",
+   "nombre": "Snack Ramitas Marco Polo Saladas 230 g",
+   "marca": "Marco Polo",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 230,
+    "pack": 1
+   },
+   "ean": "7802420009259",
+   "popular": 3.25,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 1890,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/ramitas-saladas-230-g-marco-polo-269400",
+     "s": "269400",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 1950,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/139401154/ramitas-salada-marco-polo-230-gr",
+     "s": "139401155",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 2130,
+     "n": null,
+     "u": "https://www.santaisabel.cl/ramitas-marco-polo-saladas-230-grs-2000509/p",
+     "s": "33156",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 2230,
+     "n": null,
+     "u": "https://www.jumbo.cl/ramitas-marco-polo-saladas-230-grs-2000509/p",
+     "s": "139343",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "alfajor-de-maicena-deubel-12-un",
+   "nombre": "Alfajor de Maicena Deubel 12 un.",
+   "marca": "Deubel",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "un",
+    "valor": 12,
+    "pack": 1
+   },
+   "ean": "7791696008298",
+   "popular": 2.36,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 4790,
+     "n": null,
+     "u": "https://www.santaisabel.cl/alfajorcito-maicena-deubel-12-un-1949969/p",
+     "s": "23848",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 4890,
+     "n": null,
+     "u": "https://www.jumbo.cl/alfajorcito-maicena-deubel-12-un-1949969/p",
+     "s": "126080",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "pan-molde-ideal-blanco-xl-750-g",
+   "nombre": "Pan Molde Ideal Blanco XL 750 g",
+   "marca": "Ideal",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 750,
+    "pack": 1
+   },
+   "ean": "7803473002662",
+   "popular": 3.05,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 2090,
+     "n": 2890,
+     "u": "https://www.santaisabel.cl/m-ideal-bco-xl-750/p",
+     "s": "33281",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 2490,
+     "n": 2890,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110622848/pan-blanco-xl-ideal-750-gr",
+     "s": "110622849",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 2590,
+     "n": 2890,
+     "u": "https://www.jumbo.cl/m-ideal-bco-xl-750/p",
+     "s": "139982",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "pan-molde-ideal-blanco-artesano-masa-madre-550-g",
+   "nombre": "Pan Molde Ideal Blanco Artesano Masa Madre 550 g",
+   "marca": "Ideal",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 550,
+    "pack": 1
+   },
+   "ean": "7803403003264",
+   "popular": 2.88,
+   "precios": [
+    {
+     "t": "cl-jumbo",
+     "p": 2950,
+     "n": null,
+     "u": "https://www.jumbo.cl/pan-blan-arte-550g/p",
+     "s": "126062",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 2950,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/pan-de-molde-artesano-blanco-550-g-ideal-777950",
+     "s": "777950",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 2990,
+     "n": null,
+     "u": "https://www.santaisabel.cl/pan-blan-arte-550g-1960061/p",
+     "s": "23864",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "galletas-mckay-triton-mini-vainilla-40-g",
+   "nombre": "Galletas McKay Tritón Mini Vainilla 40 g",
+   "marca": "McKay",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 40,
+    "pack": 1
+   },
+   "ean": "7613032464042",
+   "popular": 2.97,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 430,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/galleta-mini-triton-vainilla-bolsa-40-g-mckay-298959",
+     "s": "298959",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 480,
+     "n": null,
+     "u": "https://www.santaisabel.cl/galletas-triton-mckay-bolsa-40-g-minis-vainilla/p",
+     "s": "777",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 490,
+     "n": null,
+     "u": "https://www.jumbo.cl/galletas-triton-mckay-bolsa-40-g-minis-vainilla/p",
+     "s": "4082",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "galletas-oreo-rollo-sabor-chocolate-108-g",
+   "nombre": "Galletas Oreo Rollo Sabor Chocolate 108 g",
+   "marca": "Oreo",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 108,
+    "pack": 1
+   },
+   "ean": "7622201693152",
+   "popular": 3.31,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 820,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/galleta-chocolate-crema-de-chocolate-108-g-oreo-1158212",
+     "s": "1158212",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 830,
+     "n": null,
+     "u": "https://www.santaisabel.cl/galleta-oreo-chocolate-108-gr-1932772/p",
+     "s": "17114",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 850,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/116339784/choco-oreo-108",
+     "s": "116339785",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 900,
+     "n": null,
+     "u": "https://www.jumbo.cl/galleta-oreo-chocolate-108-gr-1932772/p",
+     "s": "115834",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "galleta-de-soda-costa-160-g",
+   "nombre": "Galleta de Soda Costa 160 g",
+   "marca": "Costa",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 160,
+    "pack": 1
+   },
+   "ean": "7802215502026",
+   "popular": 3.05,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 950,
+     "n": null,
+     "u": "https://www.santaisabel.cl/galleta-de-soda-160-gr-1972585/p",
+     "s": "24692",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 990,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/124784576/galleta-soda-costa-0-16-kl",
+     "s": "124784577",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 1010,
+     "n": null,
+     "u": "https://www.jumbo.cl/galleta-de-soda-160-gr-1972585/p",
+     "s": "128353",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "galletas-mckay-mini-coco-40-g",
+   "nombre": "Galletas McKay Mini Coco 40 g",
+   "marca": "McKay",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 40,
+    "pack": 1
+   },
+   "ean": "7613031651474",
+   "popular": 3.02,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 350,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/galleta-mini-coco-bolsa-40-g-mckay-2903",
+     "s": "2903",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 380,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/116452414/galleta-mini-coco-40-grs",
+     "s": "116452415",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 400,
+     "n": null,
+     "u": "https://www.santaisabel.cl/galletas-mckay-mini-coco-40g-914485/p",
+     "s": "17137",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 410,
+     "n": null,
+     "u": "https://www.jumbo.cl/galleta-mckay-mini-coco-40grs-2/p",
+     "s": "85431",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "galletas-mckay-niza-150-g",
+   "nombre": "Galletas McKay Niza 150 g",
+   "marca": "McKay",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 150,
+    "pack": 1
+   },
+   "ean": "7613032590369",
+   "popular": 2.99,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 970,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/galletas-niza-bolsa-150-g-mckay-284085",
+     "s": "284085",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 980,
+     "n": null,
+     "u": "https://www.jumbo.cl/galletas-mckay-150-g-niza-con-cristales-de-azucar/p",
+     "s": "4073",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 980,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/113571445/galleta-niza-clasica-150-grs",
+     "s": "113571446",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 990,
+     "n": null,
+     "u": "https://www.santaisabel.cl/galletas-mckay-150-g-niza-con-cristales-de-azucar/p",
+     "s": "768",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "aceite-de-oliva-chef-extra-virgen-500-ml",
+   "nombre": "Aceite de Oliva Chef Extra Virgen 500 ml",
+   "marca": "Chef",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "ml",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7802810002310",
+   "popular": 3.05,
+   "precios": [
+    {
+     "t": "cl-jumbo",
+     "p": 7590,
+     "n": 9350,
+     "u": "https://www.jumbo.cl/aceite-de-oliva-chef-botella-500-ml-extra-virgen-2/p",
+     "s": "1439",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 7690,
+     "n": 8990,
+     "u": "https://www.santaisabel.cl/aceite-de-oliva-chef-botella-500-ml-extra-virgen-2/p",
+     "s": "256",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 8590,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/aceite-oliva-extra-virgen-botella-500-ml-chef-292207",
+     "s": "292207",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "aceite-de-oliva-banquete-extra-virgen-500-ml",
+   "nombre": "Aceite de Oliva Banquete Extra Virgen 500 ml",
+   "marca": "Banquete",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "ml",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7801420000600",
+   "popular": 3.01,
+   "precios": [
+    {
+     "t": "cl-jumbo",
+     "p": 8490,
+     "n": 10390,
+     "u": "https://www.jumbo.cl/aceite-de-oliva-banquete-botella-500-ml-extra-virgen-2/p",
+     "s": "1417",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 9890,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/aceite-oliva-extra-virgen-botella-500-ml-banquete-321031",
+     "s": "321031",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 10150,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110613245/aceite-de-oliva-500-ml-banquete",
+     "s": "110613246",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 10290,
+     "n": null,
+     "u": "https://www.santaisabel.cl/aceite-de-oliva-banquete-botella-500-ml-extra-virgen-2/p",
+     "s": "255",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "vinagre-incoloro-traverso-500-ml",
+   "nombre": "Vinagre Incoloro Traverso 500 ml",
+   "marca": "Traverso",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "ml",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7802337101121",
+   "popular": 3.02,
+   "precios": [
+    {
+     "t": "cl-tottus",
+     "p": 1000,
+     "n": 1270,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110617121/vinagre-incoloro-traverso-500-ml",
+     "s": "110617123",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 1190,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/vinagre-incoloro-500-ml-traverso-4609068",
+     "s": "4609068",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 1300,
+     "n": null,
+     "u": "https://www.santaisabel.cl/vinagre-incoloro-500-ml-1597049/p",
+     "s": "16954",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "salsa-de-soya-gourmet-500-ml",
+   "nombre": "Salsa de Soya Gourmet 500 ml",
+   "marca": "Gourmet",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "ml",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7802410400271",
+   "popular": 3.53,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 2990,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/salsa-de-soya-botella-500-cc-gourmet-296617",
+     "s": "296617",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 3290,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110613173/salsa-de-soya-500-ml",
+     "s": "110613174",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 3490,
+     "n": null,
+     "u": "https://www.santaisabel.cl/salsa-de-soya-gourmet-botella-500-cc/p",
+     "s": "542",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 3570,
+     "n": null,
+     "u": "https://www.jumbo.cl/salsa-de-soya-gourmet-botella-500-cc/p",
+     "s": "2846",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "sopa-maggi-para-uno-consome-de-pollo-12-g",
+   "nombre": "Sopa Maggi para Uno Consomé de Pollo 12 g",
+   "marca": "Maggi",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 12,
+    "pack": 1
+   },
+   "ean": "8445290855329",
+   "popular": 3.16,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 490,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/sopa-uno-consome-de-pollo-sobre-12-g-maggi-4446902",
+     "s": "4446902",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 520,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/120923122/sppunconsome-de-pollo-maggi-12-gr",
+     "s": "120923123",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 540,
+     "n": null,
+     "u": "https://www.santaisabel.cl/sopa-para-uno-maggi-consome-de-pollo-12-g-1960101/p",
+     "s": "24336",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 550,
+     "n": null,
+     "u": "https://www.jumbo.cl/sopa-maggi-p-uno-consome-de-pollo-12g-1960101/p",
+     "s": "125691",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "sopa-maggi-sabor-pollo-con-arroz-70-g",
+   "nombre": "Sopa Maggi Sabor Pollo con Arroz 70 g",
+   "marca": "Maggi",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 70,
+    "pack": 1
+   },
+   "ean": "7802950006629",
+   "popular": 2.82,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 610,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/sopa-sabor-pollo-con-arroz-5-porciones-sobre-70-g-maggi-3459",
+     "s": "3459",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 650,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110616234/sopa-polloarroz-70-grs",
+     "s": "110616235",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 670,
+     "n": null,
+     "u": "https://www.jumbo.cl/sopa-de-pollo-maggi-sobre-70-g-con-arroz/p",
+     "s": "2208",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 670,
+     "n": null,
+     "u": "https://www.santaisabel.cl/sopa-de-pollo-maggi-sobre-70-g-con-arroz/p",
+     "s": "396",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "arroz-grado-1-banquete-premium-grano-largo-y-ancho-1-kg",
+   "nombre": "Arroz Grado 1 Banquete Premium Grano Largo y Ancho 1 kg",
+   "marca": "Banquete",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7803110102212",
+   "popular": 2.79,
+   "precios": [
+    {
+     "t": "cl-jumbo",
+     "p": 1790,
+     "n": 2290,
+     "u": "https://www.jumbo.cl/arroz-grado-1-banquete-1-kg-premium-grano-largo-y-ancho/p",
+     "s": "1574",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 1850,
+     "n": 2390,
+     "u": "https://www.santaisabel.cl/arroz-grado-1-banquete-1-kg-premium-grano-largo-y-ancho/p",
+     "s": "271",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 2090,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/arroz-grado-1-grano-largo-bolsa-1-kg-banquete-314427",
+     "s": "314427",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "pasta-espiral-n-49-carozzi-400-g",
+   "nombre": "Pasta Espiral N°49 Carozzi 400 g",
+   "marca": "Carozzi",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 400,
+    "pack": 1
+   },
+   "ean": "7802575002235",
+   "popular": 3.48,
+   "precios": [
+    {
+     "t": "cl-tottus",
+     "p": 790,
+     "n": 1050,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110616150/fideo-espiral-49-400-grs",
+     "s": "110616151",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 980,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/fideo-pasta-espirales-n°49-bolsa-400-g-carozzi-3279",
+     "s": "3279",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 1050,
+     "n": null,
+     "u": "https://www.jumbo.cl/espirales-carozzi-bolsa-400-g/p",
+     "s": "2305",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 1050,
+     "n": null,
+     "u": "https://www.santaisabel.cl/espirales-carozzi-bolsa-400-g/p",
+     "s": "412",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "pasta-cabello-angel-corto-carozzi-400-g",
+   "nombre": "Pasta Cabello Ángel Corto Carozzi 400 g",
+   "marca": "Carozzi",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 400,
+    "pack": 1
+   },
+   "ean": "7802575001030",
+   "popular": 2.99,
+   "precios": [
+    {
+     "t": "cl-tottus",
+     "p": 790,
+     "n": 1050,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110615700/fideo-cabcorto-1-400-grs",
+     "s": "110615701",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 980,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/fideo-pasta-cabellos-de-angel-corto-bolsa-400-g-carozzi-2737",
+     "s": "2737",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 1050,
+     "n": null,
+     "u": "https://www.santaisabel.cl/cabellos-de-angel-carozzi-bolsa-400-g/p",
+     "s": "407",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 1090,
+     "n": null,
+     "u": "https://www.jumbo.cl/cabellos-de-angel-carozzi-bolsa-400-g/p",
+     "s": "2294",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "chocolate-sahne-nuss-barra-250-g",
+   "nombre": "Chocolate Sahne Nuss Barra 250 g",
+   "marca": "Sahne Nuss",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 250,
+    "pack": 1
+   },
+   "ean": "7802230070227",
+   "popular": 3.6,
+   "precios": [
+    {
+     "t": "cl-tottus",
+     "p": 5250,
+     "n": 6790,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110620964/choc-sahne-nuss-250-grs",
+     "s": "110620965",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 5290,
+     "n": 7290,
+     "u": "https://www.jumbo.cl/chocolate-nestle-sahne-nuss-250-g/p",
+     "s": "3703",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 5290,
+     "n": 6990,
+     "u": "https://www.santaisabel.cl/chocolate-nestle-sahne-nuss-250-g/p",
+     "s": "693",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 6650,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/chocolate-con-almendras-barra-250-g-sahne-nuss-283107",
+     "s": "283107",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "chocolate-de-leche-trencito-150-g",
+   "nombre": "Chocolate de Leche Trencito 150 g",
+   "marca": "Trencito",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 150,
+    "pack": 1
+   },
+   "ean": "7802230070029",
+   "popular": 3.59,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 3290,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/chocolate-de-leche-barra-150-g-trencito-106",
+     "s": "106",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 3390,
+     "n": null,
+     "u": "https://www.jumbo.cl/chocolate-trencito-150-g-barra/p",
+     "s": "3734",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 3390,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110614722/choc-trencito-150-grs",
+     "s": "110614723",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 3530,
+     "n": null,
+     "u": "https://www.santaisabel.cl/chocolate-trencito-150-g-barra/p",
+     "s": "700",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "galletas-banadas-super-8-232-g",
+   "nombre": "Galletas Bañadas Super 8 232 g",
+   "marca": "Super 8",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 232,
+    "pack": 1
+   },
+   "ean": "7613030624882",
+   "popular": 2.97,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 3590,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/galleta-super-ocho-bolsa-232-g-super-8-2931",
+     "s": "2931",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 3690,
+     "n": null,
+     "u": "https://www.jumbo.cl/bolsa-oblea-banada-super-8-de-8-unid-29-g-c-u/p",
+     "s": "80086",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 3850,
+     "n": null,
+     "u": "https://www.santaisabel.cl/bolsa-oblea-banada-super-8-de-8-unid-29-g-c-u/p",
+     "s": "2950",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "bebida-coca-cola-original-3-l",
+   "nombre": "Bebida Coca-Cola Original 3 L",
+   "marca": "Coca-Cola",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 3000,
+    "pack": 1
+   },
+   "ean": "7801610323236",
+   "popular": 3.48,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 2550,
+     "n": 3390,
+     "u": "https://www.santaisabel.cl/bebida-coca-cola-3-l-botella-desechable/p",
+     "s": "3495",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 2590,
+     "n": 3290,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110609249/bebida-coca-cola-3-lts-des",
+     "s": "110609250",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 3250,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/bebida-original-botella-3-l-coca-cola-3923",
+     "s": "3923",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 3450,
+     "n": null,
+     "u": "https://www.jumbo.cl/bebida-coca-cola-3-l-botella-desechable/p",
+     "s": "394",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "bebida-coca-cola-zero-3-l",
+   "nombre": "Bebida Coca-Cola Zero 3 L",
+   "marca": "Coca-Cola",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 3000,
+    "pack": 1
+   },
+   "ean": "7801610305560",
+   "popular": 2.91,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 2550,
+     "n": 3390,
+     "u": "https://www.santaisabel.cl/bebida-coca-cola-zero-3-l/p",
+     "s": "76",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 3250,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/bebida-sin-azucar-botella-3-l-coca-cola-5609",
+     "s": "5609",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 3450,
+     "n": null,
+     "u": "https://www.jumbo.cl/bebida-coca-cola-zero-3-l/p",
+     "s": "503",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "bebida-coca-cola-light-3-l",
+   "nombre": "Bebida Coca-Cola Light 3 L",
+   "marca": "Coca-Cola",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 3000,
+    "pack": 1
+   },
+   "ean": "7801610352151",
+   "popular": 2.77,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 2550,
+     "n": 3390,
+     "u": "https://www.santaisabel.cl/bebida-coca-cola-light-3-l/p",
+     "s": "72",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 2590,
+     "n": 3290,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110613773/bebida-coca-cola-light-3-lts-des",
+     "s": "110613774",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 3450,
+     "n": null,
+     "u": "https://www.jumbo.cl/bebida-coca-cola-light-3-l/p",
+     "s": "497",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "bebida-coca-cola-original-1-5-l",
+   "nombre": "Bebida Coca-Cola Original 1,5 L",
+   "marca": "Coca-Cola",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1500,
+    "pack": 1
+   },
+   "ean": "7801610001622",
+   "popular": 2.69,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 2250,
+     "n": null,
+     "u": "https://www.santaisabel.cl/bebida-coca-cola-15-l-botella-desechable/p",
+     "s": "3494",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 2250,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110610239/bebida-coca-cola-1500-ml-des",
+     "s": "110610243",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 2290,
+     "n": null,
+     "u": "https://www.jumbo.cl/bebida-coca-cola-15-l-botella-desechable/p",
+     "s": "391",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "bebida-sprite-3-l",
+   "nombre": "Bebida Sprite 3 L",
+   "marca": "Sprite",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 3000,
+    "pack": 1
+   },
+   "ean": "7801610005651",
+   "popular": 3.4,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 3050,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/bebida-original-limon-botella-3-l-sprite-5879",
+     "s": "5879",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 3250,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110609255/bebida-sprite-3-lts-des",
+     "s": "110609256",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 3290,
+     "n": null,
+     "u": "https://www.santaisabel.cl/bebida-sprite-3-l-botella-desechable/p",
+     "s": "3522",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 3350,
+     "n": null,
+     "u": "https://www.jumbo.cl/bebida-sprite-3-l-botella-desechable/p",
+     "s": "434",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "bebida-fanta-naranja-1-5-l",
+   "nombre": "Bebida Fanta Naranja 1,5 L",
+   "marca": "Fanta",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1500,
+    "pack": 1
+   },
+   "ean": "7801610003046",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cl-jumbo",
+     "p": 1450,
+     "n": 2290,
+     "u": "https://www.jumbo.cl/beb-fanta-pet-1-5l-2020044/p",
+     "s": "144365",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 1450,
+     "n": 2250,
+     "u": "https://www.santaisabel.cl/beb-fanta-pet-1-5l-2020044/p",
+     "s": "34453",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "bebida-bilz-3-l",
+   "nombre": "Bebida Bilz 3 L",
+   "marca": "Bilz",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 3000,
+    "pack": 1
+   },
+   "ean": "7801620001193",
+   "popular": 2.63,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 2290,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/bebida-frutal-original-botella-3-l-bilz-4059",
+     "s": "4059",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 2390,
+     "n": 3290,
+     "u": "https://www.jumbo.cl/bebida-bilz-3-l-botella-desechable/p",
+     "s": "380",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 2390,
+     "n": 3090,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110620677/bebida-bilz-3-lts-des",
+     "s": "110620679",
+     "m": "nombre"
+    }
+   ]
+  },
+  {
+   "id": "bebida-pap-zero-1-25-l",
+   "nombre": "Bebida Pap Zero 1,25 L",
+   "marca": "Pap",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1250,
+    "pack": 1
+   },
+   "ean": "7801620010997",
+   "popular": 1.68,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 1450,
+     "n": null,
+     "u": "https://www.santaisabel.cl/bebida-pap-zero-pet-1-25l-2049287/p",
+     "s": "38636",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 1690,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/148359472/gaseosas-sabor-pap-zero-1-25-lt",
+     "s": "148359474",
+     "m": "nombre"
+    }
+   ]
+  },
+  {
+   "id": "bebida-pepsi-3-l",
+   "nombre": "Bebida Pepsi 3 L",
+   "marca": "Pepsi",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 3000,
+    "pack": 1
+   },
+   "ean": "7801620017552",
+   "popular": 3.09,
+   "precios": [
+    {
+     "t": "cl-jumbo",
+     "p": 2390,
+     "n": 3250,
+     "u": "https://www.jumbo.cl/bebida-pepsi-3-l-botella-desechable/p",
+     "s": "431",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 2390,
+     "n": 3190,
+     "u": "https://www.santaisabel.cl/bebida-pepsi-3-l-botella-desechable/p",
+     "s": "3519",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 2390,
+     "n": 3050,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110614966/bebida-pepsi-3-lts-des",
+     "s": "110614967",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 2650,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/bebida-original-botella-3-l-pepsi-3943",
+     "s": "3943",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "agua-mineral-cachantun-strong-con-gas-1-6-l",
+   "nombre": "Agua Mineral Cachantun Strong con Gas 1,6 L",
+   "marca": "Cachantun",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1600,
+    "pack": 1
+   },
+   "ean": "7801620010744",
+   "popular": 3.52,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 1050,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/agua-mineral-strong-botella-16-l-cachantun-4706816",
+     "s": "4706816",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 1090,
+     "n": null,
+     "u": "https://www.jumbo.cl/agua-min-cachantun-strong-gas-1-6cc-2021773/p",
+     "s": "146411",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 1090,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/141654777/aguas-strong-gas-cachantun-1-6-lt",
+     "s": "141654778",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 1150,
+     "n": null,
+     "u": "https://www.santaisabel.cl/agua-min-cachantun-strong-gas-1-6cc-2021773/p",
+     "s": "34951",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "agua-mineral-cachantun-gasificada-1-6-l",
+   "nombre": "Agua Mineral Cachantun Gasificada 1,6 L",
+   "marca": "Cachantun",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1600,
+    "pack": 1
+   },
+   "ean": "7801620852955",
+   "popular": 3.47,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 1050,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/agua-mineral-con-gas-botella-16-l-cachantun-4385",
+     "s": "4385",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 1090,
+     "n": null,
+     "u": "https://www.jumbo.cl/agua-mineral-con-gas-cachantun-16-l-botella-desechable/p",
+     "s": "281",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 1090,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110606492/agua-mineral-cachantun-1600-ml-cg-des",
+     "s": "110606493",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 1150,
+     "n": null,
+     "u": "https://www.santaisabel.cl/agua-mineral-con-gas-cachantun-16-l-botella-desechable/p",
+     "s": "24",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "agua-mineral-cachantun-light-gas-1-6-l",
+   "nombre": "Agua Mineral Cachantun Light Gas 1,6 L",
+   "marca": "Cachantun",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1600,
+    "pack": 1
+   },
+   "ean": "7801620015855",
+   "popular": 3.39,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 1050,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/agua-mineral-light-gas-botella-16-l-cachantun-5569",
+     "s": "5569",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 1090,
+     "n": null,
+     "u": "https://www.jumbo.cl/agua-mineral-light-gas-cachantun-16-l-botella-desechable/p",
+     "s": "284",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 1090,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110614921/agua-min-cachantun-light-1600-ml",
+     "s": "110614926",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 1150,
+     "n": null,
+     "u": "https://www.santaisabel.cl/agua-mineral-light-gas-cachantun-16-l-botella-desechable/p",
+     "s": "27",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "nectar-watt-s-durazno-1-5-l",
+   "nombre": "Néctar Watt's Durazno 1,5 L",
+   "marca": "Watt's",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1500,
+    "pack": 1
+   },
+   "ean": "7801620011611",
+   "popular": 2.96,
+   "precios": [
+    {
+     "t": "cl-tottus",
+     "p": 1950,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110616132/nectar-durazno-1-5-lts-desec-bot",
+     "s": "110616133",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 1980,
+     "n": null,
+     "u": "https://www.santaisabel.cl/nectar-watts-15-l-durazno-botella-boca-ancha-desechable/p",
+     "s": "162",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 1990,
+     "n": null,
+     "u": "https://www.jumbo.cl/nectar-watts-15-l-durazno-botella-boca-ancha-desechable/p",
+     "s": "872",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "nectar-watt-s-maracuya-1-5-l",
+   "nombre": "Néctar Watt's Maracuyá 1,5 L",
+   "marca": "Watt's",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1500,
+    "pack": 1
+   },
+   "ean": "7801620007607",
+   "popular": 2.82,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 1890,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/nectar-de-maracuya-0-azucar-anadida-botella-15-l-watts-906050",
+     "s": "906050",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 1980,
+     "n": null,
+     "u": "https://www.santaisabel.cl/nectar-watt-s-maracuya-1-5-l-1727785/p",
+     "s": "10828",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 1990,
+     "n": null,
+     "u": "https://www.jumbo.cl/nectar-watt-s-tutti-maracuya-1-5-l/p",
+     "s": "45879",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "jugo-en-polvo-livean-pina-7-g",
+   "nombre": "Jugo en Polvo Livean Piña 7 g",
+   "marca": "Livean",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "g",
+    "valor": 7,
+    "pack": 1
+   },
+   "ean": "7802800576456",
+   "popular": 2.43,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 290,
+     "n": null,
+     "u": "https://www.santaisabel.cl/jugo-de-pina-livean-sobre-7-g-2/p",
+     "s": "116",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 300,
+     "n": null,
+     "u": "https://www.jumbo.cl/jugo-de-pina-livean-sobre-7-g-2/p",
+     "s": "641",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "bebida-isotonica-gatorade-blue-1-l",
+   "nombre": "Bebida Isotónica Gatorade Blue 1 L",
+   "marca": "Gatorade",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7801620005160",
+   "popular": 2.17,
+   "precios": [
+    {
+     "t": "cl-tottus",
+     "p": 1650,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110619614/gatorade-cool-blue-1-lt",
+     "s": "110619615",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 1690,
+     "n": null,
+     "u": "https://www.santaisabel.cl/bebida-isotonica-gatorade-botella-1-l-blue/p",
+     "s": "3",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "bebida-energetica-red-bull-250-ml",
+   "nombre": "Bebida Energética Red Bull 250 ml",
+   "marca": "Red Bull",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 250,
+    "pack": 1
+   },
+   "ean": "9002490100070",
+   "popular": 3.5,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 1690,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/bebida-energetica-original-lata-250-ml-red-bull-4247",
+     "s": "4247",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 1750,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110615446/bebida-energetica-red-bull-250-ml",
+     "s": "110615448",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 1860,
+     "n": null,
+     "u": "https://www.santaisabel.cl/bebida-energizante-red-bull-lata-250-cc/p",
+     "s": "51",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 1890,
+     "n": null,
+     "u": "https://www.jumbo.cl/bebida-energizante-red-bull-lata-250-cc/p",
+     "s": "443",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "pechuga-de-pollo-deshuesada-super-pollo-envasada-850-g",
+   "nombre": "Pechuga de Pollo Deshuesada Super Pollo Envasada 850 g",
+   "marca": "Super Pollo",
+   "cat": "carnes",
+   "medida": {
+    "tipo": "g",
+    "valor": 850,
+    "pack": 1
+   },
+   "ean": "7809611715081",
+   "popular": 2.85,
+   "precios": [
+    {
+     "t": "cl-tottus",
+     "p": 5290,
+     "n": 7290,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110623717/pechuga-deshuesada-850-gramos-super-pollo",
+     "s": "110623718",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 5490,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/pollo-pechuga-deshuesada-envasada-850-g-super-pollo-936533",
+     "s": "936533",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 7790,
+     "n": null,
+     "u": "https://www.santaisabel.cl/pechuga-deshuesada-de-pollo-super-pollo-1-kg-aprox-bandeja/p",
+     "s": "4052",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "pechuga-de-pollo-receta-del-abuelo-apanada-120-g",
+   "nombre": "Pechuga de Pollo Receta del Abuelo Apanada 120 g",
+   "marca": "Receta del Abuelo",
+   "cat": "carnes",
+   "medida": {
+    "tipo": "g",
+    "valor": 120,
+    "pack": 1
+   },
+   "ean": "7801930014005",
+   "popular": 2.83,
+   "precios": [
+    {
+     "t": "cl-jumbo",
+     "p": 1000,
+     "n": 1250,
+     "u": "https://www.jumbo.cl/pechuga-de-pollo-apanada-receta-del-abuelo-120-g/p",
+     "s": "14660",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 1000,
+     "n": 1270,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/115844789/apanado-pechuga-pollo-cong-rda-120-gr",
+     "s": "115844790",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 1240,
+     "n": null,
+     "u": "https://www.santaisabel.cl/pechuga-de-pollo-apanada-receta-del-abuelo-120-g/p",
+     "s": "1679",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "pechuga-de-pollo-deshuesada-super-pollo-congelada-750-g",
+   "nombre": "Pechuga de Pollo Deshuesada Super Pollo Congelada 750 g",
+   "marca": "Super Pollo",
+   "cat": "carnes",
+   "medida": {
+    "tipo": "g",
+    "valor": 750,
+    "pack": 1
+   },
+   "ean": "7809611722034",
+   "popular": 2.8,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 4890,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/pollo-pechuga-deshuesada-congelada-750-g-super-pollo-4819162",
+     "s": "4819162",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 5352,
+     "n": 6690,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/148283929/pechuga-desh-pollo-750gr-cong",
+     "s": "148283930",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 5490,
+     "n": null,
+     "u": "https://www.santaisabel.cl/pechuga-desh-pollo-iqf-super-750g-2050884/p",
+     "s": "39067",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "carne-molida-ariztia-pechuga-de-pollo-400-g",
+   "nombre": "Carne Molida Ariztia Pechuga de Pollo 400 g",
+   "marca": "Ariztia",
+   "cat": "carnes",
+   "medida": {
+    "tipo": "g",
+    "valor": 400,
+    "pack": 1
+   },
+   "ean": "7804115001913",
+   "popular": 3.25,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 2590,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/carne-molida-pollo-400-g-ariztia-1231615",
+     "s": "1231615",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 2690,
+     "n": 3390,
+     "u": "https://www.santaisabel.cl/carne-molida-pechu-de-pollo-ariztia-400g-1955041/p",
+     "s": "22204",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 2690,
+     "n": 3290,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/118316473/carne-molida-de-pollo-400gr",
+     "s": "118316474",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 3490,
+     "n": null,
+     "u": "https://www.jumbo.cl/carne-molida-pechu-de-pollo-ariztia-400g-1955041/p",
+     "s": "122374",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "salchichas-pollo-winter-1-kg",
+   "nombre": "Salchichas Pollo Winter 1 kg",
+   "marca": "Winter",
+   "cat": "carnes",
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7801900084533",
+   "popular": 2.9,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 3000,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/salchichas-de-pollo-20-un-1-kg-winter-922745",
+     "s": "922745",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 3190,
+     "n": 3550,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/111866224/vienesa-pollo-winter-1-kl",
+     "s": "111866225",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 3250,
+     "n": 3450,
+     "u": "https://www.santaisabel.cl/salchichas-de-pollo-1-kg-1898637/p",
+     "s": "15086",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 3850,
+     "n": null,
+     "u": "https://www.jumbo.cl/salchicha-pollo-winter-1kg-1898637/p",
+     "s": "106787",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "salchicha-surena-pf-1-kg",
+   "nombre": "Salchicha Sureña PF 1 kg",
+   "marca": "PF",
+   "cat": "carnes",
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7801930005089",
+   "popular": 2.82,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 3490,
+     "n": 5250,
+     "u": "https://www.santaisabel.cl/salchichas-surenas-pf-1-kg-2/p",
+     "s": "1513",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 3890,
+     "n": 5350,
+     "u": "https://www.jumbo.cl/salchichas-surenas-pf-1-kg-2/p",
+     "s": "11204",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 3990,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/salchichas-surenas-display-20-un-1-kg-pf-4067",
+     "s": "4067",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "salchichas-san-jorge-1-kg-20-un",
+   "nombre": "Salchichas San Jorge 1 kg 20 un.",
+   "marca": "San Jorge",
+   "cat": "carnes",
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7801907010306",
+   "popular": 2.8,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 3580,
+     "n": 4190,
+     "u": "https://www.santaisabel.cl/salchichas-san-jorge-1-kg-2/p",
+     "s": "1517",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 3590,
+     "n": 4250,
+     "u": "https://www.jumbo.cl/salchichas-san-jorge-1-kg-2/p",
+     "s": "11210",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 3890,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/salchicha-tradicional-20-un-20-u-san-jorge-4049",
+     "s": "4049",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "jamon-artesanal-receta-del-abuelo-granel",
+   "nombre": "Jamón Artesanal Receta del Abuelo Granel",
+   "marca": "Receta del Abuelo",
+   "cat": "carnes",
+   "medida": null,
+   "ean": "24935401",
+   "popular": 2.43,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 11160,
+     "n": 14590,
+     "u": "https://www.santaisabel.cl/jamon-artesanal-receta-del-abuelo-g/p",
+     "s": "1446",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 11490,
+     "n": 14360,
+     "u": "https://www.jumbo.cl/jamon-artesanal-receta-del-abuelo-g/p",
+     "s": "10894",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "jamon-acaramelado-super-cerdo-150-g",
+   "nombre": "Jamón Acaramelado Super Cerdo 150 g",
+   "marca": "Super Cerdo",
+   "cat": "carnes",
+   "medida": {
+    "tipo": "g",
+    "valor": 150,
+    "pack": 1
+   },
+   "ean": "7809611720160",
+   "popular": 2.3,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 1750,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/jamon-de-cerdo-acaramelado-laminado-150-g-super-cerdo-966875",
+     "s": "966875",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 2150,
+     "n": null,
+     "u": "https://www.santaisabel.cl/jamon-acaramelado-super-cerdo-150g-1942049/p",
+     "s": "21679",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 2250,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/119852320/jamon-acaramelado-super-cerdo-150-gr",
+     "s": "119852321",
+     "m": "nombre"
+    }
+   ]
+  },
+  {
+   "id": "longaniza-schwencke-250-g",
+   "nombre": "Longaniza Schwencke 250 g",
+   "marca": "Schwencke",
+   "cat": "carnes",
+   "medida": {
+    "tipo": "g",
+    "valor": 250,
+    "pack": 1
+   },
+   "ean": "7804642980187",
+   "popular": 3.24,
+   "precios": [
+    {
+     "t": "cl-jumbo",
+     "p": 2767,
+     "n": 3690,
+     "u": "https://www.jumbo.cl/longaniza-schwencke-250gr-1599052/p",
+     "s": "134761",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 3350,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/longaniza-artesanal-2-un-250-g-schwencke-4686879",
+     "s": "4686879",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 3490,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/129053769/longaniza-artesanal-schwencke-250gr",
+     "s": "129053771",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 3650,
+     "n": null,
+     "u": "https://www.santaisabel.cl/longaniza-schwencke-250gr-1599052/p",
+     "s": "31611",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "nuggets-super-pollo-congelado-400-g",
+   "nombre": "Nuggets Super Pollo Congelado 400 g",
+   "marca": "Super Pollo",
+   "cat": "carnes",
+   "medida": {
+    "tipo": "g",
+    "valor": 400,
+    "pack": 1
+   },
+   "ean": "7809611700667",
+   "popular": 2.97,
+   "precios": [
+    {
+     "t": "cl-tottus",
+     "p": 1590,
+     "n": 2690,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110624487/nugget-pollo-super-400-gr",
+     "s": "110624488",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 2290,
+     "n": 2760,
+     "u": "https://www.santaisabel.cl/nuggets-de-pollo-super-pollo-congelado-bolsa-400-g/p",
+     "s": "184",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 2490,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/nuggets-de-pollo-400-g-super-pollo-2259",
+     "s": "2259",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 2850,
+     "n": null,
+     "u": "https://www.jumbo.cl/nuggets-de-pollo-super-pollo-congelado-bolsa-400-g/p",
+     "s": "976",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "helado-cassata-savory-pina-1-l",
+   "nombre": "Helado Cassata Savory Piña 1 L",
+   "marca": "Savory",
+   "cat": "carnes",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7802710831119",
+   "popular": 3.48,
+   "precios": [
+    {
+     "t": "cl-tottus",
+     "p": 2490,
+     "n": 3650,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110622874/helado-pina-savory-1-lt",
+     "s": "110622875",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 2890,
+     "n": 3790,
+     "u": "https://www.santaisabel.cl/helado-savory-1-l-pina/p",
+     "s": "228",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 3490,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/helado-pina-cassata-1-l-savory-749268",
+     "s": "749268",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 3990,
+     "n": null,
+     "u": "https://www.jumbo.cl/helado-savory-1-l-pina/p",
+     "s": "1215",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "helado-savory-chocolate-suizo-cassata-1-l",
+   "nombre": "Helado Savory Chocolate Suizo Cassata 1 L",
+   "marca": "Savory",
+   "cat": "carnes",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7613032657185",
+   "popular": 2.96,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 2890,
+     "n": 3790,
+     "u": "https://www.santaisabel.cl/helado-savory-1-l-chocolate-suizo/p",
+     "s": "221",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 2890,
+     "n": 3650,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110623867/helado-chocolate-suizo-1-lt",
+     "s": "110623868",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 3990,
+     "n": null,
+     "u": "https://www.jumbo.cl/helado-savory-1-l-chocolate-suizo/p",
+     "s": "1199",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "hamburguesa-de-vacuno-la-crianza-100-g",
+   "nombre": "Hamburguesa de Vacuno La Crianza 100 g",
+   "marca": "La Crianza",
+   "cat": "carnes",
+   "medida": {
+    "tipo": "g",
+    "valor": 100,
+    "pack": 1
+   },
+   "ean": "7809611700513",
+   "popular": 2.96,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 850,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/hamburguesa-de-vacuno-100-g-la-crianza-742351",
+     "s": "742351",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 900,
+     "n": 1050,
+     "u": "https://www.santaisabel.cl/hamburguesa-de-vacuno-la-crianza-100-g/p",
+     "s": "193",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 1090,
+     "n": null,
+     "u": "https://www.jumbo.cl/hamburguesa-de-vacuno-la-crianza-100-g/p",
+     "s": "1061",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "papas-prefritas-frutos-del-maipo-1-kg",
+   "nombre": "Papas Prefritas Frutos del Maipo 1 kg",
+   "marca": "Frutos del Maipo",
+   "cat": "carnes",
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7801300000096",
+   "popular": 3.02,
+   "precios": [
+    {
+     "t": "cl-tottus",
+     "p": 3690,
+     "n": 4790,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110623183/papa-prefrita-f-maipo-1-kg",
+     "s": "110623184",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 3990,
+     "n": 5150,
+     "u": "https://www.jumbo.cl/papas-prefritas-frutos-del-maipo-bolsa-1-kg-congelado/p",
+     "s": "1286",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 3990,
+     "n": 4790,
+     "u": "https://www.santaisabel.cl/papas-prefritas-frutos-del-maipo-bolsa-1-kg-congelado/p",
+     "s": "236",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "arvejas-minuto-verde-500-g",
+   "nombre": "Arvejas Minuto Verde 500 g",
+   "marca": "Minuto Verde",
+   "cat": "carnes",
+   "medida": {
+    "tipo": "g",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7801220311104",
+   "popular": 2.44,
+   "precios": [
+    {
+     "t": "cl-jumbo",
+     "p": 1690,
+     "n": 1860,
+     "u": "https://www.jumbo.cl/arvejas-minuto-verde-bolsa-500-g-congelado-2/p",
+     "s": "1396",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 1690,
+     "n": 1820,
+     "u": "https://www.santaisabel.cl/arvejas-minuto-verde-bolsa-500-g-congelado-2/p",
+     "s": "250",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 1690,
+     "n": 1790,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110624161/arvejas-minuto-verde-500-gr",
+     "s": "110624162",
+     "m": "nombre"
+    }
+   ]
+  },
+  {
+   "id": "detergente-liquido-ariel-toque-de-downy-mas-perfume-1-8-l",
+   "nombre": "Detergente Líquido Ariel Toque de Downy Más Perfume 1,8 L",
+   "marca": "Ariel",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1800,
+    "pack": 1
+   },
+   "ean": "7500435182225",
+   "popular": 2.74,
+   "precios": [
+    {
+     "t": "cl-tottus",
+     "p": 7195,
+     "n": 14390,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110619446/det-bot-con-downy-concent-ariel-1-8-lt",
+     "s": "110619450",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 8490,
+     "n": 14990,
+     "u": "https://www.jumbo.cl/detergente-ariel-toque-de-downy-1800ml-1874106/p",
+     "s": "102507",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 14790,
+     "n": null,
+     "u": "https://www.santaisabel.cl/detergente-con-toque-de-downy-1800-ml-1874106/p",
+     "s": "7672",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "pack-detergente-liquido-drive-para-preparar-2-botellas-500-ml",
+   "nombre": "Pack Detergente Líquido Drive para Preparar 2 Botellas 500 ml",
+   "marca": "Drive",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "ml",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7805000324094",
+   "popular": 2.41,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 11290,
+     "n": 13790,
+     "u": "https://www.santaisabel.cl/pack-det-drive-para-diluir-500ml-2un-2002593/p",
+     "s": "33090",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 11990,
+     "n": 13990,
+     "u": "https://www.jumbo.cl/pack-det-drive-para-diluir-500ml-2un-2002593/p",
+     "s": "139029",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "detergente-en-polvo-ariel-limpieza-profunda-5-kg",
+   "nombre": "Detergente en Polvo Ariel Limpieza Profunda 5 kg",
+   "marca": "Ariel",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "g",
+    "valor": 5000,
+    "pack": 1
+   },
+   "ean": "7500435128209",
+   "popular": 2.36,
+   "precios": [
+    {
+     "t": "cl-tottus",
+     "p": 9895,
+     "n": 19790,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/124779317/detergente-regular-ariel-5-kg",
+     "s": "124779318",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 13390,
+     "n": 21390,
+     "u": "https://www.jumbo.cl/detergente-regular-5-kg-1893412/p",
+     "s": "105590",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "detergente-liquido-ariel-toque-de-downy-mas-perfume-2-84-l",
+   "nombre": "Detergente Líquido Ariel Toque de Downy Más Perfume 2,84 L",
+   "marca": "Ariel",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "ml",
+    "valor": 2840,
+    "pack": 1
+   },
+   "ean": "7500435143332",
+   "popular": 2.34,
+   "precios": [
+    {
+     "t": "cl-tottus",
+     "p": 10495,
+     "n": 20990,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/136080693/detergente-ariel-touch-of-downy-2.8lt",
+     "s": "136080694",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 11990,
+     "n": 20990,
+     "u": "https://www.jumbo.cl/detergente-ariel-concentrado-con-suavizante-downu-2-8-l/p",
+     "s": "73892",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "detergente-liquido-drive-bio-enzimas-diluible-500-ml",
+   "nombre": "Detergente Líquido Drive Bio Enzimas Diluible 500 ml",
+   "marca": "Drive",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "ml",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7791290792906",
+   "popular": 2.17,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 9490,
+     "n": null,
+     "u": "https://www.santaisabel.cl/detergente-para-diluir-bioenzimas-500-ml-1921254/p",
+     "s": "15144",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 9690,
+     "n": null,
+     "u": "https://www.jumbo.cl/detergente-drive-bio-enzimas-dil-500ml-1921254/p",
+     "s": "112391",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "lavalozas-home-care-bio-concentrado-500-ml",
+   "nombre": "Lavalozas Home Care Bio Concentrado 500 ml",
+   "marca": "Home Care",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "ml",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7807910051916",
+   "popular": 2.2,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 1550,
+     "n": 1950,
+     "u": "https://www.santaisabel.cl/lavalozas-home-care-bio-concentrado-500-ml-2043667/p",
+     "s": "38670",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 1590,
+     "n": 1990,
+     "u": "https://www.jumbo.cl/lavaloza-home-500-2043667/p",
+     "s": "153714",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "lavalozas-concentrado-wyn-750-ml",
+   "nombre": "Lavalozas Concentrado Wyn 750 ml",
+   "marca": "Wyn",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "ml",
+    "valor": 750,
+    "pack": 1
+   },
+   "ean": "7804609730435",
+   "popular": 2.15,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 1950,
+     "n": null,
+     "u": "https://www.santaisabel.cl/lavalozas-wyn-750-cc/p",
+     "s": "2304",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 1950,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/113134818/lavaloza-wyn-750-ml",
+     "s": "113134819",
+     "m": "nombre"
+    }
+   ]
+  },
+  {
+   "id": "lavalozas-home-care-bio-concentrado-750-ml",
+   "nombre": "Lavalozas Home Care Bio Concentrado 750 ml",
+   "marca": "Home Care",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "ml",
+    "valor": 750,
+    "pack": 1
+   },
+   "ean": "7807910051893",
+   "popular": 2.13,
+   "precios": [
+    {
+     "t": "cl-jumbo",
+     "p": 2000,
+     "n": 2550,
+     "u": "https://www.jumbo.cl/lavaloza-home-750-2043666/p",
+     "s": "153713",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 2150,
+     "n": 2490,
+     "u": "https://www.santaisabel.cl/lavalozas-home-care-bio-concentrado-750-ml-2043666/p",
+     "s": "38667",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "esponja-virutex-antibacterial-lisa-4-un",
+   "nombre": "Esponja Virutex Antibacterial Lisa 4 un.",
+   "marca": "Virutex",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "un",
+    "valor": 4,
+    "pack": 1
+   },
+   "ean": "7806810004305",
+   "popular": 3,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 1190,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/esponja-multiuso-antibacterial-lisa-virutex-297349",
+     "s": "297349",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 1260,
+     "n": null,
+     "u": "https://www.jumbo.cl/esponja-clasica-virutex-pack-4-unid-bonobril-2/p",
+     "s": "7795",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 1390,
+     "n": null,
+     "u": "https://www.santaisabel.cl/esponja-clasica-virutex-pack-4-unid-bonobril-2/p",
+     "s": "1138",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "limpiavidrios-wyn-multiuso-750-ml",
+   "nombre": "Limpiavidrios Wyn Multiuso 750 ml",
+   "marca": "Wyn",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "ml",
+    "valor": 750,
+    "pack": 1
+   },
+   "ean": "7804609730404",
+   "popular": 2.89,
+   "precios": [
+    {
+     "t": "cl-jumbo",
+     "p": 3290,
+     "n": 4050,
+     "u": "https://www.jumbo.cl/limpia-vidrios-wyn-vidrios-y-multiuso-750-cc/p",
+     "s": "48422",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 3290,
+     "n": 3950,
+     "u": "https://www.santaisabel.cl/limpia-vidrios-wyn-vidrios-y-multiuso-750-cc/p",
+     "s": "2305",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 3790,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/124779173/limpiavidrio-multiuso-wyn-750-ml",
+     "s": "124779174",
+     "m": "nombre"
+    }
+   ]
+  },
+  {
+   "id": "insecticida-raid-casa-y-jardin-aerosol-420-ml",
+   "nombre": "Insecticida Raid Casa y Jardín Aerosol 420 ml",
+   "marca": "Raid",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "ml",
+    "valor": 420,
+    "pack": 1
+   },
+   "ean": "7790520987853",
+   "popular": 3.5,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 4190,
+     "n": 5290,
+     "u": "https://www.santaisabel.cl/insecticida-casa-y-jardin-aerosol-420-cc-1894745/p",
+     "s": "11662",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 4590,
+     "n": 5290,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110618241/insec-aer-casa-y-jardin-raid-420-ml",
+     "s": "110618245",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 4690,
+     "n": 5390,
+     "u": "https://www.jumbo.cl/insecticida-raid-casa-y-jardin-420cc-1894745/p",
+     "s": "106342",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 4990,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/insecticida-aerosol-casa-y-jardin-lata-aerosol-420-cc-raid-6427",
+     "s": "6427",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "cloro-gel-clorox-original-900-ml",
+   "nombre": "Cloro Gel Clorox Original 900 ml",
+   "marca": "Clorox",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "ml",
+    "valor": 900,
+    "pack": 1
+   },
+   "ean": "7805025694028",
+   "popular": 2.85,
+   "precios": [
+    {
+     "t": "cl-tottus",
+     "p": 2150,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110611159/cloro-gel-original-900-ml-clorox",
+     "s": "110611165",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 2190,
+     "n": null,
+     "u": "https://www.santaisabel.cl/cloro-gel-original-900ml-1142341/p",
+     "s": "8218",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 2250,
+     "n": null,
+     "u": "https://www.jumbo.cl/desinfectante-cloro-gel-clorox-original-900-ml/p",
+     "s": "7400",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "cloro-gel-clorox-lavanda-900-ml",
+   "nombre": "Cloro Gel Clorox Lavanda 900 ml",
+   "marca": "Clorox",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "ml",
+    "valor": 900,
+    "pack": 1
+   },
+   "ean": "7805025696176",
+   "popular": 2.75,
+   "precios": [
+    {
+     "t": "cl-tottus",
+     "p": 2150,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110612873/cloro-gel-lavanda-900-ml-clorox",
+     "s": "110612874",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 2190,
+     "n": null,
+     "u": "https://www.santaisabel.cl/cloro-gel-clorox-lavanda-900-ml/p",
+     "s": "2092",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 2250,
+     "n": null,
+     "u": "https://www.jumbo.cl/cloro-gel-clorox-lavanda-900-ml/p",
+     "s": "41821",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "papel-higienico-confort-super-doble-hoja-40-m-8-un",
+   "nombre": "Papel Higiénico Confort Súper Doble Hoja 40 m 8 un.",
+   "marca": "Confort",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "m",
+    "valor": 320,
+    "pack": 8
+   },
+   "ean": "7806500507390",
+   "popular": 2.43,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 5490,
+     "n": 8090,
+     "u": "https://www.santaisabel.cl/papel-higienico-doble-hoja-8-un-40-m-c-u-1836669/p",
+     "s": "6846",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 5690,
+     "n": 8190,
+     "u": "https://www.jumbo.cl/papel-higienico-doble-hoja-8-un-40-m-c-u/p",
+     "s": "92062",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "papel-higienico-confort-rendiplus-doble-hoja-27-m-12-un",
+   "nombre": "Papel Higiénico Confort Rendiplus Doble Hoja 27 m 12 un.",
+   "marca": "Confort",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "m",
+    "valor": 324,
+    "pack": 12
+   },
+   "ean": "7806500508656",
+   "popular": 2.36,
+   "precios": [
+    {
+     "t": "cl-jumbo",
+     "p": 4790,
+     "n": 7490,
+     "u": "https://www.jumbo.cl/confort-dh-rendiplus-12-un-1976167/p",
+     "s": "130279",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 5890,
+     "n": 7340,
+     "u": "https://www.santaisabel.cl/confort-dh-rendiplus-12-un-1976167/p",
+     "s": "25439",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "papel-higienico-confort-doble-hoja-50-m-4-un",
+   "nombre": "Papel Higiénico Confort Doble Hoja 50 m 4 un.",
+   "marca": "Confort",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "m",
+    "valor": 200,
+    "pack": 4
+   },
+   "ean": "7806500507116",
+   "popular": 2.34,
+   "precios": [
+    {
+     "t": "cl-jumbo",
+     "p": 2690,
+     "n": 5250,
+     "u": "https://www.jumbo.cl/papel-higienico-confort-doble-hoja-4-rollos-50-m-c-u/p",
+     "s": "13579",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 2690,
+     "n": 5090,
+     "u": "https://www.santaisabel.cl/papel-higienico-confort-doble-hoja-4-rollos-50-m-c-u/p",
+     "s": "4556",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "papel-higienico-elite-doble-hoja-ultra-50-m-8-un",
+   "nombre": "Papel Higiénico Elite Doble Hoja Ultra 50 m 8 un.",
+   "marca": "Elite",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "m",
+    "valor": 400,
+    "pack": 8
+   },
+   "ean": "7806500509752",
+   "popular": 2.17,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 7990,
+     "n": 11590,
+     "u": "https://www.santaisabel.cl/papel-higienico-elite-doble-hoja-8-unid-50-m-c-u/p",
+     "s": "1209",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 7990,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/papel-higienico-doble-hoja-ultra-50-m-8-un-elite-475492",
+     "s": "475492",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "toalla-de-papel-nova-ultra-doble-hoja-26-m-2-un",
+   "nombre": "Toalla de Papel Nova Ultra Doble Hoja 26 m 2 un.",
+   "marca": "Nova",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "m",
+    "valor": 52,
+    "pack": 2
+   },
+   "ean": "7806500406846",
+   "popular": 2.93,
+   "precios": [
+    {
+     "t": "cl-jumbo",
+     "p": 2390,
+     "n": 3750,
+     "u": "https://www.jumbo.cl/toalla-papel-nova-ultra-dh-26mt-2un-1939056/p",
+     "s": "118848",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 2690,
+     "n": 3690,
+     "u": "https://www.santaisabel.cl/toalla-papel-nova-ultra-dh-26mt-2un-1939056/p",
+     "s": "20723",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 2890,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/toalla-de-papel-ultra-megarollo-doble-hoja-26-m-2-un-nova-309257",
+     "s": "309257",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "toalla-de-papel-nova-ultra-gigante-70-m-1-un",
+   "nombre": "Toalla de Papel Nova Ultra Gigante 70 m 1 un.",
+   "marca": "Nova",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "m",
+    "valor": 70,
+    "pack": 1
+   },
+   "ean": "7806500406860",
+   "popular": 2.75,
+   "precios": [
+    {
+     "t": "cl-jumbo",
+     "p": 3003,
+     "n": 4290,
+     "u": "https://www.jumbo.cl/toalla-de-papel-nova-ultra-70-m-1970652/p",
+     "s": "128528",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 3550,
+     "n": 4190,
+     "u": "https://www.santaisabel.cl/toalla-de-papel-nova-ultra-70-m-1970652/p",
+     "s": "24737",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 3650,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/toalla-de-papel-gigante-doble-hoja-70-m-1-un-nova-4528514",
+     "s": "4528514",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "servilletas-abolengo-40-un",
+   "nombre": "Servilletas Abolengo 40 un.",
+   "marca": "Abolengo",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "un",
+    "valor": 40,
+    "pack": 1
+   },
+   "ean": "7806500241294",
+   "popular": 2.8,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 250,
+     "n": 410,
+     "u": "https://www.santaisabel.cl/servilleta-abolengo-mini/p",
+     "s": "2047",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 290,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/servilleta-coctel-40-u-abolengo-560484",
+     "s": "560484",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 350,
+     "n": 420,
+     "u": "https://www.jumbo.cl/servilleta-abolengo-mini/p",
+     "s": "32053",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "limpiador-de-pisos-poett-alegra-tu-dia-1-8-l",
+   "nombre": "Limpiador de Pisos Poett Alegra Tu Dia 1,8 L",
+   "marca": "Poett",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1800,
+    "pack": 1
+   },
+   "ean": "7805025697500",
+   "popular": 2.82,
+   "precios": [
+    {
+     "t": "cl-jumbo",
+     "p": 2390,
+     "n": 2850,
+     "u": "https://www.jumbo.cl/limpia-piso-poett-alegra-tu-dia-1800-cc/p",
+     "s": "82544",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 2390,
+     "n": 3050,
+     "u": "https://www.santaisabel.cl/limpiador-liquido-alegra-tu-dia-1-8-l-1822453/p",
+     "s": "8242",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 2490,
+     "n": 2950,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/113640749/limpiador-alegra-tu-dia-poett-1800-ml",
+     "s": "113640750",
+     "m": "nombre"
+    }
+   ]
+  },
+  {
+   "id": "limpiador-crema-cif-limon-500-ml",
+   "nombre": "Limpiador Crema Cif Limón 500 ml",
+   "marca": "Cif",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "ml",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7791290794245",
+   "popular": 3.55,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 1490,
+     "n": 2850,
+     "u": "https://www.santaisabel.cl/cif-cr-bio-multiuso-limon-bot-750-g-1956147/p",
+     "s": "22845",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 1490,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/limpiador-crema-limon-botella-500-ml-cif-656710",
+     "s": "656710",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 2790,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110614753/cif-cr-bio-multiuso-limon-bot-500ml",
+     "s": "110614755",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 2890,
+     "n": null,
+     "u": "https://www.jumbo.cl/cif-cr-bio-multiuso-limon-bot-750-g-1956147/p",
+     "s": "123401",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "suavizante-downy-brisa-de-verano-concentrado-1-l",
+   "nombre": "Suavizante Downy Brisa de Verano Concentrado 1 L",
+   "marca": "Downy",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7506339332643",
+   "popular": 2.97,
+   "precios": [
+    {
+     "t": "cl-tottus",
+     "p": 3695,
+     "n": 7390,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110619735/suavizante-brisa-verano-downy-1000-ml",
+     "s": "110619738",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 5690,
+     "n": 7750,
+     "u": "https://www.santaisabel.cl/suavizante-concentrado-brisa-de-verano-1-l/p",
+     "s": "12091",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 7790,
+     "n": null,
+     "u": "https://www.jumbo.cl/suavizante-downy-brisa-de-verano-1-l/p",
+     "s": "77211",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "desinfectante-lysoform-original-en-aerosol-2-un-495-ml",
+   "nombre": "Desinfectante Lysoform Original en Aerosol 2 un. 495 ml",
+   "marca": "Lysoform",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "ml",
+    "valor": 990,
+    "pack": 2
+   },
+   "ean": "7790520029119",
+   "popular": 3.52,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 7490,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/desinfectante-aerosol-original-lata-990-ml-lysoform-4528166",
+     "s": "4528166",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 7690,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/129394955/lysoform-aerosol-original-495ml-twinpack",
+     "s": "129394956",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 8090,
+     "n": null,
+     "u": "https://www.santaisabel.cl/pack-desinf-lysoform-original-495ml-2un-1996564/p",
+     "s": "32200",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 8290,
+     "n": null,
+     "u": "https://www.jumbo.cl/pack-desinf-lysoform-original-495ml-2un-1996564/p",
+     "s": "136733",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "shampoo-pantene-molecular-bond-repair-300-ml",
+   "nombre": "Shampoo Pantene Molecular Bond Repair 300 ml",
+   "marca": "Pantene",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "ml",
+    "valor": 300,
+    "pack": 1
+   },
+   "ean": "7500435258944",
+   "popular": 3.38,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 4000,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/shampoo-molecular-bond-repair-300-ml-300-ml-pantene-4858952",
+     "s": "4858952",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 4990,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/150685884/shampoo-repair-molecular-pantene-300-ml",
+     "s": "150685887",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 5690,
+     "n": null,
+     "u": "https://www.jumbo.cl/shampoo-pantene-2064708/p",
+     "s": "164048",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 5890,
+     "n": null,
+     "u": "https://www.santaisabel.cl/shampoo-pantene-2064708/p",
+     "s": "40672",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "shampoo-head-shoulders-manzana-fresh-375-ml",
+   "nombre": "Shampoo Head & Shoulders Manzana Fresh 375 ml",
+   "marca": "Head & Shoulders",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "ml",
+    "valor": 375,
+    "pack": 1
+   },
+   "ean": "7500435019880",
+   "popular": 2.97,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 4690,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/shampoo-manzana-fresh-375-ml-head-shoulders-955815",
+     "s": "955815",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 5250,
+     "n": null,
+     "u": "https://www.santaisabel.cl/shampoo-head-shoulders-apple-fresh-375-ml/p",
+     "s": "2657",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 5390,
+     "n": null,
+     "u": "https://www.jumbo.cl/shampoo-head-shoulders-apple-fresh-375-ml/p",
+     "s": "65760",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "shampoo-sedal-luminous-uv-340-ml",
+   "nombre": "Shampoo Sedal Luminous UV 340 ml",
+   "marca": "Sedal",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "ml",
+    "valor": 340,
+    "pack": 1
+   },
+   "ean": "7791293051437",
+   "popular": 3.47,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 3150,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/shampoo-sedal-luminous-340-ml-4707175",
+     "s": "4707175",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 3150,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/142243653/shampoo-luminous-uv-sedal-340-ml",
+     "s": "142243656",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 3190,
+     "n": null,
+     "u": "https://www.jumbo.cl/shampoo-sedal-luminous-uv-340ml-2021704/p",
+     "s": "146415",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 3280,
+     "n": null,
+     "u": "https://www.santaisabel.cl/shampoo-sedal-luminous-uv-340-ml-2021704/p",
+     "s": "34927",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "acondicionador-ballerina-largo-increible-frasco-750-ml",
+   "nombre": "Acondicionador Ballerina Largo Increíble Frasco 750 ml",
+   "marca": "Ballerina",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "ml",
+    "valor": 750,
+    "pack": 1
+   },
+   "ean": "7804920006936",
+   "popular": 2.77,
+   "precios": [
+    {
+     "t": "cl-jumbo",
+     "p": 1650,
+     "n": 2190,
+     "u": "https://www.jumbo.cl/balsamo-largo-increible-750-ml/p",
+     "s": "92297",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 1690,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/acondicionador-largo-increible-750-ml-ballerina-1074729",
+     "s": "1074729",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 1790,
+     "n": 2150,
+     "u": "https://www.santaisabel.cl/balsamo-largo-increible-750-ml-1845147/p",
+     "s": "8067",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "acondicionador-ballerina-manzanilla-frasco-750-ml",
+   "nombre": "Acondicionador Ballerina Manzanilla Frasco 750 ml",
+   "marca": "Ballerina",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "ml",
+    "valor": 750,
+    "pack": 1
+   },
+   "ean": "7804920002525",
+   "popular": 2.7,
+   "precios": [
+    {
+     "t": "cl-jumbo",
+     "p": 1650,
+     "n": 2190,
+     "u": "https://www.jumbo.cl/acondicionador-manzanilla-ballerina-750-ml/p",
+     "s": "9333",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 1690,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/acondicionador-manzanilla-750-ml-ballerina-725427",
+     "s": "725427",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 1790,
+     "n": 2150,
+     "u": "https://www.santaisabel.cl/acondicionador-manzanilla-ballerina-750-ml/p",
+     "s": "1292",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 1790,
+     "n": 2090,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110618741/acond-manzan-frasco-ballerina-750-ml",
+     "s": "110618743",
+     "m": "nombre"
+    }
+   ]
+  },
+  {
+   "id": "enjuague-bucal-listerine-cool-mint-zero-alcohol-1-l",
+   "nombre": "Enjuague Bucal Listerine Cool Mint Zero Alcohol 1 L",
+   "marca": "Listerine",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7702031518631",
+   "popular": 2.82,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 10590,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/enjuague-bucal-cool-mint-zero-alcohol-menta-suave-1-l-listerine-596062",
+     "s": "596062",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 11290,
+     "n": null,
+     "u": "https://www.jumbo.cl/enjuague-bucal-listerine-zero-1-l-sabor-menta-suave-sin-alcohol/p",
+     "s": "23457",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 11490,
+     "n": null,
+     "u": "https://www.santaisabel.cl/enjuague-bucal-listerine-zero-1-l-sabor-menta-suave-sin-alcohol-1342109/p",
+     "s": "7756",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "toallitas-humedas-emubaby-superior-80-un",
+   "nombre": "Toallitas Húmedas Emubaby Superior 80 un.",
+   "marca": "Emubaby",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "un",
+    "valor": 80,
+    "pack": 1
+   },
+   "ean": "7804603543468",
+   "popular": 2.8,
+   "precios": [
+    {
+     "t": "cl-jumbo",
+     "p": 1000,
+     "n": null,
+     "u": "https://www.jumbo.cl/toallas-humedas-2102098/p",
+     "s": "176278",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 1000,
+     "n": null,
+     "u": "https://www.santaisabel.cl/toallas-humedas-2102098/p",
+     "s": "47114",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 1550,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/157031106/toallitas-humedas-superior-emubaby-80-un",
+     "s": "157031108",
+     "m": "nombre"
+    }
+   ]
+  },
+  {
+   "id": "crema-corporal-nivea-regeneracion-intensiva-1-l",
+   "nombre": "Crema Corporal Nivea Regeneración Intensiva 1 L",
+   "marca": "Nivea",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "4005900685971",
+   "popular": 3.46,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 7644,
+     "n": 11760,
+     "u": "https://www.santaisabel.cl/crema-corporal-nivea-regeneracion-intensiva-1-l-1931254/p",
+     "s": "33899",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 8890,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/crema-corporal-regeneracion-intensiva-1000-ml-nivea-1355243",
+     "s": "1355243",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 8890,
+     "n": 11650,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/115855532/crema-corp-repar-intensiva-nivea-1-lt",
+     "s": "115855533",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 8990,
+     "n": 12090,
+     "u": "https://www.jumbo.cl/cr-corp-nivea-ess-regenerac-intens-1lt-1931254/p",
+     "s": "113980",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "bloqueador-solar-rayito-de-sol-ozono-piel-sensible-fps-50-190-g",
+   "nombre": "Bloqueador Solar Rayito de Sol Ozono Piel Sensible FPS 50+ 190 g",
+   "marca": "Rayito de Sol",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "g",
+    "valor": 190,
+    "pack": 1
+   },
+   "ean": "7804907972292",
+   "popular": 2.41,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 5890,
+     "n": null,
+     "u": "https://www.santaisabel.cl/bloqueador-solar-rayito-de-sol-ozono-piel-sensible-fps-50-190-g-1935343/p",
+     "s": "33159",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 6390,
+     "n": null,
+     "u": "https://www.jumbo.cl/bloq-rayito-ozono-piel-sensib-f50-190gr-1935343/p",
+     "s": "118206",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "jabon-liquido-dove-original-700-ml",
+   "nombre": "Jabón Líquido Dove Original 700 ml",
+   "marca": "Dove",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "ml",
+    "valor": 700,
+    "pack": 1
+   },
+   "ean": "7805000166885",
+   "popular": 3.03,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 3000,
+     "n": 3650,
+     "u": "https://www.santaisabel.cl/jabon-liquido-cremoso-dove-recarga-700-ml/p",
+     "s": "1355",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 3550,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/jabon-liquido-original-700-ml-dove-113418",
+     "s": "113418",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 3690,
+     "n": null,
+     "u": "https://www.jumbo.cl/jabon-liquido-cremoso-dove-recarga-700-ml/p",
+     "s": "9958",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "jabon-liquido-dove-450-ml",
+   "nombre": "Jabón Líquido Dove 450 ml",
+   "marca": "Dove",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "ml",
+    "valor": 450,
+    "pack": 1
+   },
+   "ean": "7805000323820",
+   "popular": 2.94,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 2190,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/jabon-liquido-dove-doypack-450-ml-dove-4662007",
+     "s": "4662007",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 2390,
+     "n": null,
+     "u": "https://www.jumbo.cl/jabon-liq-dove-nutricion-profun-dp-450ml-2003214/p",
+     "s": "139361",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 2390,
+     "n": null,
+     "u": "https://www.santaisabel.cl/jabon-liq-dove-nutricion-profun-dp-450ml-2003214/p",
+     "s": "33175",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "pack-2-un-pasta-dental-colgate-triple-accion-80-ml",
+   "nombre": "Pack 2 un. Pasta Dental Colgate Triple Acción 80 ml",
+   "marca": "Colgate",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "ml",
+    "valor": 160,
+    "pack": 2
+   },
+   "ean": "7509546682358",
+   "popular": 2.45,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 1989,
+     "n": 3060,
+     "u": "https://www.santaisabel.cl/crema-dental-colgate-triple-action-80-g-2-un-2020698/p",
+     "s": "34815",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 2890,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/pasta-dental-colgate-triple-action-2x80ml-160-ml-colgate-4603215",
+     "s": "4603215",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "pack-3-un-pasta-dental-pepsodent-triple-90-g",
+   "nombre": "Pack 3 un. Pasta Dental Pepsodent Triple 90 g",
+   "marca": "Pepsodent",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "g",
+    "valor": 270,
+    "pack": 3
+   },
+   "ean": "7805000172497",
+   "popular": 2.38,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 2800,
+     "n": 3490,
+     "u": "https://www.santaisabel.cl/pasta-de-dientes-pepsodent-90-g-cu-3-unid-tri/p",
+     "s": "1361",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 3000,
+     "n": 3490,
+     "u": "https://www.jumbo.cl/pasta-de-dientes-pepsodent-90-g-cu-3-unid-tri/p",
+     "s": "10139",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "desodorante-barra-rexona-powder-dry-45-g",
+   "nombre": "Desodorante Barra Rexona Powder Dry 45 g",
+   "marca": "Rexona",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "g",
+    "valor": 45,
+    "pack": 1
+   },
+   "ean": "75062927",
+   "popular": 3.46,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 3690,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/desodorante-barra-antitranspirante-rexona-powder-dry-mujer-45-g-rexona-4899646",
+     "s": "4899646",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 3890,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/152658665/desodorante-stick-ap-powder-rexona-45-g",
+     "s": "152658669",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 3990,
+     "n": null,
+     "u": "https://www.jumbo.cl/desodorante-rexona-2070569/p",
+     "s": "166162",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 3990,
+     "n": null,
+     "u": "https://www.santaisabel.cl/desodorante-rexona-2070569/p",
+     "s": "41815",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "tampones-ladysoft-super-plus-flujo-intenso-8-un",
+   "nombre": "Tampones Ladysoft Súper Plus Flujo Intenso 8 un.",
+   "marca": "Ladysoft",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "un",
+    "valor": 8,
+    "pack": 1
+   },
+   "ean": "7806500966036",
+   "popular": 2.77,
+   "precios": [
+    {
+     "t": "cl-jumbo",
+     "p": 2690,
+     "n": 2890,
+     "u": "https://www.jumbo.cl/tampon-super-plus-ladysoft-8-unid/p",
+     "s": "10230",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 2870,
+     "n": null,
+     "u": "https://www.santaisabel.cl/tampon-super-plus-ladysoft-8-unid/p",
+     "s": "1376",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 3190,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/tampones-super-plus-flujo-intenso-8-un-ladysoft-617435",
+     "s": "617435",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "panales-babysec-premium-talla-xxg-54-un",
+   "nombre": "Pañales Babysec Premium Talla XXG 54 un.",
+   "marca": "Babysec",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "un",
+    "valor": 54,
+    "pack": 1
+   },
+   "ean": "7806500752219",
+   "popular": 2.69,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 14690,
+     "n": 20890,
+     "u": "https://www.santaisabel.cl/panal-babysec-premium-xxgx54-1995090/p",
+     "s": "32404",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 14990,
+     "n": 22690,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/112640936/pb-premium-xxg-babysec-x54-und",
+     "s": "112640937",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 15150,
+     "n": 21190,
+     "u": "https://www.jumbo.cl/panal-babysec-premium-xxgx54-1995090/p",
+     "s": "137205",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "panales-babysec-super-premium-talla-xg-112-un",
+   "nombre": "Pañales Babysec Super Premium Talla XG 112 un.",
+   "marca": "Babysec",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "un",
+    "valor": 112,
+    "pack": 1
+   },
+   "ean": "7806500752349",
+   "popular": 2.34,
+   "precios": [
+    {
+     "t": "cl-jumbo",
+     "p": 28990,
+     "n": 41190,
+     "u": "https://www.jumbo.cl/panal-babysec-super-premium-xgx112-1997606/p",
+     "s": "137167",
+     "m": "ean"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 31890,
+     "n": 41990,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/132250547/panal-super-premium-xgx112-babysec",
+     "s": "132250551",
+     "m": "nombre"
+    }
+   ]
+  },
+  {
+   "id": "alimento-perro-adulto-master-dog-carne-15-kg",
+   "nombre": "Alimento Perro Adulto Master Dog Carne 15 kg",
+   "marca": "Master Dog",
+   "cat": "mascotas",
+   "medida": {
+    "tipo": "g",
+    "valor": 15000,
+    "pack": 1
+   },
+   "ean": "7801920000834",
+   "popular": 2.55,
+   "precios": [
+    {
+     "t": "cl-jumbo",
+     "p": 24790,
+     "n": 32650,
+     "u": "https://www.jumbo.cl/alimento-perro-adulto-master-dog-carne-15-kg-614712/p",
+     "s": "8491",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 24790,
+     "n": 32590,
+     "u": "https://www.santaisabel.cl/alimento-perro-adulto-master-dog-carne-15-kg-614712/p",
+     "s": "3593",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 30590,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/alimento-seco-perro-adulto-raza-medianagrande-carne-bolsa-15-kg-master-dog-293647",
+     "s": "293647",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "alimento-humedo-perro-adulto-master-dog-carne-100-g",
+   "nombre": "Alimento Húmedo Perro Adulto Master Dog Carne 100 g",
+   "marca": "Master Dog",
+   "cat": "mascotas",
+   "medida": {
+    "tipo": "g",
+    "valor": 100,
+    "pack": 1
+   },
+   "ean": "7802575531759",
+   "popular": 2.55,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 650,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/alimento-humedo-perro-adulto-trocitos-sabor-carne-pouch-100-g-master-dog-578210",
+     "s": "578210",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 730,
+     "n": null,
+     "u": "https://www.jumbo.cl/alimento-humedo-perro-adulto-master-dog-carne-100-g-1448699/p",
+     "s": "8377",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 730,
+     "n": null,
+     "u": "https://www.santaisabel.cl/alimento-humedo-perro-adulto-master-dog-carne-100-g-1448699/p",
+     "s": "3583",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "arena-sanitaria-gato-traper-9-kg",
+   "nombre": "Arena Sanitaria Gato Traper 9 kg",
+   "marca": "Traper",
+   "cat": "mascotas",
+   "medida": {
+    "tipo": "g",
+    "valor": 9000,
+    "pack": 1
+   },
+   "ean": "7805505009427",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 16090,
+     "n": null,
+     "u": "https://www.santaisabel.cl/arena-sanitaria-traper-aglutinante-9-kg-1776836/p",
+     "s": "15400",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 16450,
+     "n": null,
+     "u": "https://www.jumbo.cl/arena-sanitaria-traper-aglutinante-9-kg-1776836/p",
+     "s": "76129",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "snack-perro-adulto-pedigree-rodeo-carne-4-un",
+   "nombre": "Snack Perro Adulto Pedigree Rodeo Carne 4 un.",
+   "marca": "Pedigree",
+   "cat": "mascotas",
+   "medida": {
+    "tipo": "un",
+    "valor": 4,
+    "pack": 1
+   },
+   "ean": "7797453971850",
+   "popular": 3.03,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 850,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/snack-perro-adulto-rodeo-sabor-carne-bolsa-70-g-pedigree-696419",
+     "s": "696419",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 1090,
+     "n": 1270,
+     "u": "https://www.jumbo.cl/snack-perro-adulto-pedigree-rodeo-carne-4-un-1886111/p",
+     "s": "104156",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 1200,
+     "n": null,
+     "u": "https://www.santaisabel.cl/snack-perro-adulto-pedigree-rodeo-carne-4-un-1886111/p",
+     "s": "14179",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "alimento-gato-adulto-master-cat-salmon-y-sardina-1-kg",
+   "nombre": "Alimento Gato Adulto Master Cat Salmón y Sardina 1 kg",
+   "marca": "Master Cat",
+   "cat": "mascotas",
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7801920001374",
+   "popular": 2.1,
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 3890,
+     "n": 5390,
+     "u": "https://www.santaisabel.cl/alimento-gato-adulto-master-cat-salmon-y-sardina-1-kg-934175/p",
+     "s": "7209",
+     "m": "ean"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 4990,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/alimento-seco-gato-adulto-sabor-salmon-bolsa-1-kg-master-cat-6205",
+     "s": "6205",
+     "m": "ean"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 6050,
+     "n": null,
+     "u": "https://www.jumbo.cl/alimento-gato-adulto-master-cat-salmon-y-sardina-1-kg-934175/p",
+     "s": "8473",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "alimento-humedo-gato-adulto-master-cat-salmon-ahumado-85-g",
+   "nombre": "Alimento Húmedo Gato Adulto Master Cat Salmón Ahumado 85 g",
+   "marca": "Master Cat",
+   "cat": "mascotas",
+   "medida": {
+    "tipo": "g",
+    "valor": 85,
+    "pack": 1
+   },
+   "ean": "7802575531742",
+   "popular": 1.8,
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 680,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/alimento-humedo-gato-adulto-trocitos-sabor-salmon-pouch-85-g-master-cat-578208",
+     "s": "578208",
+     "m": "ean"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 760,
+     "n": null,
+     "u": "https://www.santaisabel.cl/alimento-humedo-gato-adulto-master-cat-salmon-ahumado-85-g-1448697/p",
+     "s": "7186",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "palta-hass-1-kg",
+   "nombre": "Palta Hass, 1 kg",
+   "marca": "",
+   "cat": "frescos",
+   "ean": null,
+   "popular": 2.7,
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 3490,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/palta-hass-granel-1-kg-multi-marca-887775",
+     "s": "887775",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 3890,
+     "n": null,
+     "u": "https://www.santaisabel.cl/palta-hass-malla-1-kg/p",
+     "s": "3564",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 3990,
+     "n": null,
+     "u": "https://www.jumbo.cl/palta-hass-jumbo-malla-1-kg/p",
+     "s": "5870",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 3990,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/116166786/palta-hass-malla-1-kg",
+     "s": "116166788",
+     "m": "nombre"
+    }
+   ]
+  },
+  {
+   "id": "tomate-larga-vida-1-kg",
+   "nombre": "Tomate larga vida, 1 kg",
+   "marca": "",
+   "cat": "frescos",
+   "ean": null,
+   "popular": 2.7,
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 1990,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/tomate-larga-vida-malla-1-kg-multi-marca-325702",
+     "s": "325702",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 2090,
+     "n": null,
+     "u": "https://www.jumbo.cl/tomate-larga-vida-granel/p",
+     "s": "277",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 2090,
+     "n": null,
+     "u": "https://www.santaisabel.cl/tomate-larga-vida-granel/p",
+     "s": "3484",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 2090,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/116165192/tomate-larga-vida-xl",
+     "s": "116165193",
+     "m": "nombre"
+    }
+   ]
+  },
+  {
+   "id": "platano-1-kg",
+   "nombre": "Plátano, 1 kg",
+   "marca": "",
+   "cat": "frescos",
+   "ean": null,
+   "popular": 2.7,
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 1390,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/platano-granel-500-g-3-a-4-un-aprox-multi-marca-861623",
+     "s": "861623",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 1450,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/115828809/platano-extra",
+     "s": "115828810",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 1490,
+     "n": null,
+     "u": "https://www.jumbo.cl/platano-granel/p",
+     "s": "11433",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 1490,
+     "n": null,
+     "u": "https://www.santaisabel.cl/platano-granel/p",
+     "s": "3624",
+     "m": "nombre"
+    }
+   ]
+  },
+  {
+   "id": "cebolla-1-kg",
+   "nombre": "Cebolla, 1 kg",
+   "marca": "",
+   "cat": "frescos",
+   "ean": null,
+   "popular": 2.7,
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "precios": [
+    {
+     "t": "cl-tottus",
+     "p": 1850,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/116163638/cebolla-granel",
+     "s": "116163639",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 1950,
+     "n": null,
+     "u": "https://www.santaisabel.cl/cebolla-granel/p",
+     "s": "3577",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 1950,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/cebolla-malla-1-kg-multi-marca-328720",
+     "s": "328720",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 1990,
+     "n": null,
+     "u": "https://www.jumbo.cl/cebolla-granel/p",
+     "s": "5908",
+     "m": "nombre"
+    }
+   ]
+  },
+  {
+   "id": "zanahoria-1-kg",
+   "nombre": "Zanahoria, 1 kg",
+   "marca": "",
+   "cat": "frescos",
+   "ean": null,
+   "popular": 2.7,
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 1190,
+     "n": null,
+     "u": "https://www.santaisabel.cl/zanahoria-granel-1555299-kg/p",
+     "s": "31107",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 1290,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/116160232/zanahoria-granel",
+     "s": "116160234",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 1450,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/zanahoria-bolsa-1-kg-multi-marca-327806",
+     "s": "327806",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 1590,
+     "n": null,
+     "u": "https://www.jumbo.cl/zanahoria-jumbo-1-kg/p",
+     "s": "5901",
+     "m": "nombre"
+    }
+   ]
+  },
+  {
+   "id": "limon-1-kg",
+   "nombre": "Limón, 1 kg",
+   "marca": "",
+   "cat": "frescos",
+   "ean": null,
+   "popular": 2.4,
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 1590,
+     "n": null,
+     "u": "https://www.santaisabel.cl/limon-jumbo-malla-1-kg/p",
+     "s": "3563",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 1590,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110622417/limon-malla-1-kg",
+     "s": "110622419",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 1650,
+     "n": null,
+     "u": "https://www.jumbo.cl/limon-jumbo-malla-1-kg/p",
+     "s": "5867",
+     "m": "nombre"
+    }
+   ]
+  },
+  {
+   "id": "manzana-fuji-1-kg",
+   "nombre": "Manzana Fuji, 1 kg",
+   "marca": "",
+   "cat": "frescos",
+   "ean": null,
+   "popular": 2.7,
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "precios": [
+    {
+     "t": "cl-tottus",
+     "p": 2290,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110622456/bolsa-manzana-fuji-1kg",
+     "s": "110622457",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 2390,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/manzana-fuji-importada-granel-500-g-multi-marca-325574",
+     "s": "325574",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 2590,
+     "n": null,
+     "u": "https://www.santaisabel.cl/manzana-fuji-granel-1558650-kg/p",
+     "s": "8978",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 2690,
+     "n": null,
+     "u": "https://www.jumbo.cl/manzana-fuji-granel-2/p",
+     "s": "45350",
+     "m": "nombre"
+    }
+   ]
+  },
+  {
+   "id": "naranja-1-kg",
+   "nombre": "Naranja, 1 kg",
+   "marca": "",
+   "cat": "frescos",
+   "ean": null,
+   "popular": 2.7,
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "precios": [
+    {
+     "t": "cl-tottus",
+     "p": 1790,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110622264/naranja-malla-1-kg",
+     "s": "110622265",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 1990,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/naranja-granel-1-kg-naranjas-327770",
+     "s": "327770",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 2690,
+     "n": null,
+     "u": "https://www.jumbo.cl/naranja-granel-2/p",
+     "s": "5723",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 2850,
+     "n": null,
+     "u": "https://www.santaisabel.cl/naranja-granel-2/p",
+     "s": "3546",
+     "m": "nombre"
+    }
+   ]
+  },
+  {
+   "id": "marraqueta-1-kg",
+   "nombre": "Marraqueta, 1 kg",
+   "marca": "",
+   "cat": "frescos",
+   "ean": null,
+   "popular": 2.4,
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 1890,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/pan-marraqueta-granel-500-g-5-un-aprox-aliserv-333213",
+     "s": "333213",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 2090,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/117545089/marraqueta-cp",
+     "s": "117545090",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 2190,
+     "n": null,
+     "u": "https://www.santaisabel.cl/marraqueta-p-p/p",
+     "s": "7551",
+     "m": "nombre"
+    }
+   ]
+  },
+  {
+   "id": "hallulla-1-kg",
+   "nombre": "Hallulla, 1 kg",
+   "marca": "",
+   "cat": "frescos",
+   "ean": null,
+   "popular": 2.7,
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 1890,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/pan-hallulla-granel-500-g-6-un-aprox-lider-701367",
+     "s": "701367",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 2090,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/117545128/hallulla-cp",
+     "s": "117545129",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 2190,
+     "n": null,
+     "u": "https://www.jumbo.cl/hallulla-granel/p",
+     "s": "53629",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 2190,
+     "n": null,
+     "u": "https://www.santaisabel.cl/hallulla-santa-isabel-v4-kg/p",
+     "s": "3425",
+     "m": "nombre"
+    }
+   ]
+  },
+  {
+   "id": "uva-verde-1-kg",
+   "nombre": "Uva verde, 1 kg",
+   "marca": "",
+   "cat": "frescos",
+   "ean": null,
+   "popular": 2.4,
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "precios": [
+    {
+     "t": "cl-tottus",
+     "p": 5290,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/116166376/uva-verde",
+     "s": "116166379",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 5490,
+     "n": null,
+     "u": "https://www.santaisabel.cl/uva-verde-kg/p",
+     "s": "31204",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 6990,
+     "n": null,
+     "u": "https://www.jumbo.cl/uva-verde-exportacion-granel-1906000-kg/p",
+     "s": "111218",
+     "m": "nombre"
+    }
+   ]
+  },
+  {
+   "id": "papa-malla-2-kg",
+   "nombre": "Papa, malla 2 kg",
+   "marca": "",
+   "cat": "frescos",
+   "ean": null,
+   "popular": 2.4,
+   "medida": {
+    "tipo": "g",
+    "valor": 2000,
+    "pack": 1
+   },
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 3950,
+     "n": null,
+     "u": "https://www.santaisabel.cl/papas-malla-2-kg/p",
+     "s": "3567",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 3950,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110624221/papa-malla-2kg",
+     "s": "110624222",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 3990,
+     "n": null,
+     "u": "https://www.jumbo.cl/papas-jumbo-malla-2-kg/p",
+     "s": "5872",
+     "m": "nombre"
+    }
+   ]
+  },
+  {
+   "id": "lechuga-costina-1-unidad",
+   "nombre": "Lechuga costina, 1 unidad",
+   "marca": "",
+   "cat": "frescos",
+   "ean": null,
+   "popular": 2.7,
+   "medida": {
+    "tipo": "un",
+    "valor": 1,
+    "pack": 1
+   },
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 1350,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/lechuga-costina-bolsa-1-un-multi-marca-7323",
+     "s": "7323",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 1360,
+     "n": null,
+     "u": "https://www.jumbo.cl/lechuga-costina-feria-un-1555306/p",
+     "s": "99551",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 1390,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110622618/lechuga-costina",
+     "s": "110622619",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 1420,
+     "n": null,
+     "u": "https://www.santaisabel.cl/lechuga-costina-unid/p",
+     "s": "3560",
+     "m": "nombre"
+    }
+   ]
+  },
+  {
+   "id": "zapallo-italiano-1-unidad",
+   "nombre": "Zapallo italiano, 1 unidad",
+   "marca": "",
+   "cat": "frescos",
+   "ean": null,
+   "popular": 2.7,
+   "medida": {
+    "tipo": "un",
+    "valor": 1,
+    "pack": 1
+   },
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 850,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/zapallo-italiano-1-un-multi-marca-323528",
+     "s": "323528",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 890,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110622632/zapallo-italiano",
+     "s": "110622633",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 910,
+     "n": null,
+     "u": "https://www.santaisabel.cl/zapallo-italiano-unid/p",
+     "s": "3576",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 920,
+     "n": null,
+     "u": "https://www.jumbo.cl/zapallo-italiano-jumbo-unid/p",
+     "s": "5906",
+     "m": "nombre"
+    }
+   ]
+  },
+  {
+   "id": "pepino-ensalada-1-unidad",
+   "nombre": "Pepino ensalada, 1 unidad",
+   "marca": "",
+   "cat": "frescos",
+   "ean": null,
+   "popular": 2.7,
+   "medida": {
+    "tipo": "un",
+    "valor": 1,
+    "pack": 1
+   },
+   "precios": [
+    {
+     "t": "cl-acuenta",
+     "p": 790,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/pepino-ensalada-1-un-multi-marca-328716",
+     "s": "328716",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-tottus",
+     "p": 850,
+     "n": null,
+     "u": "https://www.tottus.cl/tottus-cl/articulo/110622229/pepino-ensalada",
+     "s": "110622231",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-santaisabel",
+     "p": 870,
+     "n": null,
+     "u": "https://www.santaisabel.cl/pepino-ensalada-jumbo-unid/p",
+     "s": "3568",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 880,
+     "n": null,
+     "u": "https://www.jumbo.cl/pepino-ensalada-jumbo-unid/p",
+     "s": "5876",
+     "m": "nombre"
+    }
+   ]
+  },
+  {
+   "id": "brocoli-1-unidad",
+   "nombre": "Brócoli, 1 unidad",
+   "marca": "",
+   "cat": "frescos",
+   "ean": null,
+   "popular": 2.4,
+   "medida": {
+    "tipo": "un",
+    "valor": 1,
+    "pack": 1
+   },
+   "precios": [
+    {
+     "t": "cl-santaisabel",
+     "p": 1490,
+     "n": null,
+     "u": "https://www.santaisabel.cl/brocoli-unid/p",
+     "s": "3553",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-acuenta",
+     "p": 1590,
+     "n": null,
+     "u": "https://www.acuenta.cl/p/brocoli-1-un-multi-marca-329382",
+     "s": "329382",
+     "m": "nombre"
+    },
+    {
+     "t": "cl-jumbo",
+     "p": 1650,
+     "n": null,
+     "u": "https://www.jumbo.cl/brocoli-jumbo-unid/p",
+     "s": "5835",
+     "m": "nombre"
+    }
+   ]
+  }
+ ]
+}

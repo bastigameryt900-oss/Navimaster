@@ -1,0 +1,3798 @@
+{
+ "pais": "pe",
+ "leido": "2026-12-30T02:46:50.050Z",
+ "tiendas": [
+  "pe-plazavea",
+  "pe-wong",
+  "pe-metro"
+ ],
+ "productos": [
+  {
+   "id": "arroz-blanco-extra-anejo-faraon-naranja-5-kg",
+   "nombre": "Arroz Blanco Extra Añejo Faraón Naranja 5 kg",
+   "marca": "Faraón",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 5000,
+    "pack": 1
+   },
+   "ean": "7754294000095",
+   "popular": 3.02,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 24,
+     "n": 26.9,
+     "u": "https://www.plazavea.com.pe/arroz-extra-faraon-bolsa-5kg/p",
+     "s": "28250",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 24.9,
+     "n": 26.9,
+     "u": "https://www.wong.pe/arroz-blanco-extra-anejo-faraon-naranja-5kg-570522/p",
+     "s": "34015",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 24.9,
+     "n": 26.9,
+     "u": "https://www.metro.pe/arroz-blanco-extra-anejo-faraon-naranja-5kg-570522/p",
+     "s": "34015",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "arroz-costeno-anejo-extra-5-kg",
+   "nombre": "Arroz Costeño Añejo Extra 5 kg",
+   "marca": "Costeño",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 5000,
+    "pack": 1
+   },
+   "ean": "7755139003363",
+   "popular": 2.79,
+   "precios": [
+    {
+     "t": "pe-metro",
+     "p": 21.5,
+     "n": 24.9,
+     "u": "https://www.metro.pe/arroz-coste-o-a-ejo-extra-5kg-1000184/p",
+     "s": "39257745",
+     "m": "ean"
+    },
+    {
+     "t": "pe-plazavea",
+     "p": 23.9,
+     "n": 25.9,
+     "u": "https://www.plazavea.com.pe/arroz-anejo-extra-costeno-bolsa-5kg-20385716/p",
+     "s": "11129476",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 23.9,
+     "n": 25,
+     "u": "https://www.wong.pe/arroz-coste-o-a-ejo-extra-5kg-1000184/p",
+     "s": "39270705",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "arroz-gran-reserva-extra-valle-norte-bolsa-5-kg",
+   "nombre": "Arroz Gran Reserva Extra Valle Norte Bolsa 5 kg",
+   "marca": "Valle Norte",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 5000,
+    "pack": 1
+   },
+   "ean": "7754725781616",
+   "popular": 2.71,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 21.7,
+     "n": 26.9,
+     "u": "https://www.plazavea.com.pe/arroz-extra-vallenorte-bolsa-5kg/p",
+     "s": "612",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 21.7,
+     "n": 26.99,
+     "u": "https://www.wong.pe/arroz-gran-reserva-extra-valle-norte-bolsa-5-kg/p",
+     "s": "528",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 21.7,
+     "n": 26.99,
+     "u": "https://www.metro.pe/arroz-extra-valle-norte-mejorado-bolsa-5-kg-107169-2/p",
+     "s": "528",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "aceite-vegetal-primor-clasico-botella-1-8-l",
+   "nombre": "Aceite Vegetal Primor Clásico Botella 1,8 L",
+   "marca": "Primor",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1800,
+    "pack": 1
+   },
+   "ean": "7750243059381",
+   "popular": 2.55,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 17.1,
+     "n": null,
+     "u": "https://www.plazavea.com.pe/aceite-vegetal-primor-clasico-botella-18l-20235718/p",
+     "s": "10181308",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 18.5,
+     "n": null,
+     "u": "https://www.wong.pe/aceite-vegetal-primor-cl-sico-botella-1-8l-929686/p",
+     "s": "39181622",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 19.75,
+     "n": null,
+     "u": "https://www.metro.pe/aceite-vegetal-primor-cl-sico-botella-1-8l-929686/p",
+     "s": "39181622",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "spaghetti-don-vittorio-950-g",
+   "nombre": "Spaghetti Don Vittorio 950 g",
+   "marca": "Don Vittorio",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 950,
+    "pack": 1
+   },
+   "ean": "7750243072588",
+   "popular": 3.02,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 5,
+     "n": 5.2,
+     "u": "https://www.plazavea.com.pe/fideos-don-vittorio-spaghetti-bolsa-950g-20277768/p",
+     "s": "10536673",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 5,
+     "n": 6.2,
+     "u": "https://www.wong.pe/spaghetti-don-vittorio-950g-962240/p",
+     "s": "39206430",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 5,
+     "n": 6.1,
+     "u": "https://www.metro.pe/spaghetti-don-vittorio-950g-962240/p",
+     "s": "39238485",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "pastina-tornillo-don-vittorio-500-g",
+   "nombre": "Pastina Tornillo Don Vittorio 500 g",
+   "marca": "Don Vittorio",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7750243058742",
+   "popular": 2.89,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 3.4,
+     "n": 3.8,
+     "u": "https://www.plazavea.com.pe/fideos-tornillo-don-vittorio-bolsa-500g-20569233/p",
+     "s": "12200736",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 3.5,
+     "n": null,
+     "u": "https://www.wong.pe/pastina-tornillo-don-vittorio-500g-771158001/p",
+     "s": "39150122",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 3.6,
+     "n": null,
+     "u": "https://www.metro.pe/pastina-tornillo-don-vittorio-500g-2/p",
+     "s": "39150122",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "spaguetti-molitalia-950-g",
+   "nombre": "Spaguetti Molitalia 950 g",
+   "marca": "Molitalia",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 950,
+    "pack": 1
+   },
+   "ean": "7750885021043",
+   "popular": 2.43,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 3.8,
+     "n": 5.5,
+     "u": "https://www.plazavea.com.pe/fideos-spaghetti-molitalia-bolsa-950g-20281991/p",
+     "s": "10620458",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 3.8,
+     "n": 5.1,
+     "u": "https://www.wong.pe/spaguetti-molitalia-950g/p",
+     "s": "2709",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "azucar-rubia-dulfina-bolsa-1-kg",
+   "nombre": "Azúcar Rubia Dulfina Bolsa 1 kg",
+   "marca": "Dulfina",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7751160000234",
+   "popular": 2.88,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 4.9,
+     "n": null,
+     "u": "https://www.plazavea.com.pe/azucar-rubia-dulfina-bolsa-1-kg/p",
+     "s": "1848",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 4.9,
+     "n": null,
+     "u": "https://www.wong.pe/azucar-rubia-dulfina-bolsa-1-kg/p",
+     "s": "7090",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 4.9,
+     "n": null,
+     "u": "https://www.metro.pe/azucar-rubia-dulfina-bolsa-1-kg-333705/p",
+     "s": "7090",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "azucar-blanca-dulfina-bolsa-1-kg",
+   "nombre": "Azúcar Blanca Dulfina Bolsa 1 kg",
+   "marca": "Dulfina",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7751160000203",
+   "popular": 2.93,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 5.3,
+     "n": null,
+     "u": "https://www.plazavea.com.pe/azucar-blanca-dulfina-bolsa-1kg/p",
+     "s": "1870",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 5.6,
+     "n": null,
+     "u": "https://www.metro.pe/azucar-blanca-dulfina-bolsa1-kg-333711/p",
+     "s": "7091",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 5.7,
+     "n": null,
+     "u": "https://www.wong.pe/azucar-blanca-dulfina-bolsa1-kg/p",
+     "s": "7091",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "sal-fina-de-mesa-emsal-frasco-500-g",
+   "nombre": "Sal Fina de Mesa Emsal Frasco 500 g",
+   "marca": "Emsal",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7755019000185",
+   "popular": 2.38,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 6.4,
+     "n": 7.2,
+     "u": "https://www.plazavea.com.pe/sal-fina-de-mesa-emsal-frasco-500g/p",
+     "s": "28469",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 6.6,
+     "n": 7.4,
+     "u": "https://www.metro.pe/sal-fina-de-mesa-marina-emsal-frasco-500-g-2/p",
+     "s": "7661",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "tripack-filete-de-atun-en-aceite-vegetal-florida-80-g",
+   "nombre": "Tripack Filete de Atún en Aceite Vegetal Florida 80 g",
+   "marca": "Florida",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 240,
+    "pack": 3
+   },
+   "ean": "7751158007511",
+   "popular": 2.72,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 12.9,
+     "n": null,
+     "u": "https://www.plazavea.com.pe/filete-de-atun-en-aceite-vegetal-florida-paquete-3un/p",
+     "s": "11225897",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 12.9,
+     "n": null,
+     "u": "https://www.wong.pe/tripack-filete-de-at-n-en-aceite-vegetal-florida-80g-531407/p",
+     "s": "27697",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 12.9,
+     "n": null,
+     "u": "https://www.metro.pe/tripack-filete-de-at-n-en-aceite-vegetal-florida-80g-531407/p",
+     "s": "27697",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "filete-de-atun-en-aceite-vegetal-florida-140-g",
+   "nombre": "Filete de Atún en Aceite Vegetal Florida 140 g",
+   "marca": "Florida",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 140,
+    "pack": 1
+   },
+   "ean": "7751158011969",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "pe-metro",
+     "p": 5.8,
+     "n": 6.8,
+     "u": "https://www.metro.pe/filete-de-at-n-en-aceite-vegetal-florida-140g-960487/p",
+     "s": "39229294",
+     "m": "ean"
+    },
+    {
+     "t": "pe-plazavea",
+     "p": 5.9,
+     "n": 6.2,
+     "u": "https://www.plazavea.com.pe/filete-de-atun-en-aceite-vegetal-florida-lata-140g/p",
+     "s": "10705792",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "filete-de-atun-en-agua-primor-140-g",
+   "nombre": "Filete de Atún en Agua Primor 140 g",
+   "marca": "Primor",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 140,
+    "pack": 1
+   },
+   "ean": "7750243071581",
+   "popular": 2.99,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 5.4,
+     "n": 6.7,
+     "u": "https://www.plazavea.com.pe/filete-de-atun-primor-en-agua-140g/p",
+     "s": "10787070",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 5.8,
+     "n": 6.7,
+     "u": "https://www.wong.pe/filete-de-atun-en-agua-primor-140g-986465v-2/p",
+     "s": "39264529",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 5.8,
+     "n": 6.7,
+     "u": "https://www.metro.pe/filete-de-atun-en-agua-primor-140g-2/p",
+     "s": "39253923",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "salsa-roja-completa-don-vittorio-200-g",
+   "nombre": "Salsa Roja Completa Don Vittorio 200 g",
+   "marca": "Don Vittorio",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 200,
+    "pack": 1
+   },
+   "ean": "7750243043816",
+   "popular": 2.99,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 2.9,
+     "n": 3.2,
+     "u": "https://www.plazavea.com.pe/salsa-roja-de-tomate-don-vittorio-doypack-200g-20099983/p",
+     "s": "13422",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 2.9,
+     "n": 4.5,
+     "u": "https://www.wong.pe/salsa-roja-completa-don-vittorio-200g/p",
+     "s": "7732",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 2.9,
+     "n": 3.9,
+     "u": "https://www.metro.pe/salsa-roja-completa-don-vittorio-200g-2/p",
+     "s": "7732",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "mayonesa-alacena-235-g",
+   "nombre": "Mayonesa AlaCena 235 g",
+   "marca": "AlaCena",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 235,
+    "pack": 1
+   },
+   "ean": "7750243083805",
+   "popular": 2.94,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 7.5,
+     "n": 8.9,
+     "u": "https://www.plazavea.com.pe/mayonesa-alacena-doypack-235g/p",
+     "s": "11951255",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 8.9,
+     "n": null,
+     "u": "https://www.wong.pe/inka-chips-sal-de-mar-135g-6un-cusque-a-trigo-355ml-mayonesa-alacena-235g-1046294/p",
+     "s": "39323407",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 8.9,
+     "n": null,
+     "u": "https://www.metro.pe/inka-chips-sal-de-mar-135g-6un-cusque-a-trigo-355ml-mayonesa-alacena-235g-1046294/p",
+     "s": "39319302",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "mayonesa-alacena-850-g",
+   "nombre": "Mayonesa AlaCena 850 g",
+   "marca": "AlaCena",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 850,
+    "pack": 1
+   },
+   "ean": "7750243072366",
+   "popular": 2.43,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 17.7,
+     "n": 18.6,
+     "u": "https://www.plazavea.com.pe/mayonesa-alacena-doypack-850g/p",
+     "s": "10725999",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 17.7,
+     "n": 19.6,
+     "u": "https://www.wong.pe/mayonesa-alacena-850g-29152/p",
+     "s": "7577",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "ketchup-alacena-800-g",
+   "nombre": "Ketchup AlaCena 800 g",
+   "marca": "AlaCena",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 800,
+    "pack": 1
+   },
+   "ean": "7750243073424",
+   "popular": 3,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 11.8,
+     "n": 13.5,
+     "u": "https://www.plazavea.com.pe/ketchup-alacena-doypack-800g/p",
+     "s": "10844253",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 13.5,
+     "n": null,
+     "u": "https://www.wong.pe/ketchup-alacena-800g-986466/p",
+     "s": "39295366",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 13.5,
+     "n": null,
+     "u": "https://www.metro.pe/ketchup-alacena-800g-986466/p",
+     "s": "39253924",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "sillao-aji-no-sillao-frasco-280-ml",
+   "nombre": "Sillao Aji-No-Sillao Frasco 280 ml",
+   "marca": "Aji-No-Sillao",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "ml",
+    "valor": 280,
+    "pack": 1
+   },
+   "ean": "7754487000925",
+   "popular": 2.57,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 3.6,
+     "n": null,
+     "u": "https://www.plazavea.com.pe/sillao-aji-no-sillao-botella-280ml/p",
+     "s": "5672",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 3.9,
+     "n": null,
+     "u": "https://www.wong.pe/sillau-aji-no-sillao-frasco-280-ml-465233/p",
+     "s": "7750",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 3.9,
+     "n": null,
+     "u": "https://www.metro.pe/sillau-aji-no-sillao-frasco-280-ml-2/p",
+     "s": "7750",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "lenteja-bebe-tesoro-del-campo-bolsa-500-g",
+   "nombre": "Lenteja Bebé Tesoro del Campo Bolsa 500 g",
+   "marca": "Tesoro del Campo",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7751130000035",
+   "popular": 2.89,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 5.4,
+     "n": 5.5,
+     "u": "https://www.plazavea.com.pe/lenteja-bebe-tesoro-del-campo-bolsa-500g/p",
+     "s": "14860",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 5.5,
+     "n": null,
+     "u": "https://www.metro.pe/lenteja-bebe-tesoro-del-campo-bolsa-500-g/p",
+     "s": "603",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 5.8,
+     "n": null,
+     "u": "https://www.wong.pe/lenteja-bebe-tesoro-del-campo-bolsa-500-g/p",
+     "s": "603",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "frijol-canario-tesoro-del-campo-bolsa-500-g",
+   "nombre": "Frijol Canario Tesoro del Campo Bolsa 500 g",
+   "marca": "Tesoro del Campo",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7751130140120",
+   "popular": 2.38,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 8.9,
+     "n": 9.2,
+     "u": "https://www.plazavea.com.pe/frejol-canario-tesoro-del-campo-bolsa-500g/p",
+     "s": "14830",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 9,
+     "n": null,
+     "u": "https://www.wong.pe/frijol-canario-tesoro-del-campo-bolsa-500-g/p",
+     "s": "562",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "harina-preparada-molitalia-500-g",
+   "nombre": "Harina Preparada Molitalia 500 g",
+   "marca": "Molitalia",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7750885027700",
+   "popular": 2.88,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 4.2,
+     "n": null,
+     "u": "https://www.plazavea.com.pe/harina-preparada-molitalia-bolsa-500g-20659453/p",
+     "s": "12524587",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 4.2,
+     "n": null,
+     "u": "https://www.wong.pe/harina-preparada-molitalia-500g-1071270/p",
+     "s": "39348195",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 4.2,
+     "n": null,
+     "u": "https://www.metro.pe/harina-preparada-molitalia-500g-1071270/p",
+     "s": "39342319",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "mermelada-de-fresa-gloria-vaso-290-g",
+   "nombre": "Mermelada de Fresa Gloria Vaso 290 g",
+   "marca": "Gloria",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 290,
+    "pack": 1
+   },
+   "ean": "7751271034579",
+   "popular": 2.48,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 6.3,
+     "n": null,
+     "u": "https://www.plazavea.com.pe/mermelada-fresa-gloria-vaso-290g-20422197/p",
+     "s": "11400841",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 7.5,
+     "n": null,
+     "u": "https://www.metro.pe/mermelada-de-fresa-gloria-vaso-290g-40749-2/p",
+     "s": "3771",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "tripack-leche-sin-lactosa-gloria-zero-lacto-caja-946-ml",
+   "nombre": "Tripack Leche sin Lactosa Gloria Zero Lacto Caja 946 ml",
+   "marca": "Gloria",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "ml",
+    "valor": 2838,
+    "pack": 3
+   },
+   "ean": "7751271034654",
+   "popular": 3,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 15.9,
+     "n": null,
+     "u": "https://www.plazavea.com.pe/leche-uht-gloria-zero-lacto-caja-946ml-paquete-3un-20402671/p",
+     "s": "11390026",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 16.1,
+     "n": 19,
+     "u": "https://www.wong.pe/tripack-leche-uht-sin-lactosa-gloria-zero-lacto-caja-946ml-1013118/p",
+     "s": "39284626",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 16.1,
+     "n": 19,
+     "u": "https://www.metro.pe/tripack-leche-uht-sin-lactosa-gloria-zero-lacto-caja-946ml-1013118/p",
+     "s": "39274018",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "tripack-leche-entera-gloria-bolsa-800-ml",
+   "nombre": "Tripack Leche Entera Gloria Bolsa 800 ml",
+   "marca": "Gloria",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "ml",
+    "valor": 2400,
+    "pack": 3
+   },
+   "ean": "7751271028769",
+   "popular": 2.36,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 13.4,
+     "n": null,
+     "u": "https://www.plazavea.com.pe/leche-entera-uht-gloria-bolsa-800ml-paquete-3un-20198435/p",
+     "s": "10020839",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 14.6,
+     "n": null,
+     "u": "https://www.metro.pe/tripack-leche-entera-uht-gloria-bolsa-800ml-465972/p",
+     "s": "10400",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "leche-fresca-piamonte-bolsa-950-ml",
+   "nombre": "Leche Fresca Piamonte Bolsa 950 ml",
+   "marca": "Piamonte",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "ml",
+    "valor": 946,
+    "pack": 1
+   },
+   "ean": "7750289000415",
+   "popular": 2.63,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 6.1,
+     "n": 6.6,
+     "u": "https://www.plazavea.com.pe/leche-entera-piamonte-bolsa-946ml-20208836/p",
+     "s": "10083568",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 7.9,
+     "n": null,
+     "u": "https://www.metro.pe/leche-fresca-piamonte-bolsa-950-ml/p",
+     "s": "9922",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 8.7,
+     "n": null,
+     "u": "https://www.wong.pe/leche-fresca-piamonte-bolsa-950-ml-2/p",
+     "s": "9922",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "leche-condensada-gloria-90-g",
+   "nombre": "Leche Condensada Gloria 90 g",
+   "marca": "Gloria",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 90,
+    "pack": 1
+   },
+   "ean": "7751271028189",
+   "popular": 2.71,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 3,
+     "n": 3.7,
+     "u": "https://www.plazavea.com.pe/leche-condensada-gloria-doypack-90g/p",
+     "s": "10060131",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 3.7,
+     "n": null,
+     "u": "https://www.wong.pe/leche-condensada-gloria-doypack-90-g-814535/p",
+     "s": "39175270",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 3.7,
+     "n": null,
+     "u": "https://www.metro.pe/leche-condensada-gloria-doypack-90-g-2/p",
+     "s": "39175270",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "mantequilla-con-sal-gloria-350-g",
+   "nombre": "Mantequilla con Sal Gloria 350 g",
+   "marca": "Gloria",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 350,
+    "pack": 1
+   },
+   "ean": "7751271039178",
+   "popular": 2.5,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 16.9,
+     "n": 17.9,
+     "u": "https://www.plazavea.com.pe/mantequilla-gloria-pote-350g-20717552/p",
+     "s": "12706068",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 21.5,
+     "n": null,
+     "u": "https://www.metro.pe/mantequilla-con-sal-gloria-350g-2/p",
+     "s": "4238",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "margarina-sello-de-oro-pote-200-g",
+   "nombre": "Margarina Sello de Oro Pote 200 g",
+   "marca": "Sello de Oro",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 200,
+    "pack": 1
+   },
+   "ean": "7750243052047",
+   "popular": 2.06,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 5.6,
+     "n": null,
+     "u": "https://www.plazavea.com.pe/margarina-sello-de-oro-0-grasas-trans-pote-225gr/p",
+     "s": "4530",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 6.7,
+     "n": null,
+     "u": "https://www.metro.pe/margarina-sello-de-oro-pote-200g-63906/p",
+     "s": "23194",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "queso-edam-braedt-440-g",
+   "nombre": "Queso Edam Braedt 440 g",
+   "marca": "Braedt",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 440,
+    "pack": 1
+   },
+   "ean": "7752346006613",
+   "popular": 2.97,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 17.3,
+     "n": 24.5,
+     "u": "https://www.plazavea.com.pe/queso-edam-braedt-paquete-440g/p",
+     "s": "10506033",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 21.37,
+     "n": 28.5,
+     "u": "https://www.wong.pe/queso-edam-braedt-440g/p",
+     "s": "39204751",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 21.37,
+     "n": 28.5,
+     "u": "https://www.metro.pe/queso-edam-braedt-440g-2/p",
+     "s": "39190890",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "yogurt-gloria-zero-lacto-sabor-vainilla-1-kg",
+   "nombre": "Yogurt Gloria Zero Lacto Sabor Vainilla 1 kg",
+   "marca": "Gloria",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7751271033718",
+   "popular": 2.54,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 6.9,
+     "n": 7.1,
+     "u": "https://www.plazavea.com.pe/yogurt-zero-lactosagloria-sabor-a-vainilla-botella-1kg/p",
+     "s": "11390031",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 7.9,
+     "n": null,
+     "u": "https://www.wong.pe/yogurt-gloria-zero-lacto-sabor-vainilla-1kg-1014910/p",
+     "s": "39283687",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 7.9,
+     "n": null,
+     "u": "https://www.metro.pe/yogurt-gloria-zero-lacto-sabor-vainilla-1kg-1014910/p",
+     "s": "39273162",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "yogurt-bebible-gloria-vainilla-galonera-1-6-kg",
+   "nombre": "Yogurt Bebible Gloria Vainilla Galonera 1,6 kg",
+   "marca": "Gloria",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 1600,
+    "pack": 1
+   },
+   "ean": "7751271032490",
+   "popular": 2.43,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 10,
+     "n": null,
+     "u": "https://www.plazavea.com.pe/yogurt-parcialmente-descremado-gloria-vainilla-galonera-16kg-20326303/p",
+     "s": "10761927",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 10.9,
+     "n": null,
+     "u": "https://www.metro.pe/yogurt-bebible-gloria-vainilla-galonera-1-6kg-110363003-2/p",
+     "s": "5424",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "huevos-clasicos-pardos-la-calera-30-un",
+   "nombre": "Huevos Clásicos Pardos La Calera 30 un.",
+   "marca": "La Calera",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "un",
+    "valor": 30,
+    "pack": 1
+   },
+   "ean": "7754470000024",
+   "popular": 2.97,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 17.5,
+     "n": 19.3,
+     "u": "https://www.plazavea.com.pe/huevos-pardos-la-calera-paquete-30un-20138032/p",
+     "s": "42082",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 19.9,
+     "n": null,
+     "u": "https://www.wong.pe/huevos-clasicos-pardos-la-calera-30un-2-2/p",
+     "s": "35778",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 19.9,
+     "n": null,
+     "u": "https://www.metro.pe/huevos-clasicos-pardos-la-calera-30un-2/p",
+     "s": "35778",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "cafe-instantaneo-altomayo-armonico-170-g",
+   "nombre": "Café Instantáneo Altomayo Armónico 170 g",
+   "marca": "Altomayo",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 170,
+    "pack": 1
+   },
+   "ean": "7750463004765",
+   "popular": 2.75,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 20.9,
+     "n": 21.9,
+     "u": "https://www.plazavea.com.pe/cafe-instantaneo-altomayo-armonico-frasco-170g/p",
+     "s": "11966425",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 21.9,
+     "n": null,
+     "u": "https://www.wong.pe/caf-instant-neo-altomayo-arm-nico-170g-1042946/p",
+     "s": "39320063",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 21.9,
+     "n": null,
+     "u": "https://www.metro.pe/caf-instant-neo-altomayo-arm-nico-170g-1042946/p",
+     "s": "39316032",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "cafe-instantaneo-nescafe-tradicion-140-g",
+   "nombre": "Café Instantáneo Nescafé Tradición 140 g",
+   "marca": "Nescafé",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 140,
+    "pack": 1
+   },
+   "ean": "8445291886179",
+   "popular": 2.88,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 22.2,
+     "n": 25.4,
+     "u": "https://www.plazavea.com.pe/cafe-instantaneo-nescafe-tradicion-doypack-140g/p",
+     "s": "11957918",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 23.4,
+     "n": 26.9,
+     "u": "https://www.wong.pe/caf-instant-neo-nescaf-tradici-n-140g-533666-2/p",
+     "s": "36202",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 23.4,
+     "n": 26.3,
+     "u": "https://www.metro.pe/cafe-instantaneo-nescafe-tradicion-140g-533666/p",
+     "s": "36202",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "avena-con-cereales-andinos-premium-3-ositos-bolsa-270-g",
+   "nombre": "Avena con Cereales Andinos Premium 3 Ositos Bolsa 270 g",
+   "marca": "3 Ositos",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 270,
+    "pack": 1
+   },
+   "ean": "7750885013642",
+   "popular": 2.86,
+   "precios": [
+    {
+     "t": "pe-wong",
+     "p": 3.7,
+     "n": 5.6,
+     "u": "https://www.wong.pe/avena-cereal-andino-270-g-521501-2/p",
+     "s": "1714",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 3.7,
+     "n": 5.6,
+     "u": "https://www.metro.pe/avena-cereal-andino-270-g-521501/p",
+     "s": "1714",
+     "m": "ean"
+    },
+    {
+     "t": "pe-plazavea",
+     "p": 4,
+     "n": 5.6,
+     "u": "https://www.plazavea.com.pe/avena-con-cereales-andinos-premium-3-ositos-bolsa-270g-20111011/p",
+     "s": "15084",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "avena-tradicional-quaker-500-g",
+   "nombre": "Avena Tradicional Quaker 500 g",
+   "marca": "Quaker",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7758574003462",
+   "popular": 3,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 6.5,
+     "n": 8.5,
+     "u": "https://www.plazavea.com.pe/avena-quaker-tradicional-bolsa-500g/p",
+     "s": "10109648",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 8.5,
+     "n": null,
+     "u": "https://www.wong.pe/avena-tradicional-quaker-500g-911959/p",
+     "s": "39163585",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 8.9,
+     "n": null,
+     "u": "https://www.metro.pe/avena-tradicional-quaker-500g-911959/p",
+     "s": "39189076",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "alimento-granulado-milo-activ-go-700-g",
+   "nombre": "Alimento Granulado Milo Activ-Go 700 g",
+   "marca": "Milo",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 700,
+    "pack": 1
+   },
+   "ean": "8445290634146",
+   "popular": 2.89,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 26.8,
+     "n": 30.9,
+     "u": "https://www.plazavea.com.pe/fortificante-granulado-milo-doypack-700g-20463216/p",
+     "s": "11501033",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 26.9,
+     "n": null,
+     "u": "https://www.metro.pe/alimento-granulado-milo-activ-go-700g-1021549/p",
+     "s": "39283749",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 31.6,
+     "n": null,
+     "u": "https://www.wong.pe/alimento-granulado-milo-activ-go-700g-1021549/p",
+     "s": "39293754",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "twelvepack-galletas-rellenas-oreo-original-36-g",
+   "nombre": "Twelvepack Galletas Rellenas Oreo Original 36 g",
+   "marca": "Oreo",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "un",
+    "valor": 12,
+    "pack": 1
+   },
+   "ean": "7622201685683",
+   "popular": 3.03,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 8.5,
+     "n": 9.9,
+     "u": "https://www.plazavea.com.pe/galleta-oreo-twelve-paquete-432g/p",
+     "s": "10457684",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 9,
+     "n": null,
+     "u": "https://www.wong.pe/twelvepack-galletas-rellenas-oreo-original-36g-958304/p",
+     "s": "39199925",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 10,
+     "n": null,
+     "u": "https://www.metro.pe/pack-12-galleta-oreo-rellena-432-g-958304/p",
+     "s": "39189784",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "galletas-san-jorge-soda-pack-7-un",
+   "nombre": "Galletas San Jorge Soda Pack 7 un.",
+   "marca": "San Jorge",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "un",
+    "valor": 7,
+    "pack": 1
+   },
+   "ean": "7750106182607",
+   "popular": 3.05,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 3.8,
+     "n": 4.4,
+     "u": "https://www.plazavea.com.pe/galletas-de-soda-san-jorge-paquete-7un/p",
+     "s": "1546",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 3.8,
+     "n": 4.6,
+     "u": "https://www.wong.pe/galletas-san-jorge-soda-pack-7un-348486/p",
+     "s": "3310",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 3.8,
+     "n": 4.9,
+     "u": "https://www.metro.pe/galletas-san-jorge-soda-pack-7un-2/p",
+     "s": "3310",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "twelvepack-galletas-con-crema-casino-multiverso-516-g",
+   "nombre": "Twelvepack Galletas con Crema Casino Multiverso 516 g",
+   "marca": "Casino",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 516,
+    "pack": 1
+   },
+   "ean": "7750243082754",
+   "popular": 2.82,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 7.9,
+     "n": 9.9,
+     "u": "https://www.plazavea.com.pe/galletas-victoria-casino-sabor-a-multiverso-paquete-12un-20504783/p",
+     "s": "11868097",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 8.1,
+     "n": 9.9,
+     "u": "https://www.metro.pe/twelvepack-galletas-con-crema-casino-multiverso-516g-1040469/p",
+     "s": "39312935",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 8.3,
+     "n": 9.9,
+     "u": "https://www.wong.pe/twelvepack-galletas-con-crema-casino-multiverso-516g-1040469/p",
+     "s": "39316394",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "chocolate-sublime-136-g",
+   "nombre": "Chocolate Sublime 136 g",
+   "marca": "Sublime",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 136,
+    "pack": 1
+   },
+   "ean": "8445290236708",
+   "popular": 2.48,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 11.5,
+     "n": 12.9,
+     "u": "https://www.plazavea.com.pe/chocolate-nestle-sublime-doypack-136g/p",
+     "s": "10322542",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 11.9,
+     "n": 16.5,
+     "u": "https://www.metro.pe/bombones-de-chocolate-sublime-136g-2/p",
+     "s": "50010",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "paneton-bimbo-900-g",
+   "nombre": "Panetón Bimbo 900 g",
+   "marca": "Bimbo",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 900,
+    "pack": 1
+   },
+   "ean": "7750727865477",
+   "popular": 2.79,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 18.9,
+     "n": 27.9,
+     "u": "https://www.plazavea.com.pe/paneton-bimbo-bolsa-900g-120822/p",
+     "s": "4024",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 19.5,
+     "n": 27.9,
+     "u": "https://www.wong.pe/paneton-bimbo-doypack-900g/p",
+     "s": "25874",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 19.5,
+     "n": 27.9,
+     "u": "https://www.metro.pe/paneton-bimbo-doypack-900g/p",
+     "s": "25874",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "gaseosa-inca-kola-botella-1-5-l",
+   "nombre": "Gaseosa Inca Kola Botella 1,5 L",
+   "marca": "Inca Kola",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1500,
+    "pack": 1
+   },
+   "ean": "7750236330169",
+   "popular": 2.17,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 7.4,
+     "n": 7.9,
+     "u": "https://www.plazavea.com.pe/gaseosa-inca-kola-botella-15l-73035/p",
+     "s": "5651",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 7.9,
+     "n": null,
+     "u": "https://www.metro.pe/gaseosa-inca-kola-botella-1-5l-2-2/p",
+     "s": "340",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "gaseosa-coca-cola-botella-1-l",
+   "nombre": "Gaseosa Coca-Cola Botella 1 L",
+   "marca": "Coca-Cola",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7750182001236",
+   "popular": 2.83,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 5.1,
+     "n": 5.2,
+     "u": "https://www.plazavea.com.pe/gaseosa-coca-cola-sabor-original-botella-1l-20111230/p",
+     "s": "15132",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 5.2,
+     "n": null,
+     "u": "https://www.wong.pe/gaseosa-coca-cola-botella-1l-358463/p",
+     "s": "10814",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 5.2,
+     "n": null,
+     "u": "https://www.metro.pe/gaseosa-coca-cola-botella-1l-2/p",
+     "s": "10814",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "sixpack-agua-sin-gas-cielo-2-5-l",
+   "nombre": "Sixpack Agua sin Gas Cielo 2,5 L",
+   "marca": "Cielo",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 15000,
+    "pack": 6
+   },
+   "ean": "7750670008105",
+   "popular": 2.96,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 16.2,
+     "n": null,
+     "u": "https://www.plazavea.com.pe/agua-sin-gas-cielo-botella-25l-paquete-6un-20237588/p",
+     "s": "10221438",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 16.2,
+     "n": null,
+     "u": "https://www.wong.pe/sixpack-agua-sin-gas-cielo-25l-336152/p",
+     "s": "86",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 16.2,
+     "n": null,
+     "u": "https://www.metro.pe/sixpack-agua-sin-gas-cielo-2-5l-2/p",
+     "s": "86",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "agua-sin-gas-san-carlos-pack-20-un-de-500-ml-c-u",
+   "nombre": "Agua sin Gas San Carlos Pack 20 un. de 500 ml c/u",
+   "marca": "San Carlos",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 10000,
+    "pack": 20
+   },
+   "ean": "7758792000106",
+   "popular": 2.79,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 14.5,
+     "n": null,
+     "u": "https://www.plazavea.com.pe/agua-de-mesa-san-carlos-sin-gas-botella-500ml-paquete-20un-20173636/p",
+     "s": "51324",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 14.9,
+     "n": null,
+     "u": "https://www.wong.pe/agua-sin-gas-san-carlos-pack-20-unidades-de-500ml-cu-746250-2/p",
+     "s": "50264",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 14.9,
+     "n": null,
+     "u": "https://www.metro.pe/pack-agua-san-carlos-500ml-x-20-746250-2/p",
+     "s": "50264",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "hot-dog-de-pavita-san-fernando-250-g",
+   "nombre": "Hot Dog de Pavita San Fernando 250 g",
+   "marca": "San Fernando",
+   "cat": "carnes",
+   "medida": {
+    "tipo": "g",
+    "valor": 250,
+    "pack": 1
+   },
+   "ean": "7750946001182",
+   "popular": 2.97,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 7,
+     "n": 7.2,
+     "u": "https://www.plazavea.com.pe/salchicha-de-pavita-san-fernando-paquete-250g/p",
+     "s": "9101",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 7.5,
+     "n": null,
+     "u": "https://www.wong.pe/hot-dog-de-pavita-san-fernando-paquete-250-g-399280/p",
+     "s": "2330",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 7.5,
+     "n": null,
+     "u": "https://www.metro.pe/hot-dog-de-pavita-san-fernando-paquete-250-g-2/p",
+     "s": "39186380",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "hamburguesas-de-pollo-redondos-14-un",
+   "nombre": "Hamburguesas de Pollo Redondos 14 un.",
+   "marca": "Redondos",
+   "cat": "carnes",
+   "medida": {
+    "tipo": "un",
+    "valor": 14,
+    "pack": 1
+   },
+   "ean": "7750571379830",
+   "popular": 2.96,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 8.9,
+     "n": 13.5,
+     "u": "https://www.plazavea.com.pe/hamburguesa-redondos-de-pollo-paquete-14un/p",
+     "s": "2302",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 13.5,
+     "n": null,
+     "u": "https://www.wong.pe/hamburguesas-de-pollo-redondos-14un-264166/p",
+     "s": "3877",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 13.5,
+     "n": null,
+     "u": "https://www.metro.pe/hamburguesas-de-pollo-redondos-14un-264166/p",
+     "s": "3877",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "detergente-en-polvo-bolivar-cuidado-total-4-kg",
+   "nombre": "Detergente en Polvo Bolívar Cuidado Total 4 kg",
+   "marca": "Bolívar",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "g",
+    "valor": 4000,
+    "pack": 1
+   },
+   "ean": "7750243078962",
+   "popular": 3.02,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 40.9,
+     "n": 48.5,
+     "u": "https://www.plazavea.com.pe/detergente-en-polvo-bolivar-cuidado-total-floral-bolsa-4kg-20423866/p",
+     "s": "11402063",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 40.9,
+     "n": 48.5,
+     "u": "https://www.wong.pe/detergente-en-polvo-bol-var-cuidado-total-4kg-1016190/p",
+     "s": "39285479",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 40.9,
+     "n": 48.5,
+     "u": "https://www.metro.pe/detergente-en-polvo-bol-var-cuidado-total-4kg-1016190/p",
+     "s": "39274452",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "detergente-en-polvo-bolivar-cuidado-total-floral-730-g",
+   "nombre": "Detergente en Polvo Bolívar Cuidado Total Floral 730 g",
+   "marca": "Bolívar",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "g",
+    "valor": 730,
+    "pack": 1
+   },
+   "ean": "7750243079051",
+   "popular": 2.99,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 9.5,
+     "n": null,
+     "u": "https://www.plazavea.com.pe/detergente-en-polvo-bolivar-cuidado-total-floral-bolsa-730g-20423854/p",
+     "s": "11402069",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 9.5,
+     "n": null,
+     "u": "https://www.wong.pe/detergente-en-polvo-bolivar-cuidado-total-floral-730g-1016182/p",
+     "s": "39285480",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 9.5,
+     "n": null,
+     "u": "https://www.metro.pe/detergente-en-polvo-bolivar-cuidado-total-floral-730g-1016182/p",
+     "s": "39274453",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "detergente-liquido-ariel-limpieza-profunda-3-7-l",
+   "nombre": "Detergente Líquido Ariel Limpieza Profunda 3,7 L",
+   "marca": "Ariel",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "ml",
+    "valor": 3700,
+    "pack": 1
+   },
+   "ean": "7500435160599",
+   "popular": 3.05,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 71.9,
+     "n": null,
+     "u": "https://www.plazavea.com.pe/detergente-liquido-ariel-limpieza-profunda-para-ropa-3-en-1-botella-37l-20326423/p",
+     "s": "11483508",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 71.9,
+     "n": 80.9,
+     "u": "https://www.wong.pe/detergente-l-quido-ariel-limpieza-profunda-3-7l-983702/p",
+     "s": "39257260",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 71.9,
+     "n": 80.9,
+     "u": "https://www.metro.pe/detergente-l-quido-ariel-limpieza-profunda-3-7l-983702/p",
+     "s": "39246481",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "lavavajillas-liquido-ayudin-3x-poder-1-2-l",
+   "nombre": "Lavavajillas Líquido Ayudín 3X Poder 1,2 L",
+   "marca": "Ayudín",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1200,
+    "pack": 1
+   },
+   "ean": "7759918006606",
+   "popular": 2.83,
+   "precios": [
+    {
+     "t": "pe-wong",
+     "p": 19.9,
+     "n": 23.9,
+     "u": "https://www.wong.pe/lavavajillas-l-quido-ayud-n-3x-poder-1-2l-1072390/p",
+     "s": "39349300",
+     "m": "ean"
+    },
+    {
+     "t": "pe-plazavea",
+     "p": 20.9,
+     "n": null,
+     "u": "https://www.plazavea.com.pe/lavavajilla-liquido-ayudin-triple-poder-botella-12l-20642944/p",
+     "s": "12521345",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 23.9,
+     "n": null,
+     "u": "https://www.metro.pe/lavavajillas-l-quido-ayud-n-3x-poder-1-2l-1072390/p",
+     "s": "39343407",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "lejia-clorox-tradicional-2-kg",
+   "nombre": "Lejía Clorox Tradicional 2 kg",
+   "marca": "Clorox",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "g",
+    "valor": 2000,
+    "pack": 1
+   },
+   "ean": "7756641472227",
+   "popular": 3.02,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 5.5,
+     "n": 6.1,
+     "u": "https://www.plazavea.com.pe/lejia-clorox-tradicional-galonera-2000-g/p",
+     "s": "6983",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 5.9,
+     "n": null,
+     "u": "https://www.wong.pe/lej-a-clorox-tradicional-2kg-56214001/p",
+     "s": "1073",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 5.9,
+     "n": null,
+     "u": "https://www.metro.pe/lej-a-clorox-tradicional-2kg-56214001/p",
+     "s": "1073",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "papel-higienico-elite-resistente-xl-12-un",
+   "nombre": "Papel Higiénico Elite Resistente XL 12 un.",
+   "marca": "Elite",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "un",
+    "valor": 12,
+    "pack": 1
+   },
+   "ean": "7759185012362",
+   "popular": 2.63,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 20.5,
+     "n": 23.5,
+     "u": "https://www.plazavea.com.pe/papel-higienico-elite-xl-resistente-45mts-paquete-12un/p",
+     "s": "12005739",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 23.2,
+     "n": null,
+     "u": "https://www.metro.pe/papel-higienico-elite-resistente-xl-12un-1047871/p",
+     "s": "39321237",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 23.9,
+     "n": null,
+     "u": "https://www.wong.pe/papel-higienico-elite-resistente-xl-12un-1047871/p",
+     "s": "39325577",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "papel-higienico-doble-hoja-suave-esencias-elegance-32-un",
+   "nombre": "Papel Higiénico Doble Hoja Suave Esencias Elegance 32 un.",
+   "marca": "Suave",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "un",
+    "valor": 32,
+    "pack": 1
+   },
+   "ean": "7751493008631",
+   "popular": 2.54,
+   "precios": [
+    {
+     "t": "pe-metro",
+     "p": 33.21,
+     "n": 36.9,
+     "u": "https://www.metro.pe/papel-higi-nico-doble-hoja-suave-esencias-elegance-32un-722725-2/p",
+     "s": "40069",
+     "m": "ean"
+    },
+    {
+     "t": "pe-plazavea",
+     "p": 35.9,
+     "n": 37.9,
+     "u": "https://www.plazavea.com.pe/papel-higienico-suave-esencias-doble-hoja-paquete-32un/p",
+     "s": "29118",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 35.9,
+     "n": null,
+     "u": "https://www.wong.pe/papel-higi-nico-doble-hoja-suave-esencias-elegance-32un-722725/p",
+     "s": "40069",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "papel-higienico-elite-premium-soft-20m-24-un",
+   "nombre": "Papel Higiénico Elite Premium Soft 20m 24 un.",
+   "marca": "Elite",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "m",
+    "valor": 480,
+    "pack": 24
+   },
+   "ean": "7759185013598",
+   "popular": 2.49,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 31.9,
+     "n": 34.9,
+     "u": "https://www.plazavea.com.pe/papel-higienico-premium-elite-soft-triple-hoja-paquete-24un-20634588/p",
+     "s": "12505115",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 34.9,
+     "n": null,
+     "u": "https://www.wong.pe/papel-higi-nico-elite-premium-soft-20m-24un-1069253/p",
+     "s": "39346211",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 34.9,
+     "n": null,
+     "u": "https://www.metro.pe/papel-higi-nico-elite-premium-soft-20m-24un-1069253/p",
+     "s": "39340480",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "papel-toalla-nova-clasica-gigante",
+   "nombre": "Papel Toalla Nova Clásica Gigante",
+   "marca": "Nova",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "un",
+    "valor": 1,
+    "pack": 1
+   },
+   "ean": "7759185011525",
+   "popular": 3.02,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 8.9,
+     "n": null,
+     "u": "https://www.plazavea.com.pe/papel-toalla-nova-clasica-gigante-doble-hoja-paquete-1un/p",
+     "s": "11520119",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 8.9,
+     "n": null,
+     "u": "https://www.wong.pe/papel-toalla-nova-clasica-gigante-1019398/p",
+     "s": "39291409",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 8.9,
+     "n": null,
+     "u": "https://www.metro.pe/papel-toalla-nova-clasica-gigante-1019398/p",
+     "s": "39281503",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "tripack-pasta-dental-colgate-triple-accion-100-ml",
+   "nombre": "Tripack Pasta Dental Colgate Triple Accion 100 ml",
+   "marca": "Colgate",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "ml",
+    "valor": 300,
+    "pack": 3
+   },
+   "ean": "7702010611278",
+   "popular": 3.05,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 19.2,
+     "n": 19.9,
+     "u": "https://www.plazavea.com.pe/crema-dental-colgate-triple-accion-tubo-100ml-caja-3un/p",
+     "s": "83885",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 19.9,
+     "n": null,
+     "u": "https://www.wong.pe/tripack-pasta-dental-colgate-triple-accion-100ml-786340/p",
+     "s": "39150310",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 22.5,
+     "n": null,
+     "u": "https://www.metro.pe/tripack-pasta-dental-colgate-triple-accion-100ml-786340/p",
+     "s": "39150310",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "shampoo-2-en-1-head-shoulders-suave-y-manejable-375-ml",
+   "nombre": "Shampoo 2 en 1 Head & Shoulders Suave y Manejable 375 ml",
+   "marca": "Head & Shoulders",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "ml",
+    "valor": 375,
+    "pack": 1
+   },
+   "ean": "7500435019828",
+   "popular": 2.99,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 16.5,
+     "n": 18.9,
+     "u": "https://www.plazavea.com.pe/shampoo-head-shoulders-2-en-1-suave-y-manejable-frasco-375ml/p",
+     "s": "15611",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 17.4,
+     "n": 20.5,
+     "u": "https://www.wong.pe/shampoo-2-en-1-head-shoulders-suave-y-manejable-375ml-543538010/p",
+     "s": "9480",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 17.4,
+     "n": 20.5,
+     "u": "https://www.metro.pe/shampoo-2-en-1-head-shoulders-suave-y-manejable-375ml-543538010/p",
+     "s": "9480",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "tripack-jabon-en-barra-protex-men-active-sports-110-g",
+   "nombre": "Tripack Jabón en Barra Protex Men Active Sports 110 g",
+   "marca": "Protex",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "g",
+    "valor": 330,
+    "pack": 3
+   },
+   "ean": "7509546667201",
+   "popular": 2.94,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 10.2,
+     "n": 12.2,
+     "u": "https://www.plazavea.com.pe/jabon-antibacterial-en-barra-protex-men-sport-caja-3x110g-20271081/p",
+     "s": "10506055",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 10.2,
+     "n": 11.5,
+     "u": "https://www.wong.pe/tripack-jab-n-en-barra-protex-men-active-sports-110g-956886/p",
+     "s": "39206426",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 10.2,
+     "n": 12.9,
+     "u": "https://www.metro.pe/tripack-jab-n-en-barra-protex-men-active-sports-110g-956886/p",
+     "s": "39229821",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "panales-huggies-dermacare-talla-xg-38-un",
+   "nombre": "Pañales Huggies Dermacare Talla XG 38 un.",
+   "marca": "Huggies",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "un",
+    "valor": 38,
+    "pack": 1
+   },
+   "ean": "7809604031501",
+   "popular": 2.96,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 52.9,
+     "n": 55.9,
+     "u": "https://www.plazavea.com.pe/panales-para-bebe-huggies-dermacare-talla-xg-paquete-38un-20424520/p",
+     "s": "11429791",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 55.5,
+     "n": 55.9,
+     "u": "https://www.wong.pe/pa-ales-huggies-dermacare-talla-xg-38un-1016314/p",
+     "s": "39285459",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 55.9,
+     "n": null,
+     "u": "https://www.metro.pe/pa-ales-huggies-dermacare-talla-xg-38un-1016314/p",
+     "s": "39281941",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "pate-ricocan-para-perros-adultos-cordero-lata-330-g",
+   "nombre": "Paté Ricocan para Perros Adultos Cordero Lata 330 g",
+   "marca": "Ricocan",
+   "cat": "mascotas",
+   "medida": {
+    "tipo": "g",
+    "valor": 330,
+    "pack": 1
+   },
+   "ean": "7753176005104",
+   "popular": 3.02,
+   "precios": [
+    {
+     "t": "pe-wong",
+     "p": 5.5,
+     "n": 8.4,
+     "u": "https://www.wong.pe/ricocan-pate-para-perros-adultos-cordero-lata-330-gr-2-2/p",
+     "s": "39156175",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 5.5,
+     "n": 8.4,
+     "u": "https://www.metro.pe/ricocan-pate-para-perros-adultos-cordero-lata-330-gr-2/p",
+     "s": "39156175",
+     "m": "ean"
+    },
+    {
+     "t": "pe-plazavea",
+     "p": 6,
+     "n": null,
+     "u": "https://www.plazavea.com.pe/alimento-humedo-para-perro-ricocan-adulto-sabor-cordero-lata-330g-20189058/p",
+     "s": "72253",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "alimento-para-gatitos-cat-chow-esterilizado-8-kg",
+   "nombre": "Alimento para Gatitos Cat Chow Esterilizado 8 kg",
+   "marca": "Cat Chow",
+   "cat": "mascotas",
+   "medida": {
+    "tipo": "g",
+    "valor": 8000,
+    "pack": 1
+   },
+   "ean": "7613039321010",
+   "popular": 2.99,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 85,
+     "n": 107.9,
+     "u": "https://www.plazavea.com.pe/alimento-para-gato-cat-chow-esterilizado-adulto-sabor-pescado-bolsa-8kg-20236382/p",
+     "s": "10193933",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 94.9,
+     "n": 122,
+     "u": "https://www.wong.pe/alimento-para-gatitos-cat-chow-esterilizado-8-kg/p",
+     "s": "39201311",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 95.9,
+     "n": 122,
+     "u": "https://www.metro.pe/cat-chow-esterilizado-x-8kg/p",
+     "s": "39189638",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "aceite-de-oliva-el-olivar-extra-virgen-1-l",
+   "nombre": "Aceite de Oliva El Olivar Extra Virgen 1 L",
+   "marca": "El Olivar",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7752414000352",
+   "popular": 2.43,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 48.2,
+     "n": 59.9,
+     "u": "https://www.plazavea.com.pe/aceite-de-oliva-el-olivar-extra-virgen-botella-1l-16499/p",
+     "s": "624",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 53.9,
+     "n": 68,
+     "u": "https://www.metro.pe/aceite-de-oliva-el-olivar-extra-virgen-botella-1-l-38332/p",
+     "s": "439",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "vinagre-balsamico-carbonell-botella-250-ml",
+   "nombre": "Vinagre Balsámico Carbonell Botella 250 ml",
+   "marca": "Carbonell",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "ml",
+    "valor": 250,
+    "pack": 1
+   },
+   "ean": "8410010735779",
+   "popular": 2.46,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 6.5,
+     "n": null,
+     "u": "https://www.plazavea.com.pe/vinagre-balsamico-carbonell-botella-250ml/p",
+     "s": "4388",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 10.9,
+     "n": 13.9,
+     "u": "https://www.wong.pe/vinagre-balsamico-carbonell-botella-250-ml-59468003-2/p",
+     "s": "7764",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 10.9,
+     "n": 13.9,
+     "u": "https://www.metro.pe/vinagre-balsamico-carbonell-botella-250-ml-59468003/p",
+     "s": "7764",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "sopa-instantanea-ajinomen-sabor-gallina-80-g",
+   "nombre": "Sopa Instantánea Ajinomen Sabor Gallina 80 g",
+   "marca": "Ajinomen",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 80,
+    "pack": 1
+   },
+   "ean": "7754487002660",
+   "popular": 3.03,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 1.7,
+     "n": null,
+     "u": "https://www.plazavea.com.pe/sopa-instantanea-ajinomen-sabor-a-gallina-bolsa-80g/p",
+     "s": "10939265",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 1.7,
+     "n": null,
+     "u": "https://www.wong.pe/sopa-instant-nea-ajinomen-sabor-gallina-80g-187432002/p",
+     "s": "1557",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 2.1,
+     "n": null,
+     "u": "https://www.metro.pe/sopa-instantanea-ajinomen-sabor-gallina-80g-187432002/p",
+     "s": "1557",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "lenteja-bebe-valle-norte-bolsa-500-g",
+   "nombre": "Lenteja Bebé Valle Norte Bolsa 500 g",
+   "marca": "Valle Norte",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 500,
+    "pack": 1
+   },
+   "ean": "7754725000724",
+   "popular": 2.69,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 6.3,
+     "n": 6.6,
+     "u": "https://www.plazavea.com.pe/lenteja-bebe-vallenorte-bolsa-500g/p",
+     "s": "81967",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 6.6,
+     "n": null,
+     "u": "https://www.metro.pe/lentejas-bebe-bolsa-500-g/p",
+     "s": "39250208",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 6.7,
+     "n": null,
+     "u": "https://www.wong.pe/lentejas-bebe-bolsa-500-g-2-2/p",
+     "s": "39190818",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "leche-condensada-nestle-180-g",
+   "nombre": "Leche Condensada Nestlé 180 g",
+   "marca": "Nestlé",
+   "cat": "despensa",
+   "medida": {
+    "tipo": "g",
+    "valor": 180,
+    "pack": 1
+   },
+   "ean": "8445291633001",
+   "popular": 2.34,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 4,
+     "n": 4.5,
+     "u": "https://www.plazavea.com.pe/leche-condensada-nestle-doypack-180g-20469184/p",
+     "s": "11650821",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 4.9,
+     "n": null,
+     "u": "https://www.metro.pe/nestle-leche-condensada-doypck-180g/p",
+     "s": "39304265",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "leche-sin-lactosa-deslactosada-vigor-bolsa-800-ml",
+   "nombre": "Leche sin Lactosa Deslactosada Vigor Bolsa 800 ml",
+   "marca": "Vigor",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "ml",
+    "valor": 800,
+    "pack": 1
+   },
+   "ean": "7750632007702",
+   "popular": 2.38,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 5,
+     "n": 5.3,
+     "u": "https://www.plazavea.com.pe/leche-parcialmente-deslactosada-uht-vigor-bolsa-800ml-20469084/p",
+     "s": "11663350",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 5.5,
+     "n": null,
+     "u": "https://www.metro.pe/leche-uht-sin-lactosa-deslactosada-vigor-bolsa-800ml-1032397/p",
+     "s": "39305564",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "yogurt-griego-vakimu-original-960-g",
+   "nombre": "Yogurt Griego Vakimu Original 960 g",
+   "marca": "Vakimu",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 960,
+    "pack": 1
+   },
+   "ean": "7756305001015",
+   "popular": 2.99,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 14.4,
+     "n": 14.5,
+     "u": "https://www.plazavea.com.pe/yogurt-griego-vakimu-original-pote-960g-20175797/p",
+     "s": "54150",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 16.8,
+     "n": null,
+     "u": "https://www.wong.pe/yogurt-griego-vakimu-original-960g-769533/p",
+     "s": "39141623",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 16.8,
+     "n": null,
+     "u": "https://www.metro.pe/yogurt-griego-vakimu-original-960g-769533/p",
+     "s": "39141623",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "yogurt-sin-lactosa-vakimu-pro-frambuesa-350-g",
+   "nombre": "Yogurt sin Lactosa Vakimu+Pro Frambuesa 350 g",
+   "marca": "Vakimu",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 350,
+    "pack": 1
+   },
+   "ean": "7756305001770",
+   "popular": 2.88,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 7,
+     "n": 9.3,
+     "u": "https://www.plazavea.com.pe/yogurt-bebible-vakimu--pro-frambuesa-botella-350g-20570775/p",
+     "s": "12283109",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 8.5,
+     "n": null,
+     "u": "https://www.wong.pe/yogurt-sin-lactosa-vakimu-pro-frambuesa-350g-1050322/p",
+     "s": "39327511",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 8.5,
+     "n": null,
+     "u": "https://www.metro.pe/yogurt-sin-lactosa-vakimu-pro-frambuesa-350g-1050322/p",
+     "s": "39323016",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "queso-crema-delice-190-g",
+   "nombre": "Queso Crema Delice 190 g",
+   "marca": "Delice",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 190,
+    "pack": 1
+   },
+   "ean": "7750618002608",
+   "popular": 2.97,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 8.9,
+     "n": 10.9,
+     "u": "https://www.plazavea.com.pe/queso-crema-delice-barra-190g/p",
+     "s": "10026310",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 9.1,
+     "n": 13,
+     "u": "https://www.wong.pe/queso-crema-delice-190g-785021/p",
+     "s": "39155450",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 13,
+     "n": null,
+     "u": "https://www.metro.pe/queso-crema-delice-190g-785021/p",
+     "s": "39262146",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "queso-edam-sin-lactosa-laive-440-g",
+   "nombre": "Queso Edam sin Lactosa Laive 440 g",
+   "marca": "Laive",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 440,
+    "pack": 1
+   },
+   "ean": "7750151009560",
+   "popular": 2.65,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 21.9,
+     "n": 24.5,
+     "u": "https://www.plazavea.com.pe/queso-edam-sin-lactosa-laive-paquete-440g/p",
+     "s": "11907493",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 25.9,
+     "n": null,
+     "u": "https://www.wong.pe/queso-edam-sin-lactosa-laive-440g-1040523/p",
+     "s": "39316470",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 26.9,
+     "n": null,
+     "u": "https://www.metro.pe/queso-edam-sin-lactosa-laive-440g-1040523/p",
+     "s": "39313011",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "mantequilla-con-sal-laive-350-g",
+   "nombre": "Mantequilla con Sal Laive 350 g",
+   "marca": "Laive",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 350,
+    "pack": 1
+   },
+   "ean": "7750151009751",
+   "popular": 2.88,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 16.9,
+     "n": 17.2,
+     "u": "https://www.plazavea.com.pe/mantequilla-con-sal-laive-pote-350g/p",
+     "s": "11884053",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 17.2,
+     "n": null,
+     "u": "https://www.wong.pe/mantequilla-con-sal-laive-350g-1041637/p",
+     "s": "39318706",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 17.2,
+     "n": null,
+     "u": "https://www.metro.pe/mantequilla-con-sal-laive-350g-1041637/p",
+     "s": "39314713",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "gelatina-universal-de-fresa-sobre-130-g",
+   "nombre": "Gelatina Universal de Fresa Sobre 130 g",
+   "marca": "Universal",
+   "cat": "lacteos",
+   "medida": {
+    "tipo": "g",
+    "valor": 130,
+    "pack": 1
+   },
+   "ean": "7752230004428",
+   "popular": 3,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 3.8,
+     "n": null,
+     "u": "https://www.plazavea.com.pe/gelatina-universal-sabor-a-fresa-bolsa-130g/p",
+     "s": "10880728",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 3.9,
+     "n": null,
+     "u": "https://www.metro.pe/gelatina-universal-de-fresa-sobre-130g-2/p",
+     "s": "8309",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 4,
+     "n": null,
+     "u": "https://www.wong.pe/gelatina-universal-de-fresa-sobre-130g-396035001/p",
+     "s": "8309",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "galletas-oreo-con-cobertura-de-chocolate-blanco-131-2-g",
+   "nombre": "Galletas Oreo con Cobertura de Chocolate Blanco 131,2 g",
+   "marca": "Oreo",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 131.2,
+    "pack": 1
+   },
+   "ean": "7622300722395",
+   "popular": 2.94,
+   "precios": [
+    {
+     "t": "pe-wong",
+     "p": 5.5,
+     "n": 6.3,
+     "u": "https://www.wong.pe/galletas-oreo-con-cobertura-de-chocolate-blanco-131-2g-483663002/p",
+     "s": "45626",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 5.5,
+     "n": 6.3,
+     "u": "https://www.metro.pe/galletas-oreo-con-cobertura-de-chocolate-blanco-131-2g-483663002/p",
+     "s": "45626",
+     "m": "ean"
+    },
+    {
+     "t": "pe-plazavea",
+     "p": 6.3,
+     "n": null,
+     "u": "https://www.plazavea.com.pe/galletas-nabisco-oreo-cobertura-white-caja-131-2g/p",
+     "s": "11129432",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "galletas-oreo-con-cobertura-de-chocolate-131-2-g",
+   "nombre": "Galletas Oreo con Cobertura de Chocolate 131,2 g",
+   "marca": "Oreo",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 131.2,
+    "pack": 1
+   },
+   "ean": "7622201720506",
+   "popular": 2.89,
+   "precios": [
+    {
+     "t": "pe-wong",
+     "p": 5.5,
+     "n": 6.3,
+     "u": "https://www.wong.pe/galletas-oreo-con-cobertura-de-chocolate-131-2g-483663001/p",
+     "s": "39230376",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 5.5,
+     "n": 6.3,
+     "u": "https://www.metro.pe/galletas-oreo-con-cobertura-de-chocolate-131-2g-483663001/p",
+     "s": "39225179",
+     "m": "ean"
+    },
+    {
+     "t": "pe-plazavea",
+     "p": 6.3,
+     "n": null,
+     "u": "https://www.plazavea.com.pe/galletas-oreo-cobertura-de-chocolate-caja-131-2g/p",
+     "s": "10705800",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "chocolate-para-taza-winter-s-premium-bolsa-90-g",
+   "nombre": "Chocolate para Taza Winter's Premium Bolsa 90 g",
+   "marca": "Winter's",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 90,
+    "pack": 1
+   },
+   "ean": "7752748005139",
+   "popular": 2.58,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 5.7,
+     "n": 7.2,
+     "u": "https://www.plazavea.com.pe/chocolate-para-taza-winters-premium-bolsa-90g-20066469/p",
+     "s": "3212",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 5.7,
+     "n": 7.2,
+     "u": "https://www.wong.pe/chocolate-para-taza-winter-s-90g-431839/p",
+     "s": "9462",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 5.7,
+     "n": 7.2,
+     "u": "https://www.metro.pe/chocolate-para-taza-winter-s-90g-431839/p",
+     "s": "9462",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "cereal-copos-de-avena-angel-380-g",
+   "nombre": "Cereal Copos de Avena Angel 380 g",
+   "marca": "Angel",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 380,
+    "pack": 1
+   },
+   "ean": "7750243082792",
+   "popular": 2.54,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 8.8,
+     "n": 10.8,
+     "u": "https://www.plazavea.com.pe/cereal-angel-copos-hechos-con-avena-bolsa-380g/p",
+     "s": "11868202",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 9,
+     "n": 10.9,
+     "u": "https://www.metro.pe/cereal-copos-de-avena-ngel-380g-1041649/p",
+     "s": "39314725",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 10.5,
+     "n": 11.9,
+     "u": "https://www.wong.pe/cereal-copos-de-avena-ngel-380g-1041649/p",
+     "s": "39318730",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "papas-fritas-lay-s-clasicas-sal-bolsa-36-g",
+   "nombre": "Papas Fritas Lay's Clásicas Sal Bolsa 36 g",
+   "marca": "Lay's",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 36,
+    "pack": 1
+   },
+   "ean": "7758574005213",
+   "popular": 2.54,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 2.5,
+     "n": null,
+     "u": "https://www.plazavea.com.pe/papas-fritas-lays-clasicas-sal-bolsa-36g-20352713/p",
+     "s": "10918140",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 2.7,
+     "n": null,
+     "u": "https://www.wong.pe/papas-fritas-lay-s-cl-sicas-36g-1022062/p",
+     "s": "39294336",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 2.7,
+     "n": null,
+     "u": "https://www.metro.pe/papas-fritas-lay-s-cl-sicas-36g-1022062/p",
+     "s": "39284225",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "te-verde-puro-wawasana-50-un",
+   "nombre": "Té Verde Puro Wawasana 50 un.",
+   "marca": "Wawasana",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 50,
+    "pack": 1
+   },
+   "ean": "7751523001663",
+   "popular": 1.66,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 17.7,
+     "n": null,
+     "u": "https://www.plazavea.com.pe/te-verde-puro-wawasana-caja-50g/p",
+     "s": "10035999",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 19.9,
+     "n": null,
+     "u": "https://www.wong.pe/t-verde-puro-wawasana-50un-1035921/p",
+     "s": "39315800",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "cafe-en-grano-altomayo-gourmet-250-g",
+   "nombre": "Café en Grano Altomayo Gourmet 250 g",
+   "marca": "Altomayo",
+   "cat": "desayuno",
+   "medida": {
+    "tipo": "g",
+    "valor": 250,
+    "pack": 1
+   },
+   "ean": "7750463003720",
+   "popular": 2.71,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 25.3,
+     "n": 26.2,
+     "u": "https://www.plazavea.com.pe/cafe-tostado-en-grano-altomayo-gourmet-bolsa-250g/p",
+     "s": "10263577",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 26.9,
+     "n": null,
+     "u": "https://www.metro.pe/cafe-en-grano-altomayo-gourmet-250g-948583/p",
+     "s": "39255107",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 27.4,
+     "n": null,
+     "u": "https://www.wong.pe/cafe-en-grano-altomayo-gourmet-250g-948583/p",
+     "s": "39193288",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "bebida-energizante-volt-300-ml",
+   "nombre": "Bebida Energizante Volt 300 ml",
+   "marca": "Volt",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 300,
+    "pack": 1
+   },
+   "ean": "7750670021661",
+   "popular": 2.38,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 2.49,
+     "n": null,
+     "u": "https://www.plazavea.com.pe/energizante-volt-original-botella-300ml-20634478/p",
+     "s": "12448831",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 2.5,
+     "n": null,
+     "u": "https://www.metro.pe/bebida-energizante-volt-300ml/p",
+     "s": "166",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "agua-sin-gas-cielo-botella-625-ml",
+   "nombre": "Agua sin Gas Cielo Botella 625 ml",
+   "marca": "Cielo",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 625,
+    "pack": 1
+   },
+   "ean": "7750670244954",
+   "popular": 2.75,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 1.3,
+     "n": null,
+     "u": "https://www.plazavea.com.pe/agua-de-mesa-cielo-sin-gas-botella-625ml-1005652001/p",
+     "s": "72",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 1.3,
+     "n": null,
+     "u": "https://www.wong.pe/agua-sin-gas-cielo-botella-625ml-113736002/p",
+     "s": "348",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 1.3,
+     "n": null,
+     "u": "https://www.metro.pe/agua-sin-gas-cielo-botella-625-ml-113736002/p",
+     "s": "348",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "jugo-naranja-cold-pressed-ecofresh-botella-1-l",
+   "nombre": "Jugo Naranja Cold Pressed Ecofresh Botella 1 L",
+   "marca": "Ecofresh",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1000,
+    "pack": 1
+   },
+   "ean": "7752705002485",
+   "popular": 2.79,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 14.49,
+     "n": null,
+     "u": "https://www.plazavea.com.pe/jugo-naranja-eco-fresh-botella-1l-1/p",
+     "s": "10734511",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 14.5,
+     "n": null,
+     "u": "https://www.wong.pe/jugo-cold-pressed-de-naranja-ecofresh-botella-1l-2/p",
+     "s": "39168645",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 14.5,
+     "n": null,
+     "u": "https://www.metro.pe/jugo-cold-pressed-de-naranja-ecofresh-botella-1l-2/p",
+     "s": "39168645",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "gaseosa-hey-fit-summer-breeze-botella-600-ml",
+   "nombre": "Gaseosa Hey Fit Summer Breeze Botella 600 ml",
+   "marca": "Hey Fit",
+   "cat": "bebidas",
+   "medida": {
+    "tipo": "ml",
+    "valor": 600,
+    "pack": 1
+   },
+   "ean": "7750670021876",
+   "popular": 2.21,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 2.4,
+     "n": 2.7,
+     "u": "https://www.plazavea.com.pe/gaseosa-hey-fit-soda-summer-breeze-botella-600ml-20570911/p",
+     "s": "12274759",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 2.4,
+     "n": 2.7,
+     "u": "https://www.wong.pe/gaseosa-hey-fit-summer-breeze-botella-600ml-1065650003/p",
+     "s": "39343308",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 2.4,
+     "n": 2.7,
+     "u": "https://www.metro.pe/gaseosa-hey-fit-summer-breeze-botella-600ml-1065650003/p",
+     "s": "39337611",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "nuggets-de-pechuga-de-pollo-redondos-36-un",
+   "nombre": "Nuggets de Pechuga de Pollo Redondos 36 un.",
+   "marca": "Redondos",
+   "cat": "carnes",
+   "medida": {
+    "tipo": "un",
+    "valor": 36,
+    "pack": 1
+   },
+   "ean": "7750571002431",
+   "popular": 2.93,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 10.5,
+     "n": 15.6,
+     "u": "https://www.plazavea.com.pe/nuggets-de-pechuga-de-pollo-redondos-caja-36un/p",
+     "s": "10061630",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 15.9,
+     "n": null,
+     "u": "https://www.wong.pe/nuggets-de-pechuga-de-pollo-redondos-36un-934614/p",
+     "s": "39173814",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 15.9,
+     "n": null,
+     "u": "https://www.metro.pe/nuggets-de-pechuga-de-pollo-redondos-36un-934614/p",
+     "s": "39173814",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "hot-dog-ahumado-de-pollo-san-fernando-440-g",
+   "nombre": "Hot Dog Ahumado de Pollo San Fernando 440 g",
+   "marca": "San Fernando",
+   "cat": "carnes",
+   "medida": {
+    "tipo": "g",
+    "valor": 440,
+    "pack": 1
+   },
+   "ean": "7750946005654",
+   "popular": 2.43,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 7.5,
+     "n": 10,
+     "u": "https://www.plazavea.com.pe/hot-dog-ahumado-de-pollo-san-fernando-paquete-440g/p",
+     "s": "10225865",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 10.9,
+     "n": null,
+     "u": "https://www.wong.pe/hot-dog-ahumado-de-pollo-san-fernando-440/p",
+     "s": "18418",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "servilletas-dobladas-en-4-elite-100-un",
+   "nombre": "Servilletas Dobladas en 4 Elite 100 un.",
+   "marca": "Elite",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "un",
+    "valor": 100,
+    "pack": 1
+   },
+   "ean": "7759185000390",
+   "popular": 3.03,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 4.5,
+     "n": null,
+     "u": "https://www.plazavea.com.pe/servilletas-de-papel-elite-ultra-suave-dobladas-en-4-paquete-100un-102487/p",
+     "s": "12812",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 4.5,
+     "n": null,
+     "u": "https://www.wong.pe/servilletas-dobladas-en-4-elite-paquete-100-unidades-131895-2/p",
+     "s": "12541",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 4.9,
+     "n": null,
+     "u": "https://www.metro.pe/servilletas-dobladas-en-4-elite-paquete-100-unidades-2/p",
+     "s": "12541",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "papel-toalla-scott-multiusos-2-rollos",
+   "nombre": "Papel Toalla Scott Multiusos 2 Rollos",
+   "marca": "Scott",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "un",
+    "valor": 2,
+    "pack": 1
+   },
+   "ean": "7751493004824",
+   "popular": 2.38,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 7,
+     "n": null,
+     "u": "https://www.plazavea.com.pe/papel-toalla-scott-multiuso-paquete-2un-20014417/p",
+     "s": "7784",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 7.5,
+     "n": null,
+     "u": "https://www.wong.pe/papel-toalla-scott-multiusos-2-rollos-436067/p",
+     "s": "9668",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 7.5,
+     "n": null,
+     "u": "https://www.metro.pe/papel-toalla-scott-multiusos-2-rollos-436067/p",
+     "s": "9668",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "insecticida-en-aerosol-raid-max-cucarachas-frasco-400-ml",
+   "nombre": "Insecticida en Aerosol Raid Max Cucarachas Frasco 400 ml",
+   "marca": "Raid",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "ml",
+    "valor": 400,
+    "pack": 1
+   },
+   "ean": "7501032926182",
+   "popular": 2.86,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 17.5,
+     "n": null,
+     "u": "https://www.plazavea.com.pe/insecticida-en-aerosol-raid-max-cucarachasfrasco-400ml/p",
+     "s": "10033880",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 17.9,
+     "n": 18.9,
+     "u": "https://www.wong.pe/insecticida-en-aerosol-raid-max-mata-cucarachas-plaguicida-de-uso-domestico-400ml-791089-2/p",
+     "s": "39167435",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 18.9,
+     "n": null,
+     "u": "https://www.metro.pe/insecticida-en-aerosol-raid-max-mata-cucarachas-plaguicida-de-uso-domestico-400ml-2-2/p",
+     "s": "39167435",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "limpia-vidrios-cif-bioactive-450-ml",
+   "nombre": "Limpia Vidrios Cif Bioactive 450 ml",
+   "marca": "Cif",
+   "cat": "limpieza",
+   "medida": {
+    "tipo": "ml",
+    "valor": 450,
+    "pack": 1
+   },
+   "ean": "7791290792449",
+   "popular": 3.03,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 6.9,
+     "n": null,
+     "u": "https://www.plazavea.com.pe/limpiavidrios-cif-bioactive-doypack-450ml/p",
+     "s": "10506066",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 6.9,
+     "n": null,
+     "u": "https://www.wong.pe/limpia-vidrios-cif-bioactive-doypack-450ml-367635/p",
+     "s": "837",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 7.5,
+     "n": null,
+     "u": "https://www.metro.pe/limpia-vidrios-cif-bioactive-doypack-450ml-367635/p",
+     "s": "837",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "acondicionador-amaras-amor-de-verano-260-ml",
+   "nombre": "Acondicionador Amarás Amor de Verano 260 ml",
+   "marca": "Amarás",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "ml",
+    "valor": 260,
+    "pack": 1
+   },
+   "ean": "7750243088909",
+   "popular": 2.97,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 10.3,
+     "n": 11.5,
+     "u": "https://www.plazavea.com.pe/acondicionador-amaras-amor-de-verano-frasco-260ml-20716975/p",
+     "s": "12717448",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 11.5,
+     "n": null,
+     "u": "https://www.wong.pe/acondicionador-amar-s-amor-de-verano-260ml-1074820/p",
+     "s": "39351558",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 11.5,
+     "n": null,
+     "u": "https://www.metro.pe/acondicionador-amar-s-amor-de-verano-260ml-1074820/p",
+     "s": "39345583",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "enjuague-bucal-listerine-zero-alcohol-cool-mint-1-5-l",
+   "nombre": "Enjuague Bucal Listerine Zero Alcohol Cool Mint 1,5 L",
+   "marca": "Listerine",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "ml",
+    "valor": 1500,
+    "pack": 1
+   },
+   "ean": "7702031518648",
+   "popular": 2.93,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 33.2,
+     "n": 37.4,
+     "u": "https://www.plazavea.com.pe/enjuague-bucal-listerine-cool-mint-zero-frasco-1-5l/p",
+     "s": "10104778",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 37.4,
+     "n": null,
+     "u": "https://www.wong.pe/enjuague-bucal-listerine-zero-alcohol-cool-mint-1-5l-913726/p",
+     "s": "39174038",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 37.4,
+     "n": null,
+     "u": "https://www.metro.pe/enjuague-bucal-listerine-zero-alcohol-cool-mint-1-5l-913726/p",
+     "s": "39174038",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "toallitas-humedas-huggies-manitos-y-carita-80-un",
+   "nombre": "Toallitas Húmedas Huggies Manitos y Carita 80 un.",
+   "marca": "Huggies",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "un",
+    "valor": 80,
+    "pack": 1
+   },
+   "ean": "7702425804821",
+   "popular": 2.21,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 10,
+     "n": 10.5,
+     "u": "https://www.plazavea.com.pe/toallitas-humedas-huggies-manitos-y-carita-desechables-paquete-80un/p",
+     "s": "80762",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 10.5,
+     "n": null,
+     "u": "https://www.wong.pe/toallitas-h-medas-huggies-manitos-y-carita-80un-763179/p",
+     "s": "39150036",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 10.5,
+     "n": null,
+     "u": "https://www.metro.pe/toallitas-h-medas-huggies-manitos-y-carita-80un-763179/p",
+     "s": "39150036",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "desodorante-axe-dark-tempation-250-ml",
+   "nombre": "Desodorante Axe Dark Tempation 250 ml",
+   "marca": "Axe",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "ml",
+    "valor": 250,
+    "pack": 1
+   },
+   "ean": "7506306245884",
+   "popular": 2.61,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 18.9,
+     "n": 19.9,
+     "u": "https://www.plazavea.com.pe/desodorante-para-hombre-aerosol-axe-men-dark-temptation-frasco-250ml/p",
+     "s": "10733440",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 19.9,
+     "n": null,
+     "u": "https://www.wong.pe/desodorante-axe-dark-tempation-250ml-2-2/p",
+     "s": "39212100",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 19.9,
+     "n": null,
+     "u": "https://www.metro.pe/desodorante-axe-dark-tempation-250ml-2-2/p",
+     "s": "39230725",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "crema-corporal-neutrogena-hydro-boost-400-ml",
+   "nombre": "Crema Corporal Neutrogena Hydro Boost 400 ml",
+   "marca": "Neutrogena",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "ml",
+    "valor": 400,
+    "pack": 1
+   },
+   "ean": "7702031310914",
+   "popular": 2.06,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 44.6,
+     "n": 55.8,
+     "u": "https://www.plazavea.com.pe/gel-corporal-neutrogena-hydro-boost-frasco-400ml/p",
+     "s": "81691",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 55.9,
+     "n": null,
+     "u": "https://www.metro.pe/crema-corporal-neutrogena-hydro-boost-400ml-782649-2/p",
+     "s": "39155020",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "protector-solar-nivea-sun-invisible-finish-frasco-150-ml",
+   "nombre": "Protector Solar Nivea Sun Invisible Finish Frasco 150 ml",
+   "marca": "Nivea",
+   "cat": "cuidado",
+   "medida": {
+    "tipo": "ml",
+    "valor": 150,
+    "pack": 1
+   },
+   "ean": "4006000176239",
+   "popular": 2.74,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 48.2,
+     "n": 57.2,
+     "u": "https://www.plazavea.com.pe/protector-solar-nivea-sun-invisible-finish-frasco-150ml/p",
+     "s": "12101160",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 48.2,
+     "n": 68.9,
+     "u": "https://www.wong.pe/protector-solar-nivea-sun-protege-hidrata-acabado-invisible-150ml-1049825/p",
+     "s": "39326887",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 48.2,
+     "n": 68.9,
+     "u": "https://www.metro.pe/protector-solar-nivea-sun-protege-hidrata-acabado-invisible-150ml-1049825/p",
+     "s": "39322424",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "arena-para-gatos-klin-kat-10-kg",
+   "nombre": "Arena para Gatos Klin Kat 10 kg",
+   "marca": "Klin Kat",
+   "cat": "mascotas",
+   "medida": {
+    "tipo": "g",
+    "valor": 10000,
+    "pack": 1
+   },
+   "ean": "7756186601885",
+   "popular": 2.97,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 29.8,
+     "n": 34.9,
+     "u": "https://www.plazavea.com.pe/arena-para-gatos-klinkat-100-natural-bolsa-10kg/p",
+     "s": "13138",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 32.5,
+     "n": 34.99,
+     "u": "https://www.wong.pe/arena-para-gatos-klin-kat-10kg-27290/p",
+     "s": "6140",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 32.5,
+     "n": 34.99,
+     "u": "https://www.metro.pe/arena-para-gatos-klin-kat-10kg-27290/p",
+     "s": "6140",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "alimento-humedo-para-gato-felix-sabor-pollo-pouch-85-g",
+   "nombre": "Alimento Húmedo para Gato Felix Sabor Pollo Pouch 85 g",
+   "marca": "Felix",
+   "cat": "mascotas",
+   "medida": {
+    "tipo": "g",
+    "valor": 85,
+    "pack": 1
+   },
+   "ean": "7891000391433",
+   "popular": 2.79,
+   "precios": [
+    {
+     "t": "pe-plazavea",
+     "p": 3.5,
+     "n": null,
+     "u": "https://www.plazavea.com.pe/alimento-humedo-para-gato-felix-sabor-pollo-pouch-85g-20463591/p",
+     "s": "11579287",
+     "m": "ean"
+    },
+    {
+     "t": "pe-wong",
+     "p": 4.5,
+     "n": 5,
+     "u": "https://www.wong.pe/alimento-humedo-para-gatos-felix-sabor-pollo-1024797/p",
+     "s": "39300919",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 4.5,
+     "n": 5,
+     "u": "https://www.metro.pe/alimento-humedo-para-gatos-felix-sabor-pollo-1024797/p",
+     "s": "39298218",
+     "m": "ean"
+    }
+   ]
+  },
+  {
+   "id": "pate-ricocan-para-perros-adultos-carne-lata-330-g",
+   "nombre": "Paté Ricocan para Perros Adultos Carne Lata 330 g",
+   "marca": "Ricocan",
+   "cat": "mascotas",
+   "medida": {
+    "tipo": "g",
+    "valor": 330,
+    "pack": 1
+   },
+   "ean": "7753176005098",
+   "popular": 2.93,
+   "precios": [
+    {
+     "t": "pe-wong",
+     "p": 5.5,
+     "n": 7.99,
+     "u": "https://www.wong.pe/ricocan-pate-para-perros-adultos-carne-lata-330-gr-2-2/p",
+     "s": "39156174",
+     "m": "ean"
+    },
+    {
+     "t": "pe-metro",
+     "p": 5.5,
+     "n": 7.9,
+     "u": "https://www.metro.pe/ricocan-pate-para-perros-adultos-carne-lata-330-gr-2/p",
+     "s": "39156174",
+     "m": "ean"
+    },
+    {
+     "t": "pe-plazavea",
+     "p": 6,
+     "n": null,
+     "u": "https://www.plazavea.com.pe/alimento-humedo-para-perro-ricocan-adulto-sabor-carne-lata-330g-20189061/p",
+     "s": "72246",
+     "m": "ean"
+    }
+   ]
+  }
+ ]
+}
