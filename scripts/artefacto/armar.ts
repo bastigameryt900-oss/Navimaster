@@ -87,7 +87,7 @@ for (const pais of PAISES) {
   const menos = productos.filter((p) => !enInicio.has(p.id)).sort((a, b) => a.popular - b.popular).slice(0, Math.round(productos.length * APARTE)).map((p) => p.id);
   const aparte = Array.from({ length: Math.ceil(menos.length / POR_PAQUETE) }, (_, i) => menos.slice(i * POR_PAQUETE, (i + 1) * POR_PAQUETE));
   mkdirSync(join(SALIDA, `fotos/${pais}`));
-  for (const { id } of productos) if (!menos.includes(id)) cpSync(foto(id), join(SALIDA, `fotos/${pais}/${id}.webp`));
+  productos.filter((p) => !menos.includes(p.id)).forEach((p, i) => cpSync(foto(p.id), join(SALIDA, `fotos/${pais}/${i}.webp`)));
   aparte.forEach((ids, i) => enLineas(`fotos/${pais}/aparte-${i}.json`, ids.map((id) => ({ id, foto: `data:image/webp;base64,${readFileSync(foto(id)).toString("base64")}` }))));
   // El código interno de cada tienda solo sirve para volver a consultar el precio, y aquí no hay servidor que lo haga.
   const filas = productos.map((p) => ({ ...p, precios: p.precios.map((x) => Object.fromEntries(Object.entries(x).filter(([k]) => k !== "s"))) }));

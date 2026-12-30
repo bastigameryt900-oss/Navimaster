@@ -20,7 +20,7 @@ import { Canasta } from "@/vistas/Canasta";
 import { Inicio } from "@/vistas/Inicio";
 import { Producto } from "@/vistas/Producto";
 import { Supermercados } from "@/vistas/Supermercados";
-import { anotarPaquetes } from "./fotos";
+import { anotarFotos } from "./fotos";
 import { alturaDe, conectar, ContextoLugar, desdeNombre, dondeEstoy, empezarEn, partir, type Lugar } from "./nav";
 
 const pedidos = new Map<PaisId, Promise<Catalogo>>();
@@ -32,7 +32,7 @@ function pedirCatalogo(pais: PaisId): Promise<Catalogo> {
   const pedido = fetch(`datos/${pais}.json`).then(async (r) => {
     if (!r.ok) throw new Error(`Precios de ${pais}: ${r.status}`);
     const [{ aparte, ...cabeza }, ...productos] = (await r.json()) as [Omit<Catalogo, "productos"> & { aparte: string[][] }, ...Catalogo["productos"]];
-    anotarPaquetes(pais, aparte);
+    anotarFotos(pais, productos.map((p) => p.id), aparte);
     const catalogo = { ...cabeza, productos };
     listos.set(pais, catalogo);
     return catalogo;
