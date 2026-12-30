@@ -10,6 +10,8 @@
     "web:ver": "node web/servir.mjs",
     "web:fotos": "node web/fotos/fotos.mjs",
     "web:videos": "node web/videos/grabar.mjs",
+    "alpaso": "node clientes/al-paso/construir.mjs",
+    "alpaso:ver": "node web/servir.mjs clientes/al-paso/sitio 4180",
     "iconos": "node scripts/generar-iconos.mjs",
     "laminas": "node scripts/generar-laminas.mjs",
     "logos": "node --experimental-strip-types --no-warnings scripts/logos/logos.mjs",

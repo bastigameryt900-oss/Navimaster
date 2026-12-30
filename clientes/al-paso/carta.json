@@ -1,0 +1,70 @@
+{
+  "negocio": {
+    "nombre": "Al Paso Food Truck",
+    "corto": "Al Paso",
+    "url": "https://alpasofoodtruck.shop",
+    "whatsapp": "56947074802",
+    "telefono": "+56 9 4707 4802",
+    "instagram": "foodtruckalpaso",
+    "direccion": "Avenida Montemar",
+    "mapa": "https://www.google.com/maps/search/?api=1&query=Avenida+Montemar"
+  },
+  "grupos": [
+    {
+      "id": "sandwiches",
+      "nombre": "Sándwiches",
+      "color": "mostaza",
+      "productos": [
+        { "id": "churrasco-italiano", "nombre": "Churrasco Italiano", "precio": 4500, "detalle": "Carne, tomate, palta y mayonesa.", "plato": "churrasco", "foto": "general-5", "alt": "Churrasco italiano visto desde arriba, con pan tostado, carne, palta y tomate" },
+        { "id": "brasileno", "nombre": "Brasileño", "precio": 4500, "detalle": "Carne, queso derretido y palta.", "plato": "brasileno", "foto": "brasileno", "alt": "Brasileño con el queso derretido y la palta asomando del pan" },
+        { "id": "barros-luco", "nombre": "Barros Luco", "precio": 4500, "detalle": "Carne y queso derretido.", "plato": "barros-luco", "foto": "barros-luco", "alt": "Barros Luco con el queso derretido cayendo sobre el pan" }
+      ]
+    },
+    {
+      "id": "completos",
+      "nombre": "Completo, As y Catalana",
+      "color": "palta",
+      "plato": { "archivo": "completo", "foto": "completo-italiano-2", "alt": "Completo italiano con kétchup y mostaza, junto a unas papas fritas" },
+      "productos": [
+        { "id": "completo-italiano", "nombre": "Completo Italiano", "precio": 2500, "detalle": "Palta, tomate y mayonesa." },
+        { "id": "as", "nombre": "As", "precio": 2500, "detalle": "Armado al momento, con pan caliente." },
+        { "id": "catalana", "nombre": "Catalana", "precio": 2500, "detalle": "Armada al momento, con pan caliente." }
+      ]
+    },
+    {
+      "id": "bebidas",
+      "nombre": "Para tomar",
+      "color": "rojo",
+      "productos": [
+        { "id": "bebida", "nombre": "Bebida", "enPedido": "Bebida (Coca-Cola)", "precio": 1200, "detalle": "Coca-Cola en lata de 350 ml.", "plato": "coca", "foto": "coca-meson", "alt": "Lata de Coca-Cola de 350 ml con hielo y un vaso servido, sobre el mesón de Al Paso" },
+        { "id": "cafe-te", "nombre": "Café / Té", "precio": 1200, "detalle": "En vaso con tapa, para llevar. Anota cuál quieres en tu pedido.", "plato": "cafe", "foto": "cafes-y-te", "alt": "Dos cafés recién servidos en vasos de cartón" }
+      ]
+    },
+    {
+      "id": "papas",
+      "nombre": "Para picar",
+      "color": "negro",
+      "productos": [
+        { "id": "papas-fritas", "nombre": "Papas Fritas", "precio": 2000, "detalle": "Con kétchup y mostaza.", "nota": "Solo en eventos especiales", "plato": "papas", "foto": "papas-fritas", "alt": "Papas fritas con kétchup y mostaza en un plato de cartón" }
+      ]
+    }
+  ],
+  "fotos": [
+    { "id": "general-4", "alt": "Quien atiende el carro ofrece un completo italiano y un churrasco italiano", "titulo": "Tu food truck de confianza" },
+    { "id": "completo-italiano", "alt": "Kétchup cayendo sobre un completo italiano recién armado", "titulo": "Completo italiano, recién armado" },
+    { "id": "barros-luco", "alt": "Barros Luco con queso derretido, frente al logo de Al Paso", "titulo": "Barros Luco" },
+    { "id": "general-1", "alt": "Un completo, un café y unas papas fritas pasan por la ventanilla del carro", "titulo": "De la ventanilla a tus manos" },
+    { "id": "bebidas", "alt": "Afiche de Al Paso: Refrescante en cada trago, con una lata de Coca-Cola entre hielos", "titulo": "Refrescante en cada trago", "ancho": 1024, "alto": 1536 },
+    { "id": "general-5", "alt": "Churrasco italiano, completo italiano y papas fritas recién servidos", "titulo": "Churrasco, completo y papas" },
+    { "id": "cafes-y-te", "alt": "Dos cafés recién servidos", "titulo": "Café para llevar" },
+    { "id": "general-3", "alt": "Completo italiano y churrasco italiano en primer plano", "titulo": "Completo y churrasco italiano" },
+    { "id": "brasileno", "alt": "Brasileño con queso derretido y palta, frente al logo de Al Paso", "titulo": "Brasileño" },
+    { "id": "general-2", "alt": "Completo italiano, papas fritas y café sobre el mesón del carro", "titulo": "Completo, papas y café" },
+    { "id": "coca-meson", "alt": "Lata de Coca-Cola de 350 ml con hielo y un vaso servido", "titulo": "Coca-Cola en lata, 350 ml" },
+    { "id": "papas-fritas", "alt": "Papas fritas con kétchup y mostaza", "titulo": "Papas fritas" },
+    { "id": "general-7", "alt": "Quien atiende el carro sonríe, con los sándwiches en primer plano", "titulo": "Tu food truck de confianza" },
+    { "id": "completo-italiano-2", "alt": "Completo italiano con sus salsas, junto a unas papas fritas", "titulo": "Completo italiano" },
+    { "id": "general-6", "alt": "Completo italiano, papas fritas y bebida en la ventanilla", "titulo": "Completo, papas y bebida" },
+    { "id": "churrasco-italiano", "alt": "Churrasco italiano en la mano, recién entregado", "titulo": "Churrasco italiano", "ancho": 456, "alto": 515 }
+  ]
+}

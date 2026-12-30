@@ -6,8 +6,8 @@ const eslintConfig = defineConfig([
   ...nextVitals,
   ...nextTs,
   {
-    // aurorastudios.shop es HTML estático (npm run web): las reglas de Next no van con él.
-    files: ["web/**"],
+    // aurorastudios.shop (npm run web) y las webs de clientes son HTML estático: las reglas de Next no van con ellas.
+    files: ["web/**", "clientes/**"],
     rules: { "@next/next/no-head-element": "off", "@next/next/no-sync-scripts": "off", "@next/next/no-img-element": "off" },
   },
   // Override default ignores of eslint-config-next.
@@ -23,6 +23,8 @@ const eslintConfig = defineConfig([
     // La web ya construida.
     "web/sitio/**",
     "web/vista/**",
+    "clientes/*/sitio/**",
+    "clientes/*/vista/**",
   ]),
 ]);
 

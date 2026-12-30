@@ -23,6 +23,11 @@
 # la web ya construida (npm run web)
 /web/sitio/
 /web/vista/
+/clientes/*/sitio/
+/clientes/*/vista/
+/clientes/*/3d/*.png
+/clientes/*/3d/giro/
+/clientes/*/3d/final/
 
 # misc
 .DS_Store
