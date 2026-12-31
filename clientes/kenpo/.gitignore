@@ -1,4 +1,6 @@
 sitio/
+vista/
 medios/
 material/
+__pycache__/
 *.log

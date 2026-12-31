@@ -1,134 +1,172 @@
 {
   "marca": {
-    "nombre": "Night Class Kenpo",
-    "titulo": "Kenpo Karate · Power Evolution",
+    "nombre": "Kenpo Karate Power Evolution",
+    "corto": "Kenpo Power Evolution",
+    "dominio": "kenpopowerevolution.life",
     "lema": "Disciplina que forma el carácter. Técnica que se perfecciona con cada clase. Una evolución que se gana entrenando.",
-    "dominio": "kenpopowerevolution.life"
-  },
-  "nav": [
-    { "id": "nosotros", "txt": "Nosotros" },
-    { "id": "disciplina", "txt": "Disciplina" },
-    { "id": "cinturones", "txt": "Cinturones" },
-    { "id": "clases", "txt": "Clases" },
-    { "id": "galeria", "txt": "Galería" },
-    { "id": "contacto", "txt": "Contacto" }
-  ],
-  "hero": {
-    "kicker": "Concón · Quintero · V Región",
-    "t1": "KENPO",
-    "t2": "KARATE",
-    "sub": "American Kenpo bajo el linaje de G.M. Larry Tatum. Clases nocturnas de defensa personal real, para todas las edades, frente al mar.",
-    "cta1": "Tu primera clase es gratis",
-    "cta2": "Ver las clases",
-    "datos": [
-      { "n": "10", "l": "Cinturones Kyu" },
-      { "n": "10", "l": "Grados Dan" },
-      { "n": "2", "l": "Sedes: Concón y Quintero" }
-    ]
-  },
-  "nosotros": {
-    "kicker": "01 — Quiénes somos",
-    "titulo": "Formamos artistas marciales. No solo alumnos.",
-    "parr": [
-      "Night Class Kenpo · Power Evolution es una escuela de American Kenpo Karate en Concón y Quintero. Entrenamos de noche, después del trabajo y los estudios, porque creemos que la disciplina se construye en los días en que no dan ganas.",
-      "Cuando uno mejora, mejora el dojo. Aquí no compites contra el resto: compites contra quien fuiste ayer. El cinturón no se pide, se gana entrenando."
-    ],
-    "linaje": {
-      "titulo": "Nuestro linaje",
-      "cadena": [
-        { "n": "Ed Parker", "r": "Fundador del American Kenpo" },
-        { "n": "G.M. Larry Tatum", "r": "Heredero directo del sistema" },
-        { "n": "G.M. Sergio Contreras", "r": "Representante en Chile · LTKKA" },
-        { "n": "Power Evolution", "r": "Night Class Kenpo · Concón" }
-      ]
-    },
-    "valores": [
-      { "ic": "escudo", "t": "Respeto", "d": "Al maestro, al compañero y a uno mismo. Empieza en el saludo." },
-      { "ic": "rayo", "t": "Disciplina", "d": "Constancia por sobre motivación. Se entrena igual todos los días." },
-      { "ic": "diana", "t": "Precisión", "d": "Cada técnica tiene un porqué. Entendemos antes de ejecutar." },
-      { "ic": "corazon", "t": "Humildad", "d": "Siempre hay algo que corregir. El cinturón negro vuelve a lo básico." },
-      { "ic": "gente", "t": "Comunidad", "d": "Entrenamos en equipo. Nadie avanza solo." },
-      { "ic": "fuego", "t": "Evolución", "d": "No buscamos perfección, buscamos progreso constante." }
-    ]
-  },
-  "disciplina": {
-    "kicker": "02 — La disciplina",
-    "titulo": "Ciencia, filosofía y arte del movimiento",
-    "intro": "El American Kenpo es un sistema lógico de defensa personal: estudia cómo se mueve el cuerpo, por qué funciona una técnica y cómo adaptarla a cualquier situación real.",
-    "cita": "«El conocimiento sin aplicación es como un libro que nunca se abre.»",
-    "citaAutor": "Ed Parker",
-    "secuencia": [
-      { "n": "01", "t": "Observo", "d": "Leo el ataque y la distancia." },
-      { "n": "02", "t": "Ejecuto", "d": "Respondo con la técnica base." },
-      { "n": "03", "t": "Comprendo", "d": "Entiendo por qué funciona." },
-      { "n": "04", "t": "Aplico", "d": "La llevo a una situación real." },
-      { "n": "05", "t": "Me adapto", "d": "La modifico según lo que ocurre." }
-    ],
-    "beneficios": [
-      { "t": "Defensa personal real", "d": "Técnicas pensadas para la calle, no para competir." },
-      { "t": "Condición física", "d": "Fuerza, coordinación y resistencia en cada clase." },
-      { "t": "Carácter y foco", "d": "La concentración del dojo se traslada a tu vida." },
-      { "t": "Comunidad sana", "d": "Un grupo que te empuja a ser constante." }
-    ],
-    "docs": [
-      { "img": "doc-movimiento.webp", "t": "El movimiento en el Kenpo" },
-      { "img": "doc-consideraciones.webp", "t": "Consideraciones generales" },
-      { "img": "doc-reglas.webp", "t": "Reglas del dojo" }
-    ]
-  },
-  "cinturones": {
-    "kicker": "03 — El camino",
-    "titulo": "Sistema de cinturones",
-    "intro": "Del blanco al negro: diez grados Kyu y, luego, el camino de los grados Dan. Cada cinturón suma formas, sets y técnicas de defensa personal.",
-    "lista": [
-      { "id": "blanco", "n": "Blanco", "g": "9° Kyu", "c": "#eeeae2", "s": 0, "d": "El punto de partida. Postura, guardia, saludo y las normas del dojo." },
-      { "id": "amarillo", "n": "Amarillo", "g": "8° Kyu", "c": "#e2b928", "s": 0, "d": "Primeras técnicas de defensa y la base del movimiento coordinado." },
-      { "id": "naranjo", "n": "Naranjo", "g": "7° Kyu", "c": "#d9772b", "s": 0, "d": "Combinaciones, desplazamiento y continuidad entre técnicas." },
-      { "id": "purpura", "n": "Púrpura", "g": "6° Kyu", "c": "#7d4bb0", "s": 0, "d": "Mayor precisión, control de distancia y lectura del adversario." },
-      { "id": "azul", "n": "Azul", "g": "5° Kyu", "c": "#2f62b8", "s": 0, "d": "Torque, sincronización y potencia aplicada con criterio." },
-      { "id": "verde", "n": "Verde", "g": "4° Kyu", "c": "#2f8a4c", "s": 0, "d": "Fluidez y adaptación: la técnica responde a la situación." },
-      { "id": "cafe-1", "n": "Café I", "g": "3° Kyu", "c": "#a0612b", "s": 1, "d": "Long Form 3, Stance Set 2 y Striking Set 2. Etapa avanzada." },
-      { "id": "cafe-2", "n": "Café II", "g": "2° Kyu", "c": "#8a4f22", "s": 2, "d": "Long Form 4 y Two Man Set. Profundidad técnica y control." },
-      { "id": "cafe-3", "n": "Café III", "g": "1° Kyu", "c": "#74401b", "s": 3, "d": "Long Form 5 y Kicking Set 2. Preparación final hacia el negro." },
-      { "id": "negro", "n": "Negro", "g": "1° — 10° Dan", "c": "#1b1b1f", "s": 0, "d": "Dominio y responsabilidad. Desde el VI Dan, los programas los establece G.M. Sergio Contreras." }
-    ]
-  },
-  "clases": {
-    "kicker": "04 — En el tatami",
-    "titulo": "Así se vive una clase",
-    "intro": "Clases nocturnas en el dojo de Concón y en Quintero, más entrenamientos al aire libre frente al mar. Mira cómo entrenamos.",
-    "videos": [
-      { "f": "DQSwm5gkeOb", "w": 360, "h": 640, "s": 32, "t": "Seminario con G.M. Larry Tatum", "d": "Entrenar guiados por la leyenda del American Kenpo.", "l": "Chile", "destacado": true },
-      { "f": "DeS9wk5xkuC", "w": 540, "h": 960, "s": 51, "t": "El estudio del movimiento", "d": "No es boxeo ni pelea: aprendemos a movernos.", "l": "Dojo · Concón" },
-      { "f": "DeX925oRSLZ", "w": 540, "h": 960, "s": 41, "t": "Defensa personal", "d": "Trabajo de defensa personal junto al mar.", "l": "Maitencillo" },
-      { "f": "Dghsd3KxLxL", "w": 540, "h": 960, "s": 68, "t": "Entrenar al amanecer", "d": "Nos levantamos temprano y valió cada minuto.", "l": "Playa · Concón" },
-      { "f": "DeDTeWQuL6C", "w": 480, "h": 864, "s": 57, "t": "Karate frente al mar", "d": "Energía, disciplina y comunidad.", "l": "Maitencillo" },
-      { "f": "Deep4JxRede", "w": 540, "h": 960, "s": 20, "t": "Entrenamos como equipo", "d": "No se trata solo de técnicas ni de cinturones.", "l": "Dojo · Concón" },
-      { "f": "DTMiU7MDXN3", "w": 360, "h": 640, "s": 42, "t": "¿Qué es el Kenpo?", "d": "Un sistema completo de defensa personal.", "l": "Dojo · Concón" },
-      { "f": "DhG6BiQvBHa", "w": 540, "h": 960, "s": 28, "t": "Nunchakus", "d": "Armas tradicionales: control y precisión.", "l": "Dojo · Concón" }
-    ]
-  },
-  "galeria": {
-    "kicker": "05 — Galería",
-    "titulo": "El dojo y su gente",
-    "fotos": [
-      { "img": "galeria-1.webp", "t": "Clase al aire libre", "cat": "Comunidad" },
-      { "img": "galeria-3.webp", "t": "En guardia", "cat": "Técnica" },
-      { "img": "galeria-2.webp", "t": "Entrenamiento", "cat": "Dojo" },
-      { "img": "galeria-4.webp", "t": "Equipo Power Evolution", "cat": "Comunidad" }
-    ]
+    "pie": "Disciplina, respeto y evolución personal a través del Kenpo Karate.",
+    "sistema": "Sistema Larry Tatum · LTKKA Chile"
   },
   "contacto": {
-    "kicker": "06 — Da el primer paso",
-    "titulo": "Tu primera clase es gratis",
-    "sub": "Escríbenos y coordinamos tu clase de prueba. Sin compromiso: ven, entrena y decide.",
     "whatsapp": "56962834204",
     "whatsappTxt": "+56 9 6283 4204",
     "instagram": "night.class.kenpo",
-    "sedes": [
-      { "n": "Dojo Concón", "dir": "Tierra del Fuego 949, Concón", "dias": "Martes y Jueves", "hora": "20:30 – 21:30" },
-      { "n": "Quintero", "dir": "FITQUIN · Piloto Alcayaga 109 (3.er piso)", "dias": "Lunes y Viernes", "hora": "20:30 – 21:30" }
+    "mensaje": "Hola, quiero recibir información sobre las clases de Kenpo Karate Power Evolution."
+  },
+  "sedes": [
+    { "id": "concon", "n": "Concón", "dias": [2, 4], "diasTxt": "Martes y jueves", "de": "20:30", "a": "21:30", "dir": "Tierra del Fuego 949", "seña": "Frente a Casa Abierta", "mapa": "Tierra del Fuego 949, Concón, Chile" },
+    { "id": "quintero", "n": "Quintero", "dias": [1, 5], "diasTxt": "Lunes y viernes", "de": "20:30", "a": "21:30", "dir": "Estrella de Chile 109, con Piloto Alcayaga", "seña": "FITQUIN, tercer piso", "mapa": "Estrella de Chile 109, Quintero, Chile" }
+  ],
+  "zonas": [
+    {
+      "id": "nosotros", "nombre": "Nosotros", "cinturon": "blanco",
+      "titulo": "Nosotros",
+      "desc": "Academia de Kenpo Karate en Concón y Quintero, parte del linaje de Ed Parker a través del sistema de G.M. Larry Tatum y LTKKA Chile.",
+      "intro": "Una academia de Kenpo Karate donde la técnica se entiende, se repite y se convierte en carácter. Entrenamos con respeto por el linaje y con la convicción de que cada grado se gana."
+    },
+    {
+      "id": "horarios", "nombre": "Horarios", "cinturon": "amarillo",
+      "titulo": "Horarios y sedes",
+      "desc": "Clases de Kenpo Karate martes y jueves en Concón, lunes y viernes en Quintero, de 20:30 a 21:30. Direcciones y próxima clase.",
+      "intro": "Cuatro noches a la semana en dos sedes. Hay clases para principiantes, nivel medio y avanzado."
+    },
+    {
+      "id": "clases", "nombre": "Clases", "cinturon": "naranjo",
+      "titulo": "Clases",
+      "desc": "Videos de las clases de Kenpo Karate y lo que desarrollas en cada una: técnica, defensa personal, velocidad, fuerza y concentración.",
+      "intro": "Un entrenamiento completo para niños, jóvenes y adultos, adaptado al nivel de cada alumno y guiado por el instructor."
+    },
+    {
+      "id": "disciplina", "nombre": "Disciplina", "cinturon": "purpura",
+      "titulo": "La disciplina",
+      "desc": "Kenpo Karate: ciencia, filosofía y arte. Un sistema de defensa personal basado en la lógica del movimiento.",
+      "intro": "Un sistema de defensa personal basado en la lógica del movimiento. No se trata de memorizar técnicas, sino de comprender los principios que las hacen funcionar."
+    },
+    {
+      "id": "galeria", "nombre": "Galería", "cinturon": "azul",
+      "titulo": "Galería",
+      "desc": "Fotos de los entrenamientos y actividades de Kenpo Karate Power Evolution en Concón y Quintero.",
+      "intro": "Entrenamientos, ceremonias, eventos y actividades. Momentos reales de nuestra academia."
+    },
+    {
+      "id": "primera-clase", "nombre": "Primera clase", "cinturon": "verde",
+      "titulo": "Tu primera clase",
+      "desc": "Tu primera clase de Kenpo Karate no cuesta nada. Elige sede y día, y escríbenos por WhatsApp.",
+      "intro": "No te cuesta nada: ven, prueba y compruébalo por tu cuenta. No necesitas experiencia, solo valor para dar el primer paso."
+    },
+    {
+      "id": "cinturones", "nombre": "Cinturones", "cinturon": "cafe",
+      "titulo": "Cinturones",
+      "desc": "La progresión oficial de LTKKA Chile: nueve grados Kyu, del blanco al café, y diez grados Dan de cinturón negro.",
+      "intro": "La progresión oficial de LTKKA Chile: grados Kyu hasta el cinturón negro y diez grados Dan después. En cada examen se evalúa el programa técnico del grado actual."
+    },
+    {
+      "id": "alumnos", "nombre": "Alumnos", "cinturon": "negro",
+      "titulo": "Alumnos",
+      "desc": "Material de estudio para los alumnos de Kenpo Karate Power Evolution.",
+      "intro": "Los planos, técnicas y videos de tu grado. Se abren con el código que te entregó tu instructor."
+    }
+  ],
+  "nosotros": {
+    "frase": "Cuando uno mejora, mejora el dojo.",
+    "linaje": [
+      { "n": "Ed Parker", "r": "Fundador del American Kenpo" },
+      { "n": "G.M. Larry Tatum", "r": "Líder del sistema LTKKA" },
+      { "n": "G.M. Sergio Contreras", "r": "Líder de LTKKA Chile" },
+      { "n": "Power Evolution", "r": "Nuestra academia" }
     ],
-    "membresias": ["FEKACHI", "LTKKA Chile", "Larry Tatum Kenpo Karate Association"]
+    "pilares": [
+      { "t": "Trayectoria", "d": "Formamos parte del linaje del American Kenpo de Ed Parker, a través del sistema de G.M. Larry Tatum y la organización LTKKA Chile." },
+      { "t": "Formación", "d": "Un programa técnico común por grado, alineado con la organización, y la observación del instructor como criterio final de cada avance." },
+      { "t": "Comunidad", "d": "La clase es grupal: entrenamos como equipo y los más avanzados ayudan a formar." }
+    ],
+    "instructor": { "n": "Yahir Salazar", "r": "Instructor", "d": "Cinturón negro, segundo dan. 30 años de experiencia en artes marciales." },
+    "valoresTit": "Lo que se entrena es el carácter.",
+    "valoresSub": "Seis ideas que guían cada clase. Son las mismas para un cinturón blanco y para un cinturón negro.",
+    "valores": [
+      { "t": "Disciplina", "c": "amarillo", "d": "Presentarse, escuchar y entrenar con intención, aunque nadie esté mirando." },
+      { "t": "Respeto", "c": "naranjo", "d": "Hacia el instructor, los compañeros y el dojo. Es innegociable y es lo primero." },
+      { "t": "Constancia", "c": "purpura", "d": "El progreso no llega en una clase. Llega en la suma de todas ellas." },
+      { "t": "Autocontrol", "c": "azul", "d": "Relajado al moverse, tenso solo en el impacto. Dentro y fuera del tatami." },
+      { "t": "Evolución", "c": "verde", "d": "Los principios permanecen; la técnica se adapta y mejora con cada etapa." },
+      { "t": "Superación", "c": "cafe", "d": "No competimos contra nuestros compañeros. Nos ayudamos a crecer." }
+    ]
+  },
+  "clases": {
+    "videos": [
+      { "f": "DeS9wk5xkuC", "s": 51, "t": "Aprender el movimiento", "l": "En el dojo", "d": "No es boxeo, no es lucha, no es pelea. Es estudiar cómo se mueve el cuerpo." },
+      { "f": "Dghsd3KxLxL", "s": 68, "t": "Un dojo sin paredes", "l": "Dunas de Concón", "d": "Clase temprano en la arena, con neblina. Imágenes de @bg_endurance." },
+      { "f": "DQSwm5gkeOb", "s": 32, "t": "Seminario con Larry Tatum", "l": "Polideportivo La Granja", "d": "El líder del sistema enseña en persona." },
+      { "f": "DTMiU7MDXN3", "s": 42, "t": "¿Qué es el Kenpo?", "l": "En el dojo", "d": "Un sistema de defensa personal enfocado en el estudio del movimiento." },
+      { "f": "DeX925oRSLZ", "s": 41, "t": "Defensa personal", "l": "Maitencillo", "d": "Práctica al aire libre, con golpes a la paleta." },
+      { "f": "DeDTeWQuL6C", "s": 47, "t": "Karate frente al mar", "l": "Maitencillo", "d": "Taller gratuito para la comunidad." },
+      { "f": "Deep4JxRede", "s": 19, "t": "Compañerismo", "l": "En el dojo", "d": "Somos Kenpo Power Evolution." },
+      { "f": "DhG6BiQvBHa", "s": 28, "t": "Nunchakus y fuego", "l": "Concón", "d": "Cada repetición cuenta." }
+    ],
+    "desarrollasTit": "Qué desarrollas en cada clase",
+    "desarrollas": [
+      { "t": "Técnica", "d": "Posiciones, bloqueos, golpes y sets ejecutados con precisión y propósito." },
+      { "t": "Defensa personal", "d": "Respuestas eficaces ante situaciones reales, controlando distancia y ángulo." },
+      { "t": "Velocidad", "d": "El tiempo es decisivo: la técnica correcta en el momento correcto." },
+      { "t": "Fuerza", "d": "Potencia que nace del torque, la gravedad y la masa de respaldo." },
+      { "t": "Preparación física", "d": "Resistencia, equilibrio y movilidad para sostener el entrenamiento." },
+      { "t": "Coordinación", "d": "Manos, pies, caderas y respiración trabajando al mismo tiempo." },
+      { "t": "Disciplina", "d": "Hábitos de dojo que se trasladan a la vida diaria." },
+      { "t": "Concentración", "d": "Observar, comprender y adaptarse. La mente guía al movimiento." }
+    ]
+  },
+  "disciplina": {
+    "lema": "Ciencia, filosofía y arte",
+    "origen": "El Kenpo que enseñamos proviene del American Kenpo de Ed Parker y se transmite a través del sistema de G.M. Larry Tatum. Su base es el movimiento eficiente: el camino más corto, la acción necesaria y nada decorativo.",
+    "cita": "Las técnicas se olvidan con el tiempo; los principios permanecen para toda la vida.",
+    "citaDe": "Ed Parker",
+    "secuencia": ["Observo", "Ejecuto", "Comprendo", "Aplico", "Me adapto"],
+    "pilares": [
+      { "p": "¿Qué debo observar?", "t": "Consideraciones", "l": ["Altura", "Anchura", "Profundidad", "Rotación", "Ángulo", "Impulso", "Matrimonio con la gravedad", "Masa de respaldo"] },
+      { "p": "¿Cómo debo moverme?", "t": "Reglas", "l": ["Economía de movimiento", "Continuidad", "Sincronización", "Torque", "Equilibrio", "Penetración", "Relajación y tensión", "Recuperación"] },
+      { "p": "¿Por qué me muevo así?", "t": "Principios", "l": ["La posición vence a la fuerza", "El ángulo crea la ventaja", "El tiempo es decisivo", "Cada movimiento tiene un propósito"] }
+    ],
+    "beneficios": [
+      { "t": "Defensa personal", "d": "Técnicas pensadas para situaciones reales: controlar la distancia, salir de la línea de ataque y responder con eficacia." },
+      { "t": "Preparación física", "d": "Equilibrio, coordinación y potencia construidos a través de posiciones, desplazamientos y repetición consciente." },
+      { "t": "Desarrollo mental", "d": "Concentración y lectura de la situación. Entender el porqué de cada técnica antes de aplicarla." },
+      { "t": "Respeto y autocontrol", "d": "Relajado al moverse, firme en el impacto. Y el mismo control fuera del tatami." }
+    ],
+    "docs": [
+      { "f": "doc-movimiento", "an": 1168, "al": 1280, "t": "El movimiento en el Kenpo" },
+      { "f": "doc-consideraciones", "an": 1080, "al": 1490, "t": "Consideraciones generales" },
+      { "f": "doc-reglas", "an": 776, "al": 1327, "t": "Reglas del dojo" }
+    ]
+  },
+  "galeria": [
+    { "f": "guardia", "an": 1280, "al": 960, "t": "Guardia de combate, el grupo completo", "k": "ancha" },
+    { "f": "dunas-espalda", "an": 540, "al": 960, "t": "Clase temprano en las dunas de Concón", "k": "alta" },
+    { "f": "saludo", "an": 960, "al": 1280, "t": "Saludo final de la clase", "k": "alta" },
+    { "f": "equipo", "an": 1168, "al": 656, "t": "Presentación del equipo, septiembre de 2026", "k": "ancha" },
+    { "f": "dunas-abiertos", "an": 540, "al": 960, "t": "Un dojo sin paredes", "k": "alta" },
+    { "f": "fila", "an": 1000, "al": 1333, "t": "La fila en guardia", "k": "alta" },
+    { "f": "dunas-saludo", "an": 540, "al": 960, "t": "El saludo, en la arena", "k": "alta" },
+    { "f": "dunas-paso", "an": 540, "al": 960, "t": "Practicando en la arena", "k": "alta" }
+  ],
+  "cinturones": {
+    "grados": [
+      { "n": "Blanco", "g": "9° Kyu", "c": "blanco", "d": "El punto de partida. Postura, guardia, saludo y las normas del dojo." },
+      { "n": "Amarillo", "g": "8° Kyu", "c": "amarillo", "d": "Primeras técnicas de defensa y la base del movimiento coordinado." },
+      { "n": "Naranjo", "g": "7° Kyu", "c": "naranjo", "d": "Combinaciones, desplazamiento y continuidad entre técnicas." },
+      { "n": "Púrpura", "g": "6° Kyu", "c": "purpura", "d": "Mayor precisión, control de distancia y lectura del adversario." },
+      { "n": "Azul", "g": "5° Kyu", "c": "azul", "d": "Torque, sincronización y potencia aplicada con criterio." },
+      { "n": "Verde", "g": "4° Kyu", "c": "verde", "d": "Fluidez y adaptación: la técnica empieza a responder a la situación." },
+      { "n": "Café, tercer grado", "g": "3° Kyu", "c": "cafe", "d": "Long Form 3, Stance Set 2 y Striking Set 2." },
+      { "n": "Café, segundo grado", "g": "2° Kyu", "c": "cafe", "d": "Long Form 4 y Two Man Set. Profundidad técnica y control." },
+      { "n": "Café, primer grado", "g": "1° Kyu", "c": "cafe", "d": "Long Form 5 y Kicking Set 2. Preparación final hacia el negro." },
+      { "n": "Negro", "g": "1° a 10° Dan", "c": "negro", "d": "Dominio y responsabilidad. Desde el sexto dan, los programas los establece G.M. Sergio Contreras." }
+    ],
+    "etapasTit": "Cuatro etapas",
+    "etapas": [
+      { "t": "Blanco", "c": "blanco", "d": "El compromiso de presentarse, escuchar y respetar las normas del dojo. Aquí empieza todo." },
+      { "t": "De color", "c": "azul", "d": "Repetición con intención. Los grados de color construyen la base técnica y física." },
+      { "t": "Café", "c": "cafe", "d": "La técnica se vuelve propia. Comprender los principios y ayudar a formar a otros." },
+      { "t": "Negro", "c": "negro", "d": "No es el final: es el punto donde el aprendizaje se vuelve responsabilidad." }
+    ]
   }
 }
