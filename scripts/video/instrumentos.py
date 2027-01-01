@@ -85,6 +85,28 @@ def golpe_sordo(f=92, dura=0.5, cae=7):
     return np.sin(TAU * np.cumsum(f * np.exp(-t * 9) + 40) / SR) * np.exp(-t * cae)
 
 
+def cuero(f, dura=0.9, cae=5.0, palo=0.5):
+    """Un parche: el tono baja al soltarse y el palo suena al principio."""
+    t = t_(dura)
+    y = np.sin(TAU * np.cumsum(f * (1 + 0.55 * np.exp(-t * 26))) / SR) * np.exp(-t * cae)
+    y += 0.42 * np.sin(TAU * np.cumsum(1.58 * f * (1 + 0.3 * np.exp(-t * 30))) / SR) * np.exp(-t * cae * 1.9)
+    return np.tanh(1.5 * (y + palo * banda(azar.standard_normal(len(t)), 180, 2600) * np.exp(-t * 75))) * np.clip(t / 0.0015, 0, 1)
+
+
+def cuerda(f, dura=1.5, brillo=0.5):
+    """Una cuerda pulsada, como de koto (Karplus-Strong)."""
+    n, largo = int(SR / f), int(dura * SR)
+    vuelta = banda(azar.standard_normal(n), 60, 9000)
+    vuelta /= np.abs(vuelta).max()
+    sal = np.zeros(largo)
+    for i in range(0, largo, n):
+        m = min(n, largo - i)
+        sal[i : i + m] = vuelta[:m]
+        vuelta = 0.996 * (brillo * vuelta + (1 - brillo) * 0.5 * (vuelta + np.roll(vuelta, 1)))
+    t = np.arange(largo) / SR
+    return sal * np.exp(-t * 1.6) * np.clip((dura - t) / 0.1, 0, 1)
+
+
 def acorde(notas, cada, nivel, voz_=campana):
     """Notas una detrás de otra, de izquierda a derecha: (onda, cuadros de atraso, nivel, lado)."""
     return [(voz_(hz(v)), i * cada, nivel, -0.4 + 0.8 * i / max(1, len(notas) - 1)) for i, v in enumerate(notas)]

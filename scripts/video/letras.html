@@ -1,0 +1,553 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8" />
+<title>Con todas sus letras</title>
+<link rel="stylesheet" href="/scripts/video/estilo.css" />
+<link rel="stylesheet" href="/scripts/video/etiquetas.css" />
+<style>
+  .capa, .mundo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  .capa { overflow: hidden; }
+  .mundo { transform-origin: 0 0; }
+  /* El set es 110 px más ancho por lado, para que no se corten las sombras. */
+  .ancho { position: absolute; left: -110px; top: 0; width: 1300px; height: 1920px; }
+  .espejo { top: 1919px; transform: scaleY(-1); }
+  .set .ficha { transform-origin: 0 0; mix-blend-mode: multiply; }
+
+  .afiche, .afiche svg { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; overflow: visible; }
+  .afiche .titulo { color: #e8193a; }
+  .afiche .titulo b { display: inline-block; font-weight: inherit; color: #0b1046; transform-origin: 50% 30%; }
+  .chica { position: absolute; left: 0; width: 1080px; text-align: center; font: 600 24px/27px Rubik; color: #fff; }
+
+  .lupa, .vidrio { position: absolute; left: 0; top: 0; width: 0; height: 0; }
+  .lupa { filter: drop-shadow(26px 40px 26px rgb(4 6 30 / .38)); }
+  .lupa > *, .vidrio > * { position: absolute; }
+  .lupa img { left: -500px; top: -458px; width: 1000px; height: 2000px; transform-origin: 500px 458px; }
+
+  .bloque { position: absolute; display: grid; place-content: center; font-family: Anybody; font-weight: 900; line-height: 1; }
+  .bloque i { position: relative; top: .058em; display: block; width: max-content; justify-self: center; }
+
+  .vale { position: absolute; height: 96px; padding: 9px 20px 0; border-radius: 13px; background: #ffc91f; color: #0b1046; white-space: nowrap; box-shadow: 0 2px 4px rgb(0 0 0 / .25), 0 12px 24px rgb(0 0 0 / .3); }
+  .vale span { display: block; font: 700 27px/30px Rubik; letter-spacing: -0.015em; }
+  .vale b { display: block; width: max-content; font: 900 52px/50px Anybody; letter-spacing: -0.02em; color: #d90f30; }
+
+  .pregunta { position: absolute; padding: 0 22px; border-radius: 15px; background: #ffc91f; color: #d90f30; font: 900 58px/92px Anybody; letter-spacing: -0.02em; white-space: nowrap; box-shadow: 0 2px 4px rgb(0 0 0 / .25), 0 12px 24px rgb(0 0 0 / .3); }
+
+  .numero { position: absolute; left: 72px; width: 936px; height: 164px; border-radius: 34px; background: #0b1046; color: #fff; display: flex; align-items: center; justify-content: center; gap: 24px; font-family: Anybody; font-weight: 900; letter-spacing: -0.02em; white-space: nowrap; box-shadow: 0 16px 34px rgb(11 16 70 / .3); }
+  .numero svg { width: 104px; height: 104px; padding: 15px; border-radius: 50%; background: #12b76a; color: #fff; flex: none; }
+  .numero b { font-size: 100px; line-height: 1; }
+  .dato { position: absolute; left: 96px; width: 888px; display: flex; align-items: center; justify-content: center; gap: 18px; font-family: Anybody; white-space: nowrap; color: #0b1046; }
+  .dato svg { flex: none; }
+</style>
+</head>
+<body>
+<script type="module">
+import { acota, BLANCO, COLORES as C, el, entrar, gajo, ICONOS, letras, llega, LOGO, mezcla, muelle, MUNDOS, NOCHE, suave, titulo, tramo } from "/scripts/video/piezas.js";
+import { Ficha, pelar, pesos, servicio, SERVICIOS } from "/scripts/video/etiquetas.js";
+
+await letras(); // Los títulos se miden al armarlos.
+const json = (r) => fetch(r).then((x) => x.json());
+const T = await json("/tiempos.json");
+const de = Object.fromEntries(T.escenas.map((e) => [e.escena, e]));
+const TOTAL = T.cuadros;
+const dos = (n) => String(n).padStart(2, "0");
+const golpes = [];
+const suena = (n, tipo, extra = {}) => golpes.push({ n: Math.round(n), tipo, ...extra });
+/** En qué cuadro del video se dice cada palabra de una escena. */
+const dicho = (escena, i) => de[escena].palabras[i].en;
+const lineal = (x) => x;
+/** Un golpecito que se apaga. */
+const pulso = (n, cuando, vida = 2.6) => (n >= cuando ? Math.exp(-(n - cuando) / vida) : 0);
+
+// ---------- imágenes: se cargan cuando hacen falta y se sueltan las más viejas ----------
+const guardadas = new Map();
+function imagen(ruta) {
+  let p = guardadas.get(ruta);
+  if (p) guardadas.delete(ruta);
+  else p = fetch(ruta).then((r) => (r.ok ? r.blob() : Promise.reject(new Error(`falta ${ruta}`)))).then((b) => createImageBitmap(b));
+  guardadas.set(ruta, p);
+  if (guardadas.size > 34) {
+    const [vieja, v] = guardadas.entries().next().value;
+    guardadas.delete(vieja);
+    v.then((b) => b.close());
+  }
+  return p;
+}
+async function estampa(padre, clase, ruta) {
+  const i = new Image();
+  i.className = clase;
+  i.src = ruta;
+  await i.decode();
+  padre?.append(i);
+  return i;
+}
+const lienzo = (padre, clase, ancho, alto) => {
+  const c = Object.assign(document.createElement("canvas"), { className: clase, width: ancho, height: alto });
+  padre.append(c);
+  return c;
+};
+const papel = async (capa, color) => {
+  const mundo = el("mundo", "", capa);
+  await estampa(mundo, "ancho", `/3d/papel-${color}.jpg`);
+  await estampa(mundo, "ancho espejo", `/3d/papel-${color}.jpg`); // Más piso, para cuando la cámara baja.
+  return mundo;
+};
+
+// ---------- la cámara ----------
+const CASA = { s: 1, x: 540, y: 960 };
+/** Pone en el centro de la pantalla el punto (x, y) del set, a `s` veces su tamaño. */
+function camara(e, { s, x, y }, { gira = 0, lado = 0, sube = 0 } = {}) {
+  e.style.transform = `translate(540px,960px) ${lado || sube ? `perspective(2600px) rotateY(${lado}deg) rotateX(${sube}deg) ` : ""}rotate(${gira}deg) scale(${s}) translate(${-x}px,${-y}px)`;
+}
+/** De una toma a la siguiente, [cuadro, {s, x, y}], acercándose derecho hacia donde llega. */
+function viaje(n, puntos) {
+  const i = puntos.findIndex(([m]) => m > n);
+  if (i === 0) return puntos[0][1];
+  if (i < 0) return puntos.at(-1)[1];
+  const [a, A] = puntos[i - 1], [b, B, como = suave] = puntos[i], t = como(tramo(n, a, b)), s = A.s * (B.s / A.s) ** t;
+  const q = Math.abs(B.s / A.s - 1) < 0.01 ? t : (1 / A.s - 1 / s) / (1 / A.s - 1 / B.s);
+  return { s, x: mezcla(A.x, B.x, q), y: mezcla(A.y, B.y, q) };
+}
+
+const capas = Object.fromEntries(["gancho", "letras", "fondos", "set", "cierre"].map((c) => [c, el("capa", "", document.body)]));
+
+// ---------- la lupa ----------
+const RADIO = 349; // El del vidrio, en la imagen de la lupa.
+const LADO = 700, marco = el("vidrio"), lupa = el("lupa", "", document.body); // El vidrio va en la escena que se mira; el cuerpo, encima de todo.
+const vidrio = lienzo(marco, "", LADO, LADO);
+Object.assign(vidrio.style, { left: `${-LADO / 2}px`, top: `${-LADO / 2}px`, borderRadius: "50%" });
+const cuerpo = await estampa(lupa, "", "/3d/lupa.webp");
+const debajo = document.createElement("canvas").getContext("2d", { willReadFrequently: true });
+debajo.canvas.width = debajo.canvas.height = 1040;
+/**
+ * Lo que se ve por el vidrio: `dibuja` pinta lo de abajo ya agrandado `veces`, con (x, y) al centro, y acá se curva hacia el borde,
+ * como en una lupa de verdad. Las rutas de cada píxel no cambian, así que se calculan una sola vez.
+ */
+const rutas = (() => {
+  const r = new Float32Array(LADO * LADO * 4), m = LADO / 2;
+  for (let y = 0, i = 0; y < LADO; y++) for (let x = 0; x < LADO; x++, i += 4) {
+    const [dx, dy] = [x + 0.5 - m, y + 0.5 - m], p = Math.hypot(dx, dy) / RADIO, k = 1 + 0.42 * p ** 4;
+    r.set([p < 1.01 ? 520 + dx * k : -1, 520 + dy * k, 1 - 0.34 * acota(p) ** 7, p], i);
+  }
+  return r;
+})();
+function mirarPor(x, y, veces, dibuja) {
+  debajo.setTransform(veces, 0, 0, veces, 520 - x * veces, 520 - y * veces);
+  dibuja(debajo);
+  const de_ = debajo.getImageData(0, 0, 1040, 1040).data, ctx = vidrio.getContext("2d"), sale = ctx.createImageData(LADO, LADO), a = sale.data;
+  for (let i = 0; i < rutas.length; i += 4) {
+    const sx = rutas[i], sy = rutas[i + 1];
+    if (sx < 0) continue;
+    const luz = rutas[i + 2], borde = 0.006 * rutas[i + 3] ** 3;
+    for (let c = 0; c < 3; c++) {
+      // El rojo y el azul se separan apenas hacia el borde.
+      const e = 1 + (c - 1) * borde, px = 520 + (sx - 520) * e - 0.5, py = 520 + (sy - 520) * e - 0.5, x0 = px | 0, y0 = py | 0, fx = px - x0, fy = py - y0, j = (y0 * 1040 + x0) * 4 + c;
+      a[i + c] = ((de_[j] * (1 - fx) + de_[j + 4] * fx) * (1 - fy) + (de_[j + 4160] * (1 - fx) + de_[j + 4164] * fx) * fy) * luz;
+    }
+    a[i + 3] = 255;
+  }
+  ctx.putImageData(sale, 0, 0);
+}
+/** La pone en la pantalla: el vidrio centrado en (x, y), a `k` veces su tamaño y con el mango hacia abajo a la derecha. */
+function ponerLupa({ x, y, k = 0.95, gira = -36 }) {
+  lupa.style.transform = marco.style.transform = `translate(${x}px,${y}px) scale(${k})`;
+  cuerpo.style.transform = `rotate(${gira}deg)`;
+}
+/** La letra chica: en la pantalla casi no se lee; por la lupa, sí. `marcas` son las palabras que se van destacando, de 0 a 1. */
+class Chica {
+  constructor(padre, lineas, x, y, fondo, papel_) {
+    Object.assign(this, { lineas, x, y, fondo, papel: papel_, e: el("chica", lineas.join("<br>"), padre) });
+    Object.assign(this.e.style, { left: `${x - 540}px`, top: `${y - 27}px` });
+    const c = document.createElement("canvas").getContext("2d");
+    c.font = "600 24px Rubik";
+    this.veces = 548 / Math.max(...lineas.map((l) => c.measureText(l).width));
+  }
+  /** La dibuja agrandada. `cual` es el punto del papel que queda al centro del vidrio. */
+  enLupa(cx, cy, marcas = []) {
+    mirarPor(cx, cy, this.veces, (c) => {
+      c.fillStyle = this.fondo;
+      c.fillRect(cx - 200, cy - 200, 400, 400);
+      c.imageSmoothingQuality = "high";
+      c.drawImage(this.papel, -110, 0, 1300, 1920);
+      c.drawImage(this.papel, 0, 1100 * (this.papel.height / 1920), this.papel.width, this.papel.height * (820 / 1920), -110, 1919, 1300, 820);
+      c.font = "600 24px Rubik";
+      c.textBaseline = "alphabetic";
+      let j = 0;
+      this.lineas.forEach((l, i) => {
+        const y = this.y - 27 + 27 * i + 21.5;
+        let x = this.x - c.measureText(l).width / 2;
+        for (const p of l.split(" ")) {
+          const w = c.measureText(p).width, m = suave(acota(marcas[j++] ?? 0));
+          c.fillStyle = BLANCO;
+          c.fillText(p, x, y);
+          if (m > 0) {
+            c.save();
+            c.beginPath();
+            c.roundRect(x - 2.5, y - 20, (w + 5) * m, 25.5, 2.4);
+            c.fillStyle = "#ffe04a";
+            c.fill();
+            c.clip();
+            c.fillStyle = NOCHE;
+            c.fillText(p, x, y);
+            c.restore();
+          }
+          x += w + c.measureText(" ").width;
+        }
+      });
+    });
+  }
+}
+/** Se entra por el vidrio: lo que viene se abre desde su centro, alcanza el borde y crecen juntos hasta tapar todo. */
+function portal(capa, n, n0, donde) {
+  const abre = llega(tramo(n, n0, n0 + 7)), crece = 1 + 5.2 * tramo(n, n0 + 3, n0 + 15) ** 2.4, k = (donde.k ?? 0.95) * crece, r = RADIO * k * Math.max(abre * 0.985, tramo(n, n0 + 6, n0 + 8));
+  // Mientras crece, el vidrio se va al centro de la pantalla.
+  const t = suave(tramo(n, n0 + 2, n0 + 14)), x = mezcla(donde.x, 540, t), y = mezcla(donde.y, 960, t);
+  ponerLupa({ ...donde, x, y, k });
+  capa.style.clipPath = r < 1250 ? `circle(${r.toFixed(1)}px at ${x.toFixed(1)}px ${y.toFixed(1)}px)` : "";
+  lupa.style.opacity = 1 - tramo(n, n0 + 9, n0 + 14); // El vidrio se desvanece antes de tapar todo.
+  return { crece, x, y };
+}
+
+// ---------- gancho: la oferta de siempre ----------
+const G = de.gancho.desde, L = de.letras.desde;
+const rojo = await papel(capas.gancho, "rojo"), papelRojo = rojo.firstChild;
+const puntas = Array.from({ length: 56 }, (_, i) => { const r = i % 2 ? 432 : 506, a = (i * Math.PI) / 28; return `${(r * Math.cos(a)).toFixed(1)},${(r * Math.sin(a)).toFixed(1)}`; }).join(" ");
+const rayos = Array.from({ length: 14 }, (_, i) => { const a = (i * Math.PI) / 7, b = a + Math.PI / 14; return `M0 0L${1700 * Math.cos(a)} ${1700 * Math.sin(a)}L${1700 * Math.cos(b)} ${1700 * Math.sin(b)}Z`; }).join("");
+const afiche = el("afiche", `<svg viewBox="0 0 1080 1920"><path d="${rayos}" fill="${C.rojoHondo}" opacity=".34"/><g><polygon points="${puntas}" fill="rgb(60 0 14 / .36)" transform="translate(16 30)"/><polygon points="${puntas}" fill="${C.amarillo}"/></g></svg>`, rojo);
+const [aspas, estallido] = afiche.firstChild.children;
+const oferta = el("afiche", "", rojo);
+oferta.style.transformOrigin = "540px 735px";
+const tGancho = titulo(oferta, ["TODO", "INCLUIDO*"], { x: 170, y: 514, ancho: 740, alto: 240, tope: 126 });
+tGancho.palabras[1].innerHTML = "INCLUIDO<b>*</b>";
+const asterisco = tGancho.palabras[1].lastChild;
+const chicaGancho = new Chica(rojo, ["*menos", "casi todo."], 540, 1322, C.rojo, papelRojo);
+const LUPA_1 = { x: 540, y: 1322 }, PORTAL_1 = L - 8;
+suena(G, "afiche");
+[0, 1].forEach((i) => suena(dicho("gancho", i), "golpe", { i }));
+suena(G + 24, "lupa");
+suena(PORTAL_1, "portal");
+function pintarGancho(n) {
+  const entra = llega(tramo(n, -4, 9));
+  camara(rojo, { s: mezcla(1.16, 1, entra) + 0.0005 * n, x: 540, y: 960 });
+  aspas.setAttribute("transform", `translate(540 735) rotate(${n * 0.34})`);
+  const late = 0.055 * pulso(n, dicho("gancho", 0), 3) + 0.055 * pulso(n, dicho("gancho", 1), 3);
+  estallido.setAttribute("transform", `translate(540 735) rotate(${-7 + 5 * Math.sin(n / 19)}) scale(${1 + late * 0.7})`);
+  oferta.style.transform = `rotate(-7deg) scale(${1 + late * 0.5})`;
+  tGancho.palabras.forEach((p, i) => (p.style.transform = `scale(${1 + 0.13 * pulso(n, dicho("gancho", i), 3)})`));
+  asterisco.style.transform = `rotate(${16 * Math.sin(n / 3.2) * (0.25 + pulso(n, dicho("gancho", 1), 9))}deg) scale(${1 + 0.35 * pulso(n, dicho("gancho", 1) + 5, 5)})`;
+}
+/** Cómo llega la lupa a (x, y): desde abajo a la derecha, en curva, con un pequeño rebote. */
+function llegar(n, { x, y }) {
+  const a = muelle(n, 1.55, 0.7), b = muelle(n - 1.5, 1.35, 0.72), quieta = tramo(n, 14, 30);
+  return { x: mezcla(1380, x, a) + 9 * Math.sin(n / 9) * quieta, y: mezcla(y + 1150, y, b) + 7 * Math.cos(n / 11) * quieta, gira: mezcla(-4, -36, a) + 1.4 * Math.sin(n / 10) * quieta };
+}
+
+// ---------- con todas sus letras ----------
+const azul = await papel(capas.letras, "azul");
+const marca = el("marca", `${LOGO}<span><b>aurora</b>studios</span>`, azul);
+Object.assign(marca.style, { left: "96px", top: "236px", color: BLANCO });
+const tLetras = titulo(azul, ["Nosotros te lo", "explicamos"], { x: 96, y: 352, ancho: 888, alto: 158 });
+tLetras.t.style.color = BLANCO;
+const TINTAS = [["amarillo", NOCHE], ["rojo", BLANCO], ["celeste", NOCHE], ["verde", NOCHE], ["naranja", NOCHE], ["blanco", C.azul]];
+/** Un renglón de letras, cada una en su ficha de color, de borde a borde. Entre palabra y palabra queda un espacio de `aire`. */
+function fichas(padre, renglon, fila, { x = 72, y, ancho = 936, h = 190, hueco = 12, aire = 44, letra = 206 }) {
+  const cuantas = renglon.replaceAll(" ", "").length, w = (ancho - hueco * (cuantas - 1) - (aire - hueco) * (renglon.split(" ").length - 1)) / cuantas;
+  let i = 0;
+  return [...renglon].flatMap((signo) => {
+    if (signo === " ") return (x += aire - hueco), [];
+    const [fondo, tinta] = TINTAS[(fila * 2 + i * (fila === 3 ? 1 : 5) + (fila === 2 ? 1 : 0)) % 6], e = el("bloque", `<i>${signo}</i>`, padre), sesgo = ((i * 7 + fila * 5) % 3) * 5;
+    Object.assign(e.style, { left: `${x}px`, top: `${y}px`, width: `${w}px`, height: `${h}px`, background: fondo === "blanco" ? BLANCO : C[fondo], color: tinta, fontSize: `${letra}px`, clipPath: gajo(w, h, { r: 30, ai: sesgo, bd: sesgo }) });
+    const g = e.firstChild;
+    for (let a = 50, b = 150, v = 0; v < 11; v++) { const m = (a + b) / 2; g.style.fontStretch = `${m}%`; g.offsetWidth > w - Math.min(46, w * 0.24) ? (b = m) : (a = m); }
+    x += w + hueco;
+    return { e, fila, i: i++ };
+  });
+}
+const bloques = ["CON", "TODAS", "SUS", "LETRAS"].flatMap((palabra, fila) => fichas(azul, palabra, fila, { y: 704 + fila * 202 }));
+for (const b of bloques) {
+  b.en = de.letras.marcas[b.fila].en - L + b.i * 1.5 - 1;
+  suena(L + b.en + 2, "bloque", { i: b.i, fila: b.fila });
+}
+suena(dicho("letras", 0) - 1, "logo");
+const ONDA = 78; // Cuando ya están todas, pasa una ola.
+suena(L + ONDA, "ola");
+function pintarLetras(f) {
+  camara(azul, { s: 1 + 0.0004 * Math.max(0, f) + [0, 1, 2, 3].reduce((a, i) => a + 0.011 * pulso(f, de.letras.marcas[i].en - L), 0), x: 540, y: 960 });
+  entrar(marca, f - 1, { gira: -3 });
+  marca.firstChild.style.transform = `rotate(${mezcla(-200, 0, muelle(f - 1, 1.6, 0.6))}deg)`;
+  tLetras.palabras.forEach((p, i) => entrar(p, f - (dicho("letras", i) - L) + 1));
+  for (const { e, en, fila, i } of bloques) {
+    const a = muelle(f - en, 2.7, 0.52), ola = f - ONDA - (i + fila * 2) * 0.9, brinca = ola > 0 && ola < 9 ? Math.sin((ola / 9) * Math.PI) : 0;
+    e.style.visibility = f >= en ? "visible" : "hidden";
+    e.style.transform = `translateY(${mezcla(-210, 0, a) - 26 * brinca}px) rotate(${mezcla(i % 2 ? 22 : -22, 0, a) + (i % 2 ? 4 : -4) * brinca}deg) scale(${mezcla(1.5, 1, llega(tramo(f, en, en + 5)))})`;
+  }
+}
+
+// ---------- los seis servicios ----------
+/** La matriz que lleva un rectángulo de w × h a cuatro esquinas cualquiera. */
+function homografia(w, h, [[x0, y0], [x1, y1], [x2, y2], [x3, y3]]) {
+  const dx1 = x1 - x2, dx2 = x3 - x2, sx = x0 - x1 + x2 - x3, dy1 = y1 - y2, dy2 = y3 - y2, sy = y0 - y1 + y2 - y3;
+  const d = dx1 * dy2 - dx2 * dy1, g = (sx * dy2 - dx2 * sy) / d, k = (dx1 * sy - sx * dy1) / d;
+  return `matrix3d(${[(x1 - x0 + g * x1) / w, (y1 - y0 + g * y1) / w, 0, g / w, (x3 - x0 + k * x3) / h, (y3 - y0 + k * y3) / h, 0, k / h, 0, 0, 1, 0, x0, y0, 0, 1].map((v) => v.toFixed(10)).join(",")})`;
+}
+const TOMAS = { entra: 10, vuelta: 10, sale: 5 };
+const PREGUNTAS = {
+  web: ["¿Página", "web?"], apps: ["¿Aplicación", "móvil?"], bots: ["¿Bot de", "Discord?"],
+  reels: ["¿Y los", "reels?"], video: ["¿Videos para", "YouTube?"], medida: ["¿Y si no está", "en la lista?"],
+};
+const set = el("mundo set", "", capas.set);
+const movida = lienzo(set, "ancho", 1300, 1920), quieta = lienzo(set, "ancho", 2200, 3249);
+async function calcar(c, ruta) {
+  if (c.dataset.de === ruta) return;
+  const im = await imagen(ruta), x = c.getContext("2d");
+  if (c.width !== im.width || c.height !== im.height) Object.assign(c, { width: im.width, height: im.height });
+  x.clearRect(0, 0, c.width, c.height);
+  x.drawImage(im, 0, 0);
+  c.dataset.de = ruta;
+}
+const servicios = [];
+for (const id of SERVICIOS) {
+  const duda = de[`${id}-duda`], dice = de[id], [D, A, E] = [duda.desde, dice.desde, dice.desde + dice.dura], V = A - 11; // Pregunta, respuesta, final y cuándo se da vuelta.
+  const fondo = el("capa", "", capas.fondos), mundo = await papel(fondo, duda.mundo);
+  const t = titulo(mundo, PREGUNTAS[id], { x: 96, y: 236, ancho: 888, alto: id === "web" ? 214 : 152 });
+  Object.assign(t.t.style, { color: MUNDOS[duda.mundo], lineHeight: id === "web" ? 1.06 : 1 });
+  const ficha = new Ficha(set, id), cuando = ficha.sincronizar(dice);
+  const q = (await json(`/3d/${id}-atras.json`)).etiqueta.map(([x, y]) => [x * 1300 - 110, y * 1920]);
+  ficha.e.style.transform = homografia(960, 1480, q);
+  const medio = (i) => q.reduce((a, p) => a + p[i], 0) / 4, ancho = (q[1][0] - q[0][0] + q[2][0] - q[3][0]) / 2, k = ancho / 960;
+  /** La cámara con el punto (u, v) de la etiqueta al centro, y la etiqueta a `z` veces su tamaño. */
+  const vista = (u, v, z) => ({ s: z / k, x: medio(0) + (u - 480) * k, y: medio(1) + (v - 740) * k });
+  // Primero «qué es»; con la primera marca baja a lo que trae, y con los precios, a cuánto cuesta.
+  const marcas = dice.marcas.map((m) => m.en), m1 = marcas[0];
+  const m2 = { web: marcas[3], bots: marcas[3], apps: marcas[3] - 19, reels: marcas[2], video: marcas[2], medida: marcas[2] }[id];
+  const puntos = [
+    [D, { s: 1.12, x: 540, y: 1000 }], [D + 13, CASA, llega], [V + 3, { s: 1.04, x: 540, y: 965 }, lineal],
+    [V + 19, vista(480, 706, 1.055)], [m1 - 22, vista(480, 716, 1.075), lineal], [m1 - 4, vista(486, 790, 1.03)],
+    [m2 - 8, vista(488, 800, 1.045), lineal], [m2 + 9, vista(505, 900, 1.06)], [E - 16, vista(505, 906, 1.08), lineal], [E, { s: 1.12, x: 540, y: 1000 }],
+  ];
+  const escaner = dice.calla + 1, pega = Object.entries(cuando).filter(([c]) => /^(trae|hacemos|precio)/.test(c)).map(([, f]) => A + f);
+  const entran = t.palabras.map((_, i) => Math.min(duda.palabras[i].en, D + 4 + i * (id === "web" ? 6 : 30)));
+  servicios.push({ id, D, A, E, V, fondo, mundo, t, ficha, puntos, escaner, pega, entran });
+  suena(D, "giro", { lado: 1 });
+  suena(D + 5, "cae", { id });
+  entran.forEach((n, i) => suena(n, "palabra", { i }));
+  suena(V + 2, "vuelta");
+  suena(V + 11, "atras", { id });
+  // El plumón: un trazo por renglón de «qué es».
+  let j = 0;
+  for (const l of ficha.t.es) {
+    const largo = l.split(" ").length, [a, b] = [cuando.palabras[j], cuando.palabras[j + largo - 1]];
+    suena(A + a - 2, "plumon", { dura: b - a + 7 });
+    j += largo;
+  }
+  Object.entries(cuando).forEach(([c, f]) => /^(trae|hacemos)/.test(c) && suena(A + f + 2, "iman", { i: Number(c.slice(-1)) }));
+  Object.entries(cuando).forEach(([c, f]) => /^precio/.test(c) && suena(A + f + 1, "pegatina", { i: Number(c.slice(-1)) }));
+  suena(escaner, "laser");
+  suena(escaner + 8, "bip", { i: SERVICIOS.indexOf(id) });
+  suena(E - 13, "aleja");
+}
+async function pintarServicio(x, n) {
+  const c = { ...viaje(n, x.puntos) };
+  c.s *= 1 + 0.010 * x.pega.reduce((a, p) => a + pulso(n, p + 1), 0) + 0.012 * pulso(n, x.escaner + 8);
+  const cerca = tramo(c.s, 1.25, 1.9);
+  camara(x.mundo, c);
+  // Al quedar de espaldas se pasa un poco y vuelve; de cerca, la cámara respira.
+  const asienta = n >= x.V + 10 ? 5.5 * Math.exp(-(n - x.V - 10) / 3.2) * Math.cos((n - x.V - 10) / 2.1) : 0;
+  const f = n - x.A, lado = asienta + cerca * 1.5 * Math.sin(f / 31 + 0.6), sube = cerca * 0.9 * Math.sin(f / 43 + 2), gira = cerca * 0.3 * Math.sin(f / 37);
+  camara(set, c, { lado: Math.abs(lado) < 0.01 ? 0 : lado, sube, gira });
+  const atras = n >= x.V + 10 && n < x.E - 5;
+  const [toma, m] = n < x.V ? ["entra", n - x.D] : n < x.V + 10 ? ["vuelta", n - x.V] : ["sale", n - x.E + 5];
+  movida.style.visibility = atras ? "hidden" : "visible";
+  quieta.style.visibility = atras ? "visible" : "hidden";
+  if (atras) await calcar(quieta, `/3d/${x.id}-atras-00.webp`);
+  else await calcar(movida, `/3d/${x.id}-${toma}-${dos(acota(m, 0, TOMAS[toma] - 1))}.webp`);
+  x.ficha.e.style.display = atras ? "" : "none";
+  if (atras) x.ficha.pinta(f, { laser: n >= x.escaner && n <= x.escaner + 9 ? (n - x.escaner) / 9 : undefined });
+  x.t.palabras.forEach((p, i) => {
+    entrar(p, n - x.entran[i]);
+    const va = tramo(n, x.V + i * 1.2, x.V + 7 + i * 1.2);
+    if (va > 0) Object.assign(p.style, { opacity: 1, transform: `translateY(${-900 * va * va}px) rotate(${(i % 2 ? 14 : -10) * va}deg)` });
+  });
+  x.t.t.style.display = n < x.V + 12 ? "" : "none";
+}
+
+// ---------- el precio y la letra chica ----------
+const P = de.precio.desde, H = de.chica.desde, O = de.sorpresa.desde, F = de.cierre.desde;
+const fondoP = el("capa", "", capas.fondos), cielo = await papel(fondoP, "azul"), papelAzul = cielo.firstChild;
+const tPrecio = titulo(cielo, ["Te confirmamos", "el precio antes", "de empezar.*"], { x: 96, y: 236, ancho: 888, alto: 116 });
+tPrecio.t.style.color = BLANCO;
+const FILAS = [["web", 226, 950], ["bots", 546, 950], ["apps", 860, 950], ["reels", 208, 1398], ["video", 520, 1398], ["medida", 828, 1398]], TALLA = 0.375;
+const grupoP = lienzo(cielo, "", 1080, 1920), vales = [];
+const desde = (id) => { const s = servicio(id); return s.opciones.length ? `Desde ${pesos(Math.min(...s.opciones.map((o) => o.precio)))}` : s.precioTexto; };
+const CORTOS = { web: "Página web", apps: "Aplicación móvil", bots: "Bot de Discord", reels: "Reels", video: "Videos para YouTube", medida: "Proyecto a medida" };
+FILAS.forEach(([id, x, y], i) => {
+  const e = el("vale", `<span>${CORTOS[id]}</span><b>${desde(id)}</b>`, cielo), b = e.lastChild, w = 288;
+  b.style.fontStretch = "104%";
+  for (let v = 104; v > 54 && b.offsetWidth > w - 40; v--) b.style.fontStretch = `${v}%`;
+  Object.assign(e.style, { left: `${x - w / 2}px`, top: `${y - 34}px`, width: `${w}px` });
+  // El último envase no se va: gira y se achica hasta su lugar, y los demás llegan detrás.
+  const en = id === "medida" ? P : P + 4 + i * 3, pone = de.precio.marcas[0].en + i * 5;
+  vales.push({ e, en, pone });
+  suena(en, "giro", { lado: i % 2 ? 1 : -1, suave: true });
+  suena(en + 4, "cae", { id, suave: true });
+  suena(pone + 2, "vale", { i });
+});
+const chicaP = new Chica(cielo, ["*Sin cobros", "sorpresa."], 540, 1496, C.azul, papelAzul);
+const LEE = { s: 1.28, x: 540, y: 1372 }, LUPA_2 = { x: 540, y: 960 + (1496 - LEE.y) * LEE.s }, PORTAL_2 = F - 8;
+de.precio.palabras.forEach((p, i) => suena(p.en, "palabra", { i, suave: true }));
+suena(H - 1, "lupa");
+suena(PORTAL_2, "portal");
+de.sorpresa.palabras.forEach((p) => suena(p.en - 2, "plumon", { dura: 8 }));
+/** Los seis envases, cada uno con su giro. Van de izquierda a derecha para que la sombra de uno no caiga sobre la cara del otro. */
+async function pintarGrupo(c, n, lista, talla) {
+  const x = c.getContext("2d");
+  x.clearRect(0, 0, 1080, 1920);
+  x.imageSmoothingQuality = "high";
+  for (let [id, cx, cy, en, k = talla, viene] of lista) {
+    if (n < en) continue;
+    if (viene) {
+      const a = suave(tramo(n, en + 1, en + 15)), t = tramo(n, en + 1, en + 15);
+      [cx, cy, k] = [mezcla(viene.x, cx, a), mezcla(viene.y, cy, a) - 190 * Math.sin(Math.PI * t), viene.k * (k / viene.k) ** a];
+    }
+    const im = await imagen(`/3d/${id}-entra-${dos(acota(n - en, 0, 9))}.webp`);
+    x.drawImage(im, cx - 650 * k, cy - 1519 * k, 1300 * k, 1920 * k);
+  }
+}
+async function pintarPrecio(n) {
+  const c = { ...viaje(n, [[P, { s: 1.1, x: 540, y: 985 }], [P + 14, CASA, llega], [H - 2, { s: 1.025, x: 540, y: 960 }, lineal], [H + 20, LEE], [F + 10, { ...LEE, s: 1.33 }, lineal]]) };
+  c.s *= 1 + 0.008 * vales.reduce((a, v) => a + pulso(n, v.pone), 0);
+  camara(cielo, c);
+  tPrecio.palabras.forEach((p, i) => entrar(p, n - dicho("precio", i) + 1));
+  await pintarGrupo(grupoP, n, FILAS.map(([id, x, y], i) => [id, x, y, vales[i].en, TALLA, id === "medida" && { x: 540, y: 1519, k: 1 }]), TALLA);
+  vales.forEach(({ e, pone }, i) => {
+    const m = n - pone + 2, cae = tramo(m, 0, 5), h = 1 - cae * cae;
+    e.style.visibility = m >= 0 ? "visible" : "hidden";
+    e.style.opacity = tramo(m, 0, 2);
+    e.style.transform = `rotate(${[-3, 2, -2, 2.4, -2.2, 2.6][i] + 12 * h}deg) scale(${1 + 1.2 * h + (m > 5 ? 0.06 * Math.exp(-(m - 5) / 2.4) : 0)})`;
+  });
+  return c;
+}
+
+// ---------- cierre ----------
+const amarillo = await papel(capas.cierre, "amarillo");
+const grupoF = lienzo(amarillo, "", 1080, 1920);
+const tCierre = titulo(amarillo, ["Escríbenos."], { x: 72, y: 246, ancho: 936, alto: 190 });
+tCierre.t.style.color = NOCHE;
+const numero = el("numero", `${ICONOS.whatsapp}<b>+56 9 2099 9516</b>`, amarillo);
+numero.style.top = "446px";
+{ const b = numero.lastChild; for (let v = 120; v > 55; v--) { b.style.fontStretch = `${v}%`; if (b.offsetWidth <= 730) break; } }
+const sitio = el("dato", `${LOGO}<b>aurorastudios.shop</b>`, amarillo), ig = el("dato", `${ICONOS.instagram}<b>@aurorastudioscl</b>`, amarillo);
+Object.assign(sitio.style, { top: "640px", height: "96px", fontSize: "75px", fontWeight: 400, letterSpacing: "-0.02em" });
+Object.assign(ig.style, { top: "744px", height: "66px", fontSize: "50px", letterSpacing: "-0.01em" });
+for (const [e, t] of [[sitio, 84], [ig, 58]]) { Object.assign(e.firstChild.style, { width: `${t}px`, height: `${t}px` }); e.lastChild.style.fontWeight = 850; }
+const FINAL = [["bots", 300, 1226, 8, 0.42], ["apps", 566, 1226, 11, 0.42], ["video", 812, 1226, 14, 0.42], ["web", 262, 1492, 18, 0.46], ["reels", 606, 1492, 21, 0.45], ["medida", 866, 1492, 24, 0.45]];
+FINAL.forEach(([id, , , en], i) => { suena(F + en, "giro", { lado: i % 2 ? 1 : -1, suave: true }); suena(F + en + 4, "cae", { id, suave: true }); });
+const SALEN = { titulo: dicho("cierre", 0) - F - 1, numero: 16, sitio: 26, ig: 33 };
+suena(F + SALEN.titulo, "golpe", { i: 2 });
+suena(F + SALEN.numero + 3, "pegatina", { i: 0 });
+suena(F + SALEN.sitio, "dato", { i: 0 });
+suena(F + SALEN.ig, "dato", { i: 1 });
+async function pintarCierre(f) {
+  camara(amarillo, { s: mezcla(1.14, 1, llega(tramo(f, -6, 12))), x: 540, y: 960 });
+  tCierre.palabras.forEach((p) => entrar(p, f - SALEN.titulo));
+  const m = f - SALEN.numero, cae = tramo(m, 0, 5), h = 1 - cae * cae;
+  numero.style.visibility = m >= 0 ? "visible" : "hidden";
+  numero.style.transform = `rotate(${-1.6 + 9 * h}deg) scale(${1 + 0.9 * h + (m > 5 ? 0.05 * Math.exp(-(m - 5) / 2.4) : 0) + 0.018 * Math.max(0, Math.sin((f - 75) / 4.77)) * tramo(f, 75, 80) * (1 - tramo(f, 105, 110))})`;
+  entrar(sitio, f - SALEN.sitio, { gira: 0 });
+  entrar(ig, f - SALEN.ig, { gira: 0 });
+  await pintarGrupo(grupoF, f, FINAL, 0.42);
+}
+
+// ---------- todo junto ----------
+/** La puerta: el papel siguiente se abre desde el envase, que justo queda de canto. */
+const ABRE = [-3, 4];
+function puerta(e, n, corte) {
+  const p = tramo(n + 0.5, corte + ABRE[0], corte + ABRE[1]);
+  if (p <= 0 || p >= 1) return void (e.style.clipPath = "");
+  // Las hojas parten de canto, así que arriba y abajo se ven en punta hasta que quedan de frente.
+  const a = 620 * suave(p) + 10, t = 260 * (1 - p);
+  e.style.clipPath = `polygon(${[[-a, -t], [0, t], [a, -t], [a, 1920 + t], [0, 1920 - t], [-a, 1920 + t]].map(([x, y]) => `${540 + x}px ${y}px`).join(",")})`;
+}
+const ver = (e, si) => (e.style.display = si ? "" : "none");
+
+window.TOTAL = TOTAL;
+window.datos = { golpes: golpes.sort((a, b) => a.n - b.n), total: TOTAL };
+window.pintar = async (n) => {
+  const tapado = (corte) => n >= corte + ABRE[1], viene = (corte) => n >= corte + ABRE[0];
+  const primero = servicios[0].D;
+  // Del gancho a las letras, por el vidrio.
+  ver(lupa, false);
+  lupa.style.opacity = 1;
+  const enGancho = n < L + 9;
+  ver(capas.gancho, enGancho);
+  if (enGancho) pintarGancho(n - G);
+  const enLetras = n >= PORTAL_1 && !tapado(primero);
+  ver(capas.letras, enLetras);
+  if (enLetras) pintarLetras(n - L);
+  capas.letras.style.clipPath = "";
+  if (n >= G + 20 && enGancho) {
+    capas.gancho.append(marco);
+    ver(lupa, true);
+    const p = { k: 0.95, ...llegar(n - G - 20, LUPA_1) };
+    if (n >= PORTAL_1) portal(capas.letras, n, PORTAL_1, p);
+    else ponerLupa(p);
+    chicaGancho.enLupa(chicaGancho.x + (p.x - LUPA_1.x) * 0.8, chicaGancho.y + (p.y - LUPA_1.y) * 0.8);
+  }
+  // Los servicios: cada uno abre su papel cuando el anterior queda de canto.
+  let activo = null;
+  servicios.forEach((x, i) => {
+    const hasta = servicios[i + 1]?.D ?? P, si = viene(x.D) && !tapado(hasta);
+    ver(x.fondo, si);
+    if (!si) return;
+    puerta(x.fondo, n, x.D);
+    camara(x.mundo, viaje(n, x.puntos));
+    if (n >= x.D && n < hasta) activo = x;
+    else x.t.t.style.display = "none";
+  });
+  ver(capas.set, activo);
+  servicios.forEach((x) => x !== activo && ver(x.ficha.e, false));
+  if (activo) await pintarServicio(activo, n);
+  // El precio, la letra chica y el cierre.
+  const enPrecio = viene(P) && n < F + 9;
+  ver(fondoP, enPrecio);
+  if (enPrecio) {
+    puerta(fondoP, n, P);
+    await pintarPrecio(n);
+  }
+  const enCierre = n >= PORTAL_2;
+  ver(capas.cierre, enCierre);
+  capas.cierre.style.clipPath = "";
+  if (enCierre) await pintarCierre(n - F);
+  if (n >= H + 2 && n < F + 9) {
+    fondoP.append(marco);
+    ver(lupa, true);
+    const p = { k: 0.95, ...llegar(n - H - 2, LUPA_2) };
+    if (enCierre) portal(capas.cierre, n, PORTAL_2, p);
+    else ponerLupa(p);
+    chicaP.enLupa(chicaP.x + (p.x - LUPA_2.x) * 0.8, chicaP.y + (p.y - LUPA_2.y) * 0.8, de.sorpresa.palabras.map((w) => tramo(n, w.en - 2, w.en + 6)));
+  }
+  await new Promise((f) => requestAnimationFrame(f));
+};
+/** La portada: lo que se promete y los seis envases. En la grilla del perfil se ve solo el centro, así que ahí va lo importante. */
+window.portada = async () => {
+  Object.values(capas).forEach((c) => ver(c, false));
+  ver(lupa, false);
+  const m = await papel(el("capa", "", document.body), "azul");
+  const firma = el("marca", `${LOGO}<span><b>aurora</b>studios</span>`, m);
+  Object.assign(firma.style, { left: "72px", top: "262px", color: BLANCO });
+  const t = titulo(m, ["Te explicamos todo"], { x: 72, y: 372, ancho: 936, alto: 124 });
+  t.t.style.color = BLANCO;
+  fichas(m, "CON TODAS", 0, { y: 506, h: 168, letra: 166 });
+  fichas(m, "SUS LETRAS", 1, { y: 686, h: 168, letra: 166, aire: 34 });
+  await pintarGrupo(lienzo(m, "", 1080, 1920), 99, [["bots", 300, 1262, 0, 0.42], ["apps", 574, 1262, 0, 0.42], ["video", 812, 1262, 0, 0.42], ["web", 262, 1508, 0, 0.45], ["reels", 606, 1508, 0, 0.44], ["medida", 866, 1508, 0, 0.44]]);
+  const dudas = ["¿Qué es?", "¿Qué trae?", "¿Cuánto cuesta?"].map((texto) => el("pregunta", texto, m)), mide = () => dudas.reduce((a, e) => a + e.offsetWidth + 18, -18);
+  for (let v = 100; v > 50 && mide() > 936; v--) dudas.forEach((e) => (e.style.fontStretch = `${v}%`));
+  dudas.reduce((x, e, i) => (Object.assign(e.style, { left: `${x}px`, top: "1556px", transform: `rotate(${[-2, 1.4, -1.2][i]}deg)` }), x + e.offsetWidth + 18), 72);
+  await new Promise((f) => requestAnimationFrame(f));
+};
+await document.fonts.ready;
+await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
+window.listo = true;
+</script>
+</body>
+</html>

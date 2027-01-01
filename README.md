@@ -154,6 +154,29 @@ y repetir la última orden. Los precios salen de `data/catalogo.json`; los de la
 - `reel.html` pone cada cuadro de la página en la pantalla del teléfono y arma las transiciones.
 - `musica-reel.py` compone la música, que cambia con cada negocio, y calza los sonidos con lo que se ve.
 
+## El video que explica cada servicio
+
+Es vertical, dura 84 segundos y se llama «Con todas sus letras»: cada servicio es un envase que se da vuelta y muestra su
+etiqueta en grande, con qué es, qué trae y cuánto cuesta. Lo cuentan dos voces. El texto está en `data/guion-letras.json`:
+en `escenas`, lo que se dice, con las mismas reglas del video de «Cómo trabajamos»; en `etiquetas`, lo que se lee.
+
+```bash
+export TALLER=/ruta/al/taller PYTHON=/ruta/a/python MODELOS=/ruta/a/los/modelos
+
+# Una sola vez, con las mismas LETRAS y CUADROS de las fotos de producto: cerca de una hora y media.
+LETRAS=/ruta/a/las/letras CUADROS=/ruta/a/las/imágenes bash scripts/fotos/giros.sh $TALLER
+
+npm run letras -- letras.mp4      # el video y su portada, en unos diez minutos
+```
+
+Los precios salen de `data/catalogo.json`. Las etiquetas se escriben al momento de armar el video, así que para cambiar un
+precio o un texto basta con repetir la última orden; si cambia algo que se dice, hay que borrar antes `tiempos.json` del taller.
+
+- `etiquetas.js` y `etiquetas.css` son la etiqueta: el marcador, los imanes y los precios se ponen cuando la voz los nombra.
+- `giros.py` filma los envases que llegan, giran y se van; `etiquetas.mjs` imprime las etiquetas que llevan mientras giran.
+- `letras.html` junta todo: pone la etiqueta sobre el envase quieto, mueve la cámara y hace funcionar la lupa.
+- `musica-letras.py` compone la música, que cambia de tono y de instrumento con cada servicio, y los sonidos.
+
 ## Términos, privacidad y cookies
 
 Los del sitio están en `web/textos/`, en los tres idiomas. La app los lleva dentro, en `data/legal.json`, para leerlos

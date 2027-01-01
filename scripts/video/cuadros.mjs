@@ -34,12 +34,13 @@ export function bucles(trabajo) {
   };
 }
 
-export async function dibujante(pagina, desviar, { ancho = 1080, alto = 1920 } = {}) {
+/** `talla` es cuántos píxeles lleva cada punto de la página: 2 para una lámina que se mira de cerca. */
+export async function dibujante(pagina, desviar, { ancho = 1080, alto = 1920, talla = 1 } = {}) {
   const servidor = await servir(desviar);
   const { chromium } = createRequire(import.meta.url)("playwright");
   const navegador = await chromium.launch();
   const abrir = async () => {
-    const p = await navegador.newPage({ viewport: { width: ancho, height: alto } });
+    const p = await navegador.newPage({ viewport: { width: ancho, height: alto }, deviceScaleFactor: talla });
     // Si la página falla al abrir, se corta de inmediato.
     const falla = new Promise((_, corta) => p.on("pageerror", (e) => (console.error(e.stack), corta(e))));
     falla.catch(() => {});

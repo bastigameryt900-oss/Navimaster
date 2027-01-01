@@ -13,7 +13,7 @@ from pathlib import Path
 
 import numpy as np
 
-from instrumentos import SR, TAU, acorde, azar, banda, barrido, bombo, burbuja, campana, clic, golpe_sordo, hz, nota_baja, palma, plato, ruido, t_, tecla, toque
+from instrumentos import SR, TAU, acorde, azar, banda, barrido, bombo, burbuja, campana, clic, cuerda, cuero, golpe_sordo, hz, nota_baja, palma, plato, ruido, t_, tecla, toque
 from mezcla import CUADRO, abrir, bombeo, mezclar, pistas, poner
 
 guion, voz = abrir(sys.argv[1])
@@ -32,33 +32,11 @@ def guiro(dura, dientes):
     return banda(azar.standard_normal(len(t)), 2400, 7600) * np.clip(np.sin(TAU * dientes * t), 0, 1) ** 1.5 * np.clip(t / 0.008, 0, 1) * np.exp(-((t / dura) ** 3) * 3)
 
 
-def cuero(f, dura=0.9, cae=5.0, palo=0.5):
-    """Un parche: el tono baja al soltarse y el palo suena al principio."""
-    t = t_(dura)
-    y = np.sin(TAU * np.cumsum(f * (1 + 0.55 * np.exp(-t * 26))) / SR) * np.exp(-t * cae)
-    y += 0.42 * np.sin(TAU * np.cumsum(1.58 * f * (1 + 0.3 * np.exp(-t * 30))) / SR) * np.exp(-t * cae * 1.9)
-    return np.tanh(1.5 * (y + palo * banda(azar.standard_normal(len(t)), 180, 2600) * np.exp(-t * 75))) * np.clip(t / 0.0015, 0, 1)
-
-
 def acordeon(f, dura):
     """Dos lengüetas casi afinadas: de ahí el temblor."""
     t = t_(dura)
     y = sum(np.sin(TAU * f * h * d * t + h) / h ** (1.15 if h % 2 else 1.5) for d in (0.9965, 1.0035) for h in range(1, 12) if f * h < 8000)
     return y * 0.5 * np.clip(t / 0.018, 0, 1) * np.clip((dura - t) / 0.05, 0, 1) * (0.72 + 0.28 * np.exp(-t * 7))
-
-
-def cuerda(f, dura=1.5, brillo=0.5):
-    """Una cuerda pulsada, como de koto (Karplus-Strong)."""
-    n, largo = int(SR / f), int(dura * SR)
-    vuelta = banda(azar.standard_normal(n), 60, 9000)
-    vuelta /= np.abs(vuelta).max()
-    sal = np.zeros(largo)
-    for i in range(0, largo, n):
-        m = min(n, largo - i)
-        sal[i : i + m] = vuelta[:m]
-        vuelta = 0.996 * (brillo * vuelta + (1 - brillo) * 0.5 * (vuelta + np.roll(vuelta, 1)))
-    t = np.arange(largo) / SR
-    return sal * np.exp(-t * 1.6) * np.clip((dura - t) / 0.1, 0, 1)
 
 
 abierto = ruido(0.3, 6500, 15000, 15)

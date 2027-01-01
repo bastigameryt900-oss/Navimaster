@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8" />
+<title>Una etiqueta de servicio</title>
+<link rel="stylesheet" href="/scripts/video/estilo.css" />
+<link rel="stylesheet" href="/scripts/video/etiquetas.css" />
+<style>body { width: 960px; height: 1480px; background: #fff; }</style>
+</head>
+<body>
+<script type="module">
+import { letras } from "/scripts/video/piezas.js";
+import { Ficha, SERVICIOS } from "/scripts/video/etiquetas.js";
+// Las láminas que se pegan en los envases: pares sin nada puesto, para cuando se da vuelta, e impares con todo, para cuando se va.
+await letras();
+const fichas = SERVICIOS.map((id) => new Ficha(document.body, id));
+await Promise.all([...document.images].map((i) => i.decode().catch(() => {})));
+window.TOTAL = fichas.length * 2;
+window.datos = SERVICIOS;
+window.pintar = (n) => {
+  fichas.forEach((f, i) => (f.e.style.display = i === n >> 1 ? "" : "none"));
+  const f = fichas[n >> 1];
+  f.pinta(n % 2 ? 1e6 : -1e6);
+};
+window.listo = true;
+</script>
+</body>
+</html>

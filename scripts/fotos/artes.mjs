@@ -132,6 +132,11 @@ artes["medida-pegatina"] = [1000, 1000, "transparent", () => lamina(1000, 1000, 
   <text class="ronda" fill="#fff"><textPath href="#v" textLength="2500" lengthAdjust="spacing">PROYECTO A MEDIDA · AURORA STUDIOS · </textPath></text><g transform="translate(176 176) scale(6.48)">${logo(C, BLANCO)}</g>`)];
 artes["medida-tarjeta"] = [1200, 1700, C.celeste, () => lamina(1200, 1700, corona(600, 1700, 380, 900, { giro: 2, fondo: C.celeste })) + marca(70, NOCHE, 94, 140) + renglon("Proyecto", 1016, 220, 92, 222, NOCHE) + renglon("a medida", 1016, 220, 92, 432, BLANCO) + sello("IDEAS", 220, 890, 722)];
 
+// La cara de atrás de los seis, a 800 px por unidad (la de la película, más grande): por detrás de la etiqueta que les pega giros.py asoman los gajos, como rayos.
+// Medidas de la cara, color, altura a la que va el centro de la etiqueta y desde dónde hasta dónde llegan los rayos.
+for (const [id, [w, h, color, centro, r0, r1, k = 800]] of Object.entries({ web: [2.43, 1.924, "azul", 0.962, 0.66, 1.36], apps: [1.41, 2.79, "rojo", 1.38, 0.9, 1.56], bots: [1.4, 2, "amarillo", 1, 0.86, 1.3], reels: [0.35, 0.54, "rojo", 0.27, 0.22, 0.34, 3200], video: [1.05, 1.9, "noche", 0.95, 0.64, 1.1], medida: [1.3, 1.842, "celeste", 0.87, 0.72, 1.2] }))
+  artes[`${id}-atras`] = [Math.round(w * k), Math.round(h * k), C[color] ?? NOCHE, () => lamina(Math.round(w * k), Math.round(h * k), corona((w * k) / 2, (h - centro) * k, r0 * k, r1 * k, { giro: 7.5, fondo: C[color] }))];
+
 // Repisa: una etiqueta de precio por producto, con los precios del catálogo.
 for (const s of catalogo.servicios) {
   const menor = s.opciones.length ? Math.min(...s.opciones.map((o) => o.precio)) : 0, nombre = { video: "Videos para YouTube", apps: "Aplicaciones móviles", medida: "Proyecto a medida" }[s.id] ?? s.nombre;
@@ -171,6 +176,9 @@ export const ICONOS = {
   nube: [["M7.200 19.600a5 5 0 0 1-.9-9.900 6.200 6.200 0 0 1 11.900 1 4.500 4.500 0 0 1-.6 8.900Z"]],
   billete: [[caja(2.200, 5.800, 19.600, 12.400, 2.200), circulo(12, 12, 3.300)], [circulo(12, 12, 1.600)]],
   regalo: [[caja(2.800, 8, 8.200, 3.700, 1)], [caja(13, 8, 8.200, 3.700, 1)], [caja(4, 13.200, 7, 8, 1)], [caja(13, 13.200, 7, 8, 1)], ["M11.400 6.800C8.500 6.700 6.400 5.700 6.400 4.100c0-1.100.9-1.900 2-1.900 1.700 0 2.700 1.900 3 4.600Z"], ["M12.600 6.800c2.900-.1 5-1.100 5-2.700 0-1.100-.9-1.900-2-1.900-1.700 0-2.700 1.900-3 4.600Z"]],
+  celular: [[caja(5.800, 1.800, 12.400, 20.400, 2.900), caja(8, 4.700, 8, 12, .8), circulo(12, 19.400, 1.200)]],
+  tijera: [[circulo(6.500, 18, 4), circulo(6.500, 18, 1.700)], [circulo(17.500, 18, 4), circulo(17.500, 18, 1.700)], ["M7.300 15 15.700 2.900a1.300 1.300 0 0 1 2.200 1.300L10.500 16.700Z"], ["M16.700 15 8.300 2.900a1.300 1.300 0 0 0-2.200 1.300L13.500 16.700Z"]],
+  encaje: [["M5.200 7.600H8.100a2.700 2.700 0 1 1 4.600 0H15.600a1.600 1.600 0 0 1 1.600 1.600V11.800a2.700 2.700 0 1 1 0 4.600V19.800a1.600 1.600 0 0 1-1.600 1.600H5.200a1.600 1.600 0 0 1-1.600-1.600V16.600a2.500 2.500 0 1 0 0-4.800V9.200a1.600 1.600 0 0 1 1.600-1.600Z"]],
   sol: [[circulo(12, 12, 4.300)], ...Array.from({ length: 8 }, (_, i) => [gajo(i * 45, 15, 6.600, 10.600, 0.500, [12, 12])])],
 };
 

@@ -20,6 +20,7 @@
     "anuncio": "node scripts/video/anuncio.mjs",
     "portada": "node scripts/video/portada.mjs",
     "reel": "node scripts/video/reel.mjs",
+    "letras": "node scripts/video/letras.mjs",
     "promo": "node scripts/video/promo.mjs"
   },
   "dependencies": {

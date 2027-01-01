@@ -35,10 +35,10 @@ GUION = json.loads(Path(sys.argv[1]).read_text())
 MODELOS = Path(os.environ["MODELOS"])
 SR = 48000
 CPS = 30  # cuadros por segundo del video
-RITMO = {"pulso": 16, "calce": 2, "antes": 13, "despues": 12, "cola": 64, **GUION.get("ritmo", {})}
+RITMO = {"pulso": 16, "calce": 2, "antes": 13, "despues": 12, "cola": 64, "pausa": 0.3, **GUION.get("ritmo", {})}
 PULSO = RITMO["pulso"]  # cuadros: con 16 son 112,5 pulsos por minuto, como la música
 TOMAS = int(os.environ.get("TOMAS", 3))
-PAUSA = 0.3  # entre una frase y otra
+PAUSA = RITMO["pausa"]  # segundos entre una frase y otra
 ANTES, DESPUES = RITMO["antes"], RITMO["despues"]  # cuadros de aire al entrar y al salir de una escena
 COLA = RITMO["cola"]  # un compás más al final: el golpe de cierre, sin voz
 

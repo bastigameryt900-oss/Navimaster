@@ -1,0 +1,77 @@
+{
+  "voces": { "ella": { "quien": 0, "ritmo": 1.13 }, "el": { "quien": 5, "ritmo": 1.13 } },
+  "ritmo": { "pulso": 15, "calce": 1, "antes": 4, "despues": 2, "cola": 105, "pausa": 0.2 },
+  "se_lee": { "reels": "rils", "YouTube": "Yutúb", "hosting": "jósting", "iPhone": "Aifon", "punto cl": "punto ceéle" },
+  "escenas": [
+    { "capitulo": "Gancho", "voz": "ella", "escena": "gancho", "mundo": "rojo", "dice": "[¿Todo] [incluido?] Mira la [letra chica.]" },
+    { "capitulo": "Con todas sus letras", "voz": "el", "escena": "letras", "mundo": "azul", "dice": "Nosotros te lo explicamos [con] [todas] [sus] [letras.]" },
+
+    { "capitulo": "¿Página web?", "servicio": "web", "voz": "ella", "escena": "web-duda", "mundo": "amarillo", "dice": "[¿Página] [web?]" },
+    { "capitulo": "Página web", "servicio": "web", "minimo": 360, "voz": "el", "escena": "web", "mundo": "amarillo", "dice": "Es tu negocio en internet, con su propia dirección. Se ve bien en [celulares,] tiene botón de [WhatsApp] y queda preparada para [Google.] [Con su dominio|Con dominio,] {web-1} pesos. [Con punto cl|Con dominio .cl,] {web-2}." },
+
+    { "capitulo": "¿Aplicación móvil?", "servicio": "apps", "voz": "el", "escena": "apps-duda", "mundo": "celeste", "dice": "[¿Aplicación] [móvil?]" },
+    { "capitulo": "Aplicación móvil", "servicio": "apps", "minimo": 300, "voz": "ella", "escena": "apps", "mundo": "celeste", "dice": "Es un programa con tu marca, que tus clientes instalan en su teléfono. [Diseño,] [pantallas y funciones] a tu medida, para [Android, iPhone] o ambos. El precio es [a medida.]" },
+
+    { "capitulo": "¿Bot de Discord?", "servicio": "bots", "voz": "ella", "escena": "bots-duda", "mundo": "azul", "dice": "[¿Bot] [de Discord?]" },
+    { "capitulo": "Bot de Discord", "servicio": "bots", "minimo": 345, "voz": "el", "escena": "bots", "mundo": "azul", "dice": "Es un asistente automático que cuida tu servidor, aunque no estés. [Modera,] da la [bienvenida] y responde [comandos.] [Sin hosting,] {bots-1} pesos. [Con hosting,] siempre encendido, {bots-2}." },
+
+    { "capitulo": "¿Y los reels?", "servicio": "reels", "voz": "el", "escena": "reels-duda", "mundo": "rojo", "dice": "¿Y los [reels?]" },
+    { "capitulo": "Reels", "servicio": "reels", "minimo": 270, "voz": "ella", "escena": "reels", "mundo": "rojo", "dice": "Son videos cortos y verticales para tus redes. Si ya grabaste, [lo editamos] por {reels-1} pesos. Si no, [creamos el video completo] por {reels-2}." },
+
+    { "capitulo": "¿Videos para YouTube?", "servicio": "video", "voz": "ella", "escena": "video-duda", "mundo": "verde", "dice": "[¿Videos] [para YouTube?]" },
+    { "capitulo": "Videos para YouTube", "servicio": "video", "minimo": 255, "voz": "el", "escena": "video", "mundo": "verde", "dice": "Son videos largos para tu canal, listos para publicar. La [edición] cuesta {video-1} pesos. Y la [creación completa,] {video-2}." },
+
+    { "capitulo": "¿Y si no está en la lista?", "servicio": "medida", "voz": "el", "escena": "medida-duda", "mundo": "naranja", "dice": "¿Y si [no está] [en la lista?]" },
+    { "capitulo": "Proyecto a medida", "servicio": "medida", "minimo": 240, "voz": "ella", "escena": "medida", "mundo": "naranja", "dice": "Lo hacemos a medida. [Conectamos] los programas que ya usas, o [automatizamos] lo que haces a mano. [Nos cuentas] y [lo cotizamos.]" },
+
+    { "capitulo": "El precio", "voz": "el", "escena": "precio", "mundo": "azul", "dice": "Te confirmamos [el precio] [antes de empezar.]" },
+    { "capitulo": "¿Y la letra chica?", "voz": "ella", "escena": "chica", "mundo": "azul", "dice": "¿Y la [letra chica?]" },
+    { "capitulo": "Sin sorpresas", "voz": "el", "escena": "sorpresa", "mundo": "azul", "dice": "[Sin cobros sorpresa.]" },
+    { "capitulo": "Escríbenos", "voz": "ella", "escena": "cierre", "mundo": "azul", "dice": "[Escríbenos.]" }
+  ],
+
+  "etiquetas": {
+    "web": {
+      "nombre": "Página web", "sello": "DISEÑO",
+      "es": ["Tu negocio en", "internet, con su", "propia dirección."],
+      "trae": [["celular", "celeste", "Se ve bien en celulares"], ["chat", "verde", "Botón de WhatsApp"], ["lupa", "rojo", "Preparada para Google"]],
+      "nota": "<b>Dominio:</b> tu dirección, como tunegocio.cl",
+      "marcas": ["trae-0", "trae-1", "trae-2", "", "precio-0", "", "precio-1"]
+    },
+    "apps": {
+      "nombre": "Aplicación móvil", "sello": "FUNCIONES",
+      "es": ["Un programa con", "tu marca, que tus", "clientes instalan", "en su teléfono."],
+      "trae": [["estrella", "amarillo", "Diseño con tu marca"], ["rayo", "naranja", "Pantallas y funciones a medida"], ["celular", "celeste", "Para Android, iPhone o ambos"]],
+      "nota": "Depende de lo que tenga que hacer tu app.",
+      "marcas": ["trae-0", "trae-1", "trae-2", "precio-0"]
+    },
+    "bots": {
+      "nombre": "Bot de Discord", "sello": "PACIENCIA",
+      "es": ["Un asistente", "automático que", "cuida tu servidor,", "aunque no estés."],
+      "trae": [["candado", "rojo", "Modera y reparte roles"], ["sonrisa", "amarillo", "Da la bienvenida"], ["chat", "azul", "Responde comandos a medida"]],
+      "nota": "<b>Hosting:</b> mantiene tu bot encendido, 24/7",
+      "marcas": ["trae-0", "trae-1", "trae-2", "", "precio-0", "", "precio-1"]
+    },
+    "reels": {
+      "nombre": "Reels", "sello": "RITMO",
+      "es": ["Videos cortos", "y verticales para", "tus redes."],
+      "hacemos": [["tijera", "rojo", "Edición", "Armamos el video con lo que ya grabaste."], ["camara", "azul", "Creación", "Hacemos el video completo."]],
+      "nota": "Listos para publicar, en formato vertical.",
+      "marcas": ["hacemos-0", "precio-0", "hacemos-1", "precio-1"]
+    },
+    "video": {
+      "nombre": "Videos para YouTube", "sello": "HISTORIAS",
+      "es": ["Videos largos para", "tu canal, listos", "para publicar."],
+      "hacemos": [["tijera", "naranja", "Edición", "Armamos el video con lo que ya grabaste."], ["camara", "verde", "Creación", "Hacemos el video completo."]],
+      "nota": "Con terminación profesional, sin que edites tú.",
+      "marcas": ["hacemos-0", "precio-0", "hacemos-1", "precio-1"]
+    },
+    "medida": {
+      "nombre": "Proyecto a medida", "sello": "IDEAS",
+      "es": ["Lo hacemos", "a medida."],
+      "hacemos": [["encaje", "celeste", "Integraciones", "Conectamos los programas que usas."], ["rayo", "amarillo", "Automatizaciones", "Lo que haces a mano se hace solo."]],
+      "nota": "Nos cuentas y lo cotizamos.",
+      "marcas": ["hacemos-0", "hacemos-1", "nota", "precio-0"]
+    }
+  }
+}

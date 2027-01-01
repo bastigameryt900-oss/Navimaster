@@ -464,7 +464,7 @@ def medida_tarjeta(padre=None, pos=(0, 0, 0), giro=(0, 0, 0)):
     laton = metal("#d9a93f", 0.24, "remache")
     for d, k in ((0, 0), (1, 1), (1, -1)):
         cilindro(0.032, 0.10, laton, c, (-k * largo * math.sin(a), -0.01, -d * largo * math.cos(a)), bisel=0.009)
-    bola(0.13, plastico(C["amarillo"], 0.2, 0.5, nombre="bola"), g, (0, -0.10, 0.34))
+    bola(0.13, plastico(C["amarillo"], 0.2, 0.5, nombre="bola"), g, (0, -0.128, 0.34))  # Apoyada en la tarjeta, sin asomarse por atrás.
     return g
 
 

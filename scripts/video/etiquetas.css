@@ -1,0 +1,52 @@
+/* La etiqueta de un servicio, como las de los alimentos pero con letra grande. Mide 960 × 1480 y se mira de cerca. */
+.ficha { --tinta: #0b1046; --marcador: #ffe04a; position: absolute; left: 0; top: 0; width: 960px; height: 1480px; padding: 34px 48px 32px; display: flex; flex-direction: column; justify-content: space-between; background: #fff; color: var(--tinta); font-family: Rubik; transform-origin: 0 0; }
+.ficha * { margin: 0; }
+.ficha h2, .ficha h3, .ficha .linea, .ficha h4 { font-family: Anybody; white-space: nowrap; }
+.ficha .arriba { display: flex; justify-content: space-between; align-items: center; height: 42px; font-size: 34px; font-weight: 600; letter-spacing: -0.005em; }
+.ficha .firma { display: flex; align-items: center; gap: 10px; font-family: Anybody; font-stretch: 112%; font-weight: 400; letter-spacing: -0.02em; }
+.ficha .firma svg { width: 40px; height: 40px; }
+.ficha .firma b { font-weight: 900; }
+.ficha .nombre { display: flex; justify-content: space-between; align-items: center; height: 148px; }
+.ficha .nombre h2 { font-size: 142px; font-weight: 900; line-height: 1; letter-spacing: -0.025em; transform: translateY(-4px); }
+.ficha .nombre svg { flex: none; width: 160px; height: 160px; margin-right: -8px; transform: rotate(7deg); }
+.ficha .raya { flex: none; height: 9px; background: var(--tinta); }
+.ficha .raya.gorda { height: 18px; }
+.ficha h3 { font-size: 46px; line-height: 50px; font-weight: 800; font-stretch: 96%; letter-spacing: -0.01em; color: #e8193a; }
+.ficha .es .lineas { margin-top: 4px; font-size: 118px; line-height: 1; }
+.ficha .linea { display: block; width: max-content; font-weight: 900; letter-spacing: -0.02em; word-spacing: 0.02em; }
+.ficha .palabra { position: relative; display: inline-block; font-style: normal; white-space: pre; }
+.ficha .palabra u { position: absolute; z-index: -1; left: -0.07em; right: -0.07em; top: 0.13em; bottom: 0.03em; border-radius: 0.07em 0.13em 0.09em 0.12em; background: var(--marcador); transform-origin: 0 50%; transform: scaleX(0); text-decoration: none; }
+.ficha .palabra.sigue u { right: -0.34em; }
+.ficha .lineas, .ficha .renglon { position: relative; isolation: isolate; }
+.ficha ul { margin-top: 2px; padding: 0; list-style: none; }
+.ficha li { display: flex; align-items: center; gap: 26px; height: 88px; font-size: 52px; font-weight: 700; letter-spacing: -0.02em; white-space: nowrap; }
+.ficha li + li { border-top: 3px solid rgb(11 16 70 / .22); }
+.ficha .iman { position: relative; flex: none; width: 78px; height: 78px; }
+.ficha .iman::before { content: ""; position: absolute; inset: 7px; border: 5px dotted rgb(11 16 70 / .32); border-radius: 20px; }
+.ficha .iman img { position: absolute; left: -11%; top: -11%; width: 122%; height: 122%; }
+.ficha .iman .sombra { filter: brightness(0) blur(7px); opacity: .34; }
+.ficha .obra { display: grid; grid-template-columns: 112px 1fr auto; column-gap: 24px; align-items: center; height: 192px; }
+.ficha .obra + .obra { border-top: 3px solid rgb(11 16 70 / .22); }
+.ficha .obra .iman { width: 112px; height: 112px; }
+.ficha .sin-precio .obra { height: 150px; }
+.ficha .obra .iman::before { border-radius: 32px; }
+.ficha .obra h4 { font-size: 70px; line-height: 72px; font-weight: 900; letter-spacing: -0.02em; }
+.ficha .obra p { margin-top: 2px; font-size: 40px; line-height: 45px; font-weight: 500; letter-spacing: -0.015em; }
+.ficha .precios { display: flex; align-items: center; gap: 24px; margin-top: 10px; }
+.ficha .precios .hueco.solo { flex: 0 0 540px; }
+.ficha .hueco { position: relative; flex: 1; height: 152px; }
+.ficha .hueco::before { content: ""; position: absolute; inset: 4px; border: 5px dashed rgb(11 16 70 / .32); border-radius: 18px; }
+.ficha .hueco .previo { position: absolute; left: 28px; top: 22px; font: 700 38px/44px Rubik; letter-spacing: -0.015em; color: rgb(11 16 70 / .62); white-space: nowrap; }
+.ficha .obra .hueco { flex: none; width: 276px; height: 126px; }
+.ficha .pegatina { position: absolute; inset: 0; border-radius: 16px; background: #ffc91f; box-shadow: 0 2px 3px rgb(11 16 70 / .25), 0 10px 20px rgb(11 16 70 / .26); overflow: hidden; }
+.ficha .pegatina > * { position: absolute; white-space: nowrap; }
+.ficha .pegatina span { left: 28px; top: 14px; font: 700 38px/44px Rubik; letter-spacing: -0.015em; }
+.ficha .pegatina b { left: 25px; bottom: 4px; font-family: Anybody; font-size: 100px; line-height: 98px; font-weight: 900; letter-spacing: -0.025em; color: #d90f30; }
+.ficha .obra .pegatina b { left: 18px; bottom: 21px; font-size: 84px; line-height: 84px; }
+.ficha .precios .nota { flex: 1; margin: 0; font-size: 40px; line-height: 46px; }
+.ficha .nota { margin-top: 14px; font-size: 38px; line-height: 44px; font-weight: 500; letter-spacing: -0.012em; }
+.ficha .nota b { font-weight: 800; }
+.ficha .abajo { display: flex; align-items: flex-end; justify-content: space-between; height: 72px; font-size: 32px; line-height: 36px; font-weight: 600; letter-spacing: -0.01em; }
+.ficha .abajo p { text-align: right; }
+.ficha .barras { width: 292px; height: 72px; }
+.ficha .laser { position: absolute; z-index: 5; left: -14px; right: -14px; height: 7px; margin-top: -3px; border-radius: 4px; background: #ff2448; box-shadow: 0 0 10px 3px rgb(255 36 72 / .85), 0 0 46px 14px rgb(255 36 72 / .45); }
