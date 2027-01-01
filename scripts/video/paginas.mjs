@@ -39,7 +39,7 @@ export const PAGINAS = {
     url: "https://kenpokaratepowerevolution.life/",
     cuadros: 124,
     espera: 110,
-    difumina: "#inicio img.hero-img", // Las caras de la foto del grupo van borrosas.
+    difumina: [{ cual: "#inicio img.hero-img", fuerza: 7 }],
     pasos: [
       { en: 17, corre: "#cinturones", deja: -0.06, dura: 19, corta: 900 },
       { en: 46, corre: ".belt-card:nth-child(1)", deja: 0.1, dura: 8 },
@@ -51,7 +51,7 @@ export const PAGINAS = {
     url: "https://kenpokaratepowerevolution.life/",
     cuadros: 124,
     espera: 110,
-    difumina: ".hero img",
+    difumina: [{ cual: ".hero img", fuerza: 7 }],
     pasos: [
       { en: 17, corre: "#cinturones", deja: 0.02, dura: 19, corta: 900 },
       ...GRADOS.slice(1).map(([grado, en], i) => ({ en: en - 6, desliza: ".cint-rail", hasta: `.cint-rail > :nth-child(${grado === "negro" ? 10 : i + 2})`, dura: 7 })),
@@ -61,10 +61,15 @@ export const PAGINAS = {
     url: "https://aurorastudios.shop/",
     cuadros: 124,
     espera: 130,
-    antes: () => [...document.querySelectorAll("button")].find((b) => /entendido/i.test(b.textContent))?.click(),
+    antes: () => {
+      [...document.querySelectorAll("button")].find((b) => /entendido/i.test(b.textContent))?.click();
+      // El nombre de quien encargó cada página no hace falta en un aviso.
+      for (const e of document.querySelectorAll("#proyectos *")) if (!e.children.length && /cliente:/i.test(e.textContent)) e.textContent = e.textContent.replace(/\.?\s*cliente:.*/i, "");
+    },
+    difumina: [{ cual: "#proyectos img[src*=kenpo-portada-1]", fuerza: 2, zonas: [[0.6, 0.2, 0.735, 0.52], [0, 0.24, 0.085, 0.52], [0.085, 0.2, 0.6, 0.285], [0.92, 0.24, 0.97, 0.37]] }, { cual: "#proyectos img[src*=kenpo-portada-m]", fuerza: 1.6, zonas: [[0, 0.34, 1, 0.62]] }],
     pasos: [
       { en: 34, corre: "#servicios", deja: 0.05, dura: 20 },
-      { en: 62, corre: "#proyectos", deja: 0.06, dura: 28 },
+      { en: 62, corre: "#proyectos", deja: 0.034, dura: 28 },
     ],
   },
 };
@@ -81,18 +86,6 @@ export async function filmar(id, carpeta) {
   });
   await cam.mientras(cam.p.evaluate(() => document.fonts.ready.then(() => 0)));
   await cam.pasar(30);
-  if (antes) await cam.p.evaluate(antes);
-  if (difumina)
-    await cam.p.evaluate((cuales) => {
-      for (const i of document.querySelectorAll(cuales)) {
-        if (!i.naturalWidth || !i.offsetHeight) continue;
-        const l = Object.assign(document.createElement("canvas"), { width: i.naturalWidth, height: i.naturalHeight }), x = l.getContext("2d");
-        x.filter = `blur(${(7 * l.height) / i.offsetHeight}px)`;
-        x.drawImage(i, -l.width * 0.02, -l.height * 0.02, l.width * 1.04, l.height * 1.04);
-        i.removeAttribute("srcset");
-        i.src = l.toDataURL("image/jpeg", 0.92);
-      }
-    }, difumina);
   // Una pasada rápida por toda la página, para que lleguen las fotos que esperan a verse.
   const alto = await cam.p.evaluate(() => document.documentElement.scrollHeight);
   for (let y = 0; y < alto; y += 560) {
@@ -110,6 +103,27 @@ export async function filmar(id, carpeta) {
     }, [desliza, hasta]);
     await cam.pasar(6);
   }
+  if (antes) await cam.p.evaluate(antes);
+  // Las caras de las fotos de grupo van borrosas.
+  await cam.p.evaluate((todas) => {
+    for (const { cual, fuerza, zonas } of todas)
+      for (const i of document.querySelectorAll(cual)) {
+        if (!i.naturalWidth || !i.offsetHeight) continue;
+        const l = Object.assign(document.createElement("canvas"), { width: i.naturalWidth, height: i.naturalHeight }), x = l.getContext("2d"), { width: w, height: h } = l;
+        x.drawImage(i, 0, 0);
+        x.filter = `blur(${(fuerza * h) / i.offsetHeight}px)`;
+        for (const [x0, y0, x1, y1] of zonas ?? [[0, 0, 1, 1]]) {
+          x.save();
+          x.beginPath();
+          x.rect(x0 * w, y0 * h, (x1 - x0) * w, (y1 - y0) * h);
+          x.clip();
+          x.drawImage(i, -w * 0.02, -h * 0.02, w * 1.04, h * 1.04);
+          x.restore();
+        }
+        i.removeAttribute("srcset");
+        i.src = l.toDataURL("image/jpeg", 0.92);
+      }
+  }, difumina ?? []);
   await cam.p.evaluate((filas) => {
     for (const f of filas) document.querySelector(f).scrollTo({ left: 0, behavior: "instant" });
     scrollTo({ top: 0, behavior: "instant" });

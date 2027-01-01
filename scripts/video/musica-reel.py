@@ -270,4 +270,4 @@ for e in guion["escenas"]:
     if e["escena"] == "servicios":
         for m in e["marcas"]:
             musica *= 1 - 0.5 * np.clip((cuadro - m["en"] + 1.5) / 1.5, 0, 1) * np.clip((m["en"] + 13 - cuadro) / 3, 0, 1)
-mezclar(sys.argv[2], voz, musica, efectos, N, N, aire=-18.8, cede=0.56, fuerza=-13.4, apaga=0.03)
+mezclar(sys.argv[2], voz, musica, efectos, N, N, aire=-18.8, cede=0.56, fuerza=-13.4, apaga=0.03, techo=0.74)

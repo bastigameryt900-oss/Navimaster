@@ -128,6 +128,32 @@ las fotos; la repisa es la excepción, porque los lleva impresos: agrega `grupo`
 - `LETRAS` lleva `anybody.ttf`, `rubik.ttf` y `marcador.ttf` (Permanent Marker), las tres de Google Fonts.
 - `CUADROS` lleva las escenas de la película de los Reels; al lado va `pantalla.png`, el sitio que muestra el teléfono.
 
+## El reel con el trabajo del estudio
+
+Es vertical, dura 26 segundos y muestra las páginas de Al Paso, Kenpo Power Evolution y aurorastudios.shop, cada una en
+un teléfono vestido de su negocio; después pasan las fotos de producto con sus precios. El texto está en
+`data/guion-reel.json`, con las mismas reglas del video de «Cómo trabajamos».
+
+```bash
+export TALLER=/ruta/al/taller PYTHON=/ruta/a/python MODELOS=/ruta/a/los/modelos
+
+# Una sola vez, con la carpeta que dejaron las fotos de producto (fotos=…):
+ARTES=$fotos/artes TELA=/ruta/a/altura.npy bash scripts/fotos/telefonos.sh $TALLER/3d
+node scripts/fotos/carteles.mjs /ruta/a/las/letras $TALLER/carteles
+$PYTHON scripts/fotos/capas.py $fotos/fotos $TALLER/carteles $TALLER/fotos
+
+node scripts/video/paginas.mjs $TALLER/paginas   # filma las páginas
+npm run reel -- reel.mp4                          # el video y su portada
+```
+
+Los teléfonos sirven para cualquier página: si una cambia, basta con filmarla de nuevo (`paginas.mjs $TALLER/paginas alpaso`)
+y repetir la última orden. Los precios salen de `data/catalogo.json`; los de la repisa van impresos en su foto.
+
+- `paginas.mjs` recorre cada página con toques de verdad y deja borrosas las caras de las fotos de grupo. No se guarda
+  en el repositorio nada de lo que filma.
+- `reel.html` pone cada cuadro de la página en la pantalla del teléfono y arma las transiciones.
+- `musica-reel.py` compone la música, que cambia con cada negocio, y calza los sonidos con lo que se ve.
+
 ## Términos, privacidad y cookies
 
 Los del sitio están en `web/textos/`, en los tres idiomas. La app los lleva dentro, en `data/legal.json`, para leerlos
@@ -203,6 +229,7 @@ Todo está hecho con código, sin bancos de imágenes. Solo hace falta volver a 
 | `npm run promo` | El video promocional, con su música | Playwright, ffmpeg y Python con numpy |
 | `npm run anuncio` | El video publicitario a dos voces | Lo mismo que `proceso`, y la app compilada en `out/` |
 | `npm run portada` | La portada del video publicitario | El anuncio ya hecho, Playwright y Python con Blender (`bpy`), fontTools, brotli y skia-pathops |
+| `npm run reel` | El reel con el trabajo del estudio y su portada | Lo mismo que `proceso`, y Python con Blender (`bpy` 5.3), shapely y Pillow |
 | `npm run logos` | Los logos en todos sus formatos | Playwright y ffmpeg |
 | `scripts/fotos/todo.sh` | Las fotos de producto, sus etiquetas de precio y sus textos | Playwright y Python con Blender (`bpy` 5.3), numpy, scipy, shapely y Pillow |
 | `scripts/3d/servicios.sh` | Las animaciones 3D de los servicios | Blender como módulo (`bpy` 5.3, Python 3.13), ffmpeg y la letra Anybody en `.ttf` |

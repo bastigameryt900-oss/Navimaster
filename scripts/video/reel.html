@@ -24,22 +24,23 @@
   .isla { position: absolute; left: 50%; top: 27px; width: 268px; height: 76px; margin-left: -134px; border-radius: 40px; background: #050507; }
   .toque { position: absolute; z-index: 3; left: 0; top: 0; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; background: rgb(11 16 70 / .28); border: 9px solid #fff; box-shadow: 0 8px 26px rgb(11 16 70 / .45); }
 
-  .etiqueta { position: absolute; height: 164px; background: #fff; border-radius: 10px; overflow: hidden; color: #0b1046; box-shadow: 0 3px 5px rgb(0 0 0 / .2), 10px 20px 34px rgb(0 0 0 / .28); transform-origin: 30% 60%; }
+  .etiqueta { --u: 1; position: absolute; height: calc(164px * var(--u)); background: #fff; border-radius: 10px; overflow: hidden; color: #0b1046; box-shadow: 0 3px 5px rgb(0 0 0 / .2), 10px 20px 34px rgb(0 0 0 / .28); transform-origin: 30% 60%; }
   .etiqueta > * { position: absolute; white-space: nowrap; font-family: Anybody; }
-  .etiqueta .nombre { left: 24px; top: 13px; font-size: 34px; line-height: 40px; font-stretch: 104%; font-weight: 780; }
-  .etiqueta .valor { left: 22px; top: 52px; font-size: 88px; line-height: 92px; letter-spacing: -0.02em; font-weight: 900; color: #e8193a; }
-  .etiqueta .franjas { left: 0; right: 0; bottom: 0; height: 10px; display: flex; }
+  .etiqueta .nombre { left: calc(24px * var(--u)); top: calc(13px * var(--u)); font-size: calc(34px * var(--u)); line-height: calc(40px * var(--u)); font-stretch: 104%; font-weight: 780; }
+  .etiqueta .valor { left: calc(22px * var(--u)); top: calc(52px * var(--u)); font-size: calc(88px * var(--u)); line-height: calc(92px * var(--u)); letter-spacing: -0.02em; font-weight: 900; color: #e8193a; }
+  .etiqueta .franjas { left: 0; right: 0; bottom: 0; height: calc(10px * var(--u)); display: flex; }
   .franjas i { flex: 1; }
   .dato svg { width: 1.36em; height: 1.36em; margin-right: 0.26em; vertical-align: -0.36em; }
+  .dato .mas { font-family: Rubik; font-weight: 800; }
   .dato { position: absolute; left: 0; right: 0; text-align: center; font-family: Anybody; font-weight: 820; letter-spacing: -0.015em; white-space: nowrap; color: #0b1046; }
 
   .foto { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 50% 54%; }
   .foto > * { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
   .recorte { position: absolute; overflow: hidden; border-radius: 3px; }
 
-  .sitio { position: absolute; inset: 117px 0 0; background: #fff; color: #0b1046; }
+  .sitio { position: absolute; inset: 117px 0 0; overflow: hidden; background: #fff; color: #0b1046; }
   .sitio > * { position: absolute; }
-  .tecleado { left: 62px; top: 216px; font: 900 196px/1 Anybody; font-stretch: 62%; letter-spacing: -0.02em; white-space: nowrap; }
+  .tecleado { left: 62px; top: 216px; font: 900 196px/1 Anybody; font-stretch: 62%; letter-spacing: -0.02em; word-spacing: 0.1em; white-space: nowrap; }
   .cursor { display: inline-block; width: 16px; height: 0.78em; margin-left: 12px; background: #ff7a1a; vertical-align: -0.04em; }
 </style>
 </head>
@@ -114,6 +115,22 @@ class Telefono {
     this.quieta = Object.assign(document.createElement("canvas"), { className: "ancho" });
     this.e.append(this.movida, this.quieta);
   }
+  /** Su sombra va en una capa propia, debajo de los teléfonos de al lado: cae en el papel y no les tapa la página. */
+  apartarSombra(padre) {
+    this.sombra = Object.assign(document.createElement("canvas"), { className: "ancho" });
+    el("telefono", "", padre).append(this.sombra);
+  }
+  separar(x, { width: w, height: h }, [[x0, y0], [x1, y1], [x2, y2], [x3, y3]]) {
+    const foto = x.getImageData(0, 0, w, h), sombra = new ImageData(new Uint8ClampedArray(foto.data), w, h);
+    const [izq, der, sube, baja] = [Math.min(x0, x3) * w, Math.max(x1, x2) * w, Math.min(y0, y1) * h, Math.max(y2, y3) * h];
+    for (let i = 0, n = 0; i < foto.data.length; i += 4, n++) {
+      const [r, g, b, a] = foto.data.subarray(i, i + 4), cx = n % w, cy = (n / w) | 0;
+      const pantalla = cx > izq && cx < der && cy > sube && cy < baja;
+      (!pantalla && a < 250 && r + g + b < 12 ? foto : sombra).data[i + 3] = 0;
+    }
+    x.putImageData(foto, 0, 0);
+    Object.assign(this.sombra, { width: w, height: h }).getContext("2d").putImageData(sombra, 0, 0);
+  }
   /** La página en la pantalla: la barra de arriba toma el color de la página, como en un teléfono de verdad. */
   async muestra(p, cuadro, k) {
     const im = await imagen(`/paginas/${this.de}/${cuatro(acota(cuadro, 0, 123))}.jpg`);
@@ -143,7 +160,9 @@ class Telefono {
       x.clearRect(0, 0, c.width, c.height);
       x.drawImage(im, 0, 0);
       c.dataset.de = archivo;
+      if (quieto && this.sombra) this.separar(x, c, lugares[`${this.traje}-${toma}`][n][0]);
     }
+    if (this.sombra) this.sombra.style.visibility = quieto ? "visible" : "hidden";
     const cuales = lugares[`${this.traje}-${toma}`][n];
     for (const [i, p] of this.pantallas.entries()) {
       const q = cuales[i];
@@ -183,9 +202,9 @@ const lineal = (x) => x;
 /** Un golpecito que se apaga. */
 const pulso = (f, cuando) => (f >= cuando ? Math.exp(-(f - cuando) / 2.6) : 0);
 
-function etiqueta(padre, nombre, valor, x, y, ancho) {
+/** Una etiqueta de precio de hasta `ancho`. `x` es su borde izquierdo; con `lado` 1, el derecho, y con 0, el centro. */
+function etiqueta(padre, nombre, valor, x, y, ancho, lado = -1) {
   const e = el("etiqueta", `<div class="nombre">${nombre}</div><div class="valor">${valor}</div><div class="franjas">${[C.rojo, C.naranja, C.amarillo, C.verde, C.celeste].map((k) => `<i style="background:${k}"></i>`).join("")}</div>`, padre);
-  Object.assign(e.style, { left: `${x}px`, top: `${y}px`, width: `${ancho}px` });
   const v = e.querySelector(".valor"), n = e.querySelector(".nombre");
   for (let w = 104; w >= 55; w--) {
     v.style.fontStretch = `${w}%`;
@@ -195,6 +214,10 @@ function etiqueta(padre, nombre, valor, x, y, ancho) {
     n.style.fontStretch = `${w}%`;
     if (n.offsetWidth <= ancho - 48) break;
   }
+  // Si el texto es corto, crece entero y la etiqueta se ajusta a él: nada de papel sobrante.
+  const justo = Math.max(v.offsetWidth + 44, n.offsetWidth + 48), u = acota(ancho / justo, 1, 1.25), w = Math.min(ancho, justo * u);
+  e.style.setProperty("--u", u);
+  Object.assign(e.style, { left: `${lado < 0 ? x : lado ? x - w : x - w / 2}px`, top: `${y}px`, width: `${w}px` });
   return e;
 }
 /** La etiqueta llega de un manotazo desde el lado y se acomoda. */
@@ -217,9 +240,10 @@ async function escenaPagina({ id, traje, pagina, color, tinta, lineas, camara, f
   const { fondo, mundo } = await papel(color);
   const t = titulo(mundo, lineas, { x: 96, y: 262, ancho: 888, alto: 140, ...letra });
   t.t.style.color = tinta;
-  const set = el("mundo", "", capas.telefonos), antes = sumar ? await sumar.armar(set) : null;
+  const set = el("mundo", "", capas.telefonos), debajo = sumar && el("telefono", "", set), antes = sumar ? await sumar.armar(set) : null;
   const tel = new Telefono(set, traje, pagina);
-  const ficha_ = etiqueta(capas.telefonos, ficha.nombre, ficha.valor, 56, 1398, ficha.ancho);
+  if (debajo) tel.apartarSombra(debajo);
+  const ficha_ = etiqueta(capas.telefonos, ficha.nombre, ficha.valor, 56, ficha.y ?? 1398, ficha.ancho);
   const { desde: n0, dura } = de[id];
   // Cada palabra entra cuando se dice; en la primera escena ya están puestas, para que se lea desde el primer cuadro.
   const palabras = t.palabras.map((p, i) => ({ p, en: primera ? -60 : de[id].palabras[i].en - n0 }));
@@ -231,7 +255,7 @@ async function escenaPagina({ id, traje, pagina, color, tinta, lineas, camara, f
   suena(n0 + ficha.en, "etiqueta");
   if (sale) suena(n0 + dura - 6, "sale");
   return {
-    fondo, desde: n0,
+    fondo, mundo, set, tel, ficha: ficha_, titulo: t.t, desde: n0,
     /** Qué se ve: el papel y, aparte, el teléfono. */
     ver(papel, telefono) {
       fondo.style.display = papel ? "" : "none";
@@ -284,7 +308,7 @@ const suya = hoja();
 const aurora = await escenaPagina({
   id: "aurora", traje: "casco", pagina: "aurora", color: "azul", tinta: BLANCO, lineas: ["Y esta hizo", "las otras dos."], sale: false,
   camara: [[0, 1.66], [15, LEJOS, llega], [72, 1.035, lineal], [87, CERCA], [120, 2.1, lineal]],
-  ficha: { nombre: "Aurora Studios", valor: "aurorastudios.shop", en: 96, ancho: 800 },
+  ficha: { nombre: "Aurora Studios", valor: "aurorastudios.shop", en: 96, ancho: 800, y: 1428 },
   sumar: {
     async armar(set) {
       const [a, b] = [new Telefono(set, "toldo", "alpaso"), new Telefono(set, "cinto", KENPO)];
@@ -297,7 +321,7 @@ const aurora = await escenaPagina({
           if (!va) continue;
           t.e.style.transform = `translate(${i ? 322 : -322}px,-96px) scale(${0.72 * (1 + 0.02 * pulso(f, 60))})`;
           const quieto = n >= TOMAS.entra;
-          await t.pinta(quieto ? "quieto" : "entra", n, { cuadro: 0, k: k * 0.72, color: quieto && i ? (f >= 60 ? "negro" : "blanco") : "" });
+          await t.pinta(quieto ? "quieto" : "entra", n, { cuadro: 0, k: k * 0.72, color: quieto && i ? (f >= 60 ? "amarillo" : "blanco") : "" });
         }
       };
     },
@@ -319,7 +343,7 @@ for (const [i, o] of FOTOS.entries()) {
   const suelto = await estampa(foto, "", `/carteles/${o.id}-titulo.png`), puesto = await estampa(foto, "", `/fotos/${o.id}-titulo.jpg`);
   const producto = await estampa(foto, "", `/fotos/${o.id}-producto.webp`);
   producto.style.transformOrigin = "50% 56%";
-  const ancho = o.id === "apps" ? 660 : 560, ficha = etiqueta(e, o.nombre, o.valor, o.lado < 0 ? 56 : 1024 - ancho, 1372, ancho);
+  const ancho = o.id === "apps" ? 660 : 560, ficha = etiqueta(e, o.nombre, o.valor, o.lado < 0 ? 56 : 1024, 1372, ancho, o.lado);
   suena(n0 - 5, "desliza");
   suena(n0 + 1, "foto", { i });
   suena(n0 + 5, "etiqueta", { suave: true, lado: o.lado });
@@ -410,8 +434,8 @@ const bare = new Telefono(setCierre, "nada", (pantalla) => {
 bare.pantallas.forEach((p) => (p.barra.style.color = NOCHE));
 for (let i = 0; i < TEXTO.length; i++) suena(Math.round(F0 + TECLEA + i * 2.2), "tecla", { i });
 BLOQUES.forEach((b, i) => suena(F0 + b.en, "pieza", { i }));
-const precioWeb = etiqueta(encima, "Páginas web desde", desde("web"), 230, 1196, 620);
-const datos = [["WhatsApp +56 9 2099 9516", 1394, 66, 118], [`${LOGO}aurorastudios.shop`, 1484, 70, 124]].map(([t, y, c, en]) => {
+const precioWeb = etiqueta(encima, "Páginas web desde", desde("web"), 540, 1178, 480, 0);
+const datos = [[`WhatsApp <span class="mas">+</span>56 9 2099 9516`, 1394, 66, 118], [`${LOGO}aurorastudios.shop`, 1484, 70, 124]].map(([t, y, c, en]) => {
   const e = el("dato", t, encima);
   Object.assign(e.style, { top: `${y}px`, fontSize: `${c}px`, lineHeight: `${c + 8}px` });
   suena(F0 + en, "dato");
@@ -427,7 +451,7 @@ async function pintarCierre(f) {
   const s = ruta(f, camaraF), sube = ruta(f, [[92, 0], [107, 1]]);
   encuadrar(naranja.mundo, s);
   encuadrar(setCierre, s);
-  bare.e.style.transform = `translateY(${-150 * sube}px)`;
+  bare.e.style.transform = `translateY(${-128 * sube}px)`;
   tCierre.palabras.forEach((p, i) => entrar(p, f - (de.cierre.palabras[i].en - F0)));
   const va = DF - TOMAS.sale, toma = f < TOMAS.entra ? "entra" : f >= va ? "sale" : "quieto";
   await bare.pinta(toma, f < TOMAS.entra ? f : f - va, { k: s, sitio: f });
@@ -488,6 +512,18 @@ window.pintar = async (n) => {
     setCierre.style.display = n >= F0 ? "" : "none";
     await pintarCierre(n - F0);
   }
+  await new Promise((f) => requestAnimationFrame(f));
+};
+/** La portada: los tres teléfonos juntos, con su página de inicio. Lo que se lee queda en el centro, que es lo que muestra la cuadrícula del perfil. */
+window.portada = async () => {
+  await window.pintar(aurora.desde + 59);
+  aurora.titulo.style.display = aurora.ficha.style.display = "none";
+  for (const e of [aurora.mundo, aurora.set]) encuadrar(e, 1.1);
+  await aurora.tel.pinta("quieto", 0, { cuadro: 0, k: 1.5 });
+  const t = titulo(aurora.fondo, ["Nuestro trabajo"], { x: 72, y: 272, ancho: 936, alto: 156 });
+  t.t.style.color = BLANCO;
+  const firma = el("dato", `${LOGO}aurorastudios.shop`, aurora.fondo);
+  Object.assign(firma.style, { top: "1560px", fontSize: "70px", lineHeight: "78px", color: BLANCO });
   await new Promise((f) => requestAnimationFrame(f));
 };
 await document.fonts.ready;

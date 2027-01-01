@@ -19,6 +19,7 @@
     "explicacion": "node scripts/video/relato.mjs servicios",
     "anuncio": "node scripts/video/anuncio.mjs",
     "portada": "node scripts/video/portada.mjs",
+    "reel": "node scripts/video/reel.mjs",
     "promo": "node scripts/video/promo.mjs"
   },
   "dependencies": {

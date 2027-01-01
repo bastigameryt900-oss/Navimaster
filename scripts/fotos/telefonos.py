@@ -21,7 +21,7 @@ from PIL import Image, ImageDraw  # noqa: E402
 from bpy_extras.object_utils import world_to_camera_view  # noqa: E402
 from scipy.ndimage import binary_closing, binary_fill_holes, distance_transform_edt, gaussian_filter, uniform_filter  # noqa: E402
 
-from revelar import neutral, revelar, srgb  # noqa: E402
+from revelar import lineal as a_lineal, neutral, revelar, srgb  # noqa: E402
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "../../clientes/kenpo/3d"))
 import cinturon  # noqa: E402
@@ -174,7 +174,8 @@ def tela(color):
         pbr(m, Base_Color=(*(CLARO * x for x in lineal(color)[:3]), 1))
     t = nodo(m, "TexImage", {"Vector": nodo(m, "UVMap", uv_map="UV").outputs[0]}, image=im, interpolation="Cubic")
     relieve = nodo(m, "Bump", {"Height": t.outputs["Color"], "Strength": 1.0, "Distance": 0.1})
-    pbr(m, Normal=relieve.outputs[0], Specular_IOR_Level=0.3, Sheen_Weight=0.25, Sheen_Roughness=0.5)
+    pelusa = 0.15 if color == GRADOS["negro"] else 0.25  # En el negro, más pelusa lo deja gris.
+    pbr(m, Normal=relieve.outputs[0], Specular_IOR_Level=0.3, Sheen_Weight=pelusa, Sheen_Roughness=0.5)
     return m
 
 
@@ -470,7 +471,18 @@ def tenir(color, alfa, faja, tono):
     brillo = np.clip(color.min(-1, keepdims=True) - 0.75, 0, 1) * 0.08
     otro = luz * nuevo + brillo + 0.020 * luz.mean(-1, keepdims=True)
     k = np.clip(faja / np.maximum(alfa, 1e-3), 0, 1)[..., None]
+    if tono == GRADOS["negro"]:
+        otro = tela_negra(color, alfa)
     return color * (1 - k) + otro * k
+
+
+def tela_negra(color, alfa):
+    """Negro de algodón al sol: con relieve, sin llegar a gris. Se decide en la foto y de ahí vuelve a luz, porque el revelado se come lo más oscuro."""
+    a = np.maximum(alfa, 1e-3)[..., None]
+    luz = np.clip(srgb(neutral(color / a * 1.12)), 0, 1) @ np.array([0.2126, 0.7152, 0.0722], np.float32)
+    x = a_lineal((12 + 60 * luz[..., None] ** 3) / 255 * np.array([1.03, 0.99, 0.95], np.float32))
+    menor = x.min(-1, keepdims=True)
+    return (x + np.where(menor < 0.04, 0.4 * np.sqrt(menor) - menor, 0.04)) / 1.12 * a
 
 
 if __name__ == "__main__":

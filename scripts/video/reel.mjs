@@ -5,10 +5,12 @@
  *
  * Graba las voces (voz.py), dibuja los cuadros (reel.html) y compone la música y los sonidos (musica-reel.py).
  * En TALLER ya tienen que estar las piezas que se hacen una sola vez:
- *   3d/        los teléfonos con su traje y los papeles (scripts/fotos/telefonos.py)
+ *   3d/        los teléfonos con su traje y los papeles (scripts/fotos/telefonos.sh)
  *   fotos/     las fotos de producto en capas (scripts/fotos/capas.py)
  *   carteles/  los títulos de esas fotos (scripts/fotos/carteles.mjs)
  *   paginas/   las páginas filmadas (scripts/video/paginas.mjs)
+ *
+ * Junto al video deja su portada, con el mismo nombre.
  *
  *   --mira 0,120,300    solo una hoja con esos cuadros, para revisar (usa la última voz)
  *   --kenpo kenpo-fila  la misma pieza, con otra versión de esa página
@@ -17,7 +19,7 @@ import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { dibujante, ffmpeg, hoja, montar } from "./cuadros.mjs";
+import { dibujante, hoja, montar } from "./cuadros.mjs";
 import { GRADOS } from "./paginas.mjs";
 import { RAIZ } from "./servidor.mjs";
 
@@ -45,7 +47,7 @@ if (mira) {
   const sonido = join(TALLER, "sonido.wav");
   python(join(RAIZ, "scripts/video/musica-reel.py"), TALLER, sonido);
   montar(carpeta, sonido, process.argv[2], { calidad: 18 });
-  ffmpeg("-i", process.argv[2], "-frames:v", "1", "-update", "1", join(TALLER, "primero.png"));
+  await d.imagen(() => window.portada(), process.argv[2].replace(/\.mp4$/, "-portada.jpg"));
 }
 await d.cerrar();
 rmSync(carpeta, { recursive: true });
