@@ -75,7 +75,7 @@ def contrabajo(f, dura):
     t = t_(dura)
     pulso = cuerda(f * 2, dura, 0.42) * 0.55 + cuerda(f, dura, 0.3) * 0.5
     dedo = banda(azar.standard_normal(len(t)), 350, 2200) * np.exp(-t * 95) * 0.25
-    return (0.5 * nota_baja(f, dura) + pulso[: len(t)] + dedo) * np.clip((dura - t) / 0.04, 0, 1)
+    return (0.78 * nota_baja(f, dura) + pulso[: len(t)] + dedo) * np.clip((dura - t) / 0.04, 0, 1)
 
 
 def silbido(f, dura=0.34):
@@ -101,8 +101,8 @@ timbal, timbal2 = cuero(132, 0.5, 8), cuero(98, 0.6, 7)
 # Cuatro acordes que dan la vuelta: primero, sexto, segundo y quinto. La raíz y sus voces, en semitonos desde el tono.
 VUELTA = [(0, (4, 7, 11, 14)), (9, (4, 7, 10, 13)), (2, (3, 7, 10, 14)), (7, (4, 10, 14, 21))]
 CUARTO, TERCERO = (5, (4, 7, 11, 14)), (4, (3, 7, 10, 14))
-# La melodía, una nota por corchea; baja de a medio tono para pasar de un acorde a otro.
-MELODIA = [7, 9, 11, None, 10, None, 7, 13, 12, None, 9, 5, 4, None, 2, None]
+# La melodía de cada acorde, una nota por corchea; baja de a medio tono para pasar de uno a otro.
+MELODIA = [(7, 9, 11, None), (10, None, 7, 13), (12, None, 9, 5), (4, None, 2, None)]
 
 
 def voces(tono, acorde_, centro=64):
@@ -133,30 +133,30 @@ def rasgueo(notas, n, nivel, dura=0.55):
 
 
 def acordes_de(pulsos):
-    """Qué acorde va en cada par de pulsos: vueltas completas, y lo que sobre se acomoda antes del quinto, que siempre va al final."""
+    """Qué acorde de la vuelta va en cada par de pulsos: vueltas completas, y lo que sobre se acomoda antes del quinto, que siempre va al final."""
     pares = pulsos // 2
-    lista = [VUELTA[i % 4] for i in range(pares // 4 * 4)] + VUELTA[4 - pares % 4 :] * (pares % 4 > 0)
+    lista = [i % 4 for i in range(pares // 4 * 4)] + list(range(4 - pares % 4, 4)) * (pares % 4 > 0)
     return [(c, 2) for c in lista[:-1]] + [(lista[-1], 2 + pulsos % 2)]
 
 
 def compas(n0, tono, pulsos, banda_, canta, lleno=True):
     """El ritmo completo por `pulsos` tiempos desde el cuadro `n0`. `banda_` va de 1 (apenas) a 3 (todos) y `canta` lleva la melodía."""
     n = n0
-    for acorde_, cuantos in acordes_de(pulsos):
+    for cual, cuantos in acordes_de(pulsos):
+        acorde_ = VUELTA[cual]
         v, g = voces(tono, acorde_), grave(tono, acorde_)
         sosten(v, n, cuantos, 0.017)
-        k = round((n - n0) / CORCHEA)
         for s in range(cuantos * 2):
-            aqui, c = n + s * CORCHEA, k + s
+            aqui, c = n + s * CORCHEA, cual * 4 + s
             # Bossa: la guitarra y el bajo se adelantan media vuelta.
             if c % 16 in (0, 3, 6, 9, 12, 14):
-                rasgueo(v, aqui, 0.34 if c % 16 in (0, 9) else 0.27, 0.5)
+                rasgueo(v, aqui, 0.28 if c % 16 in (0, 9) else 0.22, 0.66)
             if banda_ > 1 and c % 16 in (3, 6, 12):
                 for i, m in enumerate(v[1:]):
-                    poner(acomp, organo(nota(m + 12), 0.11), aqui * CUADRO, 0.085, 0.2 + 0.2 * i)
+                    poner(acomp, organo(nota(m + 12), 0.11), aqui * CUADRO, 0.07, 0.2 + 0.2 * i)
             if s % 4 == 0 or s % 4 == 3:
                 poner(bajo, contrabajo(nota(g + (7 if s % 4 else 0)), 0.34 if s % 4 == 0 else 0.2), aqui * CUADRO, 0.44 if s % 4 == 0 else 0.34)
-                poner(golpes, bombo, aqui * CUADRO, 0.52 if s % 4 == 0 else 0.24)
+                poner(golpes, bombo, aqui * CUADRO, 0.7 if s % 4 == 0 else 0.34)
             if s % 4 == 2:
                 poner(golpes, chasquido, aqui * CUADRO, 0.72, 0.15)
                 if banda_ > 2:
@@ -165,8 +165,8 @@ def compas(n0, tono, pulsos, banda_, canta, lleno=True):
                 poner(golpes, aro, aqui * CUADRO, 0.2, 0.4)
             for mitad in (0, 1):
                 poner(golpes, maraca, (aqui + mitad * CORCHEA / 2) * CUADRO, (0.3, 0.12, 0.22, 0.12)[(s * 2 + mitad) % 4], -0.35)
-            m = MELODIA[c % 16]
-            if m is not None and canta:
+            m = MELODIA[cual][s] if s < 4 else None
+            if m is not None:
                 poner(canto, canta(nota(60 + tono + m)), aqui * CUADRO, 1, 0.25 * np.sin(c * 1.3))
         n += cuantos * 15
     if lleno:  # El redoble que entrega el pase.
@@ -226,7 +226,7 @@ def escalera(n0, llena):
         v, n = voces(CASA, acorde_), n0 + k * 30
         sosten(v, n, 2, 0.022)
         for s in (0, 3):
-            rasgueo(v, n + s * CORCHEA, 0.34, 0.6)
+            rasgueo(v, n + s * CORCHEA, 0.27, 0.7)
             poner(bajo, contrabajo(nota(grave(CASA, acorde_) + (7 if s else 0)), 0.3), (n + s * CORCHEA) * CUADRO, 0.4 if s == 0 else 0.3)
             poner(golpes, bombo, (n + s * CORCHEA) * CUADRO, 0.66 if s == 0 else 0.32)
         poner(golpes, chasquido, (n + 15) * CUADRO, 0.5, 0.15)
@@ -360,6 +360,17 @@ for g in suenan:
     for onda, tarda, nivel, lado in sonido(g):
         poner(efectos, onda, (g["n"] + tarda) * CUADRO, nivel, float(np.clip(lado, -1, 1)))
 
+
+
+def ecualizar(p, puntos):
+    """Sube o baja cada zona: `puntos` va de hercios a decibeles, y entre uno y otro se une derecho."""
+    f = np.fft.rfftfreq(p.shape[1], 1 / SR) + 1e-6
+    return np.fft.irfft(np.fft.rfft(p) * 10 ** (np.interp(np.log2(f), np.log2(list(puntos)), list(puntos.values())) / 20), p.shape[1])
+
+
+# La guitarra y el órgano le dejan al habla la zona donde se entiende y toman brillo arriba; las voces de fondo, igual.
+acomp = ecualizar(acomp, {60: -14, 170: -9, 300: -6.5, 520: -4, 1000: -1, 2000: 2, 4000: 4, 9000: 2})
+colchon = ecualizar(colchon, {100: -8, 300: -3, 900: 0})
 musica = colchon + acomp + canto + bajo + golpes
 if len(sys.argv) > 3:  # Cada pista por separado, para escucharlas.
     import soundfile as sf

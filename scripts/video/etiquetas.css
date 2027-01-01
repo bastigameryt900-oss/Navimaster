@@ -15,7 +15,7 @@
 .ficha .es .lineas { margin-top: 4px; font-size: 118px; line-height: 1; }
 .ficha .linea { display: block; width: max-content; font-weight: 900; letter-spacing: -0.02em; word-spacing: 0.02em; }
 .ficha .palabra { position: relative; display: inline-block; font-style: normal; white-space: pre; }
-.ficha .palabra u { position: absolute; z-index: -1; left: -0.07em; right: -0.07em; top: 0.13em; bottom: 0.03em; border-radius: 0.07em 0.13em 0.09em 0.12em; background: var(--marcador); transform-origin: 0 50%; transform: scaleX(0); text-decoration: none; }
+.ficha .palabra u { position: absolute; z-index: -1; left: -0.07em; right: -0.07em; top: 0.075em; bottom: 0.08em; border-radius: 0.07em 0.13em 0.09em 0.12em; background: var(--marcador); transform-origin: 0 50%; transform: scaleX(0); text-decoration: none; }
 .ficha .palabra.sigue u { right: -0.34em; }
 .ficha .lineas, .ficha .renglon { position: relative; isolation: isolate; }
 .ficha ul { margin-top: 2px; padding: 0; list-style: none; }
@@ -42,6 +42,7 @@
 .ficha .pegatina > * { position: absolute; white-space: nowrap; }
 .ficha .pegatina span { left: 28px; top: 14px; font: 700 38px/44px Rubik; letter-spacing: -0.015em; }
 .ficha .pegatina b { left: 25px; bottom: 4px; font-family: Anybody; font-size: 100px; line-height: 98px; font-weight: 900; letter-spacing: -0.025em; color: #d90f30; }
+.ficha .solo .pegatina b { bottom: 6px; }
 .ficha .obra .pegatina b { left: 18px; bottom: 21px; font-size: 84px; line-height: 84px; }
 .ficha .precios .nota { flex: 1; margin: 0; font-size: 40px; line-height: 46px; }
 .ficha .nota { margin-top: 14px; font-size: 38px; line-height: 44px; font-weight: 500; letter-spacing: -0.012em; }

@@ -28,7 +28,7 @@
   .bloque i { position: relative; top: .058em; display: block; width: max-content; justify-self: center; }
 
   .vale { position: absolute; height: 96px; padding: 9px 20px 0; border-radius: 13px; background: #ffc91f; color: #0b1046; white-space: nowrap; box-shadow: 0 2px 4px rgb(0 0 0 / .25), 0 12px 24px rgb(0 0 0 / .3); }
-  .vale span { display: block; font: 700 27px/30px Rubik; letter-spacing: -0.015em; }
+  .vale span { display: block; width: max-content; font: 700 27px/30px Rubik; letter-spacing: -0.015em; }
   .vale b { display: block; width: max-content; font: 900 52px/50px Anybody; letter-spacing: -0.02em; color: #d90f30; }
 
   .pregunta { position: absolute; padding: 0 22px; border-radius: 15px; background: #ffc91f; color: #d90f30; font: 900 58px/92px Anybody; letter-spacing: -0.02em; white-space: nowrap; box-shadow: 0 2px 4px rgb(0 0 0 / .25), 0 12px 24px rgb(0 0 0 / .3); }
@@ -61,17 +61,32 @@ const pulso = (n, cuando, vida = 2.6) => (n >= cuando ? Math.exp(-(n - cuando) /
 
 // ---------- imágenes: se cargan cuando hacen falta y se sueltan las más viejas ----------
 const guardadas = new Map();
-function imagen(ruta) {
-  let p = guardadas.get(ruta);
-  if (p) guardadas.delete(ruta);
-  else p = fetch(ruta).then((r) => (r.ok ? r.blob() : Promise.reject(new Error(`falta ${ruta}`)))).then((b) => createImageBitmap(b));
-  guardadas.set(ruta, p);
+/** Con `suelta`, los bordes se desvanecen: así la sombra de un envase no termina en un corte cuando hay varios en el mismo papel. */
+function imagen(ruta, suelta = false) {
+  const clave = suelta ? `${ruta} suelta` : ruta;
+  let p = guardadas.get(clave);
+  if (p) guardadas.delete(clave);
+  else p = fetch(ruta).then((r) => (r.ok ? r.blob() : Promise.reject(new Error(`falta ${ruta}`)))).then((b) => createImageBitmap(b)).then((b) => (suelta ? desvanecer(b) : b));
+  guardadas.set(clave, p);
   if (guardadas.size > 34) {
     const [vieja, v] = guardadas.entries().next().value;
     guardadas.delete(vieja);
     v.then((b) => b.close());
   }
   return p;
+}
+function desvanecer(b) {
+  const { width: w, height: h } = b, c = new OffscreenCanvas(w, h), x = c.getContext("2d");
+  x.drawImage(b, 0, 0);
+  b.close();
+  x.globalCompositeOperation = "destination-in";
+  for (const [hacia, paradas] of [[[w, 0], [[0, 0], [0.1, 1], [0.84, 1], [0.93, 0.55], [1, 0]]], [[0, h], [[0, 1], [0.85, 1], [0.94, 0.55], [1, 0]]]]) {
+    const g = x.createLinearGradient(0, 0, ...hacia);
+    paradas.forEach(([en, a]) => g.addColorStop(en, `rgb(0 0 0 / ${a})`));
+    x.fillStyle = g;
+    x.fillRect(0, 0, w, h);
+  }
+  return c.transferToImageBitmap();
 }
 async function estampa(padre, clase, ruta) {
   const i = new Image();
@@ -381,7 +396,8 @@ const grupoP = lienzo(cielo, "", 1080, 1920), vales = [];
 const desde = (id) => { const s = servicio(id); return s.opciones.length ? `Desde ${pesos(Math.min(...s.opciones.map((o) => o.precio)))}` : s.precioTexto; };
 const CORTOS = { web: "Página web", apps: "Aplicación móvil", bots: "Bot de Discord", reels: "Reels", video: "Videos para YouTube", medida: "Proyecto a medida" };
 FILAS.forEach(([id, x, y], i) => {
-  const e = el("vale", `<span>${CORTOS[id]}</span><b>${desde(id)}</b>`, cielo), b = e.lastChild, w = 288;
+  const e = el("vale", `<span>${CORTOS[id]}</span><b>${desde(id)}</b>`, cielo), [que, b] = e.children, w = 288;
+  for (let t = 27; t > 20 && que.offsetWidth > w - 40; t -= 0.5) que.style.fontSize = `${t}px`;
   b.style.fontStretch = "104%";
   for (let v = 104; v > 54 && b.offsetWidth > w - 40; v--) b.style.fontStretch = `${v}%`;
   Object.assign(e.style, { left: `${x - w / 2}px`, top: `${y - 34}px`, width: `${w}px` });
@@ -409,7 +425,7 @@ async function pintarGrupo(c, n, lista, talla) {
       const a = suave(tramo(n, en + 1, en + 15)), t = tramo(n, en + 1, en + 15);
       [cx, cy, k] = [mezcla(viene.x, cx, a), mezcla(viene.y, cy, a) - 190 * Math.sin(Math.PI * t), viene.k * (k / viene.k) ** a];
     }
-    const im = await imagen(`/3d/${id}-entra-${dos(acota(n - en, 0, 9))}.webp`);
+    const im = await imagen(`/3d/${id}-entra-${dos(acota(n - en, 0, 9))}.webp`, true);
     x.drawImage(im, cx - 650 * k, cy - 1519 * k, 1300 * k, 1920 * k);
   }
 }
