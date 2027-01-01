@@ -110,6 +110,24 @@ PYTHON=/ruta/a/python node scripts/video/con-portada.mjs portada.png anuncio.mp4
 
 La segunda la pone al comienzo del video, durante un segundo, para que salga de miniatura donde no se puede subir una imagen.
 
+## Las fotos de producto
+
+Cada servicio es un producto de vitrina, con su envase y su precio, fotografiado en un set de estudio. Todo está hecho en
+3D: no son fotos de cámara. Salen siete (una por servicio y la repisa con todos), en publicación, historia, cuadrada para
+el catálogo de WhatsApp y sin texto, más un texto por foto para copiar y pegar.
+
+```bash
+PYTHON=/ruta/a/python LETRAS=/ruta/a/las/letras CUADROS=/ruta/a/las/imágenes bash scripts/fotos/todo.sh carpeta/
+```
+
+Los precios salen de `data/catalogo.json`. Si cambias uno, `SOLO_TEXTOS=1` rehace las etiquetas en segundos sin repetir
+las fotos; la repisa es la excepción, porque los lleva impresos: agrega `grupo` al final de la orden normal.
+
+- `artes.mjs` imprime los envases, `envases.py` los arma y `fotos.py` los pone en el set, con su luz y su cámara.
+- `carteles.mjs` escribe los títulos y las etiquetas de precio, y `componer.py` los junta con la foto.
+- `LETRAS` lleva `anybody.ttf`, `rubik.ttf` y `marcador.ttf` (Permanent Marker), las tres de Google Fonts.
+- `CUADROS` lleva las escenas de la película de los Reels; al lado va `pantalla.png`, el sitio que muestra el teléfono.
+
 ## Términos, privacidad y cookies
 
 Los del sitio están en `web/textos/`, en los tres idiomas. La app los lleva dentro, en `data/legal.json`, para leerlos
@@ -186,6 +204,7 @@ Todo está hecho con código, sin bancos de imágenes. Solo hace falta volver a 
 | `npm run anuncio` | El video publicitario a dos voces | Lo mismo que `proceso`, y la app compilada en `out/` |
 | `npm run portada` | La portada del video publicitario | El anuncio ya hecho, Playwright y Python con Blender (`bpy`), fontTools, brotli y skia-pathops |
 | `npm run logos` | Los logos en todos sus formatos | Playwright y ffmpeg |
+| `scripts/fotos/todo.sh` | Las fotos de producto, sus etiquetas de precio y sus textos | Playwright y Python con Blender (`bpy` 5.3), numpy, scipy, shapely y Pillow |
 | `scripts/3d/servicios.sh` | Las animaciones 3D de los servicios | Blender como módulo (`bpy` 5.3, Python 3.13), ffmpeg y la letra Anybody en `.ttf` |
 
 ## Cómo está organizado
