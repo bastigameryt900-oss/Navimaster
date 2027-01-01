@@ -39,7 +39,7 @@ export const PAGINAS = {
     url: "https://kenpokaratepowerevolution.life/",
     cuadros: 124,
     espera: 110,
-    difumina: [{ cual: "#inicio img.hero-img", fuerza: 7 }],
+    difumina: [{ cual: "img[src*=class-]", fuerza: 7 }],
     pasos: [
       { en: 17, corre: "#cinturones", deja: -0.06, dura: 19, corta: 900 },
       { en: 46, corre: ".belt-card:nth-child(1)", deja: 0.1, dura: 8 },
