@@ -12,7 +12,7 @@ from pathlib import Path
 
 import numpy as np
 
-from instrumentos import SR, TAU, azar, banda, barrido, bombo, burbuja, campana, clic, hz, palma, plato, t_, tecla
+from instrumentos import SR, TAU, acorde, azar, banda, barrido, bombo, burbuja, campana, clic, golpe_sordo, hz, nota_baja, palma, plato, ruido, t_, tecla, toque
 from mezcla import CUADRO, abrir, bombeo, mezclar, pistas, poner
 
 guion, voz = abrir(sys.argv[1])
@@ -26,20 +26,6 @@ colchon, piano, marimba, bajo, golpes, efectos = pistas(N, 6)
 # ---------- Los instrumentos de esta música ----------
 abierto = banda(azar.standard_normal(int(0.3 * SR)), 6500, 15000) * np.exp(-t_(0.3) * 15)
 crash = banda(azar.standard_normal(2 * SR), 4200, 12000) * np.exp(-t_(2) * 2.8)
-
-
-def toque(f, dura=0.42):
-    """Piano de baile: un golpe corto con muchos armónicos que se cierran."""
-    t = t_(dura)
-    y = sum(np.sin(TAU * f * h * (1 + 0.0004 * h * h) * t) / h**1.05 * np.exp(-t * (3.4 + 2.3 * h)) for h in range(1, 10) if f * h < 9000)
-    return y * np.clip(t / 0.0025, 0, 1) * np.clip((dura - t) / 0.05, 0, 1)
-
-
-def nota_baja(f, dura):
-    t = t_(dura)
-    filtro = np.exp(-t * 11)
-    y = np.sin(TAU * f * t) + 0.55 * np.sin(TAU * 2 * f * t) * (0.4 + filtro) + 0.34 * np.sin(TAU * 3 * f * t) * filtro + 0.22 * np.sin(TAU * 4 * f * t) * filtro
-    return np.tanh(1.7 * y) * np.clip(t / 0.004, 0, 1) * np.clip((dura - t) / 0.04, 0, 1) * np.exp(-t * 1.4)
 
 
 def redoble(desde, hasta, nivel):
@@ -145,25 +131,12 @@ poner(golpes, crash, fin, 0.38)
 
 
 # ---------- Lo que se ve, se oye ----------
-def ruido(dura, bajo_, alto_, cae):
-    return banda(azar.standard_normal(int(dura * SR)), bajo_, alto_) * np.exp(-t_(dura) * cae)
-
-
-def golpe_sordo(f=92, dura=0.5, cae=7):
-    t = t_(dura)
-    return np.sin(TAU * np.cumsum(f * np.exp(-t * 9) + 40) / SR) * np.exp(-t * cae)
-
-
 t = t_(0.2)
 madera = np.sin(TAU * (150 * t + 60 * (1 - np.exp(-t * 40)) / 40)) * np.exp(-t * 26) + 0.4 * banda(azar.standard_normal(len(t)), 300, 1800) * np.exp(-t * 90)
 t = t_(1.1)
 resorte = np.sin(TAU * np.cumsum(190 + 150 * t + (120 * np.exp(-t * 3)) * np.sin(TAU * 13 * t)) / SR) * np.exp(-t * 3.6) * np.clip(t / 0.004, 0, 1)
 ESCALA = ["D4", "E4", "F#4", "A4", "B4", "D5", "E5", "F#5", "A5", "B5", "D6", "F#6"]
 veces = {}
-
-
-def acorde(notas, cada, nivel, voz_=campana):
-    return [(voz_(hz(v)), i * cada, nivel, -0.4 + 0.8 * i / max(1, len(notas) - 1)) for i, v in enumerate(notas)]
 
 
 def sonido(que, k, cuanto):

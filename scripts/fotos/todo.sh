@@ -13,7 +13,7 @@ py=${PYTHON:-python3} letras=${LETRAS:?carpeta con anybody.ttf, rubik.ttf y marc
 if [[ -z ${SOLO_TEXTOS:-} ]]; then
   node "$aqui/artes.mjs" "$letras" "${CUADROS:?carpeta con las imágenes de la película}" "$taller/artes"
   for f in "${fotos[@]}"; do
-    "$py" "$aqui/fotos.py" --foto "$f" --artes "$taller/artes" --letras "$letras" --salida "$taller/fotos" --ancho "${ANCHO:-1440}" --muestras "${MUESTRAS:-48}" >"$taller/$f.log" 2>&1
+    "$py" "$aqui/fotos.py" --foto "$f" --artes "$taller/artes" --letras "$letras" --salida "$taller/fotos" --ancho "${ANCHO:-1440}" --muestras "${MUESTRAS:-32}" >"$taller/$f.log" 2>&1
     echo "$f $(date +%T)"
   done
 fi

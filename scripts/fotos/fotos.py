@@ -1,5 +1,5 @@
 """Las fotos: un set por producto.
-  python scripts/fotos/fotos.py --foto video --artes <carpeta> --letras <carpeta> --salida <carpeta> [--ancho 1440] [--muestras 48]
+  python scripts/fotos/fotos.py --foto video --artes <carpeta> --letras <carpeta> --salida <carpeta> [--ancho 1440] [--muestras 32]
 Deja <salida>/<foto>.exr (luz lineal), <foto>-mascara.png (silueta del producto) y <foto>-prueba.jpg.
 """
 

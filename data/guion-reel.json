@@ -1,0 +1,13 @@
+{
+  "voces": { "ella": { "quien": 0, "ritmo": 1.08 }, "el": { "quien": 5, "ritmo": 1.08 } },
+  "ritmo": { "pulso": 15, "calce": 1, "antes": 4, "despues": 1, "cola": 0 },
+  "se_lee": { "Apps": "Aps", "reels": "rils" },
+  "escenas": [
+    { "capitulo": "Al Paso", "minimo": 120, "voz": "ella", "escena": "alpaso", "mundo": "rojo", "dice": "[Esta página] [vende churrascos.]" },
+    { "capitulo": "Kenpo", "minimo": 120, "voz": "el", "escena": "kenpo", "mundo": "amarillo", "dice": "[Esta enseña] [karate.]" },
+    { "capitulo": "Aurora", "minimo": 120, "voz": "ella", "escena": "aurora", "mundo": "azul", "dice": "[Y esta hizo] [las otras] [dos.]" },
+    { "capitulo": "Servicios", "minimo": 120, "reparte": 30, "voz": "el", "escena": "servicios", "mundo": "celeste", "dice": "[Apps,] [bots,] [reels] [y videos.]" },
+    { "capitulo": "Repisa", "minimo": 60, "voz": "ella", "escena": "repisa", "mundo": "azul", "dice": "[¿Qué te llevas?]" },
+    { "capitulo": "Cierre", "minimo": 240, "voz": "el", "escena": "cierre", "mundo": "naranja", "dice": "[La próxima] [es la tuya.]" }
+  ]
+}

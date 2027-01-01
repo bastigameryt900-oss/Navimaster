@@ -14,7 +14,7 @@ from pathlib import Path
 import numpy as np
 
 import instrumentos
-from instrumentos import SR, TAU, azar, banda, barrido, bombo, burbuja, campana, clic, palma, plato, t_, tecla
+from instrumentos import SR, TAU, azar, banda, barrido, bombo, burbuja, campana, clic, golpe_sordo, palma, plato, t_, tecla
 from mezcla import CUADRO, abrir, bombeo, mezclar, pistas, poner
 
 guion, voz = abrir(sys.argv[1])
@@ -144,11 +144,6 @@ for e in escenas:
             poner(efectos, tecla(hz(("D4", "F#4", "A4", "D5")[i % 4])), en + CUADRO, 0.16)
 
 # Lo que la página dice que suena: (onda, cuadros de atraso, nivel, lado).
-def golpe_sordo(f=92, dura=0.5, cae=7):
-    t = t_(dura)
-    return np.sin(TAU * np.cumsum(f * np.exp(-t * 9) + 40) / SR) * np.exp(-t * cae)
-
-
 def acorde(notas, cada, nivel, voz_=campana):
     return [(voz_(hz(v)), i * cada, nivel, -0.4 + 0.8 * i / max(1, len(notas) - 1)) for i, v in enumerate(notas)]
 

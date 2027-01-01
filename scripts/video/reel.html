@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8" />
+<title>Reel de Aurora Studios</title>
+<link rel="stylesheet" href="/scripts/video/estilo.css" />
+<style>
+  body { background: #0b1046; }
+  .fondos, .telefonos, .encima, .fondo, .hoja { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  .fondo, .hoja { overflow: hidden; }
+  /* Lo que pasa hacia arriba se dibuja 400 px más alto por lado: así el barrido tiene de dónde sacar en los bordes. */
+  .tira { position: absolute; left: 0; top: -400px; width: 1080px; height: 2720px; overflow: hidden; }
+  .carrete { position: absolute; left: 0; top: 400px; width: 1080px; height: 1920px; }
+  body > .fondos { z-index: 1; } body > .tira { z-index: 2; } body > .telefonos { z-index: 3; } body > .encima { z-index: 4; }
+  .mundo { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 0 0; }
+  .ancho { position: absolute; left: -110px; top: 0; width: 1300px; height: 1920px; }
+  .telefono { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 540px 1487px; }
+  .pantallas { position: absolute; inset: 0; isolation: isolate; }
+  .pantalla { position: absolute; left: 0; top: 0; width: 975px; height: 2110px; border-radius: 124px; overflow: hidden; transform-origin: 0 0; background: #fff; }
+  .pantalla > canvas { left: 0; top: 0; width: 975px; height: 2110px; }
+  .pantalla::after { content: ""; position: absolute; inset: 0; background: linear-gradient(118deg, rgb(255 255 255 / .13) 0 17%, rgb(255 255 255 / .045) 17.3% 31%, transparent 31.3%); }
+  .barra { position: absolute; z-index: 2; left: 0; right: 0; top: 0; height: 117px; display: flex; justify-content: space-between; align-items: center; padding: 14px 72px 0 84px; font: 700 41px Rubik; letter-spacing: -0.01em; }
+  .barra svg { height: 33px; }
+  .isla { position: absolute; left: 50%; top: 27px; width: 268px; height: 76px; margin-left: -134px; border-radius: 40px; background: #050507; }
+  .toque { position: absolute; z-index: 3; left: 0; top: 0; width: 150px; height: 150px; margin: -75px 0 0 -75px; border-radius: 50%; background: rgb(11 16 70 / .28); border: 9px solid #fff; box-shadow: 0 8px 26px rgb(11 16 70 / .45); }
+
+  .etiqueta { position: absolute; height: 164px; background: #fff; border-radius: 10px; overflow: hidden; color: #0b1046; box-shadow: 0 3px 5px rgb(0 0 0 / .2), 10px 20px 34px rgb(0 0 0 / .28); transform-origin: 30% 60%; }
+  .etiqueta > * { position: absolute; white-space: nowrap; font-family: Anybody; }
+  .etiqueta .nombre { left: 24px; top: 13px; font-size: 34px; line-height: 40px; font-stretch: 104%; font-weight: 780; }
+  .etiqueta .valor { left: 22px; top: 52px; font-size: 88px; line-height: 92px; letter-spacing: -0.02em; font-weight: 900; color: #e8193a; }
+  .etiqueta .franjas { left: 0; right: 0; bottom: 0; height: 10px; display: flex; }
+  .franjas i { flex: 1; }
+  .dato svg { width: 1.36em; height: 1.36em; margin-right: 0.26em; vertical-align: -0.36em; }
+  .dato { position: absolute; left: 0; right: 0; text-align: center; font-family: Anybody; font-weight: 820; letter-spacing: -0.015em; white-space: nowrap; color: #0b1046; }
+
+  .foto { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; transform-origin: 50% 54%; }
+  .foto > * { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; }
+  .recorte { position: absolute; overflow: hidden; border-radius: 3px; }
+
+  .sitio { position: absolute; inset: 117px 0 0; background: #fff; color: #0b1046; }
+  .sitio > * { position: absolute; }
+  .tecleado { left: 62px; top: 216px; font: 900 196px/1 Anybody; font-stretch: 62%; letter-spacing: -0.02em; white-space: nowrap; }
+  .cursor { display: inline-block; width: 16px; height: 0.78em; margin-left: 12px; background: #ff7a1a; vertical-align: -0.04em; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute"><filter id="movido" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feGaussianBlur id="cuanto" stdDeviation="0 0" /></filter></svg>
+<script type="module">
+import { acota, BLANCO, COLORES as C, el, entrar, letras, llega, LOGO, mezcla, muelle, NOCHE, sector, SENALES, suave, titulo, tramo } from "/scripts/video/piezas.js";
+import GRADOS from "/grados.json" with { type: "json" };
+import catalogo from "/data/catalogo.json" with { type: "json" };
+
+await letras(); // Los títulos se miden al armarlos.
+const json = (r) => fetch(r).then((x) => x.json());
+const T = await json("/tiempos.json");
+const de = Object.fromEntries(T.escenas.map((e) => [e.escena, e]));
+const TOTAL = T.cuadros;
+const KENPO = new URLSearchParams(location.search).get("kenpo") ?? "kenpo";
+const dos = (n) => String(n).padStart(2, "0"), cuatro = (n) => String(n).padStart(4, "0");
+const pesos = (n) => "$" + String(n).replace(/\B(?=(\d{3})+$)/g, ".");
+const desde = (id) => pesos(Math.min(...catalogo.servicios.find((s) => s.id === id).opciones.map((o) => o.precio)));
+const golpes = [];
+const suena = (n, tipo, extra = {}) => golpes.push({ n, tipo, ...extra });
+/** En qué cuadro de la escena se dice cada parte marcada. */
+const marca = (escena, i) => de[escena].marcas[i].en - de[escena].desde;
+
+// ---------- imágenes: se cargan cuando hacen falta y se sueltan las más viejas ----------
+const guardadas = new Map();
+function imagen(ruta) {
+  let p = guardadas.get(ruta);
+  if (p) guardadas.delete(ruta);
+  else p = fetch(ruta).then((r) => (r.ok ? r.blob() : Promise.reject(new Error(`falta ${ruta}`)))).then((b) => createImageBitmap(b));
+  guardadas.set(ruta, p);
+  if (guardadas.size > 34) {
+    const [vieja, v] = guardadas.entries().next().value;
+    guardadas.delete(vieja);
+    v.then((b) => b.close());
+  }
+  return p;
+}
+async function estampa(padre, clase, ruta) {
+  const i = new Image();
+  i.className = clase;
+  i.src = ruta;
+  await i.decode();
+  padre?.append(i);
+  return i;
+}
+
+// ---------- el teléfono ----------
+/** La matriz que lleva un rectángulo de w × h a cuatro esquinas cualquiera. */
+function homografia(w, h, [[x0, y0], [x1, y1], [x2, y2], [x3, y3]]) {
+  const dx1 = x1 - x2, dx2 = x3 - x2, sx = x0 - x1 + x2 - x3, dy1 = y1 - y2, dy2 = y3 - y2, sy = y0 - y1 + y2 - y3;
+  const d = dx1 * dy2 - dx2 * dy1, g = (sx * dy2 - dx2 * sy) / d, k = (dx1 * sy - sx * dy1) / d;
+  return `matrix3d(${[(x1 - x0 + g * x1) / w, (y1 - y0 + g * y1) / w, 0, g / w, (x3 - x0 + k * x3) / h, (y3 - y0 + k * y3) / h, 0, k / h, 0, 0, 1, 0, x0, y0, 0, 1].map((v) => v.toFixed(10)).join(",")})`;
+}
+const TOMAS = { entra: 15, sale: 8 };
+const lugares = Object.fromEntries(await Promise.all(["toldo", "cinto", "casco", "nada"].flatMap((t) => ["quieto", "entra", "sale"].map(async (m) => [`${t}-${m}`, await json(`/3d/${t}-${m}.json`).catch(() => null)]))));
+
+class Telefono {
+  /** `pagina`: una carpeta filmada, o una función que arma el contenido de la pantalla. */
+  constructor(padre, traje, pagina) {
+    Object.assign(this, { traje, e: el("telefono", "", padre), de: typeof pagina === "string" ? pagina : null });
+    const todas = el("pantallas", "", this.e);
+    this.pantallas = Array.from({ length: 5 }, () => {
+      const e = el("pantalla", "", todas);
+      const p = { e, barra: el("barra", `<b>9:41</b>${SENALES}<i class="isla"></i>`, e), lienzo: null };
+      if (this.de) e.append((p.lienzo = document.createElement("canvas")));
+      else p.sitio = pagina(e);
+      p.toque = el("toque", "", e);
+      return p;
+    });
+    this.movida = Object.assign(document.createElement("canvas"), { className: "ancho", width: 1300, height: 1920 });
+    this.quieta = Object.assign(document.createElement("canvas"), { className: "ancho" });
+    this.e.append(this.movida, this.quieta);
+  }
+  /** La página en la pantalla: la barra de arriba toma el color de la página, como en un teléfono de verdad. */
+  async muestra(p, cuadro, k) {
+    const im = await imagen(`/paginas/${this.de}/${cuatro(acota(cuadro, 0, 123))}.jpg`);
+    const w = Math.round(acota(384 * k * 1.25, 320, 975)), h = Math.round((w * 844) / 390), barra = Math.round((w * 47) / 390);
+    Object.assign(p.lienzo, { width: w, height: h });
+    const x = p.lienzo.getContext("2d", { alpha: false });
+    x.imageSmoothingQuality = "high";
+    x.drawImage(im, 0, barra, w, h - barra);
+    const [r, g, b] = x.getImageData(Math.round(w * 0.06), barra + 2, 1, 1).data;
+    const color = BARRA[this.de] ?? `rgb(${r},${g},${b})`;
+    x.fillStyle = color;
+    x.fillRect(0, 0, w, barra + 1);
+    const claro = BARRA[this.de] ? BARRA[this.de] !== "#121215" : r * 0.3 + g * 0.6 + b * 0.1 > 140;
+    p.barra.style.color = claro ? NOCHE : "#fff";
+  }
+  async pinta(toma, n, { cuadro = 0, k = 1, color = "", toque, sitio } = {}) {
+    const quieto = toma === "quieto";
+    n = quieto ? 0 : acota(n, 0, TOMAS[toma] - 1);
+    const archivo = `/3d/${this.traje}-${toma}-${dos(n)}${color && `-${color}`}.webp`;
+    const c = quieto ? this.quieta : this.movida;
+    this.quieta.style.visibility = quieto ? "visible" : "hidden";
+    this.movida.style.visibility = quieto ? "hidden" : "visible";
+    if (c.dataset.de !== archivo) {
+      const im = await imagen(archivo);
+      if (c.width !== im.width) Object.assign(c, { width: im.width, height: im.height });
+      const x = c.getContext("2d");
+      x.clearRect(0, 0, c.width, c.height);
+      x.drawImage(im, 0, 0);
+      c.dataset.de = archivo;
+    }
+    const cuales = lugares[`${this.traje}-${toma}`][n];
+    for (const [i, p] of this.pantallas.entries()) {
+      const q = cuales[i];
+      p.e.style.visibility = q ? "visible" : "hidden";
+      if (!q) continue;
+      // De canto la pantalla se da vuelta: por atrás no se ve.
+      const mira = (q[1][0] - q[0][0]) * (q[2][1] - q[1][1]) > 0.0004;
+      // Girando rápido se suman cinco instantes, como lo vería una cámara.
+      p.e.style.opacity = mira ? 1 / cuales.length : 0;
+      p.e.style.mixBlendMode = cuales.length > 1 ? "plus-lighter" : "";
+      if (!mira) continue;
+      p.e.style.transform = homografia(975, 2110, q.map(([x, y]) => [x * 1300 - 110, y * 1920]));
+      if (this.de) await this.muestra(p, cuadro, k);
+      else p.sitio(sitio);
+      p.toque.style.opacity = toque ? toque.o : 0;
+      if (toque) p.toque.style.transform = `translate(${toque.x * 2.5}px,${(toque.y + 47) * 2.5}px) scale(${toque.s})`;
+    }
+  }
+}
+const BARRA = { alpaso: "#121215" };
+
+// ---------- la cámara: todo el set se acerca y se aleja junto ----------
+const LEJOS = 1, CERCA = 2.05;
+function encuadrar(e, s, x = 540) {
+  const a = acota((s - 1) / (CERCA - 1), 0, 1.2);
+  e.style.transform = `translate(${540 - x * s}px,${mezcla(1081, 905, a) - 1081 * s}px) scale(${s})`;
+}
+/** De un punto al siguiente, [cuadro, valor], con partida y llegada suaves. */
+function ruta(f, puntos) {
+  const i = puntos.findIndex(([n]) => n > f);
+  if (i === 0) return puntos[0][1];
+  if (i < 0) return puntos.at(-1)[1];
+  const [a, va] = puntos[i - 1], [b, vb, como = suave] = puntos[i];
+  return mezcla(va, vb, como(tramo(f, a, b)));
+}
+const lineal = (x) => x;
+/** Un golpecito que se apaga. */
+const pulso = (f, cuando) => (f >= cuando ? Math.exp(-(f - cuando) / 2.6) : 0);
+
+function etiqueta(padre, nombre, valor, x, y, ancho) {
+  const e = el("etiqueta", `<div class="nombre">${nombre}</div><div class="valor">${valor}</div><div class="franjas">${[C.rojo, C.naranja, C.amarillo, C.verde, C.celeste].map((k) => `<i style="background:${k}"></i>`).join("")}</div>`, padre);
+  Object.assign(e.style, { left: `${x}px`, top: `${y}px`, width: `${ancho}px` });
+  const v = e.querySelector(".valor"), n = e.querySelector(".nombre");
+  for (let w = 104; w >= 55; w--) {
+    v.style.fontStretch = `${w}%`;
+    if (v.offsetWidth <= ancho - 44) break;
+  }
+  for (let w = 104; w >= 70; w--) {
+    n.style.fontStretch = `${w}%`;
+    if (n.offsetWidth <= ancho - 48) break;
+  }
+  return e;
+}
+/** La etiqueta llega de un manotazo desde el lado y se acomoda. */
+function plantar(e, f, { lado = -1, gira = -3 } = {}) {
+  const a = muelle(f, 2.9, 0.62);
+  e.style.visibility = f >= 0 ? "visible" : "hidden";
+  e.style.transform = `translate(${mezcla(lado * 900, 0, a)}px,${mezcla(60, 0, a)}px) rotate(${mezcla(lado * 16, gira, a)}deg) scale(${mezcla(1.25, 1, llega(tramo(f, 0, 8)))})`;
+}
+
+const capas = { fondos: el("fondos", "", document.body), telefonos: el("telefonos", "", document.body) };
+const papel = async (color) => {
+  const fondo = el("fondo", "", capas.fondos), mundo = el("mundo", "", fondo);
+  await estampa(mundo, "ancho", `/3d/papel-${color}.jpg`);
+  return { fondo, mundo };
+};
+
+// ---------- las tres páginas ----------
+/** Un teléfono que llega girando, muestra su página de cerca y se va girando. */
+async function escenaPagina({ id, traje, pagina, color, tinta, lineas, camara, ficha, letra, toques = [], primera, colores, sale = true, sumar }) {
+  const { fondo, mundo } = await papel(color);
+  const t = titulo(mundo, lineas, { x: 96, y: 262, ancho: 888, alto: 140, ...letra });
+  t.t.style.color = tinta;
+  const set = el("mundo", "", capas.telefonos), antes = sumar ? await sumar.armar(set) : null;
+  const tel = new Telefono(set, traje, pagina);
+  const ficha_ = etiqueta(capas.telefonos, ficha.nombre, ficha.valor, 56, 1398, ficha.ancho);
+  const { desde: n0, dura } = de[id];
+  // Cada palabra entra cuando se dice; en la primera escena ya están puestas, para que se lea desde el primer cuadro.
+  const palabras = t.palabras.map((p, i) => ({ p, en: primera ? -60 : de[id].palabras[i].en - n0 }));
+  suena(n0, "giro", { lado: 1 });
+  suena(n0 + 9, "cae", { traje });
+  camara.slice(1).forEach(([n, v], i) => v - camara[i][1] > 0.5 && suena(n0 + camara[i][0], "acerca"));
+  toques.forEach((q) => suena(n0 + q.n, "toque"));
+  (colores ?? []).slice(1).forEach(([, n], i) => suena(n0 + n, "grado", { i }));
+  suena(n0 + ficha.en, "etiqueta");
+  if (sale) suena(n0 + dura - 6, "sale");
+  return {
+    fondo, desde: n0,
+    /** Qué se ve: el papel y, aparte, el teléfono. */
+    ver(papel, telefono) {
+      fondo.style.display = papel ? "" : "none";
+      set.style.display = telefono ? "" : "none";
+      ficha_.style.display = telefono ? "" : "none";
+    },
+    async pinta(f) {
+      let s = ruta(f, camara);
+      if (s > 1.5) s *= 1 + 0.010 * pulso((n0 + f) % 15, 0);
+      for (const [, n] of colores?.slice(1) ?? []) s *= 1 + 0.016 * pulso(f, n);
+      encuadrar(mundo, s);
+      encuadrar(set, s);
+      for (const { p, en } of palabras) entrar(p, f - en);
+      const va = sale ? dura - TOMAS.sale : 1e9;
+      const toma = f < TOMAS.entra ? "entra" : f >= va ? "sale" : "quieto", n = f < TOMAS.entra ? f : f - va;
+      const q = toques.find((q) => f >= q.n - 5 && f < q.n + 12);
+      const toque = q && { x: q.x, y: q.y, o: tramo(f, q.n - 5, q.n - 1) * (1 - tramo(f, q.n + 5, q.n + 12)), s: mezcla(1.5, 1, suave(tramo(f, q.n - 5, q.n))) + 0.5 * llega(tramo(f, q.n + 4, q.n + 12)) };
+      await tel.pinta(toma, n, { cuadro: f, k: s, toque, color: toma === "quieto" && colores ? colores.findLast(([, c]) => f >= c || !c)[0] : "" });
+      if (antes) await antes(f, s);
+      plantar(ficha_, f - ficha.en, { gira: -2.5 });
+      const cae = tramo(f, dura - 7, dura);
+      if (sale && cae > 0) ficha_.style.transform += ` translateY(${700 * cae * cae}px)`;
+    },
+  };
+}
+const toquesDe = (await json("/paginas/alpaso/toques.json")).toques.filter((q) => q.tipo === "baja");
+
+const alpaso = await escenaPagina({
+  id: "alpaso", traje: "toldo", pagina: "alpaso", color: "rojo", tinta: BLANCO, lineas: ["Esta página", "vende churrascos."], primera: true, toques: toquesDe,
+  camara: [[0, 1.1], [15, LEJOS, llega], [36, 1.03, lineal], [51, CERCA], [108, 2.14, lineal], [120, 1.66]],
+  ficha: { nombre: "Al Paso Food Truck", valor: "Pides por WhatsApp", en: 90, ancho: 800 },
+});
+const kenpo = await escenaPagina({
+  id: "kenpo", traje: "cinto", pagina: KENPO, color: "amarillo", tinta: NOCHE, lineas: ["Esta enseña", "karate."], letra: { y: 300, alto: 172 }, colores: GRADOS,
+  camara: [[0, 1.66], [15, LEJOS, llega], [39, 1.03, lineal], [54, CERCA], [108, 2.14, lineal], [120, 1.66]],
+  ficha: { nombre: "Kenpo Karate Power Evolution", valor: "Del blanco al negro", en: 60, ancho: 800 },
+});
+
+// ---------- lo que se pasa con el dedo: la página de Aurora, las fotos y la repisa ----------
+const tira = el("tira", "", document.body), carrete = el("carrete", "", tira);
+const hojas = [];
+const hoja = () => {
+  const e = el("hoja", "", carrete);
+  e.style.top = `${hojas.length * 1920}px`;
+  hojas.push(e);
+  return e;
+};
+const suya = hoja();
+[capas.fondos, capas.telefonos] = [el("fondos", "", suya), el("telefonos", "", suya)];
+const aurora = await escenaPagina({
+  id: "aurora", traje: "casco", pagina: "aurora", color: "azul", tinta: BLANCO, lineas: ["Y esta hizo", "las otras dos."], sale: false,
+  camara: [[0, 1.66], [15, LEJOS, llega], [72, 1.035, lineal], [87, CERCA], [120, 2.1, lineal]],
+  ficha: { nombre: "Aurora Studios", valor: "aurorastudios.shop", en: 96, ancho: 800 },
+  sumar: {
+    async armar(set) {
+      const [a, b] = [new Telefono(set, "toldo", "alpaso"), new Telefono(set, "cinto", KENPO)];
+      const entran = [Math.round(marca("aurora", 1)), Math.round(marca("aurora", 2))];
+      entran.forEach((n, i) => { suena(de.aurora.desde + n, "giro", { lado: i ? -1 : 1, suave: true }); suena(de.aurora.desde + n + 4, "cae", { traje: i ? "cinto" : "toldo", suave: true }); });
+      return async (f, k) => {
+        for (const [i, t] of [a, b].entries()) {
+          const n = f - entran[i], va = n >= 0;
+          t.e.style.display = va ? "" : "none";
+          if (!va) continue;
+          t.e.style.transform = `translate(${i ? 322 : -322}px,-96px) scale(${0.72 * (1 + 0.02 * pulso(f, 60))})`;
+          const quieto = n >= TOMAS.entra;
+          await t.pinta(quieto ? "quieto" : "entra", n, { cuadro: 0, k: k * 0.72, color: quieto && i ? (f >= 60 ? "negro" : "blanco") : "" });
+        }
+      };
+    },
+  },
+});
+
+// ---------- las fotos de producto ----------
+const FOTOS = [
+  { id: "apps", nombre: "Para Android, iPhone o ambos", valor: catalogo.servicios.find((s) => s.id === "apps").precioTexto, lado: -1 },
+  { id: "bots", nombre: "Desde", valor: desde("bots"), lado: 1 },
+  { id: "reels", nombre: "Desde", valor: desde("reels"), lado: -1 },
+  { id: "video", nombre: "Desde", valor: desde("video"), lado: 1 },
+];
+const S0 = de.servicios.desde;
+const fotos = [];
+for (const [i, o] of FOTOS.entries()) {
+  const e = hoja(), foto = el("foto", "", e), n0 = S0 + i * 30;
+  await estampa(foto, "", `/fotos/${o.id}-fondo.jpg`);
+  const suelto = await estampa(foto, "", `/carteles/${o.id}-titulo.png`), puesto = await estampa(foto, "", `/fotos/${o.id}-titulo.jpg`);
+  const producto = await estampa(foto, "", `/fotos/${o.id}-producto.webp`);
+  producto.style.transformOrigin = "50% 56%";
+  const ancho = o.id === "apps" ? 660 : 560, ficha = etiqueta(e, o.nombre, o.valor, o.lado < 0 ? 56 : 1024 - ancho, 1372, ancho);
+  suena(n0 - 5, "desliza");
+  suena(n0 + 1, "foto", { i });
+  suena(n0 + 5, "etiqueta", { suave: true, lado: o.lado });
+  fotos.push({
+    desde: n0,
+    pinta(f) {
+      const s = mezcla(1.13, 1, llega(tramo(f, -4, 9))) + 0.0016 * Math.max(0, f);
+      foto.style.transform = `scale(${s})`;
+      const sube = muelle(f + 1, 2.4, 0.62);
+      suelto.style.transform = `translateY(${mezcla(430, 0, sube)}px)`;
+      // Cuando se asienta, queda el título puesto en la pared, con la luz y las sombras de la foto.
+      const queda = tramo(f, 13, 17);
+      puesto.style.opacity = queda;
+      suelto.style.opacity = queda < 1 ? 1 : 0;
+      producto.style.transform = `scale(${1 + 0.055 * Math.max(0, 1 - muelle(f - 1, 2.2, 0.5)) * tramo(f, -4, 0) + 0.0008 * Math.max(0, f)})`;
+      plantar(ficha, f - 5, { lado: o.lado, gira: o.lado * 1.6 });
+    },
+  });
+}
+
+// ---------- la repisa ----------
+const E0 = de.repisa.desde;
+const repisa = hoja(), vitrina = el("foto", "", repisa);
+await estampa(vitrina, "", "/fotos/grupo-fondo.jpg");
+vitrina.style.transformOrigin = "49.5% 48%";
+// Dónde cae cada precio en la foto de 1080 × 1920: se adelantan uno por uno, como teclas.
+const PRECIOS = [[125, 944, 249, 69], [464, 944, 236, 69], [748, 944, 240, 68], [97, 1398, 247, 70], [427, 1394, 242, 69], [742, 1388, 239, 68]];
+const precios = [];
+for (const [i, [x, y, w, h]] of PRECIOS.entries()) {
+  const e = el("recorte", "", vitrina);
+  Object.assign(e.style, { left: `${x}px`, top: `${y}px`, width: `${w}px`, height: `${h}px`, zIndex: 10 + i });
+  const im = await estampa(e, "", "/fotos/grupo-fondo.jpg");
+  Object.assign(im.style, { position: "absolute", left: `${-x}px`, top: `${-y}px`, width: "1080px", height: "1920px" });
+  const en = 15 + i * 5;
+  precios.push({ e, en });
+  suena(E0 + en, "precio", { i });
+}
+suena(E0 - 5, "desliza");
+suena(E0 + 1, "foto", { i: 4 });
+const pintarRepisa = (f) => {
+  vitrina.style.transform = `scale(${mezcla(1.2, 1, llega(tramo(f, -4, 12))) + 0.0009 * Math.max(0, f)})`;
+  for (const { e, en } of precios) {
+    const t = f - en, sube = t < 0 ? 0 : t < 5 ? llega(t / 5) : 1 - suave(tramo(t, 9, 20));
+    e.style.transform = `translateY(${-8 * sube}px) scale(${1 + 0.4 * sube})`;
+    e.style.boxShadow = `0 ${18 * sube}px ${34 * sube}px rgb(0 0 0 / ${0.55 * sube})`;
+  }
+};
+
+// ---------- el cierre: una página en blanco que se arma sola ----------
+const F0 = de.cierre.desde, DF = de.cierre.dura;
+const encima = el("encima", "", document.body);
+[capas.fondos, capas.telefonos] = [el("fondos", "", encima), el("telefonos", "", encima)];
+const naranja = await papel("naranja");
+// El papel rojo del principio vuelve a abrirse al final: al repetirse, el reel no tiene corte.
+const vuelve = await papel("rojo"), VUELVE = F0 + DF - 3;
+const tCierre = titulo(naranja.mundo, ["La próxima", "es la tuya."], { x: 96, y: 262, ancho: 888, alto: 150 });
+tCierre.t.style.color = NOCHE;
+const setCierre = el("mundo", "", capas.telefonos);
+const TEXTO = "Tu negocio", TECLEA = 18;
+const abanico = (x, y, r, cuantos) => `<svg viewBox="0 0 851 620" width="851" height="620" style="display:block"><rect width="851" height="620" fill="${C.amarillo}"/><g transform="translate(${x} ${y})">${Array.from({ length: cuantos }, (_, i) => [0, 1, 2].map((a) => `<path data-i="${i + a}" d="${sector(((i + 0.5) * 180) / cuantos - 90, 90 / cuantos, r * (0.22 + a * 0.27), r * (0.45 + a * 0.27), 9)}" fill="${[C.rojo, C.azul, C.verde, C.naranja, C.celeste, BLANCO][(i * 2 + a * 3) % 6]}"/>`).join("")).join("")}</g></svg>`;
+const BLOQUES = [
+  // Qué entra, en qué cuadro y desde dónde.
+  { en: 60, x: 62, y: 62, w: 851, h: 86, html: `<div style="display:flex;align-items:center;gap:22px;height:100%"><i style="width:86px;height:86px;border-radius:50%;background:${C.rojo}"></i><i style="flex:1"></i>${[C.azul, C.azul, C.azul].map((c) => `<i style="width:96px;height:20px;border-radius:10px;background:${c}"></i>`).join("")}</div>`, dy: -160 },
+  { en: 67, x: 62, y: 690, w: 851, h: 620, html: abanico(425, 640, 620, 9), dy: 700, r: 44 },
+  { en: 75, x: 62, y: 1352, w: 410, h: 260, html: "", fondo: C.celeste, dx: -560, r: 44 },
+  { en: 82, x: 503, y: 1352, w: 410, h: 260, html: "", fondo: C.rojo, dx: 560, r: 44 },
+  { en: 90, x: 62, y: 1656, w: 851, h: 176, html: `<div style="height:100%;display:grid;place-content:center;font:800 78px/1 Anybody;letter-spacing:-.01em;color:#fff">Escríbenos</div>`, fondo: C.verdeHondo ?? C.verde, dy: 420, r: 88 },
+];
+const bare = new Telefono(setCierre, "nada", (pantalla) => {
+  const s = el("sitio", `<div class="tecleado"><span></span><i class="cursor"></i></div>`, pantalla), letras = s.querySelector("span"), cursor = s.querySelector(".cursor");
+  const bloques = BLOQUES.map((b) => {
+    const e = el("", b.html, s);
+    Object.assign(e.style, { left: `${b.x}px`, top: `${b.y}px`, width: `${b.w}px`, height: `${b.h}px`, background: b.fondo ?? "", borderRadius: `${b.r ?? 0}px`, overflow: "hidden" });
+    return { ...b, e, rayos: [...e.querySelectorAll("path")] };
+  });
+  return (f) => {
+    const n = Math.round(acota((f - TECLEA) / 2.2, 0, TEXTO.length));
+    letras.textContent = TEXTO.slice(0, n);
+    cursor.style.opacity = f > TECLEA + 24 && f % 30 >= 15 ? 0 : 1;
+    for (const b of bloques) {
+      const a = muelle(f - b.en, 2.6, 0.66);
+      b.e.style.visibility = f >= b.en ? "visible" : "hidden";
+      b.e.style.transform = `translate(${mezcla(b.dx ?? 0, 0, a)}px,${mezcla(b.dy ?? 0, 0, a)}px) scale(${mezcla(0.8, 1, a)})`;
+      for (const r of b.rayos) r.setAttribute("transform", `scale(${muelle(f - b.en - 3 - r.dataset.i * 0.8, 2.3, 0.55).toFixed(4)})`);
+    }
+  };
+});
+bare.pantallas.forEach((p) => (p.barra.style.color = NOCHE));
+for (let i = 0; i < TEXTO.length; i++) suena(Math.round(F0 + TECLEA + i * 2.2), "tecla", { i });
+BLOQUES.forEach((b, i) => suena(F0 + b.en, "pieza", { i }));
+const precioWeb = etiqueta(encima, "Páginas web desde", desde("web"), 230, 1196, 620);
+const datos = [["WhatsApp +56 9 2099 9516", 1394, 66, 118], [`${LOGO}aurorastudios.shop`, 1484, 70, 124]].map(([t, y, c, en]) => {
+  const e = el("dato", t, encima);
+  Object.assign(e.style, { top: `${y}px`, fontSize: `${c}px`, lineHeight: `${c + 8}px` });
+  suena(F0 + en, "dato");
+  return { e, en };
+});
+suena(F0, "giro", { lado: -1 });
+suena(F0 + 4, "cae", { traje: "nada" });
+suena(F0 + 39, "acerca");
+suena(F0 + 108, "etiqueta");
+suena(F0 + DF - 6, "sale");
+const camaraF = [[0, 1.66], [15, LEJOS, llega], [39, 1.03, lineal], [54, CERCA], [92, 2.12, lineal], [107, LEJOS], [DF, 1.03, lineal]];
+async function pintarCierre(f) {
+  const s = ruta(f, camaraF), sube = ruta(f, [[92, 0], [107, 1]]);
+  encuadrar(naranja.mundo, s);
+  encuadrar(setCierre, s);
+  bare.e.style.transform = `translateY(${-150 * sube}px)`;
+  tCierre.palabras.forEach((p, i) => entrar(p, f - (de.cierre.palabras[i].en - F0)));
+  const va = DF - TOMAS.sale, toma = f < TOMAS.entra ? "entra" : f >= va ? "sale" : "quieto";
+  await bare.pinta(toma, f < TOMAS.entra ? f : f - va, { k: s, sitio: f });
+  plantar(precioWeb, f - 108, { lado: 1, gira: -2 });
+  for (const { e, en } of datos) entrar(e, f - en, { gira: 0, desde: 0.9, talla: 0.9 });
+  const cae = 900 * tramo(f, DF - 11, DF - 3) ** 2;
+  if (cae) for (const e of [precioWeb, ...datos.map((d) => d.e)]) e.style.transform += ` translateY(${cae}px)`;
+}
+
+// ---------- todo junto ----------
+/** La puerta: el papel siguiente se abre desde el teléfono, que justo queda de canto. */
+const ABRE = [-3, 4];
+function puerta(e, n, corte, baja = 0) {
+  const p = tramo(n + 0.5, corte + ABRE[0], corte + ABRE[1]);
+  if (p <= 0 || p >= 1) return void (e.style.clipPath = "");
+  // Las hojas parten de canto, así que arriba y abajo se ven en punta hasta que quedan de frente.
+  const a = 620 * suave(p) + 10, t = 260 * (1 - p);
+  e.style.clipPath = `polygon(${[[-a, -t], [0, t], [a, -t], [a, 1920 + t], [0, 1920 - t], [-a, 1920 + t]].map(([x, y]) => `${540 + x}px ${y + baja}px`).join(",")})`;
+}
+// El pase hacia arriba: parte antes del pulso y llega con él.
+const cortes = [S0, S0 + 30, S0 + 60, S0 + 90, E0];
+const pase = (p) => (p < 0.35 ? 3.647 * p * p : 1 - 0.5532 * ((1 - p) / 0.65) ** 3);
+const altura = (n) => cortes.reduce((y, c) => y + 1920 * pase(tramo(n, c - 7, c + 4)), 0);
+const borron = document.getElementById("cuanto");
+
+window.TOTAL = TOTAL;
+window.datos = { golpes: golpes.sort((a, b) => a.n - b.n), total: TOTAL };
+window.pintar = async (n) => {
+  const [a, k, c] = [alpaso, kenpo, aurora], viene = (x) => n >= x + ABRE[0], tapado = (x) => n >= x + ABRE[1];
+  // El papel que viene se abre por debajo del teléfono que se va; justo de canto, uno pasa a ser el otro.
+  a.ver(!tapado(k.desde), n < k.desde);
+  k.ver(viene(k.desde) && !tapado(c.desde), n >= k.desde && n < c.desde);
+  puerta(k.fondo, n, k.desde);
+  if (!tapado(k.desde)) await a.pinta(n - a.desde);
+  if (viene(k.desde) && !tapado(c.desde)) await k.pinta(n - k.desde);
+
+  const enTira = viene(c.desde) && !tapado(F0);
+  tira.style.display = enTira ? "" : "none";
+  if (enTira) {
+    puerta(tira, n, c.desde, 400);
+    c.ver(true, n >= c.desde);
+    const y = altura(n), v = altura(n + 0.5) - altura(n - 0.5);
+    carrete.style.transform = `translateY(${-y}px)`;
+    const cerca = (i) => Math.abs(i * 1920 - y) < 1920 + 400 * tramo(v, 0, 60);
+    hojas.forEach((h, i) => (h.style.display = cerca(i) ? "" : "none"));
+    borron.setAttribute("stdDeviation", `0 ${(v * 0.16).toFixed(1)}`);
+    tira.style.filter = v > 12 ? "url(#movido)" : "";
+    if (cerca(0)) await c.pinta(n - c.desde);
+    fotos.forEach((x, i) => cerca(i + 1) && x.pinta(n - x.desde));
+    if (cerca(5)) pintarRepisa(n - E0);
+  }
+
+  encima.style.display = viene(F0) ? "" : "none";
+  if (viene(F0)) {
+    puerta(naranja.fondo, n, F0);
+    vuelve.fondo.style.display = viene(VUELVE) ? "" : "none";
+    puerta(vuelve.fondo, n, VUELVE);
+    setCierre.style.display = n >= F0 ? "" : "none";
+    await pintarCierre(n - F0);
+  }
+  await new Promise((f) => requestAnimationFrame(f));
+};
+await document.fonts.ready;
+window.listo = true;
+</script>
+</body>
+</html>

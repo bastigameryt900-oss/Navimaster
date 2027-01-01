@@ -265,7 +265,18 @@ for e in GUION["escenas"]:
         if "voces" in GUION:  # Dos personas que se turnan tienen que sonar igual de fuerte.
             fuerte = x[np.abs(x) > 0.1 * np.abs(x).max()]
             x = x * 0.12 / np.sqrt((fuerte**2).mean())
-        pistas.append((n0 / CPS + en, x))
+        if "reparte" in e:  # Una lista dicha de corrido: cada parte marcada se corre a su propio sitio, cada tantos cuadros.
+            cortes = [0, *(int(max(0, dichas[k][1] - 0.04) * SR) for k, _, _ in marcas[1:]), len(x)]
+            corre = [j * e["reparte"] / CPS - a / SR for j, a in enumerate(cortes[:-1])]
+            for (a, b), c in zip(zip(cortes, cortes[1:]), corre):
+                trozo, m = x[a:b].copy(), int(0.012 * SR)
+                trozo[:m] *= np.linspace(0, 1, m)
+                trozo[-m:] *= np.linspace(1, 0, m)
+                pistas.append((n0 / CPS + en + c + a / SR, trozo))
+            dichas = [(p, h + next(c for (k, _, _), c in zip(marcas[::-1], corre[::-1]) if i >= k or k == marcas[0][0])) for i, (p, h) in enumerate(dichas)]
+            x = x[: int((corre[-1] + len(x) / SR) * SR)] if corre[-1] <= 0 else np.pad(x, (0, int(corre[-1] * SR)))
+        else:
+            pistas.append((n0 / CPS + en, x))
         palabras += [{"t": p, "en": round((n0 / CPS + en + h) * CPS, 2), "frase": len(pistas) - 1} for p, h in dichas]
         en += len(x) / SR
         fin = en

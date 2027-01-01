@@ -52,10 +52,11 @@ def bombeo(n, pulso, desde):
     return np.where(np.arange(n + COLA) >= desde, 1 - 0.45 * np.exp(-fase * 9) * np.clip(fase / 0.004, 0, 1), 1.0)
 
 
-def mezclar(salida, voz, musica, efectos, fin, n, aire=-20.5, cede=0.62, fuerza=-14.8):
+def mezclar(salida, voz, musica, efectos, fin, n, aire=-20.5, cede=0.62, fuerza=-14.8, apaga=0.35):
     """
     Junta todo y lo guarda. La música se aparta `cede` cuando habla la voz, y entra entera en el remate (la muestra `fin`).
     `aire` es la sonoridad de la música sola, y `fuerza`, la de la mezcla: con sonoridad(), que marca un poco de más.
+    `apaga` son los segundos en que se va el sonido al final; si el video se repite solo, casi nada.
     """
     total = n + COLA
     # La sala: una cola corta de ruido que se oscurece.
@@ -90,7 +91,7 @@ def mezclar(salida, voz, musica, efectos, fin, n, aire=-20.5, cede=0.62, fuerza=
     voces[:, : len(voz)] = voz * 10 ** ((-15.4 - sonoridad(np.stack([voz, voz]))) / 20)
     mezcla = voces + musica + efectos
     mezcla = np.fft.irfft(np.fft.rfft(mezcla) / (1 + (32 / (np.fft.rfftfreq(total, 1 / SR) + 1e-6)) ** 4), total)[:, :n]
-    mezcla[:, -int(0.35 * SR) :] *= np.linspace(1, 0, int(0.35 * SR)) ** 0.7
+    mezcla[:, -int(apaga * SR) :] *= np.linspace(1, 0, int(apaga * SR)) ** 0.7
     print(f"voz {sonoridad(voces):.1f}  música {sonoridad(musica):.1f}  todo {sonoridad(mezcla):.1f} LUFS, {n / SR:.1f} s")
     mezcla *= 10 ** ((fuerza - sonoridad(mezcla)) / 20)
     # Techo blando: los golpes no pasan de -1 dB.

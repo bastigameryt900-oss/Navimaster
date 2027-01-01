@@ -124,7 +124,7 @@ artes["bots-globo"] = [1000, 460, "transparent", () => renglon("/hola", 840, 330
 artes["medida-cinta"] = [7000, 250, "#f8f6ef", () => {
   let d = `<rect width="7000" height="250" fill="#f8f6ef"/>`;
   for (let mm = 0; mm <= 700; mm++) { const x = mm * 10, h = mm % 10 === 0 ? 88 : mm % 5 === 0 ? 62 : 40; for (const y of [0, 250 - h * 0.62]) d += `<rect x="${x - 1.7}" y="${y}" width="${mm % 10 === 0 ? 4.4 : 3.2}" height="${y ? h * 0.62 : h}" fill="${NOCHE}"/>`; }
-  for (let cm = 1; cm < 70; cm++) d += `<text x="${cm * 100 - 11}" y="176" class="cm" text-anchor="end" fill="${cm % 10 ? NOCHE : C.rojo}" font-size="${cm % 10 ? 92 : 112}">${cm}</text>`;
+  for (let cm = 1; cm < 70; cm++) d += `<text x="${cm * 100 - 11}" y="176" class="cm" text-anchor="end" fill="${cm % 10 ? NOCHE : C.rojo}" font-size="${cm < 10 ? 92 : cm % 10 ? 74 : 86}">${cm}</text>`;
   return lamina(7000, 250, d);
 }];
 artes["medida-idea"] = [1600, 800, C.amarillo, () => `<div class="mano" style="left:0;width:1600px;text-align:center;top:318px;font-size:134px;color:${NOCHE}">tu idea</div>`];

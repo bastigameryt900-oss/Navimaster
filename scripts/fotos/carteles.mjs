@@ -47,7 +47,7 @@ const PROPIO = `
 .nombre{left:24px;top:13px;font-family:Any;font-size:34px;line-height:40px;white-space:nowrap;font-variation-settings:"wdth" 104,"wght" 780}
 .valor{left:22px;right:22px;top:52px;font-family:Any;font-size:88px;line-height:92px;letter-spacing:-.02em;white-space:nowrap;color:${C.rojo};font-variation-settings:"wdth" 96,"wght" 900}
 .franjas{left:0;right:0;bottom:0;height:10px;display:flex}.franjas i{flex:1}
-.al-lado{height:164px;display:flex;align-items:center;font-family:Any;font-size:40px;line-height:1.08;font-variation-settings:"wdth" 92,"wght" 820}`;
+.al-lado{height:164px;padding-bottom:4px;display:flex;align-items:flex-end;font-family:Any;font-size:40px;line-height:1.08;font-variation-settings:"wdth" 92,"wght" 820}`;
 
 const { chromium } = createRequire("/opt/node22/lib/node_modules/")("playwright");
 const navegador = await chromium.launch();
