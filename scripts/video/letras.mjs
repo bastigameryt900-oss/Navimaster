@@ -37,7 +37,7 @@ if (mira) {
   await d.cuadros(Array.from({ length: d.total }, (_, n) => n), carpeta);
   const sonido = join(TALLER, "sonido.wav");
   python(join(RAIZ, "scripts/video/musica-letras.py"), TALLER, sonido);
-  montar(carpeta, sonido, process.argv[2], { calidad: 18, ancho: 1080 });
+  montar(carpeta, sonido, process.argv[2], { calidad: 19, ancho: 1080 });
   await d.imagen(() => window.portada(), join(carpeta, "portada.png"));
   ffmpeg("-i", join(carpeta, "portada.png"), "-vf", "scale=1080:-1:flags=lanczos", "-q:v", "2", process.argv[2].replace(/\.mp4$/, "-portada.jpg"));
 }

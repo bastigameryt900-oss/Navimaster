@@ -70,10 +70,18 @@ def regla(f=128, dura=0.9):
     return np.tanh(2.2 * np.sin(TAU * np.cumsum(f_) / SR)) * np.exp(-t * 4.4) * (0.6 + 0.4 * np.sin(TAU * np.cumsum(f_ / 2) / SR) ** 2)
 
 
+def guitarra(f, dura, brillo=0.5):
+    """La cuerda pulsada, afinada: la original da vueltas de muestras enteras, y en los agudos eso la corre hasta un décimo de semitono."""
+    y = cuerda(f, dura, brillo)
+    suena = SR / (int(SR / f) + 0.5 * (1 - brillo))
+    k = np.arange(len(y))
+    return np.interp(k * f / suena, k, y)
+
+
 def contrabajo(f, dura):
     """Pulsado con el dedo: la cuerda y su madera, para que también se oiga en el parlante de un teléfono."""
     t = t_(dura)
-    pulso = cuerda(f * 2, dura, 0.42) * 0.55 + cuerda(f, dura, 0.3) * 0.5
+    pulso = guitarra(f * 2, dura, 0.42) * 0.55 + guitarra(f, dura, 0.3) * 0.5
     dedo = banda(azar.standard_normal(len(t)), 350, 2200) * np.exp(-t * 95) * 0.25
     return (0.78 * nota_baja(f, dura) + pulso[: len(t)] + dedo) * np.clip((dura - t) / 0.04, 0, 1)
 
@@ -129,7 +137,7 @@ def sosten(notas, n, pulsos, nivel, brillo=1500):
 def rasgueo(notas, n, nivel, dura=0.55):
     """La guitarra: las cuerdas suenan una detrás de otra, apenas corridas."""
     for i, m in enumerate(notas):
-        poner(acomp, cuerda(nota(m), dura, 0.34), n * CUADRO + i * 0.008 * SR, nivel, -0.45 + 0.1 * i)
+        poner(acomp, guitarra(nota(m), dura, 0.34), n * CUADRO + i * 0.008 * SR, nivel, -0.45 + 0.1 * i)
 
 
 def acordes_de(pulsos):
@@ -195,7 +203,7 @@ def sigilo(n0, corcheas, nivel=0.34):
     for i in range(corcheas):
         m = 38 - i
         poner(bajo, contrabajo(nota(m), 0.13), (n0 + i * CORCHEA) * CUADRO, nivel)
-        poner(acomp, cuerda(nota(m + 24), 0.22, 0.5), (n0 + i * CORCHEA) * CUADRO, 0.24, 0.3)
+        poner(acomp, guitarra(nota(m + 24), 0.22, 0.5), (n0 + i * CORCHEA) * CUADRO, 0.24, 0.3)
         if i % 2:
             poner(golpes, chasquido, (n0 + i * CORCHEA) * CUADRO, 0.34, 0.2)
         poner(golpes, aro, (n0 + i * CORCHEA) * CUADRO, 0.09, -0.4)
@@ -269,7 +277,7 @@ poner(golpes, pasa, f0 * CUADRO, 0.26, -0.2)
 compas(f0, CASA, 8, 3, lambda f: 0.19 * vibrafono(f) + 0.05 * campana(f * 2), lleno=False)
 fin = f0 + 120
 for i, m in enumerate((50, 57, 62, 66, 69, 71, 76)):
-    poner(acomp, cuerda(nota(m), 1.6, 0.4), fin * CUADRO + i * 0.03 * SR, 0.16, -0.5 + 0.16 * i)
+    poner(acomp, guitarra(nota(m), 1.6, 0.4), fin * CUADRO + i * 0.03 * SR, 0.16, -0.5 + 0.16 * i)
     if i > 2:
         poner(canto, vibrafono(nota(m + 12)), fin * CUADRO + i * 0.06 * SR, 0.13, -0.3 + 0.12 * i)
 sosten((62, 66, 69, 71), fin, 1.6, 0.02)
