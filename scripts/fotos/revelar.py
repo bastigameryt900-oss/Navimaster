@@ -34,7 +34,8 @@ def revelar(luz, exposicion=1.0, contraste=0.10, halo=0.05, vineta=0.10, grano=0
     k = w / 1440
     c = luz.astype(np.float32) * exposicion
     if halo:
-        brillo = np.maximum(c - 1.1, 0).clip(0, 6)
+        luma = np.maximum(c @ np.array([0.2126, 0.7152, 0.0722], np.float32), 1e-6)[..., None]
+        brillo = (c * np.maximum(1 - 1.1 / luma, 0)).clip(0, 6)  # Por luminancia: un papel de color vivo no alcanza a encandilar.
         if brillo.max() > 0:
             c = c + halo * sum(np.stack([gaussian_filter(brillo[..., i], s * k) for i in range(3)], -1) for s in (5, 18, 55)) / 3 * 3
     if vineta:

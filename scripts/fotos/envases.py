@@ -141,8 +141,8 @@ def web_kit(padre=None, pos=(0, 0, 0), giro=(0, 0, 0)):
     for s in (-1, 1):
         cilindro(0.017, 0.012, metal("#cfd3da", 0.3, "tornillo"), placa, (s * 0.545, 0, 0.018), (math.pi / 2, 0, 0), 0.003)
     verde = plastico(C["verde"], 0.2, 0.5, nombre="verde-chat")
-    globo = Polygon(icono("chat", 0.66).exterior) if isinstance(icono("chat", 0.66), Polygon) else icono("chat", 0.66)
-    extruir(globo, 0.15, 0.045, verde, g, (xb, yb, 0.385), acostada=True, resolucion=8)
+    globo = Polygon(icono("chat", 0.66).exterior).buffer(-0.034, 12).buffer(0.064, 12).buffer(-0.030, 12)  # Ninguna curva más cerrada que el canto.
+    extruir(globo, 0.15, 0.034, verde, g, (xb, yb, 0.385), acostada=True, resolucion=8)
     for dx in (-0.121, 0, 0.121):
         b = bola(0.036, plastico("#ffffff", 0.25, 0.4, nombre="punto"), g, (xb + dx, yb + 0.047, 0.462))
         b.scale = (1, 1, 0.45)

@@ -30,9 +30,9 @@ def titulo_atras(luz, silueta, letra, tinta):
     pared = np.where(libre[..., None] > 0, luz, np.stack([gaussian_filter(luz[..., i] * libre, s) for i in range(3)], -1) / peso[..., None])
     brillo = pared @ LUMA
     normal = np.median(brillo[(letra > 0.5) & (libre > 0)])
-    color = np.minimum(np.array([lineal(int(tinta[i : i + 2], 16) / 255) for i in (1, 3, 5)]), 0.90)
-    papel = np.median(pared[(letra > 0.5) & (libre > 0)], 0)
-    color = color * 0.996 + 0.004 * papel  # La tinta también recibe un poco del color del papel.
+    color = np.minimum(np.array([lineal(int(tinta[i : i + 2], 16) / 255) for i in (1, 3, 5)]), 0.86)
+    menor = color.min()
+    color = color + (np.sqrt(menor / 6.25) - menor if menor < 0.04 else 0.04)  # Lo que después descuenta el revelado en las sombras.
     cuanto = (letra * (1 - silueta))[..., None]
     return luz + cuanto * (color * (brillo / normal)[..., None] - pared)
 
