@@ -13,7 +13,7 @@ from pathlib import Path
 
 import numpy as np
 
-from instrumentos import SR, TAU, azar, banda, barrido, bombo, burbuja, campana, clic, cuerda, cuero, golpe_sordo, nota_baja, palma, plato, ruido, t_, tecla, toque
+from instrumentos import SR, TAU, azar, banda, barrido, bombo, burbuja, campana, clic, cuerda, cuero, golpe_sordo, nota_baja, palma, ruido, t_, tecla, toque
 from mezcla import CUADRO, abrir, mezclar, pistas, poner
 
 guion, voz = abrir(sys.argv[1])
@@ -266,7 +266,7 @@ for k, s in enumerate((0, 2, 4)):  # La respuesta pisa fuerte, en el quinto.
     poner(golpes, chasquido, (n0 + s * CORCHEA) * CUADRO, 0.36, 0.15)
 f0 = DE["cierre"]
 poner(golpes, pasa, f0 * CUADRO, 0.26, -0.2)
-compas(f0, CASA, 8, 3, lambda f: 0.19 * vibrafono(f) + np.pad(0.05 * campana(f * 2), (0, 0))[: int(2.2 * SR)], lleno=False)
+compas(f0, CASA, 8, 3, lambda f: 0.19 * vibrafono(f) + 0.05 * campana(f * 2), lleno=False)
 fin = f0 + 120
 for i, m in enumerate((50, 57, 62, 66, 69, 71, 76)):
     poner(acomp, cuerda(nota(m), 1.6, 0.4), fin * CUADRO + i * 0.03 * SR, 0.16, -0.5 + 0.16 * i)
@@ -372,9 +372,12 @@ def ecualizar(p, puntos):
 acomp = ecualizar(acomp, {60: -14, 170: -9, 300: -6.5, 520: -4, 1000: -1, 2000: 2, 4000: 4, 9000: 2})
 colchon = ecualizar(colchon, {100: -8, 300: -3, 900: 0})
 musica = colchon + acomp + canto + bajo + golpes
+# Dicha la última palabra, la banda toma el lugar de la voz.
+remate = guion["remate"]
+musica *= 1 + 0.62 * np.clip((np.arange(musica.shape[1]) / CUADRO - remate) / 12, 0, 1)
 if len(sys.argv) > 3:  # Cada pista por separado, para escucharlas.
     import soundfile as sf
 
     for nombre, p in (("colchon", colchon), ("acomp", acomp), ("canto", canto), ("bajo", bajo), ("golpes", golpes), ("efectos", efectos)):
         sf.write(Path(sys.argv[3]) / f"{nombre}.wav", p[:, :N].T.astype(np.float32), SR)
-mezclar(sys.argv[2], voz, musica, efectos, N, N, aire=-19.5, cede=0.55, fuerza=-13.4, apaga=0.5, techo=0.74)
+mezclar(sys.argv[2], voz, musica, efectos, remate * CUADRO, N, aire=-19.5, cede=0.55, fuerza=-13.4, apaga=0.5, techo=0.74)
