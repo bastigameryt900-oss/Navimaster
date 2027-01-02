@@ -135,7 +135,7 @@ h1, h2, h3, h4, .gigante, .grande, .mision, .cero, .paso__num, .pie__gigante, .c
 .escena__cabeza { display: grid; gap: 14px; } .escena__cabeza p { max-width: 46ch; }
 .servicios { display: flex; gap: 10px; margin: 0 calc(var(--m) * -1) 0; padding: 0 var(--m) 6px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--m); scrollbar-width: none; overscroll-behavior-x: contain; }
 .carrusel::-webkit-scrollbar { display: none; } .carrusel > * { position: relative; }
-.servicio { flex: 0 0 min(78vw, 330px); scroll-snap-align: center; padding: 20px 20px 22px; border-radius: var(--gota); background: #fff; color: var(--marino); transition: background .4s, color .4s, transform .5s var(--va); }
+.servicio { flex: 0 0 min(78vw, 330px); scroll-snap-align: start; padding: 20px 20px 22px; border-radius: var(--gota); background: #fff; color: var(--marino); transition: background .4s, color .4s, transform .5s var(--va); }
 .servicios--hoja .servicio { border-radius: var(--hojita); }
 .servicio h3 { font-size: 1.38rem; font-weight: 760; line-height: 1.06; letter-spacing: -.042em; } .servicio h3 button { width: 100%; font-weight: inherit; }
 .servicio__mas p { margin: 9px 0 14px; line-height: 1.38; }
@@ -181,7 +181,7 @@ h1, h2, h3, h4, .gigante, .grande, .mision, .cero, .paso__num, .pie__gigante, .c
 .s-proceso { --f: linear-gradient(#ffc83d, #ffd565 60%, #ffe7a6); --f-ola: #ffc83d; min-height: 100svh; padding-bottom: calc(var(--ola) + 84px); }
 .s-proceso__cabeza { display: grid; gap: 12px; padding-top: 84px; } .s-proceso__cabeza p { max-width: 42ch; }
 .pasos { display: flex; gap: 10px; padding: 0 var(--m) 6px; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: var(--m); scrollbar-width: none; overscroll-behavior-x: contain; }
-.paso { position: relative; overflow: hidden; flex: 0 0 min(78vw, 330px); min-height: 178px; scroll-snap-align: center; padding: 22px; background: #fff; border-radius: var(--gota); }
+.paso { position: relative; overflow: hidden; flex: 0 0 min(78vw, 330px); min-height: 178px; scroll-snap-align: start; padding: 22px; background: #fff; border-radius: var(--gota); }
 .paso__num { position: absolute; right: 12px; top: -.07em; font-size: 9rem; font-weight: 850; line-height: 1; letter-spacing: -.06em; color: #ffe7a6; } .paso__texto { position: relative; } .paso h3 { font-size: 1.6rem; font-weight: 790; letter-spacing: -.045em; line-height: 1.02; max-width: 9ch; } .paso p { margin-top: 10px; max-width: 26ch; line-height: 1.38; } .paso .boton { margin-top: 14px; min-height: 2.9em; font-size: .93rem; }
 
 /* ---------- por qué ---------- */
@@ -265,7 +265,7 @@ h1, h2, h3, h4, .gigante, .grande, .mision, .cero, .paso__num, .pie__gigante, .c
 /* ---------- pantallas anchas ---------- */
 @media (min-width: 900px) {
   html { scroll-padding-top: 0; } .hueco:not(.s-inicio__hueco) { display: none; }
-  .barra { top: 16px; padding: 8px 9px 8px 16px; gap: 10px; background: rgba(255, 255, 255, .8); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); }
+  .barra { top: 16px; padding: 8px 9px 8px 16px; gap: 10px; background: rgba(255, 255, 255, .88); -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5); }
   .barra__marca { font-size: 1.16rem; } .barra__marca img { width: 34px; }
   .barra__nav { display: flex; gap: 2px; } .barra__nav a { padding: .6em .85em; font-size: .97rem; font-weight: 560; text-decoration: none; border-radius: 4px 14px 14px 14px; transition: background .25s, color .25s; } .barra__nav a:hover { background: rgba(14, 91, 255, .11); } .barra__nav a.aqui { background: var(--marino); color: #fff; }
   .barra__cotiza { display: inline-flex; } .barra__wa { display: grid; place-items: center; width: 46px; height: 46px; border-radius: 50%; color: #0b8f43; } .barra__wa .ico { width: 26px; height: 26px; } .barra__menu, .muelle { display: none; }

@@ -186,7 +186,7 @@ ${s.map((x, i) => `<li class="servicio${i ? "" : " activo"}" data-de="${x.vista}
   <div class="pines" aria-hidden="true">${["concon", "quillota", "villa-alemana"].map((id) => `<span class="pin pin--${id}" data-pin="${id}">${d.comunas.find((c) => c.id === id).nombre}</span>`).join("")}<span class="pin pin--mar" data-pin="mar">Océano Pacífico</span></div>
 </section>
 
-<section class="seccion tapa s-consejos" id="consejos" aria-labelledby="t-consejos" data-vista="preguntas" data-tarde>
+<section class="seccion tapa s-consejos" id="consejos" aria-labelledby="t-consejos" data-vista="preguntas" data-tarde data-pega="todo" data-junto="#preguntas">
   ${ola()}
   <div class="ancho">
     <div class="s-consejos__cabeza"><h2 class="titulo" id="t-consejos">Tips para disfrutar más tu piscina y tu jardín</h2><p>Pequeños hábitos que ayudan a mantener el agua limpia y el jardín sano entre cada mantención.</p></div>

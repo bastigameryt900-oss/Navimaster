@@ -43,8 +43,9 @@ export async function iniciaCamino(lienzo, carga, info) {
         // data-velo nombra el texto que no se puede tapar: el patio se desvanece justo antes de llegar a él.
         const t = el.dataset.velo && el.querySelector(el.dataset.velo)?.getBoundingClientRect(), W = innerWidth, izquierda = t && t.left + t.right < W;
         // data-pega sube el patio junto con la página: mientras la sección llega (entra), mientras se va (sale) o todo el tiempo (todo).
+        // data-junto: la sección con la que sube, si no es la suya.
         // data-arco lo desvía hacia un lado al llegar, para que pase por detrás de una foto y no por encima de lo que se lee.
-        const s = (el.id ? el : el.closest("section")).getBoundingClientRect();
+        const s = (el.dataset.junto ? document.querySelector(el.dataset.junto) : el.id ? el : el.closest("section")).getBoundingClientRect();
         l.push({ el, pega: el.dataset.pega, arco: +(el.dataset.arco || 0), y: s.top + y, fin: s.bottom + y, a: r.top + y + (el.hasAttribute("data-tarde") ? alto * 0.72 : 0), b: r.bottom + y, vela: t && { [izquierda ? "vi" : "vd"]: ((izquierda ? t.right + W * 0.022 : t.left - W * 0.03) / W) * 2 - 1 } });
       }
     }
@@ -167,6 +168,12 @@ export async function iniciaCamino(lienzo, carga, info) {
     if (ve) { const q = mundo.proyectar([-4.3, 9.9, 0.06]), r = lienzo.getBoundingClientRect(); pista.style.transform = `translate(${(q[0] * r.width).toFixed(1)}px, ${(q[1] * r.height + r.top).toFixed(1)}px)`; }
   }
   const ponga = (el, p, r, sube) => { el.style.transform = `translate(${(p[0] * r.width).toFixed(1)}px, ${(p[1] * r.height + r.top - sube).toFixed(1)}px) translate(-50%, -100%)`; };
+  // Apenas se pasa la portada se adelantan las luces de la tarde y el mapa, en un momento libre, para que estén listos al llegar.
+  const rato = window.requestIdleCallback ?? ((f) => setTimeout(f, 500)), adelanta = () => {
+    if (scrollY < alto * 0.8) return; removeEventListener("scroll", adelanta); if (navigator.connection?.saveData) return;
+    rato(() => { mundo.traerTarde(); setTimeout(() => rato(() => mundo.traerMapa(), { timeout: 3000 }), 1200); }, { timeout: 3000 });
+  }; addEventListener("scroll", adelanta, { passive: true });
+
   mundo.cuadro(E, 0);
   requestAnimationFrame((ms) => { antes = ms; cuadro(ms); });
   if (PRUEBA) window.__cristal = { mundo, mando, E, salta, vista, paradas: () => paradas.map((p) => [p.el.id || p.el.className, p.el.dataset.vista, Math.round(p.a)]), corre: (s) => { const n = Math.round(s * 30); for (let i = 0; i < n; i++) { ahora += 1 / 30; tiempo += 1 / 30; sigue({ ...pide(), ...propios() }, 1 / 30); } mando.cubierto = false; if (angosta.matches) E.vt = E.cy + E.mh - 0.035; E.mueveX = E.mueveY = 0; mundo.cuadro(E, tiempo); } };

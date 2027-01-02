@@ -30,20 +30,29 @@ export function titulos() {
 }
 
 // ---------- piscinas y jardines ----------
+/** Cuánto hay que deslizar el carrusel para que le toque a cada tarjeta: la primera al empezar y la última al final, aunque quepan varias a la vez. */
+function lugares(l, cada) {
+  const max = l.scrollWidth - l.clientWidth, s = cada.map((c) => c.offsetLeft - cada[0].offsetLeft), k = s.findIndex((v) => v >= max - 1);
+  if (k > 0) for (let i = k; i < s.length; i++) s[i] = s[k - 1] + ((max - s[k - 1]) * (i - k + 1)) / (s.length - k);
+  return s;
+}
+const cual = (l, cada) => lugares(l, cada).reduce((m, v, i, s) => (Math.abs(v - l.scrollLeft) < Math.abs(s[m] - l.scrollLeft) ? i : m), 0);
+
 /** Una lista de servicios. En pantallas anchas se abre de a uno y avanza sola hasta que alguien elige; en el teléfono se desliza. */
 export function servicios() {
   for (const lista of $$("[data-servicios]")) {
-    const seccion = lista.closest("[data-vista]"), cada = $$(".servicio", lista), botones = cada.map((c) => $("button", c)); let ahora = 0, solo = !quieta.matches, quien = 0;
+    const seccion = lista.closest("[data-vista]"), cada = $$(".servicio", lista), botones = cada.map((c) => $("button", c)); let ahora = 0, solo = !quieta.matches, quien = 0, fija = false;
     const pon = (i) => {
       if (i !== ahora) { cada[ahora].classList.remove("activo"); cada[i].classList.add("activo"); ahora = i; seccion.dataset.vista = cada[i].dataset.de; }
       botones.forEach((b, k) => b.setAttribute("aria-expanded", String(angosta.matches || k === i)));
     };
-    const centra = (i, suave = true) => lista.scrollTo({ left: cada[i].offsetLeft - (lista.clientWidth - cada[i].offsetWidth) / 2, behavior: suave && !quieta.matches ? "smooth" : "instant" });
+    const centra = (i, suave = true) => { fija = true; lista.scrollTo({ left: lugares(lista, cada)[i], behavior: suave && !quieta.matches ? "smooth" : "instant" }); }; // La elegida queda fija hasta que alguien vuelva a deslizar.
     const para = () => { solo = false; lista.classList.remove("solo"); };
-    botones.forEach((b, i) => b.addEventListener("click", () => { para(); if (angosta.matches) centra(i); else pon(i); }));
+    botones.forEach((b, i) => b.addEventListener("click", () => { para(); pon(i); if (angosta.matches) centra(i); }));
+    for (const e of ["pointerdown", "wheel", "keydown"]) lista.addEventListener(e, () => { fija = false; }, { passive: true });
     lista.addEventListener("scroll", () => {
-      if (!angosta.matches) return; cancelAnimationFrame(quien);
-      quien = requestAnimationFrame(() => { const m = lista.scrollLeft + lista.clientWidth / 2; let mejor = 0, d = 1e9; cada.forEach((c, i) => { const e = Math.abs(c.offsetLeft + c.offsetWidth / 2 - m); if (e < d) { d = e; mejor = i; } }); pon(mejor); });
+      if (!angosta.matches || fija) return; cancelAnimationFrame(quien);
+      quien = requestAnimationFrame(() => pon(cual(lista, cada)));
     }, { passive: true });
     lista.addEventListener("animationend", (e) => { if (e.animationName === "turno" && solo && !angosta.matches) pon((ahora + 1) % cada.length); });
     lista.addEventListener("focusin", para);
@@ -58,7 +67,7 @@ export const abreServicio = (vista) => $$("[data-servicios]").forEach((l) => l.a
 /** En el teléfono los pasos se deslizan y el patio los sigue. */
 export function pasos() {
   const l = $("[data-pasos]"), seccion = l.closest("section"), cada = $$(".paso", l); let quien = 0;
-  const pon = () => { if (!angosta.matches) { seccion.removeAttribute("data-vista"); return; } const m = l.scrollLeft + l.clientWidth / 2; let mejor = 0, d = 1e9; cada.forEach((c, i) => { const e = Math.abs(c.offsetLeft + c.offsetWidth / 2 - m); if (e < d) { d = e; mejor = i; } }); seccion.dataset.vista = cada[mejor].dataset.vista; };
+  const pon = () => { if (!angosta.matches) { seccion.removeAttribute("data-vista"); return; } seccion.dataset.vista = cada[cual(l, cada)].dataset.vista; };
   l.addEventListener("scroll", () => { cancelAnimationFrame(quien); quien = requestAnimationFrame(pon); }, { passive: true }); angosta.addEventListener("change", pon); pon();
 }
 

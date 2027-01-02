@@ -57,7 +57,8 @@ ficha.addEventListener("submit", (e) => {
   const texto = ["¡Hola Cristal Group! Quiero cotizar 👋", "", `• Nombre: ${n}`, `• Comuna: ${c}`, ...(s.length ? [`• Servicio: ${s.join(", ")}`] : []), ...(t ? [`• Detalle: ${t}`] : [])].join("\n");
   const url = `https://wa.me/${DATOS.wa}?text=${encodeURIComponent(texto)}`;
   nota.textContent = `¡Listo! Si WhatsApp no se abrió, escríbenos al ${DATOS.telefono}.`;
-  const v = window.open(url, "_blank"); if (v) v.opener = null; else location.href = url; // Si el navegador bloquea la ventana nueva, se abre aquí mismo.
+  // Como un enlace cualquiera: así lo abren también los navegadores que bloquean ventanas nuevas y los de Instagram y Facebook.
+  const a = Object.assign(document.createElement("a"), { href: url, target: "_blank", rel: "noopener" }); document.body.append(a); a.click(); a.remove();
 });
 
 // ---------- todo lo demás ----------
