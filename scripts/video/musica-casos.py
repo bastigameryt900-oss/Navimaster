@@ -1,6 +1,8 @@
 """La música y los sonidos de «En caso de…».
 
-    python musica-casos.py taller/web salida.wav     lee voz.wav, tiempos.json y golpes.json
+    python musica-casos.py taller/web salida.wav [pistas]     lee voz.wav, tiempos.json y golpes.json
+
+Con una carpeta al final, deja ahí además cada pista por separado, para revisarlas.
 
 Ska a 150 pulsos por minuto (12 cuadros justos). Mientras suena la alarma, el bajo camina en puntillas; un pulso de silencio, se
 rompe el vidrio y entra la banda completa. Cada servicio tiene su tono, su vuelta de acordes, su frase de vientos y su propio solista.
@@ -593,7 +595,7 @@ def abre_paso(p, cuanto):
 
 
 musica, efectos = abre_paso(musica, 0.5), abre_paso(efectos, 0.4)
-if len(sys.argv) > 3:  # Cada pista por separado, para revisarlas.
+if len(sys.argv) > 3:
     import soundfile as sf
 
     for nombre, p in (("acomp", acomp), ("canto", canto), ("vientos", vientos), ("bajo", bajo), ("golpes", golpes), ("efectos", efectos)):

@@ -133,7 +133,7 @@ function pintarRelieve(c) {
   x.setTransform(1, 0, 0, 1, 0, 0);
   x.clearRect(0, 0, cw, ch);
   x.setTransform(k, 0, 0, k, -x0 * k, -y0 * k);
-  for (let i = Math.floor(x0 / mw); i * mw < x0 + w / c.s; i++) for (let j = Math.floor(y0 / mh); j * mh < y0 + h / c.s; j++) x.drawImage(muro, i * mw, j * mh, mw + 0.5, mh + 0.5);
+  for (let i = Math.floor(x0 / mw); i * mw < x0 + w / c.s; i++) for (let j = Math.floor(y0 / mh); j * mh < y0 + h / c.s; j++) x.drawImage(muro, i * mw, j * mh, mw, mh); // Justos: si se montan, queda una raya en la junta.
 }
 function poner(n, c = camara(n)) {
   const a = camara(n - 0.5), b = camara(n + 0.5);
@@ -483,6 +483,8 @@ window.portada = async () => {
   await window.pintar(46);
   poner(46, { x: 540, y: 986, s: 0.965, gira: 0, lado: -3, sube: 0 });
   rieles.forEach(({ s, r }) => [s, r].forEach((e) => ver(e, false)));
+  // Sin el riel, el zócalo solo se queda si es de otro color.
+  if (CASO !== "medida") document.body.style.setProperty("--zocalo", "var(--muro)");
   const R = 182, puntas = Array.from({ length: 36 }, (_, i) => { const a = (i / 36) * Math.PI * 2, r = i % 2 ? R : R * 0.9; return `${i ? "L" : "M"}${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}`; }).join("");
   const pega = el("suelto", `<svg viewBox="-200 -200 400 400" width="400" height="400" style="left:-200px;top:-200px"><path d="${puntas}z" fill="${C.amarillo}" stroke="#fff" stroke-width="13" stroke-linejoin="round" paint-order="stroke"/></svg>`, vivos);
   pega.style.transform = `translate(${X(0) + 332}px,1046px) rotate(9deg)`;
