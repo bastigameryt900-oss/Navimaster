@@ -1,0 +1,65 @@
+/* El muro de «En caso de…» y todo lo que cuelga de él. */
+#lente { position: absolute; inset: -300px; overflow: hidden; background: var(--muro); }
+#mundo, #vivos { position: absolute; left: 0; top: 0; width: 0; height: 0; transform-origin: 0 0; transform-style: preserve-3d; }
+#mundo > div { position: absolute; left: 0; top: 0; transform-style: preserve-3d; }
+#mundo > #cosas { transform: translateZ(2px); } /* Lo colgado va siempre delante del relieve. */
+#relieve { position: absolute; transform-origin: 0 0; }
+#luz, #destello { position: absolute; inset: 0; pointer-events: none; }
+#luz { background: radial-gradient(120% 70% at 12% 0%, rgb(255 250 235 / .20), transparent 60%), radial-gradient(130% 75% at 96% 104%, rgb(0 0 20 / .30), transparent 62%); }
+#destello { background: #fff; opacity: 0; }
+
+/* Lo pintado en el muro queda debajo del relieve de los ladrillos. */
+.zocalo { position: absolute; top: 1510px; height: 2400px; background: var(--zocalo); }
+.pintado { position: absolute; }
+
+/* El riel que une los letreros: por él corre la persona. */
+.riel { position: absolute; top: 1450px; height: 116px; overflow: hidden; border-radius: 16px; background: linear-gradient(rgb(255 255 255 / .42), rgb(255 255 255 / .08) 9%, transparent 30%, transparent 78%, rgb(0 0 0 / .26)) , var(--riel); color: var(--riel-tinta); font: 900 62px/112px Anybody; letter-spacing: .01em; white-space: nowrap; transform: translateZ(16px); }
+.riel span { position: absolute; top: 2px; }
+.riel__sombra { position: absolute; top: 1450px; height: 116px; border-radius: 16px; background: rgb(0 0 10 / .46); transform: translate(24px, 40px); filter: blur(9px); }
+
+/* Un letrero de esmalte. */
+.placa { position: absolute; transform-style: preserve-3d; }
+.placa > div { position: absolute; inset: 0; }
+.placa__tapa { position: absolute; inset: 0; background: #000010; }
+.placa__cuerpo { transform-style: preserve-3d; }
+.placa__canto, .placa__cara { position: absolute; inset: 0; }
+.placa__cara { overflow: hidden; box-shadow: inset 0 3px 1px rgb(255 255 255 / .55), inset 3px 0 1px rgb(255 255 255 / .22), inset 0 -4px 2px rgb(0 0 0 / .20); }
+.placa__filete, .placa__dibujo, .placa__brillo { position: absolute; }
+.placa__dibujo { inset: 0; }
+.placa__dibujo svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.placa__brillo { inset: 0; pointer-events: none; background: linear-gradient(112deg, transparent 38%, rgb(255 255 255 / .26) 38.4%, rgb(255 255 255 / .17) 46%, transparent 46.4%, transparent 49%, rgb(255 255 255 / .16) 49.4%, rgb(255 255 255 / .12) 51.6%, transparent 52%) 50% 0 / 320% 100%, linear-gradient(rgb(255 255 255 / .12), transparent 46%, rgb(0 0 0 / .07)); background-repeat: no-repeat; }
+.tornillo { position: absolute; width: 46px; height: 46px; margin: -23px 0 0 -23px; background: url(/3d/tornillo.webp) 50% / 100% 100%; filter: drop-shadow(1.5px 2.5px 1.5px rgb(0 0 0 / .5)); }
+.leyenda { font-family: Anybody; }
+
+.gabinete { position: absolute; top: 0; width: 1300px; height: 1920px; transform-style: preserve-3d; }
+.gabinete > canvas, .gabinete > img { position: absolute; left: 0; top: 0; width: 1300px; height: 1920px; }
+.encima { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.faro { position: absolute; width: 3400px; height: 3400px; margin: -1700px 0 0 -1700px; border-radius: 50%; -webkit-mask: radial-gradient(closest-side, #000 4%, rgb(0 0 0 / .75) 22%, transparent 78%); mask: radial-gradient(closest-side, #000 4%, rgb(0 0 0 / .75) 22%, transparent 78%); }
+.halo { position: absolute; width: 900px; height: 900px; margin: -450px 0 0 -450px; border-radius: 50%; background: radial-gradient(closest-side, rgb(255 236 170 / .95), rgb(255 176 40 / .62) 16%, rgb(255 150 20 / .26) 42%, transparent); }
+
+/* El letrero de la caja: se escribe derecho y después se acomoda a las cuatro esquinas de la placa. */
+.aviso { position: absolute; left: 0; top: 0; width: 1320px; height: 930px; transform-origin: 0 0; color: #0b1046; font-family: Anybody; font-weight: 900; text-transform: uppercase; }
+.aviso .titulo { letter-spacing: -0.012em; word-spacing: 0.07em; }
+.aviso__banda { position: absolute; left: 62px; right: 62px; border-radius: 26px; background: #e8193a; color: #fff; display: flex; align-items: center; justify-content: center; gap: 34px; }
+.aviso__marca { position: absolute; display: flex; align-items: center; gap: 14px; font-weight: 400; text-transform: none; letter-spacing: -0.02em; }
+.aviso__marca b { font-weight: 900; }
+
+.globo { position: absolute; left: 0; top: 0; width: 0; height: 0; font: 700 62px/1.1 Rubik; letter-spacing: -0.02em; white-space: nowrap; }
+.globo > span { position: absolute; left: -46px; bottom: 30px; padding: 26px 40px 28px; border-radius: 42px 42px 42px 10px; background: inherit; box-shadow: 0 3px 5px rgb(0 0 20 / .2), 18px 28px 26px rgb(0 0 20 / .30); }
+.globo--der > span { left: auto; right: -46px; border-radius: 42px 42px 10px 42px; }
+
+.cadena { position: absolute; width: 30px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 76'%3E%3Cdefs%3E%3ClinearGradient id='g'%3E%3Cstop stop-color='%23f4f6fa'/%3E%3Cstop offset='.5' stop-color='%23aab0bd'/%3E%3Cstop offset='1' stop-color='%236d7484'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='12' y='30' width='7' height='54' rx='3.5' fill='%237b8292'/%3E%3Crect x='12' y='-46' width='7' height='54' rx='3.5' fill='%237b8292'/%3E%3Crect x='5' y='1' width='20' height='42' rx='10' fill='none' stroke='url(%23g)' stroke-width='6.5'/%3E%3C/svg%3E") 50% 100% / 30px 76px repeat-y; filter: drop-shadow(20px 32px 5px rgb(0 0 16 / .4)); }
+.cifras { position: absolute; display: flex; width: max-content; font-family: Anybody; font-weight: 900; letter-spacing: -0.01em; overflow: hidden; }
+.cifras b { font-weight: inherit; }
+.rodillo { display: block; }
+.rodillo > span, .rodillo i { display: block; text-align: center; }
+
+/* Un teléfono visto de frente. */
+.fono { position: absolute; background: #0b1046; transform-style: preserve-3d; }
+.fono > div { position: absolute; overflow: hidden; background: #fff; }
+
+/* La huincha de medir. */
+.huincha { position: absolute; border-radius: 8px; overflow: hidden; color: #0b1046; font: 700 34px/40px Rubik; background: linear-gradient(rgb(255 255 255 / .5), transparent 30%, rgb(0 0 0 / .1)), repeating-linear-gradient(90deg, #0b1046 0 3px, transparent 3px 18px) 0 0 / 100% 16px no-repeat, repeating-linear-gradient(90deg, #0b1046 0 4px, transparent 4px 72px) 0 0 / 100% 26px no-repeat, #ffc91f; box-shadow: 0 5px 8px rgb(0 0 20 / .28); }
+.pantalla { position: absolute; overflow: hidden; }
+.suelto { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.suelto svg { position: absolute; overflow: visible; }

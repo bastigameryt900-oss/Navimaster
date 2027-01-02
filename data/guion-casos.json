@@ -8,7 +8,7 @@
       "letrero": ["que te busquen", "y no aparezcas"],
       "escenas": [
         { "escena": "caso", "voz": "ella", "dice": "[En caso de] [que] [te] [busquen] [y] [no] [aparezcas,] [rompe el vidrio.]" },
-        { "escena": "es", "voz": "el", "dice": "[Página web.] [Tu negocio] en internet, con su [propia dirección.] Se ve bien en [celulares,] tiene botón de [WhatsApp] y queda preparada para [Google.]" },
+        { "escena": "es", "antes": 24, "voz": "el", "dice": "[Página web.] [Tu negocio] en internet, con su [propia dirección.] Se ve bien en [celulares,] tiene botón de [WhatsApp] y queda preparada para [Google.]" },
         { "escena": "precio", "voz": "el", "dice": "[Con su dominio|Con dominio,] {web-1} pesos. [Con punto cl|Con dominio .cl,] {web-2}." },
         { "escena": "dudas", "voz": "ella", "dice": "[En caso de] [dudas,] [escríbenos.]" }
       ]
@@ -18,7 +18,7 @@
       "letrero": ["mil aplicaciones", "y ninguna tuya"],
       "escenas": [
         { "escena": "caso", "voz": "el", "dice": "[En caso de] [mil] [aplicaciones] [y] [ninguna] [tuya,] [rompe el vidrio.]" },
-        { "escena": "es", "voz": "ella", "dice": "[Aplicación móvil.] Un programa [con tu marca,] que tus clientes [instalan] en su teléfono. [Pantallas] y [funciones] a tu medida, para [Android,] [iPhone] o ambos." },
+        { "escena": "es", "antes": 24, "voz": "ella", "dice": "[Aplicación móvil.] Un programa [con tu marca,] que tus clientes [instalan] en su teléfono. [Pantallas] y [funciones] a tu medida, para [Android,] [iPhone] o ambos." },
         { "escena": "precio", "voz": "ella", "dice": "El precio también es [a medida.] [Cuéntanos tu idea] y la cotizamos." },
         { "escena": "dudas", "voz": "el", "dice": "[En caso de] [dudas,] [escríbenos.]" }
       ]
@@ -28,18 +28,18 @@
       "letrero": ["problemas a las", "3 de la mañana"],
       "escenas": [
         { "escena": "caso", "voz": "ella", "dice": "[En caso de] [problemas] [a] [las] [tres] [de] [la] [mañana,] [rompe el vidrio.]" },
-        { "escena": "es", "voz": "el", "dice": "[Bot de Discord.] Un asistente [automático] que cuida tu servidor, [aunque no estés.] [Modera,] reparte [roles,] da la [bienvenida] y responde [comandos.]" },
+        { "escena": "es", "antes": 24, "voz": "el", "dice": "[Bot de Discord.] Un asistente [automático] que cuida tu servidor, [aunque no estés.] [Modera,] reparte [roles,] da la [bienvenida] y responde [comandos.]" },
         { "escena": "precio", "voz": "el", "dice": "[Sin hosting,] {bots-1} pesos. [Con hosting,] siempre encendido, {bots-2}." },
         { "escena": "dudas", "voz": "ella", "dice": "[En caso de] [dudas,] [escríbenos.]" }
       ]
     },
     "reels": {
-      "mundo": "rojo",
+      "mundo": "naranja",
       "letrero": ["video", "aburrido"],
       "escenas": [
         { "escena": "caso", "voz": "el", "dice": "[En caso de] [video] [aburrido,] [rompe el vidrio.]" },
-        { "escena": "es", "voz": "ella", "dice": "[Reels.] Videos [cortos] y [verticales] para tus redes, con [ritmo] y [terminación] profesional, [sin pasar horas] editando." },
-        { "escena": "precio", "voz": "ella", "dice": "[¿Ya grabaste?] Lo editamos por {reels-1} pesos. [¿No has grabado?] Creamos el video completo por {reels-2}." },
+        { "escena": "es", "antes": 24, "voz": "ella", "dice": "[Reels.] Videos [cortos] y [verticales] para tus redes, con [ritmo] y [terminación] profesional, [sin pasar horas] editando." },
+        { "escena": "precio", "voz": "ella", "dice": "[¿Ya lo grabaste?] Lo editamos por {reels-1} pesos. [¿No has grabado?] Creamos el video completo por {reels-2}." },
         { "escena": "dudas", "voz": "el", "dice": "[En caso de] [dudas,] [escríbenos.]" }
       ]
     },
@@ -48,17 +48,17 @@
       "letrero": ["una hora grabada", "y cero ganas", "de editar"],
       "escenas": [
         { "escena": "caso", "voz": "ella", "dice": "[En caso de] [una] [hora] [grabada] [y] [cero] [ganas] [de] [editar,] [rompe el vidrio.]" },
-        { "escena": "es", "voz": "el", "dice": "[Videos para YouTube.] Tú grabas, [nosotros editamos.] Videos [largos] para tu canal, con [terminación] profesional y [listos para publicar.]" },
+        { "escena": "es", "antes": 24, "voz": "el", "dice": "[Videos para YouTube.] Tú grabas, [nosotros editamos.] Videos [largos] para tu canal, con [terminación] profesional y [listos para publicar.]" },
         { "escena": "precio", "voz": "el", "dice": "La [edición] cuesta {video-1} pesos. Y la [creación completa,] {video-2}." },
         { "escena": "dudas", "voz": "ella", "dice": "[En caso de] [dudas,] [escríbenos.]" }
       ]
     },
     "medida": {
-      "mundo": "naranja",
+      "mundo": "azul",
       "letrero": ["copiar todo", "a mano"],
       "escenas": [
         { "escena": "caso", "voz": "el", "dice": "[En caso de] [copiar] [todo] [a] [mano,] [rompe el vidrio.]" },
-        { "escena": "es", "voz": "ella", "dice": "[Proyecto a medida.] [Conectamos] los programas que ya usas y [automatizamos] lo que haces [a mano.]" },
+        { "escena": "es", "antes": 24, "voz": "ella", "dice": "[Proyecto a medida.] [Conectamos] los programas que ya usas y [automatizamos] lo que haces [a mano.]" },
         { "escena": "precio", "voz": "ella", "dice": "[Nos cuentas] qué necesitas y [te confirmamos] el precio antes de empezar." },
         { "escena": "dudas", "voz": "el", "dice": "[En caso de] [dudas,] [escríbenos.]" }
       ]

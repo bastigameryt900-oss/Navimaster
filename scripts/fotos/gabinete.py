@@ -3,12 +3,16 @@
   python scripts/fotos/gabinete.py --que gabinete --envase web --artes <carpeta> --salida <carpeta> [--ancho 1950] [--muestras 64]
 
 «--que» es una de estas tomas:
-  gabinete   la caja colgada en la pared con un envase adentro (o «roto», vacía y con los restos del vidrio en el marco)
+  gabinete   la caja colgada en la pared. «--envase» es lo que tiene adentro: un envase, «vacia», «rota» (con los restos del vidrio
+             en el marco) o «fono» (un teléfono con la pantalla negra: encima va la conversación)
   astillas   el vidrio que salta hacia la cámara, cuadro por cuadro
-  martillo   el martillo que toma vuelo, golpea y se va
-  bot        el robot fuera de su caja, saludando
-Todo sale recortado y con su sombra, para ponerlo sobre una pared de cualquier color. La primera deja además gabinete.json:
-dónde caen el letrero, la ventana y las grietas del vidrio.
+  martillo   el martillo que toma vuelo, golpea y se va. «--color» es el del mango
+  vueltas    un envase girando, recortado y sin sombra: una imagen cada 15 grados
+  boton      un botón de emergencia, pero verde y con el globo del chat, que se hunde
+  tornillo   la cabeza de un tornillo, para colgar los letreros
+  medidas    al final, con todo lo anterior listo: envases.json, con el lugar de cada envase en su caja
+Todo sale recortado para ponerlo sobre muro.py. La caja trae su sombra, y deja además gabinete.json: dónde caen el letrero,
+la ventana, la pantalla del teléfono y el golpe.
 """
 
 import json
@@ -30,7 +34,6 @@ VENTANA = (2.64, 2.36)
 Z_LETRERO, Z_VENTANA = H - MARCO - LETRERO[1] / 2, MARCO + VENTANA[1] / 2
 GOLPE = (0.12, Z_VENTANA - 0.02)  # Dónde pega el martillo.
 # Cuánto se agranda cada envase para que llene la ventana sin tocar el vidrio.
-DENTRO = {"web": 0.86, "apps": 0.72, "bots": 1.0, "reels": 2.75, "video": 1.06, "medida": 1.08}
 
 
 def pared():
@@ -85,15 +88,31 @@ def armar(nombre):
     o = bpy.data.objects.new("tira", luz)
     bpy.context.scene.collection.objects.link(o)
     o.location = (0, -FONDO * 0.55, Z_VENTANA + VENTANA[1] / 2 - 0.05)
-    if nombre and nombre != "roto":
-        hace, k, *_ = ENVASES[nombre]
+    if nombre == "fono":
+        telefono_adentro(g)
+    elif nombre not in ("vacia", "rota"):
+        hace, *_, (w, h, _) = ENVASES[nombre]
         eje = grupo((0, -FONDO * 0.46, Z_VENTANA - VENTANA[1] / 2), g)
         eje.rotation_euler = (0, 0, G(-9))
         todo = grupo((0, 0, 0), eje)
-        k *= DENTRO[nombre] / {"web": 0.70, "apps": 0.645, "bots": 0.90, "reels": 3.33, "video": 0.947, "medida": 0.977}[nombre]
-        todo.scale = (k, k, k)
+        k = min(1.98 / w, 1.84 / h)  # Todos llenan la ventana.
+        todo.scale = (k, k * (0.68 if nombre == "reels" else 1), k)  # La de reels es cuadrada y no cabría a lo hondo.
         hace(todo)
     return g, placa
+
+
+FONO = (0.98, 2.12, 0.16)  # El teléfono de «escríbenos»: ancho, alto y esquina.
+
+
+def telefono_adentro(g):
+    """De pie y apenas de lado, con la pantalla apagada: la conversación se la pone el video."""
+    eje = grupo((0, -FONDO * 0.50, Z_VENTANA - VENTANA[1] / 2 + 0.012), g)
+    eje.rotation_euler = (G(-3), 0, G(-9))
+    w, h, r = FONO
+    extruir(redondo(w, h, r, 0, h / 2), 0.11, 0.026, metal("#3b3f4a", 0.30, "marco-fono"), eje)
+    extruir(redondo(w - 0.022, h - 0.022, r - 0.011, 0, h / 2), 0.014, 0.006, material("vidrio-negro", "#020203", 0.07, barniz=1.0), eje, (0, -0.052, 0))
+    eje["fono"] = True
+    return eje
 
 
 # ---------- el vidrio ----------
@@ -137,15 +156,15 @@ def trizado(semilla=5):
     return sale, marco
 
 
-def vidrio_de_astilla():
-    """Casi transparente de frente, con reflejo; el canto, verdoso y claro."""
+def vidrio_de_astilla(quieta=False):
+    """Casi transparente de frente, con reflejo; el canto, verdoso y claro (más cargado en los restos, que van sobre fondo claro)."""
     m = vidrio("astilla", 0.05, 0.02, 1.5)
     canto = bpy.data.materials.new("canto")
     canto.use_nodes = True
     canto.node_tree.nodes.clear()
-    brilla = nodo(canto, "Emission", {"Color": (*lineal("#d6fbf3"), 1), "Strength": 0.95})
+    brilla = nodo(canto, "Emission", {"Color": (*lineal("#4fb3a4" if quieta else "#d6fbf3"), 1), "Strength": 0.95})
     pasa = nodo(canto, "BsdfTransparent", {"Color": (0.80, 0.97, 0.93, 1)})
-    mezcla = nodo(canto, "MixShader", {0: 0.62, 1: pasa.outputs[0], 2: brilla.outputs[0]})
+    mezcla = nodo(canto, "MixShader", {0: 0.85 if quieta else 0.62, 1: pasa.outputs[0], 2: brilla.outputs[0]})
     canto.node_tree.links.new(mezcla.outputs[0], nodo(canto, "OutputMaterial").inputs[0])
     return m, canto
 
@@ -172,12 +191,17 @@ CUADROS_ASTILLAS = 22
 
 def astillas(a):
     s = sala(a.ancho, a.muestras, round(a.ancho * ALTO / ANCHO))
-    estudio()
-    for o in [o for o in s.objects if o.name.startswith("pared")]:
-        bpy.data.objects.remove(o)
+    p, cam = estudio()
+    bpy.data.objects.remove(p)
+    # Ventanales alrededor: al girar, cada trozo los refleja un instante y destella.
+    for pos, w, h, luz in (((-3.2, -9, 5.6), 2.6, 3.4, 13), ((3.6, -8.5, 1.0), 1.6, 4.0, 10), ((0.4, -7, 8.5), 4.5, 1.3, 12), ((-5.5, -2.5, 1.0), 1.4, 4.0, 9), ((1.6, -10, -2.6), 3.4, 1.0, 8)):
+        carton(pos, (0, -FONDO, Z_VENTANA), w, h, luz)
     mats, azar = vidrio_de_astilla(), np.random.default_rng(11)
     cx, cz = GOLPE
+    ojo = np.array(cam.location)
     bpy.context.preferences.edit.keyframe_new_interpolation_type = "LINEAR"
+    from mathutils import Quaternion
+
     for f in trizado()[0]:
         ob = astilla(f, mats)
         p = np.array(ob.location)
@@ -185,14 +209,15 @@ def astillas(a):
         r = np.linalg.norm(fuera)
         fuera = fuera / max(r, 0.05)
         empuje = 1 / (1 + 1.5 * r)  # Cerca del golpe salen más fuerte.
-        v = fuera * azar.uniform(1.2, 3.4) * (0.55 + empuje) + np.array([azar.normal(0, 0.5), -azar.uniform(3.2, 11.5) * (0.35 + empuje), azar.normal(0.9, 0.7)])
+        v = fuera * azar.uniform(1.2, 3.4) * (0.55 + empuje) + np.array([azar.normal(0, 0.5), -azar.uniform(3.2, 11.5) * (0.35 + empuje), azar.normal(1.1, 0.8)])
+        if azar.random() < 0.13:  # Unos pocos vienen derecho a la cámara y le pasan al lado.
+            hacia = ojo + np.array([azar.choice([-1, 1]) * azar.uniform(0.35, 1.0), 0, azar.normal(0.1, 0.55)]) - p
+            v = hacia / np.linalg.norm(hacia) * azar.uniform(15, 27) + np.array([0, 0, 1.6])
         eje = azar.normal(size=3)
         giro = Vector(eje / np.linalg.norm(eje))
         vueltas = azar.uniform(2.0, 9.0)
         espera = 0.035 * r  # La onda llega primero a las de adentro.
         ob.rotation_mode = "QUATERNION"
-        from mathutils import Quaternion
-
         for n in range(-1, CUADROS_ASTILLAS + 1):
             t = max(0.0, n / 30 * 0.62 - espera)  # Un poco en cámara lenta.
             q = p + v * t + np.array([0, 0, -7.5]) * t * t
@@ -210,10 +235,10 @@ def astillas(a):
 
 
 def guardar_brillo(x, ruta):
-    """Recorte de algo transparente: lo que más brilla también tapa más, para que el destello no se pierda."""
+    """Recorte de algo transparente: el vidrio casi no tapa, y lo que brilla se suma como luz."""
     color, alfa = np.maximum(x[..., :3], 0), np.clip(x[..., 3], 0, 1)
-    brillo = np.clip(srgb(neutral(color * 1.1)), 0, 1)
-    total = np.maximum(alfa ** (1 / 1.6), brillo.max(-1))
+    brillo = np.clip(srgb(neutral(color * 1.25)), 0, 1)
+    total = np.clip(np.maximum(alfa * 0.30, brillo.max(-1)), 0, 1)
     c = np.clip(brillo / np.maximum(total, 1e-3)[..., None], 0, 1)
     Image.fromarray((np.dstack([c, total]) * 255 + 0.5).astype(np.uint8)).save(ruta, quality=90, method=3, exact=False)
 
@@ -223,38 +248,39 @@ def gabinete(a):
     s = sala(a.ancho, a.muestras, round(a.ancho * ALTO / ANCHO))
     p, cam = estudio()
     telefonos.SOMBRA["caja"] = 50
-    suelta = os.path.join(SALIDA, f"vacio-{a.envase}-{os.getpid()}.exr")
+    nombre = f"gabinete-{a.envase}"
+    suelta = os.path.join(SALIDA, f"vacio-{nombre}-{os.getpid()}.exr")
     vacio = tirar(suelta, 24, talla=50)[..., :3].mean(-1)
     os.remove(suelta)
     antes = set(s.objects)
-    _, placa = armar(a.envase)
-    trozos, marco = trizado()
-    if a.envase == "roto":  # Lo que queda agarrado del marco.
-        mats, azar = vidrio_de_astilla(), np.random.default_rng(3)
+    armar(a.envase)
+    marco, trozos = None, []
+    if a.envase == "rota":  # Lo que queda agarrado del marco.
+        trozos, marco = trizado()
+        mats, azar = vidrio_de_astilla(True), np.random.default_rng(3)
         borde = marco.exterior
         for f in trozos:
-            if f.distance(borde) < 0.004 and azar.random() < 0.62:
-                corta = Point(*GOLPE).buffer(1.02 + 0.16 * azar.random(), 7)
-                q = f.difference(corta)
+            if f.distance(borde) < 0.004 and azar.random() < 0.86:
+                q = f.difference(Point(*GOLPE).buffer(0.84 + 0.26 * azar.random(), 5))
                 for x in q.geoms if hasattr(q, "geoms") else [q]:
                     if isinstance(x, Polygon) and x.area > 0.004:
                         astilla(x, mats)
     productos = [o for o in s.objects if o not in antes and o.type == "MESH"]
     s.frame_set(0)
-    ruta = os.path.join(SALIDA, f"gabinete-{a.envase}")
+    ruta = os.path.join(SALIDA, nombre)
     color, alfa, queda, _ = cuadro(ruta, p, productos, vacio, a.muestras, "caja", 0, ocupan(s, cam, productos, 0))
     juntar_entero(color, alfa, queda, ruta + ".webp")
-    ver = lambda x, y, z: (lambda v: [round(v.x, 6), round(1 - v.y, 6)])(world_to_camera_view(s, cam, Vector((x, y, z))))  # noqa: E731
+    print("gabinete", nombre, flush=True)
+    ver_ = lambda v: [round(v.x, 6), round(1 - v.y, 6)]  # noqa: E731
+    ver = lambda x, y, z: ver_(world_to_camera_view(s, cam, Vector((x, y, z))))  # noqa: E731
     esq = lambda w, h, z, y: [ver(x, y, z + q) for x, q in ((-w / 2, h / 2), (w / 2, h / 2), (w / 2, -h / 2), (-w / 2, -h / 2))]  # noqa: E731
-    json.dump({
-        "letrero": esq(*LETRERO, Z_LETRERO, -FONDO - 0.027),
-        "ventana": esq(*VENTANA, Z_VENTANA, -FONDO + 0.05),
-        "golpe": ver(GOLPE[0], -FONDO + 0.05, GOLPE[1]),
-        "baliza": ver(0, -FONDO / 2, H + 0.26),
-        "piso": ver(0, -FONDO * 0.46, Z_VENTANA - VENTANA[1] / 2),
-        "grietas": [[ver(x, -FONDO + 0.03, z) for x, z in list(f.exterior.coords)[:-1]] for f in trozos],
-    }, open(os.path.join(SALIDA, "gabinete.json"), "w"))
-    print("gabinete", a.envase, flush=True)
+    datos = {"letrero": esq(*LETRERO, Z_LETRERO, -FONDO - 0.027), "ventana": esq(*VENTANA, Z_VENTANA, -FONDO + 0.05), "golpe": ver(GOLPE[0], -FONDO + 0.05, GOLPE[1]),
+             "baliza": ver(0, -FONDO / 2, H + 0.26), "piso": ver(0, -FONDO * 0.46, Z_VENTANA - VENTANA[1] / 2)}
+    eje = next((o for o in s.objects if o.get("fono")), None)
+    if eje:
+        w, h, _ = FONO
+        datos["pantalla"] = [ver_(world_to_camera_view(s, cam, eje.matrix_world @ Vector((x, -0.0595, z)))) for x, z in ((-w / 2 + 0.035, h - 0.035), (w / 2 - 0.035, h - 0.035), (w / 2 - 0.035, 0.035), (-w / 2 + 0.035, 0.035))]
+    json.dump(datos, open(os.path.join(SALIDA, "fono.json" if eje else "gabinete.json"), "w"))
 
 
 def juntar_entero(color, alfa, queda, ruta):
@@ -268,38 +294,45 @@ def juntar_entero(color, alfa, queda, ruta):
 
 
 # ---------- el martillo ----------
-CUADROS_MARTILLO = 14
+CUADROS_MARTILLO = 16
+PEGA = 7  # El cuadro en que toca el vidrio; en el siguiente se queda quieto.
 
 
 def martillo(a):
-    """Entra por abajo a la derecha, toma vuelo y pega en el cuadro 8; después rebota y sale."""
+    """Entra por la derecha, toma vuelo, pega de punta y rebota. Siempre de perfil, para que se lea de un vistazo."""
     s = sala(a.ancho, a.muestras, round(a.ancho * ALTO / ANCHO))
     p, cam = estudio()
     bpy.data.objects.remove(p)
-    acero, mango, goma = metal("#dfe3ea", 0.16, "acero-martillo"), plastico(C["amarillo"], 0.24, 0.5, 0.0, "mango-martillo", poro=0), plastico("#15171f", 0.55, 0, 0, "goma", poro=0.05)
-    eje = grupo()  # Donde está la mano: lejos, abajo a la derecha.
-    largo = 2.35
+    carton((-2.5, -7, 1.0), (0.5, -1.5, 1.5), 1.2, 5, 3.2)
+    acero, mango, goma = metal("#e6e9ef", 0.13, "acero-martillo"), plastico(C[a.color], 0.22, 0.6, 0.0, "mango-martillo", poro=0), plastico("#14161e", 0.5, 0, 0, "goma", poro=0.05)
+    largo = 2.55
+    eje = grupo()  # Donde está la mano.
     cabeza = grupo((0, 0, largo), eje)
-    cilindro(0.155, 0.30, acero, cabeza, (0, -0.30, 0), bisel=0.03)
-    cilindro(0.105, 0.34, acero, cabeza, (0, 0.0, 0), bisel=0.02)
-    punta = [(-0.11, 0.0), (0.11, 0.0), (0.045, 0.42), (-0.045, 0.42)]
-    q = contorno([(x, z) for x, z in punta], 0.16, 0.02, acero)
-    q.parent, q.rotation_euler, q.location = cabeza, (math.pi / 2 * -1, 0, 0), (0, 0.14, 0)
-    cilindro(0.062, largo - 0.1, mango, eje, (0, 0, largo / 2 + 0.05), (math.pi / 2, 0, 0), 0.02)
-    cilindro(0.088, 0.95, goma, eje, (0, 0, 0.30), (math.pi / 2, 0, 0), 0.03)
+    # La cabeza, a lo largo de x: a la izquierda la punta que rompe, a la derecha la cara plana.
+    acostado = (0, 0, math.pi / 2)
+    pieza(0.34, 0.40, 0.34, 0.05, acero, cabeza, (0, 0, 0), 0.035)
+    cilindro(0.135, 0.34, acero, cabeza, (0.32, 0, 0), acostado, 0.02)
+    cilindro(0.205, 0.17, acero, cabeza, (0.54, 0, 0), acostado, 0.035)
+    punta = [(0.0, 0.155), (-0.30, 0.125), (-0.74, 0.022), (-0.76, 0.0)]
+    from telefonos import torno
+
+    t = torno([(r, -x) for x, r in punta][::-1], acero, cabeza, (-0.14, 0, 0), 48)
+    t.rotation_euler = (0, -math.pi / 2, 0)
+    cilindro(0.062, 0.05, goma, cabeza, (0, 0, 0.215), (math.pi / 2, 0, 0), 0.012)
+    cilindro(0.082, largo - 0.2, mango, eje, (0, 0, largo / 2 - 0.02), (math.pi / 2, 0, 0), 0.03)
+    cilindro(0.118, 1.10, goma, eje, (0, 0, 0.32), (math.pi / 2, 0, 0), 0.045)
+    for z in (-0.02, 0.17, 0.36, 0.55, 0.74):
+        toro(0.118, 0.020, goma, eje, (0, 0, z))
     bpy.context.preferences.edit.keyframe_new_interpolation_type = "LINEAR"
-    lado = G(-38)  # El mango viene desde abajo a la derecha.
-    # El ángulo con que se echa hacia la cámara (positivo) o pega (cero), cuadro por cuadro.
-    tira = [(-1, 20, 0.9), (0, 26, 0.62), (1, 36, 0.36), (2, 46, 0.16), (3, 53, 0.05), (4, 56, 0.0), (5, 54, 0.0), (6, 42, 0.0), (7, 20, 0.0), (8, 0, 0.0), (9, 7, 0.05), (10, 16, 0.2), (11, 26, 0.45), (12, 36, 0.8), (13, 44, 1.2), (14, 50, 1.7)]
-    golpe = Vector((GOLPE[0], -FONDO + 0.05, GOLPE[1]))
-    for n, atras, baja in tira:
-        r = Euler((G(atras), 0, 0)).to_matrix() @ Matrix.Identity(3)
-        r = Euler((0, -lado, 0)).to_matrix().inverted() @ r if False else Euler((0, lado, 0)).to_matrix() @ r
+    gira = lambda grados: Euler((0, G(grados), 0)).to_matrix() @ Euler((0, 0, G(-30))).to_matrix()  # De perfil, pero con la punta hacia el vidrio.  # noqa: E731
+    golpe = Vector((GOLPE[0], -FONDO + 0.05, GOLPE[1])) - gira(-24) @ Vector((-0.90, 0, 0))  # Dónde queda la cabeza cuando pega.
+    # Cuadro a cuadro: cuánto se inclina y dónde va la cabeza, medido desde el golpe.
+    tira = [(-1, 2, 2.9, -0.6), (0, 8, 2.1, 0.25), (1, 18, 1.45, 0.95), (2, 28, 1.0, 1.42), (3, 35, 0.78, 1.64), (4, 38, 0.72, 1.70), (5, 31, 0.64, 1.52), (6, 5, 0.34, 0.78), (7, -24, 0, 0), (8, -24, 0, 0),
+            (9, -20, 0.04, 0.07), (10, -11, 0.20, 0.20), (11, 0, 0.55, 0.22), (12, 10, 1.05, 0.06), (13, 18, 1.65, -0.25), (14, 24, 2.35, -0.7), (15, 29, 3.1, -1.3), (16, 32, 3.9, -2.0)]
+    for n, inclina, dx, dz in tira:
+        r = gira(inclina)
         eje.rotation_euler = r.to_euler()
-        # La cara del martillo queda en el vidrio cuando atras = 0.
-        base = golpe - Euler((0, lado, 0)).to_matrix() @ Vector((0, -0.45, largo)) + Vector((0, -0.9, 0)) * 0
-        base = golpe - (Euler((0, lado, 0)).to_matrix() @ Vector((0, 0.56, largo)))
-        eje.location = base + Vector((1.1, -0.3, -1.6)) * baja
+        eje.location = golpe + Vector((dx, -0.35 * min(1, abs(dx)), dz)) - r @ Vector((0, 0, largo))
         eje.keyframe_insert("rotation_euler", frame=n)
         eje.keyframe_insert("location", frame=n)
     s.render.use_motion_blur, s.render.motion_blur_shutter = True, 0.5
@@ -307,17 +340,117 @@ def martillo(a):
     obs = [o for o in s.objects if o.type == "MESH" and not o.get("set")]
     for n in map(int, a.cuadros.split(",")) if a.cuadros else range(CUADROS_MARTILLO):
         s.frame_set(n)
-        ruta = os.path.join(SALIDA, f"martillo-{n:02d}")
-        x = tirar(ruta + "-t.exr", a.muestras, zona=ocupan(s, cam, obs, n))
-        os.remove(ruta + "-t.exr")
-        color, alfa = telefonos.alisar(np.maximum(x[..., :3], 0), np.clip(x[..., 3], 0, 1))
-        juntar_entero(color, alfa, np.ones_like(alfa), ruta + ".webp")
+        recorte(s, cam, obs, n, os.path.join(SALIDA, f"martillo-{a.color}-{n:02d}"), a.muestras)
         print("cuadro martillo", n, flush=True)
 
 
+def recorte(s, cam, obs, n, ruta, muestras, mueve=True):
+    """Un cuadro recortado y sin sombra."""
+    x0, x1, y0, y1 = ocupan(s, cam, obs, n)
+    if x1 - x0 < 0.01 or y1 - y0 < 0.01:  # Todavía no se asoma.
+        return Image.new("RGBA", (s.render.resolution_x, s.render.resolution_y)).save(ruta + ".webp")
+    x = tirar(ruta + "-t.exr", muestras, zona=ocupan(s, cam, obs, n))
+    os.remove(ruta + "-t.exr")
+    color, alfa = np.maximum(x[..., :3], 0), np.clip(x[..., 3], 0, 1)
+    if mueve:
+        color, alfa = telefonos.alisar(color, alfa)
+    juntar_entero(color, alfa, np.ones_like(alfa), ruta + ".webp")
+
+
+# ---------- los envases, girando ----------
+def vueltas(a):
+    """Una vuelta entera en 24 imágenes. La primera es la que se ve dentro de la caja; con eso el video lo hace saltar y girar a gusto."""
+    s = sala(a.ancho, a.muestras, round(a.ancho * 1.3))
+    estudio()
+    for o in [o for o in s.objects if o.name.startswith("pared") or o.type == "CAMERA"]:
+        bpy.data.objects.remove(o)
+    hace, _, _, _, hondo, (w, h, _) = ENVASES[a.envase]
+    k = min(2.02 / h, 1.66 / math.hypot(w, 2 * hondo))  # El más grande que cabe entero también cuando pasa de lado.
+    cam = camara_foto((0, 0, 0), 9.0, 2.5, 7.0, 160, f=0)
+    eje = grupo()
+    todo = grupo((0, 0, -h * k / 2), eje)
+    todo.scale = [k] * 3
+    hace(todo)
+    s.render.film_transparent = True
+    obs = [o for o in s.objects if o.type == "MESH" and not o.get("set")]
+    for n in map(int, a.cuadros.split(",")) if a.cuadros else range(24):
+        eje.rotation_euler = (0, 0, G(-9 + 15 * n))
+        bpy.context.view_layer.update()
+        recorte(s, cam, obs, 0, os.path.join(SALIDA, f"{a.envase}-gira-{n:02d}"), a.muestras, False)
+        print("cuadro", a.envase, n, flush=True)
+
+
+# ---------- el botón ----------
+def boton(a):
+    """Un pulsador de emergencia, pero verde: se hunde en seis cuadros."""
+    import telefonos as tf
+
+    s = sala(a.ancho, a.muestras, a.ancho)
+    sol((-3.4, -4.6, 5.4), 1.16, 1.4)
+    cielo(0.30, 0.42)
+    carton((-4.5, -4, 6), (0, 0, 0), 2.4, 5, 2.4)
+    carton((5, -3, 3), (0, 0, 0), 1.0, 5, 1.0)
+    cam = camara_foto((0, -0.35, 0), 9.0, 9, 7.0, 140, f=0)
+    g = grupo()
+    cilindro(1.0, 0.22, metal("#d4d8df", 0.24, "acero-boton"), g, (0, -0.11, 0), bisel=0.05)
+    toro(0.80, 0.075, metal("#9aa1ad", 0.2, "aro"), g, (0, -0.24, 0), (math.pi / 2, 0, 0))
+    cilindro(0.62, 0.36, material("vastago", "#20242e", 0.4), g, (0, -0.30, 0), bisel=0.02)
+    hongo = grupo((0, 0, 0), g)
+    verde = plastico("#16c46a", 0.16, 0.9, 0.05, "verde-boton", poro=0)
+    perfil = [(0.0, 0.34), (0.20, 0.335), (0.42, 0.31), (0.60, 0.26), (0.72, 0.19), (0.785, 0.10), (0.79, 0.03), (0.77, -0.02), (0.70, -0.045), (0.0, -0.05)]
+    from scipy.interpolate import PchipInterpolator  # noqa: F401
+
+    t = tf.torno(perfil, verde, hongo, (0, 0, 0), 128)
+    t.rotation_euler = (math.pi / 2, 0, 0)
+    blanco = plastico("#ffffff", 0.28, 0.4, 0, "blanco-boton", poro=0)
+    extruir(icono("chat", 0.74), 0.05, 0.012, blanco, hongo, (0, -0.325, 0.02))
+    s.render.film_transparent = True
+    obs = [o for o in s.objects if o.type == "MESH" and not o.get("set")]
+    for n, sale in enumerate((0.42, 0.38, 0.27, 0.17, 0.13, 0.20)):
+        hongo.location = (0, -0.28 - sale, 0)
+        bpy.context.view_layer.update()
+        recorte(s, cam, obs, 0, os.path.join(SALIDA, f"boton-{n}"), a.muestras, False)
+        print("boton", n, flush=True)
+
+
+def medidas(a):
+    """Dónde queda cada envase dentro de la caja y cuánto ocupa en su propia imagen: así el video lo saca desde el mismo lugar. Deja envases.json."""
+    abrir = lambda n: Image.open(os.path.join(SALIDA, n)).convert("RGBA")  # noqa: E731
+    sal = {}
+    vacia = abrir("gabinete-vacia.webp")
+    for e in ENVASES:
+        if not os.path.exists(os.path.join(SALIDA, f"{e}-gira-00.webp")):
+            continue
+        con = np.asarray(abrir(f"gabinete-{e}.webp").convert("RGB").resize((1300, 1920), Image.LANCZOS), np.int16)
+        sin = np.asarray(vacia.convert("RGB").resize((1300, 1920), Image.LANCZOS), np.int16)
+        q = json.load(open(os.path.join(SALIDA, "gabinete.json")))["ventana"]
+        # Lo que cambió mucho dentro de la ventana es el envase; su sombra y su reflejo cambian poco.
+        cambia = np.abs(con - sin).max(-1) > 70
+        cambia[: int(q[0][1] * 1920) + 12] = False
+        filas, cols = np.flatnonzero(cambia.sum(1) > 60), np.flatnonzero(cambia.sum(0) > 60)
+        x0, y0, x1, y1 = abrir(f"{e}-gira-00.webp").split()[3].point(lambda v: 255 * (v > 128)).getbbox()
+        sal[e] = {"caja": {"x": round(float(cols[0] + cols[-1]) / 2, 1), "piso": float(filas[-1]), "alto": float(filas[-1] - filas[0])}, "solo": {"x": (x0 + x1) / 2, "piso": y1, "alto": y1 - y0, "ancho": x1 - x0}}
+    json.dump(sal, open(os.path.join(SALIDA, "envases.json"), "w"))
+    print(json.dumps(sal, indent=1))
+
+
+def tornillo(a):
+    s = sala(160, a.muestras, 160)
+    sol((-3.4, -4.6, 5.4), 1.16, 1.4)
+    cielo(0.30, 0.42)
+    carton((-4.5, -4, 6), (0, 0, 0), 2.4, 5, 2.4)
+    cam = camara_foto((0, 0, 0), 9.0, 2.5, 7.0, 1250, f=0)
+    acero = metal("#cfd4dc", 0.22, "acero-tornillo")
+    cruz = unary_union([redondo(0.105, 0.022, 0.006), redondo(0.022, 0.105, 0.006)])
+    extruir(Point(0, 0).buffer(0.082, 48).difference(cruz), 0.05, 0.02, acero, None, (0, -0.02, 0), (0, G(24), 0), resolucion=6)
+    cilindro(0.075, 0.02, metal("#4a4f5a", 0.5, "fondo-tornillo"), None, (0, -0.005, 0), bisel=0.004)
+    s.render.film_transparent = True
+    recorte(s, cam, [o for o in s.objects if o.type == "MESH" and not o.get("set")], 0, os.path.join(SALIDA, "tornillo"), a.muestras, False)
+
+
 if __name__ == "__main__":
-    a = argumentos(que="gabinete", envase="web", ancho=1950, muestras=64, artes="", salida=".", cuadros="")
+    a = argumentos(que="gabinete", envase="web", ancho=1950, muestras=64, artes="", salida=".", cuadros="", color="amarillo")
     taller.ARTES, SALIDA = a.artes, os.path.abspath(a.salida)
     telefonos.SALIDA = SALIDA
     os.makedirs(SALIDA, exist_ok=True)
-    {"gabinete": gabinete, "astillas": astillas, "martillo": martillo}[a.que](a)
+    {"gabinete": gabinete, "astillas": astillas, "martillo": martillo, "vueltas": vueltas, "boton": boton, "tornillo": tornillo, "medidas": medidas}[a.que](a)

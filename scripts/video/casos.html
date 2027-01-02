@@ -1,0 +1,503 @@
+<!doctype html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8" />
+<title>En caso de…</title>
+<link rel="stylesheet" href="/scripts/video/estilo.css" />
+<link rel="stylesheet" href="/scripts/video/casos.css" />
+</head>
+<body>
+<svg id="tintes" width="0" height="0" style="position: absolute">
+  <filter id="estela" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="0 0" edgeMode="duplicate" /></filter>
+</svg>
+<div id="lente"><div id="mundo"><div id="pintura"></div><canvas id="relieve"></canvas><div id="cosas"></div></div></div>
+<div id="vivos"></div>
+<div id="luz"></div>
+<div id="destello"></div>
+<script type="module">
+import { acota, BLANCO, COLORES as C, el, ICONOS, letras, llega, LOGO, mezcla, muelle, NOCHE, suave, titulo, tramo } from "/scripts/video/piezas.js";
+import { corre, entre, globo, mirada, Persona, Placa, POSES, Precio, pulso, tiembla, ver } from "/scripts/video/senales.js";
+
+await letras(); // Los títulos se miden al armarlos.
+const json = (r) => fetch(r).then((x) => x.json());
+const CASO = new URLSearchParams(location.search).get("caso") ?? "web";
+const { caso } = await import(`/scripts/video/casos/${CASO}.js`);
+const [GUION, T, G, F, E] = await Promise.all([json("/data/guion-casos.json").then((g) => g.casos[CASO]), json("/tiempos.json"), json("/3d/gabinete.json"), json("/3d/fono.json"), json("/3d/envases.json")]);
+const de = Object.fromEntries(T.escenas.map((e) => [e.escena, e]));
+const [D, P, Q, FIN] = [de.es.desde, de.precio.desde, de.dudas.desde, T.cuadros]; // El golpe, los precios, el cierre y el final.
+const [lente, mundo, pintura, relieve, cosas, vivos, destello] = ["lente", "mundo", "pintura", "relieve", "cosas", "vivos", "destello"].map((i) => document.getElementById(i));
+const golpes = [];
+const suena = (n, tipo, extra = {}) => golpes.push({ n: Math.round(n * 10) / 10, tipo, ...extra });
+const lineal = (x) => x;
+const dos = (n) => String(n).padStart(2, "0");
+document.body.style.cssText += `--muro:${caso.antes?.muro ?? caso.muro};--zocalo:${caso.antes?.zocalo ?? caso.zocalo};--riel:${caso.riel};--riel-tinta:${caso.rielTinta}`;
+
+// ---------- imágenes: se cargan cuando hacen falta y se sueltan las más viejas ----------
+const guardadas = new Map();
+function imagen(ruta) {
+  let p = guardadas.get(ruta);
+  if (p) guardadas.delete(ruta);
+  else p = fetch(ruta).then((r) => (r.ok ? r.blob() : Promise.reject(new Error(`falta ${ruta}`)))).then((b) => createImageBitmap(b));
+  guardadas.set(ruta, p);
+  if (guardadas.size > 44) {
+    const [vieja, v] = guardadas.entries().next().value;
+    guardadas.delete(vieja);
+    v.then((b) => b.close());
+  }
+  return p;
+}
+const lienzo = (padre, ancho, alto, estilo = {}) => {
+  const c = Object.assign(document.createElement("canvas"), { width: ancho, height: alto });
+  Object.assign(c.style, estilo);
+  padre.append(c);
+  return c;
+};
+/** Deja en un lienzo una imagen, si no estaba ya. Con `null`, lo esconde. */
+async function calcar(c, ruta) {
+  ver(c, ruta);
+  if (!ruta || c.dataset.de === ruta) return;
+  const im = await imagen(ruta), x = c.getContext("2d");
+  if (c.width !== im.width || c.height !== im.height) Object.assign(c, { width: im.width, height: im.height });
+  else x.clearRect(0, 0, c.width, c.height);
+  x.drawImage(im, 0, 0);
+  c.dataset.de = ruta;
+}
+/** La matriz que lleva un rectángulo de w × h a cuatro esquinas cualquiera. */
+function homografia(w, h, [[x0, y0], [x1, y1], [x2, y2], [x3, y3]]) {
+  const dx1 = x1 - x2, dx2 = x3 - x2, sx = x0 - x1 + x2 - x3, dy1 = y1 - y2, dy2 = y3 - y2, sy = y0 - y1 + y2 - y3;
+  const d = dx1 * dy2 - dx2 * dy1, g = (sx * dy2 - dx2 * sy) / d, k = (dx1 * sy - sx * dy1) / d;
+  return `matrix3d(${[(x1 - x0 + g * x1) / w, (y1 - y0 + g * y1) / w, 0, g / w, (x3 - x0 + k * x3) / h, (y3 - y0 + k * y3) / h, 0, k / h, 0, 0, 1, 0, x0, y0, 0, 1].map((v) => v.toFixed(10)).join(",")})`;
+}
+const enFoto = (q) => q.map(([x, y]) => [x * 1300, y * 1920]);
+
+// ---------- el recorrido ----------
+const S = caso.sentido ?? 1;
+/** El centro de cada parada: la 0 es la caja de emergencia; la 1, el nombre del servicio; la última, la caja del cierre. */
+const X = (i) => 540 + S * 1320 * i;
+const ULTIMA = caso.paradas.length + 3, PRECIOS = ULTIMA - 1;
+const palabras = (escena) => de[escena].palabras.map((p) => p.en);
+/** Dónde se detiene la cámara: cuándo llega y cuándo se va. Entre una parada y otra viaja. */
+const tomas = [
+  { x: X(1), y: 960, s: 1, llega: D + 20 },
+  ...caso.paradas.map((p, i) => ({ x: X(i + 2), y: 960, s: 1, ...p, llega: D + p.llega })),
+  { x: X(PRECIOS), y: 950, s: 1, llega: P + 5, ...caso.tomaPrecio },
+  { x: X(ULTIMA), y: 960, s: 1, llega: Q + 7 },
+];
+tomas.forEach((t, i) => (t.sale = (tomas[i + 1]?.llega ?? FIN + 99) - (tomas[i + 1]?.viaje ?? 13)));
+/** De una toma a la siguiente, acercándose derecho hacia donde llega. */
+function entreTomas(A, B, t) {
+  const s = A.s * (B.s / A.s) ** t, q = Math.abs(B.s / A.s - 1) < 0.01 ? t : (1 / A.s - 1 / s) / (1 / A.s - 1 / B.s);
+  return { s, x: mezcla(A.x, B.x, q), y: mezcla(A.y, B.y, q) };
+}
+function viajeCaja(n) {
+  const puntos = [[0, { s: 1, x: 540, y: 962 }], [D - 19, { s: 1.045, x: 540, y: 948 }, lineal], [D - 5, { s: 1.27, x: 548, y: 1206 }], [D + 6, { s: 1.33, x: 552, y: 1222 }, lineal], [D + 400, { s: 1.33, x: 552, y: 1222 }]];
+  const i = Math.max(1, puntos.findIndex(([m]) => m > n)), [a, A] = puntos[i - 1], [b, B, como = suave] = puntos[i];
+  return entreTomas(A, B, como(tramo(n, a, b)));
+}
+const ARRANCA = D + 5;
+const sacudidas = [[D, 30, 3.2]];
+const sacude = (n, fuerza = 8, vida = 2.4) => sacudidas.push([n, fuerza, vida]);
+const quieta = (t, n) => ({ x: t.x, y: t.y, s: t.s * (1 + 0.00055 * (n - t.llega)) });
+function camara(n) {
+  let c, va = 0, paso = 0;
+  if (n <= ARRANCA) c = viajeCaja(n);
+  else {
+    let i = tomas.findIndex((t) => n < t.llega);
+    if (i < 0) i = tomas.length;
+    const antes = tomas[i - 1], sigue = tomas[i], sale = antes?.sale ?? ARRANCA;
+    const A = antes ? quieta(antes, Math.min(n, sale)) : viajeCaja(sale);
+    if (!sigue || n <= sale) c = quieta(antes, n);
+    else {
+      const t = suave(tramo(n, sale, sigue.llega));
+      c = entreTomas(A, quieta(sigue, sigue.llega), t);
+      // A medio camino se aleja, se ladea y vuelve.
+      va = Math.sin(Math.PI * t);
+      paso = (sigue.gira ?? 2.4) * (i % 2 ? 1 : -1);
+      c.s *= 1 - (sigue.aleja ?? 0.2) * va;
+    }
+  }
+  const tembleque = sacudidas.reduce(([a, b], [m, f, v], i) => [a + f * tiembla(n, m, v, 2.5 + i * 0.1), b + f * tiembla(n, m, v, 3.1)], [0, 0]);
+  return { ...c, x: c.x + tembleque[0] / c.s, y: c.y + tembleque[1] / c.s, gira: paso * va + 0.25 * Math.sin(n / 47), lado: -S * 9 * va + 0.9 * Math.sin(n / 38 + 1), sube: 2.5 * va * (paso > 0 ? 1 : -1) + 0.6 * Math.sin(n / 53) };
+}
+const M = 300; // Lo que sobra alrededor de la pantalla, para que el barrido no se coma los bordes.
+const matriz = (c, m) => `translate(${540 + m}px,${960 + m}px) perspective(2300px) rotateX(${c.sube}deg) rotateY(${c.lado}deg) rotate(${c.gira}deg) scale3d(${c.s},${c.s},${c.s}) translate3d(${-c.x}px,${-c.y}px,0)`;
+const estela = document.querySelector("#estela feGaussianBlur"), muro = await imagen("/3d/muro.webp"), TALLA = devicePixelRatio, LADRILLO = 0.94;
+guardadas.delete("/3d/muro.webp");
+/** El relieve de los ladrillos: solo se dibuja el pedazo de muro que se está mirando. */
+function pintarRelieve(c) {
+  const [w, h] = [1080 + 2 * M, 1920 + 2 * M], k = TALLA * c.s, x = relieve.getContext("2d");
+  const [cw, ch] = [Math.round(w * TALLA), Math.round(h * TALLA)];
+  if (relieve.width !== cw) Object.assign(relieve, { width: cw, height: ch });
+  const x0 = c.x - w / 2 / c.s, y0 = c.y - h / 2 / c.s, [mw, mh] = [muro.width * LADRILLO, muro.height * LADRILLO];
+  relieve.style.transform = `translate3d(${x0}px,${y0}px,.5px) scale(${1 / k})`;
+  x.setTransform(1, 0, 0, 1, 0, 0);
+  x.clearRect(0, 0, cw, ch);
+  x.setTransform(k, 0, 0, k, -x0 * k, -y0 * k);
+  for (let i = Math.floor(x0 / mw); i * mw < x0 + w / c.s; i++) for (let j = Math.floor(y0 / mh); j * mh < y0 + h / c.s; j++) x.drawImage(muro, i * mw, j * mh, mw + 0.5, mh + 0.5);
+}
+function poner(n, c = camara(n)) {
+  const a = camara(n - 0.5), b = camara(n + 0.5);
+  Object.assign(mirada, c);
+  mundo.style.transform = matriz(c, M);
+  vivos.style.transform = matriz(c, 0);
+  const [vx, vy] = [Math.abs(b.x - a.x) * c.s, Math.abs(b.y - a.y) * c.s].map((v) => Math.max(0, v - 5) * 0.17);
+  estela.setAttribute("stdDeviation", `${vx.toFixed(1)} ${vy.toFixed(1)}`);
+  lente.style.filter = vx + vy > 0.7 ? "url(#estela)" : "";
+  pintarRelieve(c);
+  return c;
+}
+/** ¿Se alcanza a ver lo que hay alrededor de x? */
+const alaVista = (c, x, medio = 760) => Math.abs(x - c.x) < medio + 540 / c.s + 120;
+
+// ---------- lo pintado en el muro y el riel ----------
+let pintarMuro = null;
+{
+  const [a, b] = [Math.min(X(0), X(ULTIMA)) - 1800, Math.max(X(0), X(ULTIMA)) + 1800];
+  Object.assign(el("zocalo", "", pintura).style, { left: `${a}px`, width: `${b - a}px` });
+  if (caso.antes) {
+    // El muro parte apagado: el golpe lo inunda de color desde donde pega el martillo.
+    const nuevo = el("pintado", "", pintura), [gx, gy] = [X(0) - 650 + G.golpe[0] * 1300, G.golpe[1] * 1920];
+    Object.assign(nuevo.style, { left: `${a}px`, width: `${b - a}px`, top: "-1500px", height: "5400px", background: `linear-gradient(${caso.muro} 3010px, ${caso.zocalo} 3010px)` });
+    pintarMuro = (n) => {
+      const f = n - D;
+      ver(nuevo, f > 0);
+      nuevo.style.clipPath = f < 26 ? `circle(${150 * Math.max(0, f) ** 1.55}px at ${gx - a}px ${gy + 1500}px)` : "";
+    };
+  }
+}
+const flecha = (d, margen) => `<svg viewBox="0 0 60 40" width="78" height="52" style="vertical-align:-5px;margin-${margen}:22px"><path fill="currentColor" d="${d}"/></svg>`;
+const rotulo = S > 0 ? `${caso.nombre}${flecha("M0 14h32V0l28 20-28 20V26H0z", "left")}` : `${flecha("M60 14H28V0L0 20l28 20V26h32z", "right")}${caso.nombre}`;
+const rieles = [];
+let estira = 92, paso = 660; // El nombre se angosta lo justo para repetirse dos veces por tramo sin quedar cortado; los cortos, cuatro.
+for (let i = 0; i < ULTIMA; i++) {
+  // Un tramo por parada, del centro de una al de la siguiente. Empieza y termina en las cajas.
+  let [a, b] = [Math.min(X(i), X(i + 1)), Math.max(X(i), X(i + 1))];
+  if (i === 0) S > 0 ? (a += 452) : (b -= 452);
+  if (i === ULTIMA - 1) S > 0 ? (b -= 462) : (a += 462);
+  const s = el("riel__sombra", "", cosas), r = el("riel", "", cosas), x0 = Math.min(X(i), X(i + 1));
+  for (const e of [s, r]) Object.assign(e.style, { left: `${a}px`, width: `${b - a}px` });
+  if (i && i < ULTIMA - 1) r.style.borderRadius = s.style.borderRadius = "0";
+  for (let x = x0 + 56; x < b; x += paso) {
+    const s_ = document.createElement("span");
+    s_.innerHTML = rotulo;
+    Object.assign(s_.style, { left: `${x - a}px`, fontStretch: `${estira}%` });
+    r.append(s_);
+    while (s_.offsetWidth > 585 && estira > 50) s_.style.fontStretch = `${--estira}%`;
+    if (s_.offsetWidth < 400) paso = 440;
+  }
+  rieles.push({ s, r, x: (a + b) / 2 });
+}
+const PISO = 1452; // Donde se pisa: el canto de arriba del riel.
+
+// ---------- la caja de emergencia ----------
+/** El aviso de la caja: el encabezado, las líneas grandes y la banda roja de abajo. */
+function aviso(padre, esquinas, { arriba, lineas, banda, marca }) {
+  const a = el("aviso", "", padre);
+  a.style.transform = homografia(1320, 930, esquinas);
+  const cab = titulo(a, [arriba], { x: 130, y: marca ? 126 : 62, ancho: marca ? 1060 : 860, alto: marca ? 150 : 138, tope: 130 });
+  cab.t.style.left = `${660 - cab.t.offsetWidth / 2}px`;
+  cab.t.style.color = C.rojo;
+  if (marca) {
+    const m = el("aviso__marca", `${LOGO}<span><b>aurora</b>studios</span>`, a);
+    Object.assign(m.style, { top: "44px", fontSize: "62px", color: NOCHE });
+    m.firstChild.style.width = m.firstChild.style.height = "76px";
+    m.style.left = `${660 - m.offsetWidth / 2}px`;
+  }
+  const b = el("aviso__banda", banda, a);
+  Object.assign(b.style, { bottom: "56px", height: "178px", fontSize: "132px" });
+  const y0 = cab.fin + (marca ? 4 : 14), y1 = 930 - 56 - 178 - 18, alto = (y1 - y0) / lineas.length;
+  const t = titulo(a, lineas, { x: 74, y: y0, ancho: 1172, alto: Math.min(alto / 0.94, lineas.length > 1 ? 300 : 330), tope: 132, tallas: lineas.length < 3 ? lineas.map((l) => (l.length > 13 ? 0.85 : 1)) : [] }); // Las líneas largas, más bajas: así la letra no queda tan angosta.
+  t.t.style.top = `${y0 + (y1 - y0 - t.t.offsetHeight) / 2 - 2}px`;
+  t.lineas.forEach((l) => (l.style.marginLeft = `${(1172 - l.offsetWidth) / 2}px`));
+  const q = b.querySelector("b");
+  for (let v = 140; v > 50 && q; v--) { q.style.fontStretch = `${v}%`; if (q.offsetWidth <= 1196 - (b.children.length - 1) * 150 - 70) break; }
+  return { a, cab, t, b, palabras: [...cab.palabras, ...t.palabras] };
+}
+/** Un gabinete con su aviso y el brillo de su vidrio. `x` es el centro. */
+function caja(x, datos, textos) {
+  const g = el("gabinete", "", cosas), i0 = x - 650;
+  g.style.left = `${i0}px`;
+  const foto = lienzo(g, 10, 10), av = aviso(g, enFoto(datos.letrero), textos);
+  const faro = el("faro"), halo = el("halo");
+  cosas.insertBefore(faro, g);
+  cosas.append(halo);
+  const [bx, by] = [i0 + datos.baliza[0] * 1300, datos.baliza[1] * 1920];
+  for (const e of [faro, halo]) Object.assign(e.style, { left: `${bx}px`, top: `${by}px` });
+  const vidrio = el("encima", "", g);
+  Object.assign(vidrio.style, { width: "1000px", height: "900px", transform: homografia(1000, 900, enFoto(datos.ventana)), overflow: "hidden", borderRadius: "40px" });
+  const reflejo = el("", "", vidrio);
+  Object.assign(reflejo.style, { position: "absolute", inset: "-20% -60%", background: "linear-gradient(114deg, transparent 30%, rgb(255 255 255 / .34) 30.3%, rgb(255 255 255 / .16) 41%, transparent 41.3%, transparent 44%, rgb(255 255 255 / .22) 44.3%, rgb(255 255 255 / .14) 48%, transparent 48.3%)" });
+  return {
+    g, x, av, vidrio,
+    async pinta(n, ruta, { luz = 1, conVidrio = true, corre: va = 0, tiembla: t = 0 } = {}) {
+      await calcar(foto, ruta);
+      g.style.transform = t ? `translate(${3 * t}px,0) rotate(${0.35 * t}deg)` : "";
+      faro.style.background = `conic-gradient(from ${n * 10.5 - 14}deg, ${[0, 180].map((g) => `transparent ${g}deg, rgb(255 226 150 / ${0.3 * luz}) ${g + 9}deg, rgb(255 226 150 / ${0.58 * luz}) ${g + 18}deg, rgb(255 206 90 / ${0.3 * luz}) ${g + 34}deg, transparent ${g + 64}deg`).join(", ")}, transparent 360deg)`;
+      const late = 0.55 + 0.45 * Math.cos((n * 10.5 - 90) * 2 * (Math.PI / 180));
+      halo.style.opacity = luz * (0.3 + 0.7 * late);
+      halo.style.transform = `scale(${0.8 + 0.35 * late})`;
+      ver(vidrio, conVidrio);
+      reflejo.style.transform = `translateX(${va}px)`;
+    },
+    si(s) { for (const e of [g, faro, halo]) ver(e, s); },
+  };
+}
+const MAZO = `<svg viewBox="0 0 100 100" width="120" height="120" fill="currentColor"><path d="M12 22h34l8 6h20c9 0 15 7 16 15L74 40H54l-8 6H12c-4 0-6-2-6-6V28c0-4 2-6 6-6zM26 52h12l4 44H22z"/></svg>`;
+const primera = caja(X(0), G, { arriba: "En caso de", lineas: GUION.letrero, banda: `${MAZO}<b>Rompe el vidrio</b>` });
+const final = caja(X(ULTIMA), F, { arriba: "En caso de dudas,", lineas: ["escríbenos"], banda: `${ICONOS.whatsapp.replace("<svg", '<svg width="126" height="126"')}<b>+56 9 2099 9516</b>`, marca: true });
+
+// ---------- el golpe ----------
+const mazo = lienzo(vivos, 10, 10, { left: `${X(0) - 650}px`, top: "0", width: "1300px", height: "1920px" });
+const astillas = lienzo(vivos, 10, 10, { left: `${X(0) - 650}px`, top: "0", width: "1300px", height: "1920px" });
+/** Entra, toma vuelo, se queda un instante arriba, y cae justo en el cuadro D. */
+function cualMazo(n) {
+  const f = n - D;
+  if (f < -18 || f > 8) return null;
+  return f < -13 ? f + 18 : f < -2 ? 4 : f + 7;
+}
+// Las astillas que se van fuera de la foto se desvanecen, para que no se note dónde termina.
+astillas.style.maskImage = "linear-gradient(90deg, transparent, #000 13%, #000 87%, transparent), linear-gradient(#000 86%, transparent)";
+astillas.style.maskComposite = "intersect";
+suena(D - 18, "vuelo", { suave: true });
+suena(D - 3, "vuelo");
+suena(D, "vidrio");
+async function pintarGolpe(n) {
+  const m = cualMazo(n), f = n - D;
+  await calcar(mazo, m === null ? null : `/3d/martillo-${caso.martillo}-${dos(m)}.webp`);
+  const arriba = tramo(f, -13, -4);
+  mazo.style.transform = m === 4 ? `translate(${14 * arriba}px,${-20 * arriba}px) rotate(${1.6 * arriba + 0.5 * Math.sin(n * 1.7) * arriba}deg)` : "";
+  await calcar(astillas, f >= 0 && f < 22 ? `/3d/astillas-${dos(f)}.webp` : null);
+  destello.style.opacity = f >= 0 ? 0.42 * Math.exp(-f / 1.1) : 0;
+}
+
+// ---------- el nombre y el envase ----------
+const nombre = titulo(pintura, caso.titulo, { x: X(1) - 470, y: 262, ancho: 940, alto: caso.altoTitulo ?? 330, tope: 132 });
+nombre.t.style.color = caso.tituloColor;
+const dichoNombre = nombre.palabras.map((_, i) => palabras("es")[Math.min(i, caso.palabrasTitulo - 1)]);
+nombre.palabras.forEach((_, i) => suena(dichoNombre[i] - 4, "brocha", { i }));
+const envase = lienzo(vivos, 1000, 1300, { position: "absolute", left: "0", top: "0", width: "1000px", height: "1300px", transformOrigin: "0 0" });
+const env = E[CASO], CAE = D + 25; // Cuándo toca el riel.
+suena(D + 5, "salto");
+suena(CAE, "cae", { id: CASO });
+/** El envase sale de la caja girando, pasa junto a la cámara y cae parado frente a su nombre. */
+async function pintarEnvase(n) {
+  const f = n - D - 3, si = f >= 0 && n < tomas[1].llega + 4;
+  ver(envase, si);
+  if (!si) return;
+  const t = tramo(n, D + 3, CAE), va = 1 - (1 - t) ** 1.7;
+  const k0 = env.caja.alto / env.solo.alto, k1 = (caso.altoEnvase ?? 570) / env.solo.alto;
+  const x = mezcla(X(0) - 650 + env.caja.x, X(1) + S * (caso.envaseX ?? 150), suave(tramo(n, D + 4, CAE - 1))), y = mezcla(env.caja.piso, PISO + 2, va) - 400 * Math.sin(Math.PI * t) ** 0.9;
+  const k = mezcla(k0, k1, t) * (1 + 0.62 * Math.sin(Math.PI * t) ** 1.2);
+  const pisa = n >= CAE ? 0.16 * Math.exp(-(n - CAE) / 2.6) * Math.cos((n - CAE) * 1.25) : 0;
+  // Los envases giran dos veces; el que es una tarjeta plana solo se mece y rueda de canto, para no mostrar el revés.
+  const vueltas = Math.round(S * (caso.naipe ? 4.4 * Math.sin(Math.PI * 3 * t) * (1 - t) ** 0.6 : 48 * (1 - (1 - t) ** 1.9))), cual = ((vueltas % 24) + 24) % 24;
+  await calcar(envase, `/3d/${CASO}-gira-${dos(cual)}.webp`);
+  ver(envase, true);
+  const gira = n < CAE ? (caso.naipe ? 360 * (1 - (1 - t) ** 1.7) : 13 * Math.sin(Math.PI * 2 * t) * (1 - t)) * S : 0, eje = caso.naipe ? env.solo.alto / 2 : 0;
+  envase.style.transform = `translate(${x}px,${y - eje * k * (1 - pisa)}px) rotate(${gira}deg) scale(${k * (1 + pisa * 0.7)},${k * (1 - pisa)}) translate(${-env.solo.x}px,${eje - env.solo.piso}px)`;
+  const alto = 30 + 190 * Math.sin(Math.PI * t);
+  envase.style.filter = `drop-shadow(${alto * 0.74 / k}px ${alto * 0.8 / k}px ${(8 + alto * 0.1) / k}px rgb(0 0 16 / ${0.46 - 0.2 * Math.sin(Math.PI * t)}))`;
+}
+function pintarNombre(n) {
+  nombre.palabras.forEach((p, i) => {
+    const t = tramo(n, dichoNombre[i] - 5, dichoNombre[i] + 4);
+    p.style.clipPath = t < 1 ? `polygon(-5% -20%, ${t * 112 - 4}% -20%, ${t * 112 - 9}% 30%, ${t * 112 - 3}% 62%, ${t * 112 - 8}% 120%, -5% 120%)` : "";
+  });
+}
+
+// ---------- la persona ----------
+const escenario = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+Object.assign(escenario.style, { position: "absolute", left: "0", top: "0", width: "10px", height: "10px", overflow: "visible", filter: "drop-shadow(13px 20px 5px rgb(0 0 16 / .36))" });
+vivos.append(escenario);
+const K = 1.95; // Su tamaño: unos 390 píxeles de alto.
+const respira = (pose) => (f) => entre(pose, { ...pose, tor: pose.tor + 1.5, h1: pose.h1 - 4, h2: pose.h2 + 4 }, 0.5 + 0.5 * Math.sin(f / 7));
+const actores = [];
+/** Alguien que actúa: la persona o un robot. Cada tramo de lo que hace dice en qué postura y lugar está en cada cuadro. */
+function actor(opciones = {}, { paso = "paso" } = {}) {
+  const persona = new Persona(escenario, { orla: 5.5, ...opciones }), hace = [];
+  let manos = null; // Dónde quedaron sus manos en este cuadro, para lo que lleve en ellas.
+  const yo = {
+    persona,
+    /** Corre de A a B, a la par de la cámara. */
+    corre(a, b, [x0, y0], [x1, y1], { k = K, k1 = k, como = suave, ritmo = 0.78, con = (p) => p } = {}) {
+      hace.push({ a, f: (n) => { const t = como(tramo(n, a, b)); return { pose: con(corre((n - a) * ritmo)), x: mezcla(x0, x1, t), y: mezcla(y0, y1, t), k: mezcla(k, k1, t), espejo: x1 < x0 }; } });
+      for (let n = a + 2; n < b; n += 4) suena(n, paso, { suave: true });
+    },
+    /** Salta en arco. */
+    salta(a, b, [x0, y0], [x1, y1], { alto = 260, k = K, k1 = k, pose = POSES.salta, gira = 0, con = (p) => p } = {}) {
+      hace.push({ a, f: (n) => { const t = tramo(n, a, b); return { pose: con(pose), x: mezcla(x0, x1, t), y: mezcla(y0, y1, t) - 4 * alto * t * (1 - t), k: mezcla(k, k1, t), espejo: x1 < x0, gira: gira * t * (x1 < x0 ? -1 : 1) }; } });
+      suena(a, "brinco");
+    },
+    /** Se queda en un lugar. `pose` puede cambiar con el cuadro. */
+    queda(a, [x, y], pose, { k = K, espejo = false, ...mas } = {}) {
+      hace.push({ a, f: (n) => { const p = typeof pose === "function" ? pose(n - a, n) : pose; return { x, y, k, espejo, ...mas, ...(p.pose ? p : { pose: p }) }; } });
+    },
+    /** De una parada a la siguiente: baja al riel, corre a la par de la cámara y salta a su nuevo lugar. Cada lugar es [x, y, tamaño]. */
+    va(a, b, [xa, ya, ka = K], [xb, yb, kb = K], { largo = 250, con } = {}) {
+      const [sube, baja] = [ya !== PISO, yb !== PISO], x0 = xa + S * (sube ? largo : 0), x1 = xb - S * (baja ? largo : 0), [m0, m1] = [a + (sube ? 6 : 0), b - (baja ? 7 : 0)];
+      if (sube) yo.salta(a, m0, [xa, ya], [x0, PISO], { alto: 60, k: ka, k1: K, con });
+      yo.corre(m0, m1, [x0, PISO], [x1, PISO], { k: sube ? K : ka, k1: baja ? K : kb, con });
+      if (baja) yo.salta(m1, b, [x1, PISO], [xb, yb], { alto: 150, k1: kb, con });
+    },
+    /** Una función que lo dice todo. */
+    hace: (a, f) => hace.push({ a, f }),
+    fuera: (a) => hace.push({ a, f: () => ({ si: false }) }),
+    manos: () => manos,
+    ordena: () => hace.sort((a, b) => a.a - b.a),
+    pinta(n) {
+      let i = hace.length - 1;
+      while (i && hace[i].a > n) i--;
+      const h = hace[i].f(n);
+      if (h.si === false) return void ((persona.g.style.display = "none"), (manos = null));
+      // Al cambiar lo que hace, pasa de una postura a la otra en unos cuadros.
+      const t = (n - hace[i].a + 1) / 4, previa = t < 1 && i ? hace[i - 1].f(hace[i].a) : null;
+      const llena = (p) => ({ alza: 0, ...p, suelta: undefined });
+      const pose = previa?.pose ? entre(llena(previa.pose), llena(h.pose), suave(acota(t))) : h.pose;
+      manos = { ...persona.pon(pose, h), ...h };
+    },
+  };
+  yo.fuera(0);
+  actores.push(yo);
+  return yo;
+}
+const gente = actor();
+{
+  // Espera encerrada junto al envase: se asoma, golpea el vidrio para que la dejen salir, y se cubre cuando viene el martillo.
+  const lado = caso.ladoCaja ?? 1, x = X(0) + lado * 318, y = 1664, K0 = 1.16, toca = [0, 1, 2, 3, 4, 5, 6].map((i) => D - 84 + i * 12).filter((n) => n > 22 && n < D - 16);
+  gente.hace(13, (n) => {
+    const entra = muelle(n - 13, 2.2, 0.6), golpe = Math.max(...toca.map((m) => pulso(n, m, 3.4)), 0), turno = Math.floor((n - (D - 84)) / 12) % 2, susto = suave(tramo(n, D - 14, D - 8));
+    const pide = { ...POSES.hola, tor: 2 * Math.sin(n / 5), h1: turno ? -150 : -120 - 26 * golpe, c1: turno ? 20 : 60 - 50 * golpe, h2: turno ? 120 + 26 * golpe : 150, c2: turno ? -60 + 50 * golpe : -20, p1: -12, p2: 12 };
+    return { pose: entre(pide, { ...POSES.cansa, tor: 20, h1: 120, c1: 60, h2: 130, c2: 70, p1: -16, r1: 34, p2: 40, r2: 70 }, susto), x: x + lado * 230 * (1 - entra), y, k: K0 };
+  });
+  toca.forEach((n, i) => suena(n, "toca", { i }));
+  // Sale por la ventana, detrás del envase, y corre hasta el nombre.
+  gente.salta(D + 7, D + 13, [X(0) + S * 140, 1640], [X(0) + S * 720, PISO], { alto: 190, k: 1.2, k1: K });
+  gente.corre(D + 13, CAE - 2, [X(0) + S * 720, PISO], [X(1) - S * 330, PISO], { como: (t) => 1 - (1 - t) ** 1.5 });
+  gente.queda(CAE - 2, [X(1) - S * 330, PISO], respira(POSES.presenta), { espejo: S < 0 });
+}
+
+// ---------- los precios ----------
+const tablas = (caso.precios ?? []).map((p, i) => {
+  const suenan = palabras("precio").slice(p.desde, p.desde + p.etiqueta.join(" ").split(" ").length), t = new Precio(cosas, { x: X(PRECIOS), y: i ? 924 : 470, w: 920, h: 410, cuelga: i > 0, cuando: p.desde === undefined ? [] : suenan, ...p }), dicho = de.precio.palabras[p.dicho].en, cae = i ? P + p.cae : P + 1;
+  suena(cae + 7, "cadena", { i });
+  suena(dicho + 8, "caja", { i });
+  sacude(cae + 8, 7);
+  return { t, dicho, cae };
+});
+
+// ---------- el cierre ----------
+const fono = el("encima", `<div style="position:absolute;inset:0;border-radius:54px;overflow:hidden;background:#efe7dd;font-family:Rubik">
+  <div style="position:absolute;inset:0 0 auto;height:176px;background:#0b6b57;color:#fff;display:flex;align-items:flex-end;gap:16px;padding:0 24px 20px"><span class="cara" style="width:84px;height:84px;flex:none">${LOGO}</span><span style="font:600 40px/1.1 Rubik;letter-spacing:-.02em">Aurora Studios<br><small class="estado" style="font:400 27px Rubik;opacity:.86">en línea</small></span></div>
+  <div class="charla" style="position:absolute;left:0;right:0;top:196px"></div></div>`, final.g);
+Object.assign(fono.style, { width: "470px", height: "1010px", transform: homografia(470, 1010, enFoto(F.pantalla)) });
+const charla = [["yo", caso.pregunta, 44], ["escribe", "", 62], ["aurora", caso.respuesta, 84]].map(([quien, texto, en]) => {
+  const b = el("", quien === "escribe" ? "<i></i><i></i><i></i>" : texto, fono.querySelector(".charla"));
+  Object.assign(b.style, { position: "absolute", width: "max-content", maxWidth: "372px", padding: quien === "escribe" ? "24px 26px" : "18px 24px 20px", font: "500 37px/1.16 Rubik", letterSpacing: "-.015em", color: NOCHE, background: quien === "yo" ? "#d6f5c6" : "#fff", borderRadius: quien === "yo" ? "26px 26px 6px 26px" : "26px 26px 26px 6px", [quien === "yo" ? "right" : "left"]: "22px", boxShadow: "0 3px 5px rgb(0 0 0 / .12)", transformOrigin: quien === "yo" ? "100% 100%" : "0 100%" });
+  b.querySelectorAll("i").forEach((i) => Object.assign(i.style, { display: "inline-block", width: "15px", height: "15px", margin: "0 5px", borderRadius: "50%", background: "#8d93a8" }));
+  suena(Q + en, "mensaje", { quien });
+  return { b, quien, en };
+});
+charla[1].b.style.top = charla[2].b.style.top = `${charla[0].b.offsetHeight + 24}px`;
+const datos = el("encima", `<div style="display:flex;flex-direction:column;align-items:center;gap:10px;color:#fff;font-family:Anybody;text-shadow:0 3px 6px rgb(0 0 20 / .55)"></div>`, final.g);
+ver(datos, false);
+const placas = [["sitio", `${LOGO}<b>aurorastudios.shop</b>`, 1400, 30], ["ig", `${ICONOS.instagram}<b>@aurorastudioscl</b>`, 1512, 37]].map(([id, html, y, en], i) => {
+  const p = new Placa(cosas, { x: X(ULTIMA), y, w: i ? 640 : 760, h: 100, color: i ? NOCHE : BLANCO, tinta: i ? BLANCO : NOCHE, r: 30, borde: 0, grosor: 16, tornillos: false });
+  p.e.style.transform = "translateZ(90px)";
+  const d = el("aviso__marca", html, p.cara);
+  Object.assign(d.style, { inset: "0", justifyContent: "center", fontFamily: "Anybody", fontSize: i ? "52px" : "58px", lineHeight: "1", fontStretch: "94%" });
+  Object.assign(d.firstChild.style, { width: i ? "56px" : "68px", height: i ? "56px" : "68px" });
+  suena(Q + en + 2, "chapa", { i });
+  return { p, en };
+});
+suena(Q + 9, "timbre");
+for (const m of [112, 136]) if (Q + m < FIN - 20) suena(Q + m, "timbre", { suave: true });
+function pintarCierre(n) {
+  const f = n - Q;
+  charla.forEach(({ b, quien, en }) => {
+    const a = muelle(f - en, 2.6, 0.58), se = quien === "escribe" ? f >= 84 : false;
+    b.style.visibility = f >= en && !se ? "visible" : "hidden";
+    b.style.transform = `scale(${Math.max(0.01, a)})`;
+    b.querySelectorAll("i").forEach((i, j) => (i.style.transform = `translateY(${-7 * Math.max(0, Math.sin(f / 2.6 - j))}px)`));
+  });
+  fono.querySelector(".estado").textContent = f >= 62 && f < 84 ? "escribiendo…" : "en línea";
+  placas.forEach(({ p, en }, i) => p.desliza(f - en, { dx: i ? 900 : -900, gira: i ? 9 : -9 }));
+  // Cada palabra salta cuando se dice, y después el número late.
+  final.av.palabras.forEach((p, i) => (p.style.transform = `scale(${1 + 0.13 * pulso(n, de.dudas.palabras[i].en, 3.2)})`));
+  final.av.b.style.transform = `scale(${1 + 0.045 * pulso(n, Q + 54, 5) + 0.022 * Math.max(0, Math.sin((f - 70) / 3.82)) * tramo(f, 70, 74)})`;
+}
+
+// ---------- todo junto ----------
+const taller = { camara, alaVista: (c, x, medio = 620) => Math.abs(x - c.x) < medio + 540 / c.s, tintes: document.getElementById("tintes"), C, CASO, D, P, Q, X, S, PISO, K, PRECIOS, ULTIMA, tomas: tomas.slice(1), cosas, vivos, pintura, escenario, gente, actor, respira, suena, sacude, imagen, calcar, lienzo, es: palabras("es"), precio: palabras("precio"), manos: gente.manos };
+const obra = await caso.monta(taller);
+if (tablas.length) {
+  // Tira de la cuerda y caen los precios; con el último, celebra.
+  const x = X(PRECIOS) - S * 290, [uno, dos_] = tablas, antes = tomas.at(-2).llega;
+  const sale = tomas.at(-2).sale;
+  gente.queda(antes - 1, [x, PISO], (f, n) => (n < dos_.cae + 2 ? entre(POSES.tira, { ...POSES.tira, tor: 14, h1: 110, h2: 118, r1: 30, r2: 44 }, Math.max(pulso(n, uno.cae + 3, 5), tramo(n, dos_.cae - 5, dos_.cae))) : n < dos_.dicho + 3 ? respira(POSES.presenta)(f) : { ...POSES.celebra, alza: 30 * Math.abs(Math.sin((n - dos_.dicho - 3) / 3.82)) }), { espejo: S < 0, k: 1.6 });
+  gente.corre(sale - 2, Q + 8, [x, PISO], [X(ULTIMA) - S * 690, PISO], { k: 1.6, k1: K });
+}
+gente.fuera(Q + 9);
+actores.forEach((a) => a.ordena());
+primera.av.palabras.forEach((_, i) => suena(de.caso.palabras[i].en, "palabra", { i }));
+suena(0, "alarma");
+final.av.palabras.forEach((_, i) => suena(de.dudas.palabras[i].en, "palabra", { i }));
+tomas.forEach((t, i) => suena((tomas[i - 1]?.sale ?? ARRANCA) + 3, "pasa", { i }));
+
+window.TOTAL = FIN;
+window.datos = { golpes: golpes.sort((a, b) => a.n - b.n), total: FIN, golpe: D, precio: P, cierre: Q };
+const VENTANA = `polygon(${G.ventana.map(([x, y]) => `${X(0) - 650 + x * 1300}px ${y * 1920}px`).join(",")})`;
+window.pintar = async (n) => {
+  const c = poner(n);
+  escenario.style.clipPath = n < D ? VENTANA : ""; // Antes del golpe solo se ve lo que asoma por el vidrio.
+  obra.antes?.(n);
+  pintarMuro?.(n);
+  rieles.forEach(({ s, r, x }) => [s, r].forEach((e) => ver(e, alaVista(c, x))));
+  const enPrimera = n < D + 22, enFinal = n > tomas.at(-2).sale - 2;
+  primera.si(enPrimera);
+  final.si(enFinal);
+  placas.forEach(({ p }) => ver(p.e, enFinal));
+  if (enPrimera) {
+    await primera.pinta(n, n < D + 3 ? `/3d/gabinete-${CASO}.webp` : "/3d/gabinete-rota.webp", { luz: n < D ? 1 : 0.5, conVidrio: n < D, corre: -260 + n * 5.2, tiembla: 1.6 * tiembla(n, D, 4, 2.2) });
+    primera.av.palabras.forEach((p, i) => (p.style.transform = `scale(${1 + 0.13 * pulso(n, de.caso.palabras[i].en, 3.2)})`));
+    const rompe = de.caso.palabras[primera.av.palabras.length]?.en ?? D - 30;
+    primera.av.b.style.transform = `scale(${1 + 0.07 * pulso(n, rompe, 4) + 0.05 * pulso(n, rompe + 11, 5)})`;
+  }
+  await pintarGolpe(n);
+  ver(nombre.t, n > D && n < tomas[1].llega + 2);
+  pintarNombre(n);
+  await pintarEnvase(n);
+  actores.forEach((a) => a.pinta(n));
+  await obra.pinta(n, c);
+  const enPrecio = n >= P - 6 && n < Q + 9;
+  tablas.forEach(({ t, dicho, cae }, i) => (enPrecio ? t.pinta(n, cae, dicho, i ? -1 : 1) : ver(t.p.e, false)));
+  if (enFinal) {
+    const suenaAhora = [9, 112, 136].reduce((a, m) => a + (n - Q >= m && n - Q < m + 15 ? Math.sin((n - Q - m) * 2.9) * (1 - (n - Q - m) / 15) : 0), 0);
+    await final.pinta(n, "/3d/gabinete-fono.webp", { luz: 0.9, corre: -300 + (n - Q) * 4.4, tiembla: 0.8 * suenaAhora });
+    pintarCierre(n);
+  }
+  await new Promise((f) => requestAnimationFrame(f));
+};
+
+/** La portada: la caja cerrada con su envase, el precio en un adhesivo y el sitio abajo. Lo importante queda dentro del recorte 3:4 de las grillas. */
+window.portada = async () => {
+  await window.pintar(46);
+  poner(46, { x: 540, y: 986, s: 0.965, gira: 0, lado: -3, sube: 0 });
+  rieles.forEach(({ s, r }) => [s, r].forEach((e) => ver(e, false)));
+  const R = 182, puntas = Array.from({ length: 36 }, (_, i) => { const a = (i / 36) * Math.PI * 2, r = i % 2 ? R : R * 0.9; return `${i ? "L" : "M"}${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}`; }).join("");
+  const pega = el("suelto", `<svg viewBox="-200 -200 400 400" width="400" height="400" style="left:-200px;top:-200px"><path d="${puntas}z" fill="${C.amarillo}" stroke="#fff" stroke-width="13" stroke-linejoin="round" paint-order="stroke"/></svg>`, vivos);
+  pega.style.transform = `translate(${X(0) + 332}px,1046px) rotate(9deg)`;
+  pega.style.filter = "drop-shadow(12px 20px 9px rgb(0 0 20 / .42))";
+  const t = titulo(pega, caso.adhesivo, { x: -140, y: 0, ancho: 280, alto: 104, tope: 124, tallas: [0.62, 1] });
+  t.t.style.color = NOCHE;
+  t.t.style.top = `${-t.t.offsetHeight / 2 - 4}px`;
+  t.lineas.forEach((l) => (l.style.marginLeft = `${(280 - l.offsetWidth) / 2}px`));
+  const sitio = placas[0].p;
+  Object.assign(sitio.e.style, { left: `${X(0) - 380 - parseFloat(sitio.cara.offsetLeft || 0)}px`, top: "1786px" });
+  sitio.pon({ si: true });
+  await new Promise((f) => requestAnimationFrame(f));
+};
+await document.fonts.ready;
+window.listo = true;
+</script>
+</body>
+</html>

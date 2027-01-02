@@ -255,7 +255,7 @@ for e in GUION["escenas"]:
         if trozo.startswith("["):
             marcas.append((k, n, re.sub(r"^[\s.,;:]+|[\s.,;:]+$", "", escrito or dicho)))
         k += n
-    en = ANTES / CPS
+    en = e.get("antes", ANTES) / CPS  # Una escena puede pedir más aire al entrar.
     palabras = []
     for frase in re.split(r"(?<=[.?!])\s+", limpio):
         se_dice = frase

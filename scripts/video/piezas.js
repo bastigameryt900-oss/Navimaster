@@ -120,9 +120,9 @@ export function enLineas(texto, n) {
 
 /**
  * Un titular cuyas líneas se estiran hasta medir todas lo mismo: la letra va de 50 % a 150 % de ancho.
- * Devuelve cada palabra (y cada letra) suelta para moverla.
+ * Devuelve cada palabra (y cada letra) suelta para moverla. En `tallas`, cuánto se achica cada línea antes de estirarla.
  */
-export function titulo(padre, lineas, { x = 96, y = 300, ancho = 888, alto = 150, tope = 132 } = {}) {
+export function titulo(padre, lineas, { x = 96, y = 300, ancho = 888, alto = 150, tope = 132, tallas = [] } = {}) {
   const t = el("titulo", lineas.map((l) => `<span>${l.split(" ").map((p) => `<i class="palabra">${p}</i>`).join(" ")}</span>`).join(""), padre);
   Object.assign(t.style, { left: `${x}px`, top: `${y}px`, fontSize: `${alto}px` });
   const calza = (l, tope) => {
@@ -136,9 +136,10 @@ export function titulo(padre, lineas, { x = 96, y = 300, ancho = 888, alto = 150
     l.style.fontStretch = `${a.toFixed(1)}%`;
     return l.offsetWidth;
   };
+  [...t.children].forEach((l, i) => tallas[i] && (l.style.fontSize = `${alto * tallas[i]}px`));
   for (const l of t.children)
     // Si ni en su letra más angosta cabe, se achica esa línea.
-    if (calza(l, tope) > ancho + 2) l.style.fontSize = `${(alto * ancho) / l.offsetWidth}px`;
+    if (calza(l, tope) > ancho + 2) l.style.fontSize = `${(parseFloat(getComputedStyle(l).fontSize) * ancho) / l.offsetWidth}px`;
   return { t, lineas: [...t.children], palabras: [...t.querySelectorAll(".palabra")], alto: t.offsetHeight, fin: y + t.offsetHeight };
 }
 /** Una palabra que entra de abajo, girando, y se asienta con rebote. */
