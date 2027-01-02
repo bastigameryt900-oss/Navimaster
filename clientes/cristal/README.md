@@ -43,6 +43,6 @@ En el proyecto de Cristal Group, abrir **Deploys** y arrastrar la carpeta `sitio
 - `medios/logo-cristal-group.svg`: el logo original, redibujado en vectores (`guiones/logo.py`).
 - `medios/3d/relieve.webp`: la zona entre Concón, Quillota y Villa Alemana. Terrain Tiles de Mapzen, con datos SRTM de NASA y USGS (`guiones/relieve.py`).
 - `medios/generado/`: íconos, imagen para compartir y respaldo sin 3D (`guiones/iconos.mjs`, con la copia de prueba corriendo).
-- `publico/letra/`: Geologica, con su licencia libre (OFL).
+- `fuente/letra/`: Geologica, con su licencia libre (OFL).
 
 `guiones/vista.mjs` prepara una copia para la vista previa en Claude.
