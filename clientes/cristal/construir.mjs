@@ -30,10 +30,12 @@ const img = {
   foto: (id, sizes, alt, clase = "") => { const t = tamanos(id), [w, h, src] = t.at(-1); return `<img${clase ? ` class="${clase}"` : ""} src="${src}"${t.length > 1 ? ` srcset="${t.map(([a, , r]) => `${r} ${a}w`).join(", ")}" sizes="${sizes}"` : ""} width="${w}" height="${h}" alt="${esc(alt)}" loading="lazy" decoding="async">`; },
   grande: (id) => tamanos(id).at(-1)[2],
   logo: (ancho, raiz = "") => `<img src="${raiz}${saca(join(M, "logo-cristal-group.webp"), "img/logo-cristal-group.webp", (s) => s.webp({ quality: 92, alphaQuality: 100, effort: 6 }))}" width="240" height="314" alt="" decoding="async">`,
-  logoGrande: () => `<img src="img/logo-cristal-group.svg" width="240" height="314" alt="" fetchpriority="high">`,
+  logoGrande: () => `<img src="img/logo-placa.svg" width="252" height="326" alt="" fetchpriority="high">`,
 };
 for (const f of readdirSync(join(M, "profundidad"))) cpSync(join(M, "profundidad", f), join(S, "img/z", f.replace(/-\d{3,4}\.jpg$/, ".jpg")));
 cpSync(join(M, "logo-cristal-group.svg"), join(S, "img/logo-cristal-group.svg"));
+// El mismo logo sobre su placa blanca: es lo primero que se ve, y calza justo con el patio 3D visto desde arriba.
+writeFileSync(join(S, "img/logo-placa.svg"), logoSvg.replace(/<svg([^>]*)viewBox="[^"]+"([^>]*)>/, `<svg$1viewBox="-6 -6 252 326"$2><path d="${JSON.parse(lee(join(M, "silueta.json")))}" fill="#f1f2f4"/>`));
 saca(join(M, "caustics.jpg"), "img/luz-agua.webp", (s) => s.greyscale().linear(0.66, -14).webp({ quality: 62, effort: 6 }));
 
 saca(join(M, "caustics.jpg"), "img/luz-fondo.webp", (s) => s.greyscale().resize(320).blur(2.6).linear(1.5, -60).webp({ quality: 70, effort: 6 }));
@@ -41,7 +43,7 @@ saca(join(M, "caustics.jpg"), "img/luz-fondo.webp", (s) => s.greyscale().resize(
 // ---------- el patio ----------
 const info = JSON.parse(lee(join(M, "3d/patio.json"))), crudo = readFileSync(join(M, "3d/patio.bin")), columnas = Buffer.from(empacar(crudo, info));
 writeFileSync(join(S, "3d/patio.bin"), columnas); writeFileSync(join(S, "3d/patio.paq"), gzipSync(columnas, { level: 9 }));
-const v3d = `?v=${huella(columnas)}`, RUTAS = { paquete: "3d/patio.paq" + v3d, modelo: "3d/patio.bin" + v3d, relieve: "3d/relieve.webp", caustica: "3d/caustica.jpg", logo: "img/logo-cristal-group.webp" };
+const v3d = `?v=${huella(columnas)}`, RUTAS = { paquete: "3d/patio.paq" + v3d, modelo: "3d/patio.bin" + v3d, relieve: "3d/relieve.webp", caustica: "3d/caustica.jpg?v=" + huella(readFileSync(join(M, "caustics.jpg"))), logo: "img/logo-cristal-group.webp" };
 cpSync(join(M, "caustics.jpg"), join(S, "3d/caustica.jpg"));
 for (const f of readdirSync(join(M, "3d")).filter((x) => x.endsWith(".webp"))) { cpSync(join(M, "3d", f), join(S, "3d", f)); RUTAS[f.slice(0, -5)] = `3d/${f}?v=${huella(readFileSync(join(M, "3d", f)))}`; }
 

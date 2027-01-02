@@ -64,7 +64,7 @@ ${s.map((x, i) => `<li class="servicio${i ? "" : " activo"}" data-de="${x.vista}
 
 <main id="contenido">
 
-<section class="seccion s-inicio" id="inicio" data-vista="inicio">
+<section class="seccion s-inicio" id="inicio" data-vista="inicio" data-pega="todo">
   <div class="fondo"></div>
   <h1 class="titular"><span class="titular__linea">Piscinas <span class="junto"><em class="t-agua">cristalinas</em>,</span></span> <span class="titular__linea titular__linea--der">jardines <span class="junto"><em class="t-pasto">impecables</em>.</span></span></h1>
   <div class="hueco s-inicio__hueco" aria-hidden="true">${img.logoGrande()}</div>
@@ -106,7 +106,7 @@ ${s.map((x, i) => `<li class="servicio${i ? "" : " activo"}" data-de="${x.vista}
   </div>
 </section>
 
-<section class="seccion s-piscinas" id="piscinas" aria-labelledby="t-piscinas" data-vista="piscinas" data-velo=".servicios">
+<section class="seccion s-piscinas" id="piscinas" aria-labelledby="t-piscinas" data-vista="piscinas" data-velo=".servicios" data-pega="sale">
   <div class="fondo">${ola()}<div class="caustica"></div></div>
   <div class="ancho escena">
     <div class="escena__cabeza"><h2 class="titulo" id="t-piscinas">Tu piscina, siempre cristalina</h2><p>Limpieza, mantención y reparación. Nos encargamos de todo para que el agua esté limpia, sana y lista para disfrutar.</p></div>
@@ -119,7 +119,7 @@ ${s.map((x, i) => `<li class="servicio${i ? "" : " activo"}" data-de="${x.vista}
   <div class="historia" data-historia>
     <div class="historia__marco"><canvas class="historia__foto" aria-hidden="true"></canvas></div>
     <div class="historia__camino">
-      <div class="historia__cabeza" data-vista="trabajos-inicio"><h2 class="titulo" id="t-trabajos">Del agua verde al agua cristalina</h2><p>Así recuperamos esta piscina, paso a paso.</p><div class="hueco" aria-hidden="true"></div></div>
+      <div class="historia__cabeza" data-vista="trabajos-inicio" data-pega="entra" data-arco=".8"><h2 class="titulo" id="t-trabajos">Del agua verde al agua cristalina</h2><p>Así recuperamos esta piscina, paso a paso.</p><div class="hueco" aria-hidden="true"></div></div>
       <ol class="historia__pasos">${d.trabajo.map((t, i) => `<li data-vista="${t.vista}">${i ? '<div class="hueco" aria-hidden="true"></div>' : ""}<figure><a href="${img.grande(t.foto)}" data-grande="${esc(`${t.nombre}. ${t.texto}`)}">${img.foto(t.foto, "(min-width: 900px) 46vw, 92vw", t.alt)}</a></figure><div class="tarjeta"><span class="tarjeta__num" aria-hidden="true">${i + 1}</span><h3>${t.nombre}</h3><p>${t.texto}</p></div></li>`).join("")}</ol>
     </div>
   </div>
@@ -147,7 +147,7 @@ ${s.map((x, i) => `<li class="servicio${i ? "" : " activo"}" data-de="${x.vista}
   </div>
 </section>
 
-<section class="seccion s-jardines" id="jardines" aria-labelledby="t-jardines" data-vista="jardines-pasto" data-velo=".servicios">
+<section class="seccion s-jardines" id="jardines" aria-labelledby="t-jardines" data-vista="jardines-pasto" data-velo=".servicios" data-pega="sale">
   <div class="fondo">${ola()}</div>
   <div class="ancho escena escena--der">
     <div class="escena__cabeza"><h2 class="titulo" id="t-jardines">Jardines sanos y bonitos todo el año</h2><p>Poda, riego, diseño y mantención para que tu jardín luzca ordenado y bien cuidado.</p></div>
@@ -158,16 +158,16 @@ ${s.map((x, i) => `<li class="servicio${i ? "" : " activo"}" data-de="${x.vista}
 
 <section class="seccion s-proceso" id="proceso" aria-labelledby="t-proceso">
   <div class="fondo">${ola()}</div>
-  <div class="s-proceso__cabeza ancho"><h2 class="titulo" id="t-proceso">Así trabajamos, paso a paso</h2><p>Un proceso simple y claro, desde tu primer mensaje hasta que disfrutas el resultado.</p></div>
+  <div class="s-proceso__cabeza ancho" data-vista="proceso-1"><h2 class="titulo" id="t-proceso">Así trabajamos, paso a paso</h2><p>Un proceso simple y claro, desde tu primer mensaje hasta que disfrutas el resultado.</p></div>
   <div class="hueco" aria-hidden="true"></div>
   <ol class="pasos carrusel" data-pasos>${d.proceso.map(([n, t], i) => `<li class="paso" data-vista="proceso-${i + 1}"><span class="paso__num" aria-hidden="true">${i + 1}</span><div class="paso__texto"><h3>${n}</h3><p>${t}</p>${i ? "" : `<a class="boton boton--wa" href="${wa("Hola Cristal Group, quiero cotizar un servicio.")}" ${fuera}>${ico("whatsapp")}Escríbenos por WhatsApp</a>`}</div></li>`).join("")}</ol>
 </section>
 
-<section class="seccion s-porque" id="porque" aria-labelledby="t-porque" data-vista="porque">
+<section class="seccion s-porque" id="porque" aria-labelledby="t-porque" data-vista="porque" data-pega="todo">
   <div class="fondo">${ola()}</div>
-  <p class="cero" aria-hidden="true">$0</p>
   <div class="ancho s-porque__reja">
     <h2 class="titulo" id="t-porque">Razones para confiar en nosotros</h2>
+    <p class="cero" aria-hidden="true">$0</p>
     <div class="hueco" aria-hidden="true"></div>
     <div class="s-porque__gratis"><h3>Evaluamos gratis</h3><p>Antes de cotizar revisamos tu piscina o jardín y te decimos qué necesita, sin costo y sin compromiso.</p><a class="boton boton--marino" href="#cotiza">Cotiza aquí</a></div>
     <ul class="razones">${d.razones.map(([n, t]) => `<li><h3>${n}</h3><p>${t}</p></li>`).join("")}</ul>
@@ -195,7 +195,7 @@ ${s.map((x, i) => `<li class="servicio${i ? "" : " activo"}" data-de="${x.vista}
   ${ola("ola--abajo")}
 </section>
 
-<section class="seccion s-preguntas" id="preguntas" aria-labelledby="t-preguntas" data-vista="preguntas">
+<section class="seccion s-preguntas" id="preguntas" aria-labelledby="t-preguntas" data-vista="preguntas" data-pega="todo">
   <div class="fondo">${ola()}</div>
   <div class="ancho s-preguntas__reja">
     <div class="s-preguntas__cabeza"><h2 class="titulo" id="t-preguntas">¿Tienes dudas?</h2><p>Aquí respondemos las más comunes. Si no encuentras la tuya, escríbenos y te ayudamos.</p><p><a class="boton boton--wa" href="${wa("Hola Cristal Group, tengo una consulta.")}" ${fuera}>${ico("whatsapp")}Hacer una consulta</a></p></div>
@@ -206,12 +206,12 @@ ${s.map((x, i) => `<li class="servicio${i ? "" : " activo"}" data-de="${x.vista}
 
 <section class="seccion s-cotiza" id="cierre" aria-labelledby="t-disfruta">
   <div class="fondo">${ola()}</div>
-  <div class="disfruta" data-vista="disfruta">
+  <div class="disfruta" data-vista="disfruta" data-pega="todo">
     <h2 class="titular titular--cierre" id="t-disfruta"><span class="titular__linea">Tú disfruta.</span> <span class="titular__linea titular__linea--der">Nosotros nos encargamos.</span></h2>
     <div class="hueco" aria-hidden="true"></div>
     <div class="disfruta__pie"><a class="disfruta__foto" href="${img.grande("atardecer")}" data-grande="Atardecer junto a una piscina recién pintada">${img.foto("atardecer", "(min-width: 900px) 24vw, 60vw", "Piscina recién pintada de color turquesa al atardecer")}</a><p>Evaluación y diagnóstico gratis para tu piscina o jardín en Villa Alemana, Quillota y Concón.</p><button class="boton boton--claro luces" type="button" aria-pressed="true">${ico("sol")}<span>Apaga las luces</span></button></div>
   </div>
-  <div class="ancho cotiza" id="cotiza" data-vista="cotiza">
+  <div class="ancho cotiza" id="cotiza" data-vista="cotiza" data-pega="entra" data-arco=".62">
     <div class="cotiza__dice">
       <h2 class="titulo">Cotiza aquí</h2>
       <p>Cuéntanos qué necesitas y te respondemos con tu cotización por WhatsApp. La evaluación y el diagnóstico son gratis.</p>

@@ -1,5 +1,5 @@
-// Cómo se ve el patio en cada parte de la página. Cada vista parte de BASE y cambia lo suyo; «m» es lo que cambia en el teléfono.
-// cx, cy: dónde queda en la pantalla (-1 a 1). mw, mh: qué parte de la pantalla ocupa. `vive(e, s)` mueve cosas según los segundos que lleva la vista.
+// Cómo se ve el patio en cada parte de la página. Cada vista parte de BASE y cambia lo suyo; «m» es lo que cambia en el teléfono y «c» en pantallas anchas casi cuadradas, como una tableta acostada.
+// cx, cy: dónde queda en la pantalla (-1 a 1). mw, mh: qué parte de la pantalla ocupa; tope: lo mismo a lo ancho del hueco, en el teléfono. `vive(e, s)` mueve cosas según los segundos que lleva la vista.
 import { entre, suave } from "./gl.js";
 
 const der = { cx: 0.42, cy: -0.05, mw: 0.56, mh: 0.82 }, izq = { cx: -0.43, cy: -0.05, mw: 0.56, mh: 0.82 }, arriba = { cx: -0.43, cy: 0.16, mw: 0.56, mh: 0.7 };
@@ -12,7 +12,7 @@ const pileta = { ...hondo, ...der, m: alto }, jardin = { ...lima, ...izq, m: alt
 
 export const VISTAS = {
   logo: { ...plano, cx: 0.02, cy: -0.28, mw: 0.5, mh: 0.62, m: { ...alto, cy: -0.09, mh: 0.36, mw: 0.84 } },
-  inicio: { x: -0.4, y: 1.2, z: 0.2, giro: 112, alto: 25, radio: 11.6, cx: 0.02, cy: -0.3, mw: 0.74, mh: 0.74, m: { ...alto, cy: -0.09, mh: 0.4, mw: 0.96, radio: 13.6 } },
+  inicio: { x: -0.4, y: 1.2, z: 0.2, giro: 112, alto: 25, radio: 11.6, cx: 0.02, cy: -0.3, mw: 0.74, mh: 0.74, c: { cx: 0.3, cy: -0.2, mh: 0.66 }, m: { ...alto, radio: 9.9, tope: 0.74 } },
 
   "nosotros-pool": { ...plano, ...der, p0: 0, p2: 0, p3: 0, p4: 0, p5: 0, x: -1.3, y: 8.6, radio: 10.5, m: { ...alto, radio: 11 } },
   "nosotros-group": { ...plano, ...der, mh: 0.86, m: alto },
@@ -53,8 +53,8 @@ export const VISTAS = {
   "proceso-5": { ...paso, giro: -38, signo4: 1 },
 
   porque: { ...der, cx: 0.02, cy: -0.1, mw: 0.7, mh: 0.62, tr: 1, tg: 0.6, tb: 0.35, sr: 0.35, sg: 0.08, sb: 0, sa: 0.36, x: 1, y: 0, z: 0.6, giro: -62, alto: 25, radio: 11.5, m: { ...alto, radio: 13.4 } },
-  zonas: { ...hielo, mapa: 1, x: 10, y: -16, z: 0, giro: 262, alto: 47, radio: 168, lente: 26, cx: 0.37, cy: -0.04, mw: 0.66, mh: 0.86, sa: 0.2, m: { ...alto, radio: 178, giro: 268, alto: 52, x: 0, y: -8, mw: 1.06, mh: 0.48, cy: 0.1 } },
+  zonas: { ...hielo, mapa: 1, x: 10, y: -16, z: 0, giro: 262, alto: 47, radio: 168, lente: 26, cx: 0.37, cy: -0.04, mw: 0.66, mh: 0.86, sa: 0.2, c: { cx: 0.56, cy: 0.06 }, m: { ...alto, radio: 178, giro: 268, alto: 52, x: 0, y: -8, mw: 1.06, mh: 0.48, cy: 0.1 } },
   preguntas: { ...izq, tr: 0.62, tg: 0.5, tb: 1, sr: 0.12, sg: 0.04, sb: 0.35, sa: 0.45, tarde: 0.55, giro: -130, alto: 30, x: 0, y: -1, z: 0.5, radio: 16.5, cx: -0.5, cy: -0.42, mw: 0.46, mh: 0.54, m: { ...alto, radio: 14.4 } },
-  disfruta: { tarde: 1, luces: 0.85, tr: 0.75, tg: 0.35, tb: 0.5, sr: 0.1, sg: 0.02, sb: 0.15, sa: 0.5, x: -0.6, y: 1.6, z: 0.4, giro: 108, alto: 19, radio: 12.4, cx: 0.1, cy: -0.19, mw: 0.76, mh: 0.66, m: { ...alto, cy: -0.02, mh: 0.46, radio: 16 } },
+  disfruta: { tarde: 1, luces: 0.85, tr: 0.75, tg: 0.35, tb: 0.5, sr: 0.1, sg: 0.02, sb: 0.15, sa: 0.5, x: -0.6, y: 1.6, z: 0.4, giro: 108, alto: 19, radio: 12.4, cx: 0.17, cy: -0.18, mw: 0.76, mh: 0.66, c: { cx: 0.26, cy: -0.09, mh: 0.6 }, m: { ...alto, cy: -0.02, mh: 0.46, radio: 16 } },
   cotiza: { ...izq, tarde: 1, luces: 1, tr: 0.2, tg: 0.1, tb: 0.35, sr: 0, sg: 0, sb: 0.08, sa: 0.55, x: -1, y: 5.8, z: 0.3, giro: 118, alto: 22, radio: 12.6, cx: -0.5, cy: -0.48, mw: 0.52, mh: 0.56, m: { ...alto, x: -0.6, y: 2.2, radio: 14 } },
 };

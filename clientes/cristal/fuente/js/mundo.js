@@ -16,6 +16,7 @@ export const BASE = {
   largo: 0, corte: 1, riego: 0, flores: 1, poda: 1, hojas: 0,
   techo: 0, llave: 0, abre: 0, arena: 0, juguetes: 1,
   sx: 0.2, sy: -1.2, sz: 7.4, malla: 0, robot: 0, rodillo: 0, medidor: 0, cortadora: 0, tijera: 0, signo1: 0, signo2: 0, signo3: 0, signo4: 0,
+  pega: 0, // 1: sube con la página
   vi: -1.8, vd: 1.8, vt: 3, // hasta dónde se ve: a la izquierda, a la derecha y arriba
   mx: 0.4836, my: 0.7149, salto: 0, tr: 0.545, tg: 0.894, tb: 0.984, sr: 0.01, sg: 0.13, sb: 0.3, sa: 0.34,
 };

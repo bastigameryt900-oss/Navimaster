@@ -46,7 +46,7 @@ if (que === "compartir") {
   const ids = ["inicio", "nosotros-pool", "nosotros-group", "nosotros-areas", "nosotros-hogar", "piscinas", "trabajos-inicio", "trabajos-antes", "trabajos-preparacion", "trabajos-pintura", "trabajos-resultado", "jardines", "proceso-1", "porque", "zonas", "preguntas", "disfruta", "cotiza"];
   await p.evaluate(async () => { const c = window.__cristal; c.congela = true; await Promise.all([c.mundo.traerTarde(), c.mundo.traerMapa()]); for (const x of document.body.children) if (x.id !== "mundo") x.style.display = "none"; document.documentElement.style.background = document.body.style.background = "transparent"; });
   for (const id of ids) {
-    await p.evaluate(([id, m]) => { const c = window.__cristal, e = { ...c.vista(id, 3), ...(m ? { cx: 0, cy: 0, mw: 0.97, mh: 0.98 } : {}), mueveX: 0, mueveY: 0 }; c.mundo.cuadro(e, 4); c.mundo.cuadro(e, 4.02); }, [id, movil]);
+    await p.evaluate(([id, m]) => { const c = window.__cristal, e = { ...c.vista(id, 3), ...(m ? { cx: 0, cy: 0, mw: 0.97, mh: 0.98, radio: c.vista(id, 3).radio * (id === "inicio" ? 1.36 : /antes|preparacion|pintura|resultado|porque|jardines|zonas|-inicio/.test(id) ? 1.16 : 1.04) } : {}), mueveX: 0, mueveY: 0 }; c.mundo.cuadro(e, 4); c.mundo.cuadro(e, 4.02); }, [id, movil]);
     const f = await p.screenshot({ omitBackground: true });
     await sharp(f).webp({ quality: 74, alphaQuality: 78, effort: 6 }).toFile(join(S, `estampas/${id}-${movil ? "m" : "d"}.webp`));
   }

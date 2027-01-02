@@ -12,9 +12,9 @@ const PUEBLOS = [[0.2239, 0.3532], [0.7045, 0.2255], [0.4836, 0.7149]];
 
 const hechas = new Map();
 function vista(id, s) {
-  const movil = angosta.matches, k = id + (movil ? "·m" : "");
+  const forma = angosta.matches ? "m" : innerWidth < innerHeight * 1.5 ? "c" : "", k = id + "·" + forma;
   let v = hechas.get(k);
-  if (!v) { const { m, vive, ...resto } = VISTAS[id] || VISTAS.inicio; v = { e: { ...BASE, ...resto, ...(movil ? m : {}) }, vive }; hechas.set(k, v); }
+  if (!v) { const { m, c, vive, ...resto } = VISTAS[id] || VISTAS.inicio; v = { e: { ...BASE, ...resto, ...(forma ? { m, c }[forma] : {}) }, vive }; hechas.set(k, v); }
   if (!v.vive) return v.e;
   const e = { ...v.e }; v.vive(e, s); return e;
 }
@@ -42,14 +42,17 @@ export async function iniciaCamino(lienzo, carga, info) {
         const r = el.getBoundingClientRect(); if (!r.height) continue;
         // data-velo nombra el texto que no se puede tapar: el patio se desvanece justo antes de llegar a él.
         const t = el.dataset.velo && el.querySelector(el.dataset.velo)?.getBoundingClientRect(), W = innerWidth, izquierda = t && t.left + t.right < W;
-        l.push({ el, a: r.top + y + (el.hasAttribute("data-tarde") ? alto * 0.72 : 0), b: r.bottom + y, vela: t && { [izquierda ? "vi" : "vd"]: ((izquierda ? t.right + W * 0.022 : t.left - W * 0.03) / W) * 2 - 1 } });
+        // data-pega sube el patio junto con la página: mientras la sección llega (entra), mientras se va (sale) o todo el tiempo (todo).
+        // data-arco lo desvía hacia un lado al llegar, para que pase por detrás de una foto y no por encima de lo que se lee.
+        const s = (el.id ? el : el.closest("section")).getBoundingClientRect();
+        l.push({ el, pega: el.dataset.pega, arco: +(el.dataset.arco || 0), y: s.top + y, fin: s.bottom + y, a: r.top + y + (el.hasAttribute("data-tarde") ? alto * 0.72 : 0), b: r.bottom + y, vela: t && { [izquierda ? "vi" : "vd"]: ((izquierda ? t.right + W * 0.022 : t.left - W * 0.03) / W) * 2 - 1 } });
       }
     }
     l.sort((p, q) => (chica ? p.c - q.c : p.a - q.a));
     paradas = l;
   };
   /** El encuadre que calza con un hueco. */
-  const calza = (e, p) => ({ ...e, cx: 0, cy: 1 - (2 * (p.c - scrollY)) / altoLienzo, mw: 0.97, mh: (p.h / altoLienzo) * (e.mapa ? 1.06 : 0.98) });
+  const calza = (e, p) => ({ ...e, cx: 0, cy: 1 - (2 * (p.c - scrollY)) / altoLienzo, mw: e.tope || 0.97, mh: (p.h / altoLienzo) * (e.mapa ? 1.06 : 0.98) });
   addEventListener("resize", medir); new ResizeObserver(medir).observe(document.body); medir();
 
   const desde = new Map(); let ahora = 0;
@@ -72,7 +75,10 @@ export async function iniciaCamino(lienzo, carga, info) {
     if (i < paradas.length - 1) { const q = paradas[i + 1], w = ancho(uno, q); if (f > q.a - w) { otro = q; u = suave(q.a - w, q.a + w, f); } }
     if (!otro && i > 0) { const w = ancho(paradas[i - 1], uno); if (f < uno.a + w) { otro = paradas[i - 1]; u = 1 - suave(uno.a - w, uno.a + w, f); } }
     if (quieta.matches) u = 0;
-    return junta(uno, otro && u > 0 ? otro : null, u, (e, p) => (p.vela ? { ...e, ...p.vela } : e));
+    return junta(uno, otro && u > 0 ? otro : null, u, (e, p) => {
+      const d = scrollY - p.y, va = (2 * (p.pega === "todo" ? d : p.pega === "entra" ? Math.min(0, d) : p.pega === "sale" ? Math.max(0, scrollY + alto - p.fin) : 0)) / altoLienzo;
+      return va || p.vela ? { ...e, ...p.vela, cy: e.cy + va, pega: va ? 1 : 0 } : e;
+    });
   }
   function junta(p, q, u, encuadra) {
     const a = p.el.dataset.vista, b = q?.el.dataset.vista, ids = [a, b];
@@ -80,6 +86,7 @@ export async function iniciaCamino(lienzo, carga, info) {
     const A = encuadra(vista(a, seg(a)), p); if (!q || u <= 0) return A;
     const B = encuadra(vista(b, seg(b)), q); if (u >= 1) return B; const e = {};
     for (const k of CLAVES) e[k] = A[k] === B[k] ? A[k] : k === "giro" ? A[k] + ((((B[k] - A[k] + 540) % 360) + 360) % 360 - 180) * u : k === "radio" ? Math.exp(mezcla(Math.log(A[k]), Math.log(B[k]), u)) : mezcla(A[k], B[k], u);
+    if (q.arco && !angosta.matches) e.cx += q.arco * 4 * u * (1 - u);
     return e;
   }
 
@@ -87,8 +94,8 @@ export async function iniciaCamino(lienzo, carga, info) {
   const E = { ...BASE, ...(angosta.matches ? calza(vista("logo", 0), paradas[0]) : vista("logo", 0)) }, vel = Object.fromEntries(CLAVES.map((k) => [k, 0])); mando.estado = E;
   let prisa = 1, yAntes = scrollY, lejosPueblo = 0, mX = 0, mY = 0, raton = [0, 0];
   function sigue(meta, dt) {
-    let mueve = 0; const y = scrollY;
-    if (angosta.matches) { const d = (2 * (y - yAntes)) / altoLienzo; E.cy += d; if (Math.abs(meta.cy - E.cy) > 2.2) { E.cy = meta.cy; vel.cy = 0; } E.vt = E.cy + E.mh - 0.035; } yAntes = y; // Sube pegado a la página; si el hueco quedó lejos, aparece allá.
+    let mueve = 0; const y = scrollY, subio = (2 * (y - yAntes)) / altoLienzo;
+    if (!angosta.matches) { E.cy += subio * (meta.pega || 0); if (Math.abs(meta.cy - E.cy) > 1.9) { E.cy = meta.cy; vel.cy = 0; } } else { E.cy += subio; if (Math.abs(meta.cy - E.cy) > 2.2) { E.cy = meta.cy; vel.cy = 0; } E.vt = E.cy + E.mh - 0.035; } yAntes = y; // Sube pegado a la página; si el hueco quedó lejos, aparece allá.
     for (const k of CLAVES) {
       let m = meta[k], x = E[k];
       if (k === "salto" || (k === "vt" && angosta.matches)) continue;
@@ -156,7 +163,7 @@ export async function iniciaCamino(lienzo, carga, info) {
       const p = mundo.pueblos(), r = lienzo.getBoundingClientRect();
       if (p) { ["concon", "quillota", "villa-alemana"].forEach((id, i) => ponga(pin[id], p[i], r, i === mando.pueblo ? 30 : 15)); ponga(pin.mar, mundo.enMapa(0.085, 0.3, 2), r, 0); }
     }
-    const ve = !tocada && !abriendo && ms - inicio > 3200 && scrollY < alto * 0.25; pista.classList.toggle("se-ve", ve);
+    const ve = !tocada && !quieta.matches && !abriendo && ms - inicio > 3200 && scrollY < alto * 0.25; pista.classList.toggle("se-ve", ve);
     if (ve) { const q = mundo.proyectar([-4.3, 9.9, 0.06]), r = lienzo.getBoundingClientRect(); pista.style.transform = `translate(${(q[0] * r.width).toFixed(1)}px, ${(q[1] * r.height + r.top).toFixed(1)}px)`; }
   }
   const ponga = (el, p, r, sube) => { el.style.transform = `translate(${(p[0] * r.width).toFixed(1)}px, ${(p[1] * r.height + r.top - sube).toFixed(1)}px) translate(-50%, -100%)`; };
