@@ -375,7 +375,7 @@ export class Medida {
     Object.assign(this.b.style, { position: "absolute", left: "66px", top: `${54 + this.etiqueta.alto}px`, font: `900 180px/172px Anybody`, letterSpacing: "-.02em", color: acento, whiteSpace: "nowrap", width: "max-content" });
     this.huincha = el("huincha", "", this.p.cara);
     Object.assign(this.huincha.style, { left: "66px", bottom: "36px", height: "62px" });
-    for (let i = 1; i < 12; i++) Object.assign(el("", i, this.huincha).style, { position: "absolute", left: `${i * 72 - 40}px`, top: "20px", width: "60px", textAlign: "center" });
+    for (let i = 1; i * 72 < w - 150; i++) Object.assign(el("", i, this.huincha).style, { position: "absolute", left: `${i * 72 - 40}px`, top: "20px", width: "60px", textAlign: "center" });
     this.w = w - 132;
   }
   /** `estira` va de 0 a 1. */

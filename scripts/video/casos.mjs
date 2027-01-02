@@ -11,10 +11,11 @@
  *   --mira 0,120,300    solo una hoja con esos cuadros, para revisar (usa la última voz)
  *   --portada           solo la portada
  *   --dibuja            solo los cuadros, que quedan en TALLER/<caso>/cuadros
+ *   --dibuja 430-570    solo ese tramo, para corregir algo sin repetir los demás
  *   --arma              solo el sonido y el video, con los cuadros ya dibujados
  */
 import { spawnSync } from "node:child_process";
-import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, renameSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { dibujante, ffmpeg, hoja, montar } from "./cuadros.mjs";
@@ -36,6 +37,7 @@ if (!existsSync(join(AQUI, "tiempos.json"))) {
 }
 
 const pide = (que) => process.argv.includes(que);
+const corrige = process.argv[process.argv.indexOf("--dibuja") + 1]?.match(/^(\d+)-(\d+)$/)?.slice(1).map(Number), nombre = (n) => `${String(n).padStart(4, "0")}.jpg`;
 const carpeta = pide("--dibuja") || pide("--arma") ? join(AQUI, "cuadros") : mkdtempSync(join(tmpdir(), "casos-"));
 mkdirSync(carpeta, { recursive: true });
 const arma = () => {
@@ -58,7 +60,12 @@ if (mira) {
   await d.cuadros(mira, carpeta);
   hoja(carpeta, mira.length, process.env.HOJA ?? join(AQUI, "hoja.png"));
 } else if (pide("--portada")) await portada();
-else {
+else if (corrige) {
+  const [a, b] = corrige, aparte = mkdtempSync(join(AQUI, "tramo-"));
+  await d.cuadros(Array.from({ length: b - a + 1 }, (_, i) => a + i), aparte);
+  for (let i = 0; i <= b - a; i++) renameSync(join(aparte, nombre(i)), join(carpeta, nombre(a + i)));
+  rmSync(aparte, { recursive: true });
+} else {
   await d.cuadros(Array.from({ length: d.total }, (_, n) => n), carpeta);
   if (!pide("--dibuja")) arma();
   await portada();
