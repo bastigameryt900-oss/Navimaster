@@ -419,8 +419,8 @@ def sonido(g):
     """Cada sonido, en pedazos: (onda, cuadros de atraso, nivel, lado)."""
     que, i, baja = g["tipo"], g.get("i", 0), 0.45 if g.get("suave") else 1
     if que == "alarma":  # Una campana y la sirena de dos notas, que queda de fondo mientras habla la voz.
-        campanilla = sum((parciales(0.42, ((2093, 1), (2790, 0.6), (4310, 0.4)), 9) * f) for f in (1,))
-        timbra = [(campanilla, k * 1.5, 0.11 * (1 - k / 14), 0.2) for k in range(10)]
+        campanilla = parciales(0.42, ((2093, 1), (2790, 0.6), (4310, 0.4)), 9)
+        timbra = [(campanilla, k * 1.5, 0.12 * (1 - k / 9) ** 1.4, 0.2) for k in range(9)]
         for k in range(max(1, D // PULSO - 1 - SUBE)):
             y = viento(TONO + (7 if k % 2 else 12), 0.36, "saxo")
             timbra.append((banda(y, 300, 2600 if k < 1 else 1500), k * PULSO, 0.2 if k < 1 else 0.07, 0.3 - 0.6 * (k % 2)))
@@ -428,7 +428,7 @@ def sonido(g):
     if que == "palabra":
         return [(burbuja(300 + 40 * (i % 6), 560 + 70 * (i % 6), 0.1), 0, 0.2, 0)]
     if que == "toca":
-        return [(toquecito, 0, 0.5, 0.35), (toquecito, 2.4, 0.34, 0.35), (golpe_sordo(210, 0.12, 30), 0, 0.2, 0.3)]
+        return [(toquecito, 0, 0.42, 0.35), (toquecito, 2.4, 0.28, 0.35), (golpe_sordo(210, 0.12, 30), 0, 0.2, 0.3)]
     if que == "vuelo":
         return [(barrido(0.4, 320, 1900, 0.7, 1.0), -3, 0.16, 0.5)] if baja < 1 else [(barrido(0.26, 420, 3800, 0.9, 0.9), -4, 0.62, 0.3)]
     if que == "vidrio":
@@ -474,7 +474,7 @@ def sonido(g):
     if que == "boton":
         return [(clic, 0, 0.5, 0), (iman, 0, 0.3, 0), (brillo(alegre(5)), 1, 0.12, 0.2)]
     if que == "listo":
-        return [(tecla(nota(alegre(3 + i)), 1.0), 0, 0.24, 0.1), (tecla(nota(alegre(5 + i)), 1.0), 3, 0.26, 0.1)]
+        return [(tecla(nota(alegre(3 + i)), 1.0), 0, 0.19, 0.1), (tecla(nota(alegre(5 + i)), 1.0), 3, 0.21, 0.1)]
     if que == "hallazgo":
         return [(brillo(alegre(k + 2)), k * 2, 0.11, -0.3 + 0.2 * k) for k in range(5)]
     if que == "encaja":
@@ -561,8 +561,9 @@ def sonido(g):
 
 
 for g in suenan["golpes"]:
+    sobra = 1 if calla(g["n"], 4) else 0.6  # Si cae sobre una palabra, más bajito.
     for onda, tarda, nivel, lado in sonido(g):
-        poner(efectos, onda, (g["n"] + tarda) * CUADRO, nivel, float(np.clip(lado, -1, 1)))
+        poner(efectos, onda, (g["n"] + tarda) * CUADRO, nivel * sobra, float(np.clip(lado, -1, 1)))
 
 
 def ecualizar(p, puntos):
