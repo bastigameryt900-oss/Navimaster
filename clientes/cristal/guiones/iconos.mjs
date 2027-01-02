@@ -1,6 +1,6 @@
 // Íconos, la imagen que se ve al compartir el enlace y las imágenes del patio para equipos sin 3D. Usa la copia de prueba de la página.
 //   node clientes/cristal/construir.mjs --prueba D ; node web/servir.mjs D 8824 &
-//   node clientes/cristal/guiones/iconos.mjs http://127.0.0.1:8824 [iconos|compartir|estampas-d|estampas-m]
+//   node clientes/cristal/guiones/iconos.mjs http://127.0.0.1:8824 [iconos|compartir|vacia|estampas-d|estampas-m]
 import { createRequire } from "node:module";
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -26,7 +26,7 @@ if (que === "iconos") {
 }
 
 const b = await chromium.launch({ args: ["--use-gl=angle", "--use-angle=swiftshader", "--enable-unsafe-swiftshader", "--ignore-gpu-blocklist"] });
-const movil = que === "estampas-m", tam = que === "compartir" ? [1200, 630] : movil ? [390, 340] : [1440, 900];
+const movil = que === "estampas-m", tam = que === "compartir" ? [1200, 630] : que === "vacia" ? [1100, 840] : movil ? [390, 340] : [1440, 900];
 const p = await b.newPage({ viewport: { width: tam[0], height: tam[1] }, deviceScaleFactor: que === "estampas-d" ? 1 : 2 });
 p.on("pageerror", (e) => console.log("error:", String(e).slice(0, 300)));
 await p.goto(`${base}/?calidad=2`); await p.waitForFunction(() => window.__cristal && document.documentElement.classList.contains("en-3d"), null, { timeout: 60000 }); await p.evaluate(() => document.fonts.ready);
@@ -42,6 +42,10 @@ if (que === "compartir") {
   });
   await p.waitForTimeout(1500);
   await sharp(await p.screenshot()).resize(1200, 630).jpeg({ quality: 88, mozjpeg: true }).toFile(join(S, "compartir.jpg"));
+} else if (que === "vacia") { // La piscina sin agua de la página de error.
+  await p.evaluate(() => { const c = window.__cristal; c.congela = true; for (const x of document.body.children) if (x.id !== "mundo") x.style.display = "none"; document.documentElement.style.background = document.body.style.background = "transparent";
+    const { x, y, z, giro, alto, radio } = c.vista("inicio", 3), e = { ...c.vista("trabajos-preparacion", 3), x, y, z, giro, alto: alto + 7, radio: radio * 1.1, cx: 0, cy: 0.07, mw: 0.97, mh: 0.97, vi: -1.8, vd: 1.8, vt: 3, mueveX: 0, mueveY: 0 }; c.mundo.cuadro(e, 4); c.mundo.cuadro(e, 4.02); });
+  await sharp(await p.screenshot({ omitBackground: true })).resize(1400).webp({ quality: 78, alphaQuality: 80, effort: 6 }).toFile(join(S, "estampas/vacia.webp"));
 } else {
   const ids = ["inicio", "nosotros-pool", "nosotros-group", "nosotros-areas", "nosotros-hogar", "piscinas", "trabajos-inicio", "trabajos-antes", "trabajos-preparacion", "trabajos-pintura", "trabajos-resultado", "jardines", "proceso-1", "porque", "zonas", "preguntas", "disfruta", "cotiza"];
   await p.evaluate(async () => { const c = window.__cristal; c.congela = true; await Promise.all([c.mundo.traerTarde(), c.mundo.traerMapa()]); for (const x of document.body.children) if (x.id !== "mundo") x.style.display = "none"; document.documentElement.style.background = document.body.style.background = "transparent"; });

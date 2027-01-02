@@ -16,6 +16,6 @@ export const pagina404 = ({ d, css, logo }) => `<!doctype html>
 <p>La página que buscas no existe o cambió de lugar.</p>
 <p class="botones"><a class="boton boton--sol" href="/">Ir al inicio</a><a class="boton boton--claro" href="/#cotiza">Cotiza aquí</a></p>
 </main>
-<img class="nada__patio" src="/estampas/trabajos-preparacion-d.webp" alt="" width="1440" height="900">
+<img class="nada__patio" src="/estampas/vacia.webp" alt="" width="1400" height="1069">
 </body>
 </html>`;
