@@ -64,6 +64,7 @@ in vec3 vP,vN,vW,vC;in vec2 vUv;flat in float vTipo,vGrupo;
 uniform sampler2D uLuzDia,uLuzTarde,uLuzLuces,uCaustica;
 uniform vec3 uTope;      // cuánta luz vale el blanco en cada lámina: día, tarde, luces
 uniform vec4 uPoza;      // pintura, suciedad, algas, fuerza del brillo del fondo
+uniform float uLibre;
 uniform vec4 uCorte;     // por dónde se abre el filtro: dirección, hasta dónde, encendido
 uniform vec4 uBulto;     // lo que flota y da sombra en el fondo: x, y, radio, fuerza
 uniform float uRef,uAparece;
@@ -85,8 +86,8 @@ void main(){
   px=max(length(dFdx(vP)),length(dFdy(vP)));
   vec3 L,a=texture(uLuzDia,vUv).rgb;
   float sol;
-  if(vGrupo>5.5){ // Lo que se mueve: la luz depende de cómo está girado.
-    float ao=a.g*a.g*uTope.x,s=max(dot(n,uSol),0.);
+  if(vGrupo>5.5||uLibre>.5){ // Lo que se mueve: la luz depende de cómo está girado.
+    float ao=uLibre>.5?1.:a.g*a.g*uTope.x,s=max(dot(n,uSol),0.);
     sol=s*smoothstep(.25,.75,ao);
     L=mix(mix(vec3(.56,.58,.62),vec3(.74,.88,1.),n.z*.5+.5)*.80*ao+vec3(1.,.95,.86)*sol*.95,
           mix(vec3(.52,.30,.30),vec3(.34,.34,.62),n.z*.5+.5)*.62*ao+vec3(1.,.50,.24)*sol*1.25,uTarde)+uLuces*ao*vec3(.16,.14,.11);
@@ -95,7 +96,9 @@ void main(){
     L=mix(a*a*uTope.x,t*t*uTope.y,uTarde);sol=smoothstep(.45,1.,dot(L,vec3(.4,.4,.2)));
     L+=l*l*uTope.z*uLuces;
   }
-  if(reves&&uCorte.w>.01)L*=.62;
+  if(reves&&uCorte.w>.01)L=vec3(.34,.40,.48)*(.7+.3*n.z);
+  if(uCorte.w<-.5)L=vec3(.92,.90,.86)*(.72+.34*max(dot(n,uSol),0.)+.12*n.z);
+  if(int(vTipo+.5)==4)L=max(L,mix(vec3(.20,.25,.28),vec3(.10,.08,.12),uTarde));
   vec3 c=lin(vC),emite=vec3(0.);
   float f0=.03,pule=.25,chispa=0.,plano=1.-uLogo;
   int t=int(vTipo+.5);vec2 id;
@@ -141,6 +144,7 @@ void main(){
   #endif
   if(uLogo>0.){vec3 b=vec3(1.);if(t==2||t==3||t==5||(t==6&&vP.z>2.8))b=c;else if(t==8&&vP.z>3.)b=vec3(.0015,.007,.033);c=mix(c,b,uLogo);}
   c*=mix(L,vec3(1.),uLogo);
+  pule*=plano;if(t==9&&uLogo>.5)t=0;
   vec3 R=reflect(-V,n);
   float fr=f0+(1.-f0)*pow(1.-max(dot(n,V),0.),5.);
   float cubre=clamp(dot(L,vec3(.33))*1.5,0.,1.);
@@ -207,22 +211,22 @@ void main(){
 }`;
 
 export const COSTADO_V = /* glsl */ `${COMUN}${PIEZAS}
-layout(location=0) in vec4 aPos;layout(location=1) in vec2 aLado; // x, y, fondo, arriba(0/1) · hacia afuera
+layout(location=0) in vec4 aPos;layout(location=1) in vec3 aLado; // x, y, fondo, arriba(0/1) · hacia afuera y metros recorridos por el borde
 uniform mat4 uVP;uniform float uTapa;
-out vec3 vW,vN;out float vZ,vArriba;
+out vec3 vW,vN;out float vZ,vS;
 void main(){
   float alto=uTapa>0.?uTapa:uNivel,z=mix(min(aPos.z,alto),alto,aPos.w);
-  vZ=z;vArriba=aPos.w;vN=vec3(aLado,0.);vW=poner(vec3(aPos.xy,z),1);gl_Position=uVP*vec4(vW,1.);
+  vZ=z;vS=aLado.z;vN=vec3(aLado.xy,0.);vW=poner(vec3(aPos.xy,z),1);gl_Position=uVP*vec4(vW,1.);
 }`;
 
 export const COSTADO_F = /* glsl */ `${COMUN}${TONOS}${ONDAS}${DENTRO}
-in vec3 vW,vN;in float vZ,vArriba;
+in vec3 vW,vN;in float vZ,vS;
 out vec4 o;
 void main(){
   vec3 n=normalize(vN),V=normalize(uOjo-vW);
   if(dot(n,V)<0.)discard;
   float lejos=distance(uOjo,vW);
-  vec2 t=vec2(-n.y,n.x);float s=dot(vW.xy,t);
+  float s=vS;
   vec2 g=vec2(sin(s*2.1+uT*1.1)+sin(s*4.7-uT*1.7+vZ*3.),sin(vZ*5.+uT*1.3+s*1.7))*.012;
   vec2 uv=gl_FragCoord.xy/uPantalla;
   vec4 f=texture(uHondo,uv+g*min(1.,16./lejos));
@@ -242,12 +246,12 @@ void main(){
 }`;
 
 export const VIDRIO_F = /* glsl */ `${COMUN}
-in vec3 vW,vN;in float vZ,vArriba;
+in vec3 vW,vN;in float vZ,vS;
 out vec4 o;
 void main(){
   vec3 n=normalize(vN),V=normalize(uOjo-vW);bool frente=dot(n,V)>0.;if(!frente)n=-n;
   vec3 R=reflect(-V,n);float fr=.04+.96*pow(1.-max(dot(n,V),0.),5.),canto=smoothstep(.16,.19,vZ);
-  float raya=smoothstep(.93,1.,sin(dot(vW.xy,vec2(-n.y,n.x))*.9+vZ*1.6+1.))*.16;
+  float raya=smoothstep(.93,1.,sin(vS*.9+vZ*1.6+1.))*.16;
   vec3 c=cielo(vec3(R.xy,abs(R.z)+.15))*1.1+raya;
   float a=(frente?.06+fr*.7+raya:.05+fr*.3)*(1.-uLogo);
   c=mix(c,mix(vec3(.66,.98,1.),vec3(.9,.7,.66),uTarde)*1.15,canto);a=mix(a,.82*(1.-uLogo),canto);
@@ -273,18 +277,6 @@ void main(){
 }`;
 
 /** El fondo de la página: un degradado de tres colores, el sol y un poco de grano para que no se noten franjas. */
-export const FONDO_F = /* glsl */ `
-in vec2 v;uniform vec3 uCielo[3];uniform vec4 uSolPagina;uniform vec2 uPantalla;uniform vec3 uBrillo;
-out vec4 o;
-float azar(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
-void main(){
-  float y=1.-v.y;
-  vec3 c=y<.5?mix(uCielo[0],uCielo[1],smoothstep(0.,1.,y*2.)):mix(uCielo[1],uCielo[2],smoothstep(0.,1.,y*2.-1.));
-  vec2 d=(v-uSolPagina.xy)*vec2(uPantalla.x/uPantalla.y,1.);
-  c=mix(c,uBrillo,uSolPagina.w*exp(-dot(d,d)/(uSolPagina.z*uSolPagina.z)));
-  o=vec4(c+(azar(gl_FragCoord.xy)-.5)/255.*1.5,1.);
-}`;
-
 export const SOMBRA_V = /* glsl */ `${COMUN}${PIEZAS}
 layout(location=0) in vec2 aPos;uniform mat4 uVP;out vec2 v;
 void main(){v=aPos*.5+.5;vec3 w=vec3(aPos*vec2(19.,24.)+vec2(.9,-1.3),-3.36);w.z*=uAlza;w=(w-uCentro[0])*uPieza[0].w+uCentro[0]+uPieza[0].xyz;gl_Position=uVP*vec4(w,1.);}`;
@@ -356,11 +348,12 @@ export const FORMA_F = /* glsl */ `${COMUN}in vec3 vC,vN,vW;uniform float uPule;
 void main(){vec3 n=normalize(vN),V=normalize(uOjo-vW);float s=max(dot(n,uSol),0.);
   vec3 L=mix(mix(vec3(.50,.52,.55),vec3(.70,.86,1.),n.z*.5+.5)*.78+vec3(1.,.95,.86)*s,mix(vec3(.50,.30,.30),vec3(.34,.34,.62),n.z*.5+.5)*.6+vec3(1.,.5,.24)*s*1.25,uTarde)+uLuces*.12;
   vec3 R=reflect(-V,n);float fr=.04+.96*pow(1.-max(dot(n,V),0.),5.);
-  vec3 c=lin(vC)*L+uPule*(cielo(vec3(R.xy,abs(R.z)))*fr+colorSol()*pow(max(dot(R,uSol),0.),300.)*4.);o=vec4(revela(c),1.);}`;
+  float pule=uPule*smoothstep(.45,.8,max(vC.r,vC.g));
+  vec3 c=lin(vC)*L+pule*(cielo(vec3(R.xy,abs(R.z)))*fr+colorSol()*pow(max(dot(R,uSol),0.),300.)*4.);o=vec4(revela(c),1.);}`;
 
 // ---------- gotas ----------
 export const GOTA_V = /* glsl */ `${COMUN}${PIEZAS}
-uniform mat4 uVP;uniform vec3 uDesde[3];uniform vec4 uChorro; // cuánta agua, clase, pixeles por metro, _
+uniform mat4 uVP;uniform vec3 uDesde[3];uniform vec2 uPantalla;uniform vec4 uChorro; // cuánta agua, clase, y lo que abre el lente a lo ancho y a lo alto
 out vec2 v;out float vA;
 float az(float n){return fract(sin(n*12.9898)*43758.5453);}
 void main(){
@@ -376,33 +369,68 @@ void main(){
     t=fract(uT*1.1+r);vida=t;p=vec3(9.55,-.55,2.9)+vec3((r2-.5)*.16,(az(n+9.)-.5)*.16,0.);p.z-=t*1.95;vel=vec3(0.,0.,-1.);
   }
   vec4 c=uVP*vec4(poner(p,uChorro.y<.5?2:3),1.);
-  float k=uChorro.y<.5?.030+.022*r2:.022;
-  c.xy+=q*vec2(k,k*(uChorro.y<.5?1.8:1.))*uChorro.z;
-  if(n/360.>uChorro.x)c=vec4(2.,2.,2.,1.);
+  float k=max(uChorro.y<.5?.034+.03*r2:.016,c.w*1.5/(uChorro.w*uPantalla.y*.5));
+  c.xy+=q*vec2(k,k*(uChorro.y<.5?1.5:1.))*uChorro.zw;
+  if(az(n+5.)>uChorro.x)c=vec4(2.,2.,2.,1.);
   gl_Position=c;v=q;vA=smoothstep(0.,.08,vida)*(1.-smoothstep(.86,1.,vida));
 }`;
 export const GOTA_F = /* glsl */ `${COMUN}in vec2 v;in float vA;uniform vec4 uChorro;out vec4 o;
-void main(){float d=dot(v,v);if(d>1.)discard;float a=vA*(1.-d)*(uChorro.y<.5?.9:1.);vec3 c=uChorro.y<.5?mix(vec3(.90,.98,1.),vec3(1.,.72,.50),uTarde):vec3(.93,.84,.66);o=vec4(c*a,a);}`;
+void main(){float d=dot(v,v);if(d>1.)discard;float a=vA*(1.-d*d)*(uChorro.y<.5?.92:1.);vec3 c=uChorro.y<.5?mix(vec3(.90,.98,1.),vec3(1.,.72,.50),uTarde):vec3(.93,.84,.66);o=vec4(c*a,a);}`;
 
 // ---------- el relieve ----------
-export const RELIEVE_V = /* glsl */ `${COMUN}
-layout(location=0) in vec2 aPos;uniform sampler2D uAlturas;uniform mat4 uVP;uniform vec4 uMapa; // ancho, alto, subida, aparece
-out vec2 v;out float vH,vL;out vec3 vW;
-void main(){v=aPos;vec2 u=vec2(aPos.x/3.,aPos.y);float h=textureLod(uAlturas,u,0.).r;vL=textureLod(uAlturas,u+vec2(1./3.,0.),0.).r;vH=h*h;
-  float d=distance(aPos,vec2(.47,.42)),k=smoothstep(d*.9,d*.9+.35,uMapa.w);
-  vW=vec3((aPos.x-.5)*uMapa.x,(.5-aPos.y)*uMapa.y,vH*uMapa.z*k-3.3*(1.-k));gl_Position=uVP*vec4(vW,1.);}`;
-export const RELIEVE_F = /* glsl */ `${COMUN}in vec2 v;in float vH,vL;in vec3 vW;uniform sampler2D uAlturas;uniform vec4 uMapa;out vec4 o;
+// El logo de verdad, pegado en el letrero y en la camioneta.
+export const PEGA_V = /* glsl */ `${COMUN}${PIEZAS}
+layout(location=0) in vec2 aPos;uniform mat4 uVP;uniform vec3 uBase,uAncho,uAlto;uniform float uGrupo;out vec2 v;out vec3 vW;
+void main(){v=aPos*.5+.5;vW=poner(uBase+uAncho*aPos.x+uAlto*aPos.y,int(uGrupo));gl_Position=uVP*vec4(vW,1.);}`;
+export const PEGA_F = /* glsl */ `${COMUN}in vec2 v;in vec3 vW;uniform sampler2D uLamina;uniform vec3 uAncho,uAlto;out vec4 o;
 void main(){
-  float rio=texture(uAlturas,vec2(v.x/3.+2./3.,v.y)).r,luz=texture(uAlturas,vec2(v.x/3.+1./3.,v.y)).r;
-  float h=vH*1900.,mar=step(h,1.2);
+  vec4 c=texture(uLamina,vec2(v.x,1.-v.y));if(c.a<.02)discard;
+  vec3 n=normalize(cross(uAncho,uAlto)),V=normalize(uOjo-vW);if(dot(n,V)<0.)discard;
+  float s=max(dot(n,uSol),0.);vec3 L=mix(vec3(.74,.78,.84)+s*.5,vec3(.62,.44,.46)+vec3(1.,.5,.24)*s*.8,uTarde)+uLuces*.18;
+  o=vec4(revela(lin(c.rgb)*L)*c.a,c.a);
+}`;
+
+// ---------- el mapa: el relieve real de la zona, como maqueta ----------
+// uMapa: ancho, alto, subida y cuánto ha aparecido · uCorre: dónde queda la maqueta respecto del patio
+const MAPA = /* glsl */ `
+uniform sampler2D uAlturas;uniform vec4 uMapa;uniform vec3 uCorre;
+const vec2 ESQ=vec2(.22,.30);
+float sube(vec2 u){float d=distance(u,vec2(.47,.42));return smoothstep(d*.9,d*.9+.35,uMapa.w);}
+float altura(vec2 u){float h=textureLod(uAlturas,vec2(clamp(u.x,.002,.998)/3.,u.y),0.).r;return h*h;}
+`;
+export const RELIEVE_V = /* glsl */ `${COMUN}${MAPA}
+layout(location=0) in vec3 aPos;uniform mat4 uVP; // de 0 a 1, y 1 si es el pie del canto
+out vec2 v;out float vH,vCanto;out vec3 vW;
+void main(){
+  vec2 q=aPos.xy*2.-1.,a=abs(q);float r=max(a.x,a.y);
+  // Las esquinas del cuadrado se recogen hasta quedar redondas.
+  vec2 d=max(a/max(r,1e-4)-(1.-ESQ),0.)/ESQ;float l=length(d);q*=mix(1.,1.-(max(l,1.)-1.)*.245,pow(r,6.));
+  v=q*.5+.5;float h=altura(v),k=sube(v);vH=h;vCanto=aPos.z;
+  float z=h*uMapa.z*k;z=mix(z,-uMapa.z*.34,aPos.z);
+  vW=vec3((v.x-.5)*uMapa.x,(.5-v.y)*uMapa.y,z-uMapa.z*1.6*(1.-smoothstep(0.,.5,uMapa.w)))+uCorre;gl_Position=uVP*vec4(vW,1.);}`;
+export const RELIEVE_F = /* glsl */ `${COMUN}${MAPA}in vec2 v;in float vH,vCanto;in vec3 vW;
+uniform vec4 uPines[3],uPie; // x, y del pueblo en la maqueta, tamaño y si está elegido · sombra del patio
+uniform vec3 uColor[3];out vec4 o;
+void main(){
+  if(vCanto>.002){vec3 n=normalize(cross(dFdx(vW),dFdy(vW)));float s=max(dot(n,uSol),0.);o=vec4(revela(mix(vec3(.72,.79,.88)+s*.42,vec3(.62,.44,.46)+vec3(1.,.5,.24)*s*.5,uTarde)*(1.-.18*vCanto)),1.);return;}
+  float rio=texture(uAlturas,vec2(clamp(v.x,.002,.998)/3.+2./3.,v.y)).r,luz=texture(uAlturas,vec2(clamp(v.x,.002,.998)/3.+1./3.,v.y)).r;
+  float h=vH*1900.;
   vec3 c=mix(vec3(.50,.76,.20),vec3(.13,.50,.13),smoothstep(40.,420.,h));c=mix(c,vec3(.55,.60,.42),smoothstep(500.,1100.,h));c=mix(c,vec3(.95,.95,.92),smoothstep(1100.,1700.,h));
   float f=h/80.,w=fwidth(f);c*=1.-.16*(1.-smoothstep(0.,1.6,abs(fract(f-.5)-.5)/max(w,1e-4)))*(1.-smoothstep(.25,.6,w));
   vec3 L=mix(vec3(1.18,1.16,1.10)*luz*1.28,vec3(1.3,.78,.62)*luz,uTarde);c*=L;
   float ola=.5+.5*sin(rio*26.-uT*1.4+nube(v*30.)*3.);
   vec3 a=mix(vec3(.01,.33,.70),vec3(.10,.68,.86),smoothstep(.55,.98,rio)*(.75+.25*ola));
   c=mix(c,a*mix(1.,.6,uTarde),smoothstep(.45,.75,rio));
-  vec2 b=abs(v-.5)*2.;float d=length(max(b-vec2(.80,.74),0.)/vec2(.20,.26));
-  if(d>1.)discard;
-  c=mix(c,vec3(.97),smoothstep(.965-fwidth(d),.965,d));
+  // Los tres pueblos: ondas de agua que salen de cada uno.
+  for(int i=0;i<3;i++){float d=distance(vW.xy,uPines[i].xy+uCorre.xy)/uPines[i].z,k=uPines[i].w;
+    float an=fract(uT*.33+float(i)*.37),e=fwidth(d)*1.4;
+    c=mix(c,vec3(1.),(1.-smoothstep(0.,e,abs(d-an)-.035))*(1.-an)*mix(.55,.95,k));
+    c=mix(c,vec3(1.),1.-smoothstep(.27,.27+e,d));c=mix(c,uColor[i],1.-smoothstep(.19,.19+e,d));}
+  float s=length((vW.xy-uPie.xy)/uPie.z);c*=1.-uPie.w*(1.-smoothstep(.25,1.,s));
   o=vec4(revela(c),1.);
 }`;
+// Una sombra suave bajo la maqueta.
+export const ALFOMBRA_V = /* glsl */ `${COMUN}layout(location=0) in vec2 aPos;uniform mat4 uVP;uniform vec4 uMapa;uniform vec3 uCorre;out vec2 v;
+void main(){v=aPos*1.5;gl_Position=uVP*vec4(vec3(v*uMapa.xy*.5,-uMapa.z*1.1)+uCorre,1.);}`;
+export const ALFOMBRA_F = /* glsl */ `in vec2 v;uniform vec4 uTinta,uMapa;out vec4 o;
+void main(){vec2 d=abs(v)-vec2(.72);float l=length(max(d,0.))+min(max(d.x,d.y),0.);float a=(1.-smoothstep(-.12,.62,l))*uTinta.a*smoothstep(.2,1.,uMapa.w);o=vec4(uTinta.rgb*a,a);}`;

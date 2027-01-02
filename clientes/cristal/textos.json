@@ -1,0 +1,88 @@
+{
+  "sitio": "https://cristalgroupchile.cl",
+  "nombre": "Cristal Group",
+  "telefono": "+56 9 5798 2036",
+  "whatsapp": "56957982036",
+  "instagram": "cristal_group_cl",
+  "comunas": [
+    { "id": "villa-alemana", "nombre": "Villa Alemana", "provincia": "Provincia de Marga Marga" },
+    { "id": "quillota", "nombre": "Quillota", "provincia": "Provincia de Quillota" },
+    { "id": "concon", "nombre": "Concón", "provincia": "Provincia de Valparaíso" }
+  ],
+  "areas": [
+    { "pieza": "agua", "nombre": "Piscinas", "texto": "Limpieza, mantención y reparación.", "a": "#piscinas", "especialidad": true },
+    { "pieza": "hoja", "nombre": "Jardines", "texto": "Poda, riego, diseño y mantención.", "a": "#jardines", "especialidad": true },
+    { "pieza": "taller", "nombre": "Mantención", "texto": "Reparaciones, mejoras y obras menores.", "wa": "Hola Cristal Group, quiero cotizar un trabajo de mantención o reparación." },
+    { "pieza": "casa", "nombre": "Hogar", "texto": "Soluciones prácticas para tu día a día.", "wa": "Hola Cristal Group, necesito una solución para mi hogar." }
+  ],
+  "valores": [
+    ["Confianza", "Te decimos lo que tu piscina o jardín realmente necesita, con una evaluación clara y sin costo."],
+    ["Orden", "Trabajo prolijo y planificado, cuidando tu casa, tus espacios y tu tiempo."],
+    ["Seguridad", "Manejo responsable de productos y herramientas, pensando en tu familia."]
+  ],
+  "cifras": [
+    ["4", "áreas de servicio: piscinas, jardines, mantención y hogar"],
+    ["3", "comunas: Villa Alemana, Quillota y Concón"],
+    ["$0", "evaluación y diagnóstico de tu piscina o jardín"],
+    ["1", "solo equipo para todas las soluciones de tu hogar"]
+  ],
+  "piscinas": [
+    { "vista": "piscinas", "nombre": "Planes de mantención mensual", "texto": "Visitas periódicas para que tu piscina esté siempre lista, sin que tengas que preocuparte.", "pide": "Plan de mantención mensual", "boton": "Cotizar plan" },
+    { "vista": "piscinas-fondo", "nombre": "Limpieza de fondo y superficie", "texto": "Retiramos hojas, insectos y sedimentos del agua y del fondo.", "pide": "Mantención de piscina" },
+    { "vista": "piscinas-filtro", "nombre": "Limpieza de filtros y aspirado", "texto": "Aspirado completo y filtro limpio para que el agua circule bien.", "pide": "Mantención de piscina" },
+    { "vista": "piscinas-quimico", "nombre": "Control químico", "texto": "Medimos y ajustamos el pH y el cloro para un agua sana y transparente.", "pide": "Mantención de piscina" },
+    { "vista": "piscinas-verde", "nombre": "Recuperación de agua verde", "texto": "Devolvemos el color y la transparencia a piscinas con algas.", "pide": "Recuperación de agua verde" },
+    { "vista": "piscinas-arena", "nombre": "Cambio de arena cuarzo", "texto": "Renovamos la arena del filtro para que vuelva a filtrar como corresponde.", "pide": "Mantención de piscina" },
+    { "vista": "piscinas-pintura", "nombre": "Pintura de piscinas", "texto": "Preparación de la superficie y pintura nueva con terminación pareja.", "pide": "Pintura o reparación de piscina" },
+    { "vista": "piscinas-canerias", "nombre": "Cañerías y válvulas", "texto": "Cambio de cañerías y válvulas para que todo el sistema funcione bien.", "pide": "Pintura o reparación de piscina" },
+    { "vista": "piscinas-evaluacion", "nombre": "Evaluación y diagnóstico gratis", "texto": "Revisamos tu piscina y te decimos qué necesita, sin costo.", "pide": "Mantención de piscina", "boton": "Cotizar piscina" }
+  ],
+  "trabajo": [
+    { "vista": "trabajos-antes", "foto": "piscina-antes", "nombre": "Diagnóstico", "texto": "Agua verde, algas y pintura deteriorada.", "alt": "Piscina con agua verde antes del trabajo" },
+    { "vista": "trabajos-preparacion", "foto": "piscina-preparacion", "nombre": "Vaciado y limpieza", "texto": "Limpieza profunda y preparación de la superficie.", "alt": "Piscina vacía durante la limpieza y preparación de la superficie" },
+    { "vista": "trabajos-pintura", "foto": "piscina-pintura", "nombre": "Pintura", "texto": "Pintura nueva y terminación pareja en toda la piscina.", "alt": "Piscina con pintura nueva color turquesa" },
+    { "vista": "trabajos-resultado", "foto": "piscina-resultado", "nombre": "Resultado", "texto": "Llenado y control químico: agua cristalina, lista para disfrutar.", "alt": "Piscina terminada con agua cristalina" }
+  ],
+  "jardines": [
+    { "vista": "jardines-pasto", "nombre": "Mantención y corte de pasto", "texto": "Corte de pasto y limpieza general para un jardín siempre ordenado.", "pide": "Mantención de jardín" },
+    { "vista": "jardines-poda", "nombre": "Poda", "texto": "Árboles, arbustos y cercos con buena forma y saludables.", "pide": "Poda" },
+    { "vista": "jardines-riego", "nombre": "Riego", "texto": "Sistemas de riego para que tu jardín reciba el agua que necesita.", "pide": "Riego" },
+    { "vista": "jardines-diseno", "nombre": "Diseño de jardines", "texto": "Te ayudamos a planificar y renovar tu jardín según tu espacio.", "pide": "Diseño de jardín" }
+  ],
+  "proceso": [
+    ["Escríbenos", "Por WhatsApp o con el formulario. Cuéntanos qué necesitas."],
+    ["Evaluación gratis", "Revisamos tu piscina o jardín y te damos un diagnóstico sin costo."],
+    ["Cotización clara", "Te enviamos una propuesta con el detalle del trabajo."],
+    ["Manos a la obra", "Realizamos el trabajo con orden y seguridad."],
+    ["Mantención", "Si quieres, seguimos cuidando tu piscina con un plan mensual."]
+  ],
+  "razones": [
+    ["Un solo equipo", "Piscina, jardín y hogar en las mismas manos, sin coordinar con varios."],
+    ["Red de especialistas", "Una red de especialistas que te da tranquilidad en cada trabajo."],
+    ["Planes mensuales", "Mantención periódica para que tu piscina esté siempre lista para usar."],
+    ["Trabajos reales", "Te mostramos el antes y el después de trabajos reales de nuestro equipo."]
+  ],
+  "consejos": [
+    { "id": "ph", "de": "Piscina", "nombre": "Controla el pH", "texto": "Lo ideal es mantenerlo entre 7,2 y 7,6: así el cloro funciona mejor y el agua no irrita los ojos." },
+    { "id": "filtra", "de": "Piscina", "nombre": "Filtra todos los días", "texto": "En temporada, haz funcionar el filtro varias horas al día para que el agua circule y se mantenga limpia." },
+    { "id": "color", "de": "Piscina", "nombre": "Actúa rápido si cambia de color", "texto": "Agua turbia o verdosa es señal de algas: mientras antes se trate, más fácil es recuperarla." },
+    { "id": "riega", "de": "Jardín", "nombre": "Riega en horas frescas", "texto": "Temprano en la mañana o al atardecer: el agua se aprovecha mejor y se evapora menos." },
+    { "id": "corta", "de": "Jardín", "nombre": "No cortes el pasto muy bajo", "texto": "Corta como máximo un tercio de la altura de la hoja; así el pasto resiste mejor el calor." },
+    { "id": "poda", "de": "Jardín", "nombre": "Poda con regularidad", "texto": "Una poda a tiempo mantiene árboles y arbustos sanos, ordenados y con buena forma." }
+  ],
+  "preguntas": [
+    ["¿La evaluación tiene costo?", "No. La evaluación y el diagnóstico son gratis: revisamos tu piscina o jardín y te decimos qué necesita antes de cotizar."],
+    ["¿En qué comunas trabajan?", "Atendemos en Villa Alemana, Quillota y Concón. Si estás en una comuna cercana, escríbenos y lo conversamos."],
+    ["Mi piscina está verde, ¿se puede recuperar?", "La recuperación de agua verde es uno de nuestros servicios. En la evaluación gratuita revisamos el estado de tu piscina y te explicamos cómo recuperarla. Puedes ver un antes y después en la sección [Trabajos](#trabajos)."],
+    ["¿Tienen planes de mantención?", "Sí, ofrecemos planes de mantención mensual para piscinas. Cuéntanos el tamaño y el uso de tu piscina y te armamos una propuesta."],
+    ["¿También pintan y reparan piscinas?", "Sí: pintura de piscinas, cambio de cañerías y válvulas, y cambio de arena cuarzo del filtro."],
+    ["¿Qué servicios de jardín hacen?", "Mantención de jardines y corte de pasto, poda de árboles y arbustos, riego y diseño de jardines."],
+    ["¿Puedo contratar piscina y jardín juntos?", "Sí, esa es la idea de Cristal Group: un solo equipo para tu piscina, tu jardín y tu hogar."],
+    ["¿Cómo cotizo?", "Con el botón [«Cotiza aquí»](#cotiza): completas el formulario y se abre WhatsApp con tu mensaje listo. También puedes llamarnos al [+56 9 5798 2036](tel:+56957982036)."]
+  ],
+  "formulario": {
+    "comunas": ["Villa Alemana", "Quillota", "Concón", ["Otra comuna", "Otra"]],
+    "piscina": [["Mantención de piscina", "Mantención y limpieza"], ["Recuperación de agua verde", "Agua verde"], ["Pintura o reparación de piscina", "Pintura o reparación"], ["Plan de mantención mensual", "Plan mensual"]],
+    "jardin": [["Mantención de jardín", "Mantención"], ["Poda", "Poda"], ["Riego", "Riego"], ["Diseño de jardín", "Diseño"]]
+  }
+}

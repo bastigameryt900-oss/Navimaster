@@ -105,6 +105,54 @@ def siega(hoja):
     return c, np.round(t * 32767).astype("<u2") * 2 + tono.astype("<u2"), (x0, y0, x1 - x0, y1 - y0), largo[-1]
 
 
+def coser(a, f):
+    """Donde una punta cae en medio del borde de otro triángulo, parte ese borde: así no quedan rendijas de un punto entre piezas."""
+    from scipy.spatial import cKDTree
+
+    a, f = list(a), [tuple(t) for t in f.reshape(-1, 3)]
+    clave = {}
+    de = [clave.setdefault(tuple(v["p"]), len(clave)) for v in a]
+    sitio = np.array(list(clave), float)
+    lados = {(de[t[k]], de[t[(k + 1) % 3]]) for t in f for k in range(3)}
+    suelto = {x for x in lados if x[0] != x[1] and (x[1], x[0]) not in lados}
+    if not suelto:
+        return np.array(a, PUNTA), np.array(f, np.uint32).ravel(), 0
+    puntas = np.array(sorted({i for x in suelto for i in x}))
+    arbol, parte = cKDTree(sitio[puntas]), {}
+    for i, j in suelto:
+        p0, d = sitio[i], sitio[j] - sitio[i]
+        L = np.linalg.norm(d)
+        q = puntas[arbol.query_ball_point(p0 + d / 2, L / 2 + 1)]
+        s = (sitio[q] - p0) @ d / L
+        lejos = np.linalg.norm(sitio[q] - p0 - np.outer(s / L, d), axis=1)
+        buenos = [(s[n], q[n]) for n in range(len(q)) if lejos[n] < 3 and 4 < s[n] < L - 4]
+        if buenos:
+            parte[i, j] = [n for _, n in sorted(buenos)]
+    sal, cola, nuevos = [], f, 0
+    while cola:
+        t = cola.pop()
+        for k in range(3):
+            A, B, C = t[k], t[(k + 1) % 3], t[(k + 2) % 3]
+            medio = parte.get((de[A], de[B]))
+            if medio:
+                n = medio[len(medio) // 2]
+                x = np.linalg.norm(sitio[n] - sitio[de[A]]) / np.linalg.norm(sitio[de[B]] - sitio[de[A]])
+                v = a[A].copy()
+                v["p"] = sitio[n].astype(int)
+                for campo in ("n", "uv", "c"):
+                    v[campo] = np.round(a[A][campo] * (1 - x) + a[B][campo].astype(float) * x)
+                a.append(v)
+                de.append(n)
+                nuevos += 1
+                corte = len(medio) // 2
+                parte[de[A], n], parte[n, de[B]] = medio[:corte], medio[corte + 1 :]
+                cola += [(A, len(a) - 1, C), (len(a) - 1, B, C)]
+                break
+        else:
+            sal.append(t)
+    return np.array(a, PUNTA), np.array(sal, np.uint32).ravel(), nuevos
+
+
 p = argparse.ArgumentParser()
 for k in ("patio", "formas", "logo", "salida"):
     p.add_argument("--" + k)
@@ -136,14 +184,28 @@ for g in re.findall(r'<linearGradient id="(g\d)".*?x1="([\d.-]+)" y1="([\d.-]+)"
 info["tonos"] = [tonos[f"g{i}"] for i in range(5)]  # agua, hoja, techo, taller, entrada
 info["centros"] = [[round(v, 2) for v in P[k].centroid.coords[0]] for k in ("agua", "hoja", "taller", "entrada", "techo")]
 
-capas, trozos = {}, [bruto]
+capas, trozos = {}, []
+
+
+def guarda(b):
+    en = sum(map(len, trozos))
+    trozos.append(b + b"\0" * (-len(b) % 4))
+    return en
+
+
+total = 0
+for c in info["cosas"]:
+    a = np.frombuffer(bruto, PUNTA, c["puntos"][1], c["puntos"][0])
+    f = np.frombuffer(bruto, "<u2" if c["caras"][2] == 2 else "<u4", c["caras"][1], c["caras"][0])
+    a, f, n = coser(a, f)
+    total += n
+    bytes_ = 2 if len(a) < 65536 else 4
+    c["puntos"], c["caras"] = [guarda(a.tobytes()), len(a)], [guarda(f.astype("<u2" if bytes_ == 2 else "<u4").tobytes()), len(f), bytes_]
+print("costuras:", total, "puntas más")
 
 
 def capa(nombre, x):
-    b = x.tobytes()
-    b += b"\0" * (-len(b) % 4)
-    capas[nombre] = [sum(map(len, trozos)), x.shape[1], x.shape[0], x.shape[2] if x.ndim > 2 else 1]
-    trozos.append(b)
+    capas[nombre] = [guarda(x.tobytes()), x.shape[1], x.shape[0], x.shape[2] if x.ndim > 2 else 1]
 
 
 agua = P["agua"]
@@ -160,8 +222,9 @@ info["siega"] = {"caja": [round(v, 4) for v in caja], "largo": round(float(largo
 print("cortadora: %.0f m de recorrido," % largo, len(camino), "puntos; mapa", mapa.shape)
 info["capas"] = capas
 
-info["tope"] = {}
-for l in A.luces.split(","):
+antes = os.path.join(A.salida, "patio.json")
+info["tope"] = json.load(open(antes))["tope"] if os.path.exists(antes) else {}
+for l in filter(None, A.luces.split(",")):
     ruta = os.path.join(A.patio, f"luz-{l}-0.npy")
     if not os.path.exists(ruta):
         print("falta", ruta)
