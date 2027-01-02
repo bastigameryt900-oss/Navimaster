@@ -10,6 +10,8 @@
  *
  *   --mira 0,120,300    solo una hoja con esos cuadros, para revisar (usa la última voz)
  *   --portada           solo la portada
+ *   --dibuja            solo los cuadros, que quedan en TALLER/<caso>/cuadros
+ *   --arma              solo el sonido y el video, con los cuadros ya dibujados
  */
 import { spawnSync } from "node:child_process";
 import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
@@ -33,23 +35,33 @@ if (!existsSync(join(AQUI, "tiempos.json"))) {
   python(join(RAIZ, "scripts/video/voz.py"), join(AQUI, "guion.json"), AQUI);
 }
 
-const carpeta = mkdtempSync(join(tmpdir(), "casos-"));
-const d = await dibujante(`/scripts/video/casos.html?caso=${CASO}`, (ruta) => (ruta.startsWith("/3d/") ? join(TALLER, ruta) : ruta === "/tiempos.json" ? join(AQUI, ruta) : undefined), { talla: Number(process.env.TALLA) || 1.5 }); // Más grande y después reducido: así el texto queda parejo también cuando gira.
-writeFileSync(join(AQUI, "golpes.json"), JSON.stringify(d.datos));
-const portada = async () => {
-  await d.imagen(() => window.portada(), join(carpeta, "portada.png"));
-  ffmpeg("-i", join(carpeta, "portada.png"), "-vf", "scale=1080:-1:flags=lanczos", "-q:v", "2", SALIDA.replace(/\.mp4$/, "-portada.jpg"));
-};
-if (process.argv.includes("--portada")) await portada();
-else if (mira) {
-  await d.cuadros(mira, carpeta);
-  hoja(carpeta, mira.length, process.env.HOJA ?? join(AQUI, "hoja.png"));
-} else {
-  await d.cuadros(Array.from({ length: d.total }, (_, n) => n), carpeta);
+const pide = (que) => process.argv.includes(que);
+const carpeta = pide("--dibuja") || pide("--arma") ? join(AQUI, "cuadros") : mkdtempSync(join(tmpdir(), "casos-"));
+mkdirSync(carpeta, { recursive: true });
+const arma = () => {
   const sonido = join(AQUI, "sonido.wav");
   python(join(RAIZ, "scripts/video/musica-casos.py"), AQUI, sonido);
   montar(carpeta, sonido, SALIDA, { calidad: 19, ancho: 1080 });
+};
+if (pide("--arma")) {
+  arma();
+  process.exit();
+}
+// Más grande y después reducido: así el texto queda parejo también cuando gira.
+const d = await dibujante(`/scripts/video/casos.html?caso=${CASO}`, (ruta) => (ruta.startsWith("/3d/") ? join(TALLER, ruta) : ruta === "/tiempos.json" ? join(AQUI, ruta) : undefined), { talla: Number(process.env.TALLA) || 1.5 });
+writeFileSync(join(AQUI, "golpes.json"), JSON.stringify(d.datos));
+const portada = async () => {
+  await d.imagen(() => window.portada(), join(AQUI, "portada.png"));
+  ffmpeg("-i", join(AQUI, "portada.png"), "-vf", "scale=1080:-1:flags=lanczos", "-q:v", "2", SALIDA.replace(/\.mp4$/, "-portada.jpg"));
+};
+if (mira) {
+  await d.cuadros(mira, carpeta);
+  hoja(carpeta, mira.length, process.env.HOJA ?? join(AQUI, "hoja.png"));
+} else if (pide("--portada")) await portada();
+else {
+  await d.cuadros(Array.from({ length: d.total }, (_, n) => n), carpeta);
+  if (!pide("--dibuja")) arma();
   await portada();
 }
 await d.cerrar();
-rmSync(carpeta, { recursive: true });
+if (!pide("--dibuja")) rmSync(carpeta, { recursive: true });
