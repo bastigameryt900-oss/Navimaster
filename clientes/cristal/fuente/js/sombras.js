@@ -156,7 +156,7 @@ void main(){
   #ifdef SUMERGIDO
   o=vec4(c,distance(uOjo,vW)-uRef);
   #else
-  o=vec4(revela(c),1.);
+  o=velar(vec4(revela(c),1.));
   #endif
   if(uAparece<1.&&azar(floor(gl_FragCoord.xy))>uAparece)discard;
 }`;
@@ -207,7 +207,7 @@ void main(){
   c+=colorSol()*(pow(max(dot(R2,uSol),0.),900.)*9.+pow(max(dot(R,uSol),0.),90.)*.35)*(1.-nata);
   c=mix(c,c*1.18+.05,smoothstep(.05,.0,1.-cerca>.5?cerca:1.)*.5);
   c=mix(c,tono(0,vP),uLogo);
-  o=vec4(revela(c),1.);
+  o=velar(vec4(revela(c),1.));
 }`;
 
 export const COSTADO_V = /* glsl */ `${COMUN}${PIEZAS}
@@ -242,7 +242,7 @@ void main(){
   vec3 R=reflect(-V,n);float fr=.03+.97*pow(1.-max(dot(n,V),0.),5.);
   c=mix(c,cielo(vec3(R.xy,abs(R.z)+.1)),fr*.55);
   c=mix(c,tono(0,vW.xy),uLogo);
-  o=vec4(revela(c),1.);
+  o=velar(vec4(revela(c),1.));
 }`;
 
 export const VIDRIO_F = /* glsl */ `${COMUN}
@@ -255,7 +255,7 @@ void main(){
   vec3 c=cielo(vec3(R.xy,abs(R.z)+.15))*1.1+raya;
   float a=(frente?.06+fr*.7+raya:.05+fr*.3)*(1.-uLogo);
   c=mix(c,mix(vec3(.66,.98,1.),vec3(.9,.7,.66),uTarde)*1.15,canto);a=mix(a,.82*(1.-uLogo),canto);
-  o=vec4(revela(c)*a,a);
+  o=velar(vec4(revela(c)*a,a));
 }`;
 
 // ---------- pantalla completa ----------
@@ -281,7 +281,7 @@ export const SOMBRA_V = /* glsl */ `${COMUN}${PIEZAS}
 layout(location=0) in vec2 aPos;uniform mat4 uVP;out vec2 v;
 void main(){v=aPos*.5+.5;vec3 w=vec3(aPos*vec2(19.,24.)+vec2(.9,-1.3),-3.36);w.z*=uAlza;w=(w-uCentro[0])*uPieza[0].w+uCentro[0]+uPieza[0].xyz;gl_Position=uVP*vec4(w,1.);}`;
 export const SOMBRA_F = /* glsl */ `in vec2 v;uniform sampler2D uMasc;uniform vec4 uTinta;out vec4 o;
-void main(){float a=texture(uMasc,v).r*uTinta.a;o=vec4(uTinta.rgb*a,a);}`;
+void main(){float a=texture(uMasc,v).r*uTinta.a;o=velar(vec4(uTinta.rgb*a,a));}`;
 
 // ---------- lo verde ----------
 export const PASTO_V = /* glsl */ `${COMUN}${TONOS}${PIEZAS}
@@ -308,7 +308,7 @@ void main(){
   vC=mix(c*L*1.05,tono(1,iP.xy),uLogo);
   gl_Position=uVP*vec4(poner(p,2),1.);
 }`;
-export const COLOR_F = /* glsl */ `${COMUN}in vec3 vC;out vec4 o;void main(){o=vec4(revela(vC),1.);}`;
+export const COLOR_F = /* glsl */ `${COMUN}in vec3 vC;out vec4 o;void main(){o=velar(vec4(revela(vC),1.));}`;
 
 export const HOJA_V = /* glsl */ `${COMUN}${PIEZAS}
 layout(location=0) in vec3 iP;layout(location=1) in vec3 iDir;layout(location=2) in vec3 iN;layout(location=3) in vec2 iTam;layout(location=4) in vec3 iC;layout(location=5) in vec2 iLuz;layout(location=6) in vec3 iDesp;layout(location=7) in vec2 iQue;
@@ -349,7 +349,7 @@ void main(){vec3 n=normalize(vN),V=normalize(uOjo-vW);float s=max(dot(n,uSol),0.
   vec3 L=mix(mix(vec3(.50,.52,.55),vec3(.70,.86,1.),n.z*.5+.5)*.78+vec3(1.,.95,.86)*s,mix(vec3(.50,.30,.30),vec3(.34,.34,.62),n.z*.5+.5)*.6+vec3(1.,.5,.24)*s*1.25,uTarde)+uLuces*.12;
   vec3 R=reflect(-V,n);float fr=.04+.96*pow(1.-max(dot(n,V),0.),5.);
   float pule=uPule*smoothstep(.45,.8,max(vC.r,vC.g));
-  vec3 c=lin(vC)*L+pule*(cielo(vec3(R.xy,abs(R.z)))*fr+colorSol()*pow(max(dot(R,uSol),0.),300.)*4.);o=vec4(revela(c),1.);}`;
+  vec3 c=lin(vC)*L+pule*(cielo(vec3(R.xy,abs(R.z)))*fr+colorSol()*pow(max(dot(R,uSol),0.),300.)*4.);o=velar(vec4(revela(c),1.));}`;
 
 // ---------- gotas ----------
 export const GOTA_V = /* glsl */ `${COMUN}${PIEZAS}
@@ -375,7 +375,7 @@ void main(){
   gl_Position=c;v=q;vA=smoothstep(0.,.08,vida)*(1.-smoothstep(.86,1.,vida));
 }`;
 export const GOTA_F = /* glsl */ `${COMUN}in vec2 v;in float vA;uniform vec4 uChorro;out vec4 o;
-void main(){float d=dot(v,v);if(d>1.)discard;float a=vA*(1.-d*d)*(uChorro.y<.5?.92:1.);vec3 c=uChorro.y<.5?mix(vec3(.90,.98,1.),vec3(1.,.72,.50),uTarde):vec3(.93,.84,.66);o=vec4(c*a,a);}`;
+void main(){float d=dot(v,v);if(d>1.)discard;float a=vA*(1.-d*d)*(uChorro.y<.5?.92:1.);vec3 c=uChorro.y<.5?mix(vec3(.90,.98,1.),vec3(1.,.72,.50),uTarde):vec3(.93,.84,.66);o=velar(vec4(c*a,a));}`;
 
 // ---------- el relieve ----------
 // El logo de verdad, pegado en el letrero y en la camioneta.
@@ -387,7 +387,7 @@ void main(){
   vec4 c=texture(uLamina,vec2(v.x,1.-v.y));if(c.a<.02)discard;
   vec3 n=normalize(cross(uAncho,uAlto)),V=normalize(uOjo-vW);if(dot(n,V)<0.)discard;
   float s=max(dot(n,uSol),0.);vec3 L=mix(vec3(.74,.78,.84)+s*.5,vec3(.62,.44,.46)+vec3(1.,.5,.24)*s*.8,uTarde)+uLuces*.18;
-  o=vec4(revela(lin(c.rgb)*L)*c.a,c.a);
+  o=velar(vec4(revela(lin(c.rgb)*L)*c.a,c.a));
 }`;
 
 // ---------- el mapa: el relieve real de la zona, como maqueta ----------
@@ -412,7 +412,7 @@ export const RELIEVE_F = /* glsl */ `${COMUN}${MAPA}in vec2 v;in float vH,vCanto
 uniform vec4 uPines[3],uPie; // x, y del pueblo en la maqueta, tamaño y si está elegido · sombra del patio
 uniform vec3 uColor[3];out vec4 o;
 void main(){
-  if(vCanto>.002){vec3 n=normalize(cross(dFdx(vW),dFdy(vW)));float s=max(dot(n,uSol),0.);o=vec4(revela(mix(vec3(.72,.79,.88)+s*.42,vec3(.62,.44,.46)+vec3(1.,.5,.24)*s*.5,uTarde)*(1.-.18*vCanto)),1.);return;}
+  if(vCanto>.002){vec3 n=normalize(cross(dFdx(vW),dFdy(vW)));float s=max(dot(n,uSol),0.);o=vec4(revela(mix(vec3(.72,.79,.88)+s*.42,vec3(.62,.44,.46)+vec3(1.,.5,.24)*s*.5,uTarde)*(1.-.18*vCanto)),1.);o=velar(o);return;}
   float rio=texture(uAlturas,vec2(clamp(v.x,.002,.998)/3.+2./3.,v.y)).r,luz=texture(uAlturas,vec2(clamp(v.x,.002,.998)/3.+1./3.,v.y)).r;
   float h=vH*1900.;
   vec3 c=mix(vec3(.50,.76,.20),vec3(.13,.50,.13),smoothstep(40.,420.,h));c=mix(c,vec3(.55,.60,.42),smoothstep(500.,1100.,h));c=mix(c,vec3(.95,.95,.92),smoothstep(1100.,1700.,h));
@@ -427,10 +427,10 @@ void main(){
     c=mix(c,vec3(1.),(1.-smoothstep(0.,e,abs(d-an)-.035))*(1.-an)*mix(.55,.95,k));
     c=mix(c,vec3(1.),1.-smoothstep(.27,.27+e,d));c=mix(c,uColor[i],1.-smoothstep(.19,.19+e,d));}
   float s=length((vW.xy-uPie.xy)/uPie.z);c*=1.-uPie.w*(1.-smoothstep(.25,1.,s));
-  o=vec4(revela(c),1.);
+  o=velar(vec4(revela(c),1.));
 }`;
 // Una sombra suave bajo la maqueta.
 export const ALFOMBRA_V = /* glsl */ `${COMUN}layout(location=0) in vec2 aPos;uniform mat4 uVP;uniform vec4 uMapa;uniform vec3 uCorre;out vec2 v;
 void main(){v=aPos*1.5;gl_Position=uVP*vec4(vec3(v*uMapa.xy*.5,-uMapa.z*1.1)+uCorre,1.);}`;
 export const ALFOMBRA_F = /* glsl */ `in vec2 v;uniform vec4 uTinta,uMapa;out vec4 o;
-void main(){vec2 d=abs(v)-vec2(.72);float l=length(max(d,0.))+min(max(d.x,d.y),0.);float a=(1.-smoothstep(-.12,.62,l))*uTinta.a*smoothstep(.2,1.,uMapa.w);o=vec4(uTinta.rgb*a,a);}`;
+void main(){vec2 d=abs(v)-vec2(.72);float l=length(max(d,0.))+min(max(d.x,d.y),0.);float a=(1.-smoothstep(-.12,.62,l))*uTinta.a*smoothstep(.2,1.,uMapa.w);o=velar(vec4(uTinta.rgb*a,a));}`;

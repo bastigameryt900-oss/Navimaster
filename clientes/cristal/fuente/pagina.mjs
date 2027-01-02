@@ -6,7 +6,7 @@ const enlaces = (t) => esc(t).replace(/\[([^\]]+)\]\(([^)]+)\)/g, '<a href="$2">
 
 export function pagina({ d, img, marcas, logoSvg, css, js, jsonld, titulo, descripcion, compartir }) {
   const ico = (k, c = "") => `<svg class="ico${c ? " " + c : ""}" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-${k}"/></svg>`;
-  const piezas = piezasLogo(logoSvg), pieza = (k) => `<svg class="pieza pieza--${k}" viewBox="${piezas[k][0]}" aria-hidden="true"><use href="#p-${k}"/></svg>`;
+  const piezas = piezasLogo(logoSvg), pieza = (k) => `<svg class="pieza pieza--${k}" viewBox="0 0 ${piezas[k][0].split(" ").slice(2).join(" ")}" aria-hidden="true"><use href="#p-${k}"/></svg>`;
   const wa = (t) => `https://wa.me/${d.whatsapp}${t ? `?text=${encodeURIComponent(t)}` : ""}`, tel = "tel:" + d.telefono.replace(/\s/g, ""), ig = `https://www.instagram.com/${d.instagram}/`;
   const fuera = 'target="_blank" rel="noopener"', lista = d.comunas.map((c) => c.nombre);
   const nav = [["#nosotros", "Nosotros"], ["#piscinas", "Piscinas"], ["#jardines", "Jardines"], ["#trabajos", "Trabajos"], ["#zonas", "Zonas"], ["#preguntas", "Preguntas"]];
@@ -66,8 +66,8 @@ ${s.map((x, i) => `<li class="servicio${i ? "" : " activo"}" data-de="${x.vista}
 
 <section class="seccion s-inicio" id="inicio" data-vista="inicio">
   <div class="fondo"></div>
-  <h1 class="titular"><span class="titular__linea">Piscinas <em class="t-agua">cristalinas</em>,</span> <span class="titular__linea titular__linea--der">jardines <em class="t-pasto">impecables</em>.</span></h1>
-  <div class="s-inicio__hueco" aria-hidden="true">${img.logoGrande()}</div>
+  <h1 class="titular"><span class="titular__linea">Piscinas <span class="junto"><em class="t-agua">cristalinas</em>,</span></span> <span class="titular__linea titular__linea--der">jardines <span class="junto"><em class="t-pasto">impecables</em>.</span></span></h1>
+  <div class="hueco s-inicio__hueco" aria-hidden="true">${img.logoGrande()}</div>
   <div class="s-inicio__pie">
     <div class="s-inicio__dice">
       <p>Mantención y recuperación de piscinas, y cuidado integral de jardines. Un solo equipo para que tú solo te preocupes de disfrutar.</p>
@@ -84,13 +84,13 @@ ${s.map((x, i) => `<li class="servicio${i ? "" : " activo"}" data-de="${x.vista}
 <section class="seccion s-nosotros" id="nosotros" aria-labelledby="t-nosotros">
   <div class="fondo">${ola()}</div>
   <div class="tramo" data-vista="nosotros-pool">
-    <div class="tramo__texto"><p class="gigante">Partimos como <b class="azul">Cristal Pool</b></p><p>Dedicados a la mantención profesional de piscinas.</p></div>
+    <div class="hueco" aria-hidden="true"></div><div class="tramo__texto"><p class="gigante">Partimos como <b class="azul">Cristal Pool</b></p><p>Dedicados a la mantención profesional de piscinas.</p></div>
   </div>
   <div class="tramo" data-vista="nosotros-group">
-    <div class="tramo__texto"><h2 class="gigante" id="t-nosotros">Somos <b>Cristal Group</b></h2><p>Hoy crecimos para cuidar también tu jardín y tu hogar, con un solo equipo y la misma forma de trabajar.</p><p>Atendemos en Villa Alemana, Quillota y Concón con una red de especialistas que te da tranquilidad: evaluamos sin costo, te explicamos lo que necesitas y nos encargamos del resto.</p></div>
+    <div class="hueco" aria-hidden="true"></div><div class="tramo__texto"><h2 class="gigante" id="t-nosotros">Somos <b>Cristal Group</b></h2><p>Hoy crecimos para cuidar también tu jardín y tu hogar, con un solo equipo y la misma forma de trabajar.</p><p>Atendemos en Villa Alemana, Quillota y Concón con una red de especialistas que te da tranquilidad: evaluamos sin costo, te explicamos lo que necesitas y nos encargamos del resto.</p></div>
   </div>
-  <div class="tramo" data-vista="nosotros-areas" data-areas>
-    <div class="tramo__texto"><h3 class="grande">Un solo equipo, todas las soluciones para tu hogar.</h3>
+  <div class="tramo" data-vista="nosotros-areas" data-areas data-velo=".areas">
+    <div class="hueco" aria-hidden="true"></div><div class="tramo__texto"><h3 class="grande">Un solo equipo, todas las soluciones para tu hogar.</h3>
     <ul class="areas">${d.areas.map((a) => `<li><a href="${a.a || wa(a.wa)}"${a.a ? "" : " " + fuera} data-mira="nosotros-${a.pieza}">${pieza(a.pieza)}<span><b>${a.nombre}</b>${a.especialidad ? ' <small>Especialidad</small>' : ""}<br>${a.texto}</span>${ico("sigue")}</a></li>`).join("")}</ul></div>
   </div>
   <div class="tapa s-mision" data-vista="piscinas" data-tarde>
@@ -102,14 +102,15 @@ ${s.map((x, i) => `<li class="servicio${i ? "" : " activo"}" data-de="${x.vista}
       <ul class="valores">${d.valores.map(([n, t]) => `<li><h4>${n}</h4><p>${t}</p></li>`).join("")}</ul>
       <ul class="cifras" aria-label="Cristal Group en cifras">${d.cifras.map(([n, t]) => `<li><b>${n}</b><span>${t}</span></li>`).join("")}</ul>
     </div>
+    ${ola("ola--abajo")}
   </div>
 </section>
 
-<section class="seccion s-piscinas" id="piscinas" aria-labelledby="t-piscinas" data-vista="piscinas">
+<section class="seccion s-piscinas" id="piscinas" aria-labelledby="t-piscinas" data-vista="piscinas" data-velo=".servicios">
   <div class="fondo">${ola()}<div class="caustica"></div></div>
   <div class="ancho escena">
     <div class="escena__cabeza"><h2 class="titulo" id="t-piscinas">Tu piscina, siempre cristalina</h2><p>Limpieza, mantención y reparación. Nos encargamos de todo para que el agua esté limpia, sana y lista para disfrutar.</p></div>
-    ${servicios(d.piscinas, "piscinas", "servicios--agua")}
+    <div class="hueco" aria-hidden="true"></div>${servicios(d.piscinas, "piscinas", "servicios--agua")}
   </div>
 </section>
 
@@ -118,8 +119,8 @@ ${s.map((x, i) => `<li class="servicio${i ? "" : " activo"}" data-de="${x.vista}
   <div class="historia" data-historia>
     <div class="historia__marco"><canvas class="historia__foto" aria-hidden="true"></canvas></div>
     <div class="historia__camino">
-      <div class="historia__cabeza" data-vista="trabajos-antes"><h2 class="titulo" id="t-trabajos">Del agua verde al agua cristalina</h2><p>Así recuperamos esta piscina, paso a paso.</p></div>
-      <ol class="historia__pasos">${d.trabajo.map((t, i) => `<li data-vista="${t.vista}"><figure><a href="${img.grande(t.foto)}" data-grande="${esc(`${t.nombre}. ${t.texto}`)}">${img.foto(t.foto, "(min-width: 900px) 46vw, 92vw", t.alt)}</a></figure><div class="tarjeta"><span class="tarjeta__num" aria-hidden="true">${i + 1}</span><h3>${t.nombre}</h3><p>${t.texto}</p></div></li>`).join("")}</ol>
+      <div class="historia__cabeza" data-vista="trabajos-inicio"><h2 class="titulo" id="t-trabajos">Del agua verde al agua cristalina</h2><p>Así recuperamos esta piscina, paso a paso.</p><div class="hueco" aria-hidden="true"></div></div>
+      <ol class="historia__pasos">${d.trabajo.map((t, i) => `<li data-vista="${t.vista}">${i ? '<div class="hueco" aria-hidden="true"></div>' : ""}<figure><a href="${img.grande(t.foto)}" data-grande="${esc(`${t.nombre}. ${t.texto}`)}">${img.foto(t.foto, "(min-width: 900px) 46vw, 92vw", t.alt)}</a></figure><div class="tarjeta"><span class="tarjeta__num" aria-hidden="true">${i + 1}</span><h3>${t.nombre}</h3><p>${t.texto}</p></div></li>`).join("")}</ol>
     </div>
   </div>
   <div class="tapa s-comparar" data-vista="jardines" data-tarde>
@@ -142,14 +143,15 @@ ${s.map((x, i) => `<li class="servicio${i ? "" : " activo"}" data-de="${x.vista}
         <a class="insta" href="${ig}" ${fuera}>${ico("instagram")}<span>Mira más trabajos en Instagram<b>@${d.instagram}</b></span>${ico("sigue")}</a>
       </div>
     </div>
+    ${ola("ola--abajo")}
   </div>
 </section>
 
-<section class="seccion s-jardines" id="jardines" aria-labelledby="t-jardines" data-vista="jardines">
+<section class="seccion s-jardines" id="jardines" aria-labelledby="t-jardines" data-vista="jardines-pasto" data-velo=".servicios">
   <div class="fondo">${ola()}</div>
   <div class="ancho escena escena--der">
     <div class="escena__cabeza"><h2 class="titulo" id="t-jardines">Jardines sanos y bonitos todo el año</h2><p>Poda, riego, diseño y mantención para que tu jardín luzca ordenado y bien cuidado.</p></div>
-    ${servicios(d.jardines, "jardines", "servicios--hoja")}
+    <div class="hueco" aria-hidden="true"></div>${servicios(d.jardines, "jardines", "servicios--hoja")}
     <p class="escena__pie"><b>Combínalo con tu piscina.</b> Un solo equipo para todo tu patio, con una sola coordinación.<br><a class="boton boton--marino" href="#cotiza" data-pide="Mantención de jardín">Cotizar jardín</a></p>
   </div>
 </section>
@@ -157,6 +159,7 @@ ${s.map((x, i) => `<li class="servicio${i ? "" : " activo"}" data-de="${x.vista}
 <section class="seccion s-proceso" id="proceso" aria-labelledby="t-proceso">
   <div class="fondo">${ola()}</div>
   <div class="s-proceso__cabeza ancho"><h2 class="titulo" id="t-proceso">Así trabajamos, paso a paso</h2><p>Un proceso simple y claro, desde tu primer mensaje hasta que disfrutas el resultado.</p></div>
+  <div class="hueco" aria-hidden="true"></div>
   <ol class="pasos carrusel" data-pasos>${d.proceso.map(([n, t], i) => `<li class="paso" data-vista="proceso-${i + 1}"><span class="paso__num" aria-hidden="true">${i + 1}</span><div class="paso__texto"><h3>${n}</h3><p>${t}</p>${i ? "" : `<a class="boton boton--wa" href="${wa("Hola Cristal Group, quiero cotizar un servicio.")}" ${fuera}>${ico("whatsapp")}Escríbenos por WhatsApp</a>`}</div></li>`).join("")}</ol>
 </section>
 
@@ -165,6 +168,7 @@ ${s.map((x, i) => `<li class="servicio${i ? "" : " activo"}" data-de="${x.vista}
   <p class="cero" aria-hidden="true">$0</p>
   <div class="ancho s-porque__reja">
     <h2 class="titulo" id="t-porque">Razones para confiar en nosotros</h2>
+    <div class="hueco" aria-hidden="true"></div>
     <div class="s-porque__gratis"><h3>Evaluamos gratis</h3><p>Antes de cotizar revisamos tu piscina o jardín y te decimos qué necesita, sin costo y sin compromiso.</p><a class="boton boton--marino" href="#cotiza">Cotiza aquí</a></div>
     <ul class="razones">${d.razones.map(([n, t]) => `<li><h3>${n}</h3><p>${t}</p></li>`).join("")}</ul>
   </div>
@@ -174,6 +178,7 @@ ${s.map((x, i) => `<li class="servicio${i ? "" : " activo"}" data-de="${x.vista}
   <div class="fondo">${ola()}</div>
   <div class="ancho s-zonas__reja">
     <div class="s-zonas__cabeza"><h2 class="titulo" id="t-zonas">Atendemos en Villa Alemana, Quillota y Concón</h2><p>Coordinamos todo por WhatsApp y evaluamos tu piscina o jardín sin costo.</p></div>
+    <div class="hueco" aria-hidden="true"></div>
     <ul class="comunas">${d.comunas.map((c, i) => `<li class="comuna comuna--${c.id}${i ? "" : " activa"}"><button type="button" data-pueblo="${c.id}" aria-pressed="${!i}"><b>${c.nombre}</b><span>${c.provincia}</span></button><a class="enlace" href="#cotiza" data-comuna="${c.nombre}" aria-label="Cotizar en ${c.nombre}">Cotizar${ico("sigue")}</a></li>`).join("")}</ul>
     <p class="s-zonas__otra">¿Estás en una comuna cercana? <a href="${wa("Hola Cristal Group, ¿atienden en mi comuna?")}" ${fuera}>Escríbenos y lo conversamos.</a></p>
     <p class="s-zonas__nota">Mapa referencial de las comunas donde atendemos. Relieve: Terrain Tiles de Mapzen, con datos SRTM de NASA y USGS.</p>
@@ -187,12 +192,14 @@ ${s.map((x, i) => `<li class="servicio${i ? "" : " activo"}" data-de="${x.vista}
     <div class="s-consejos__cabeza"><h2 class="titulo" id="t-consejos">Tips para disfrutar más tu piscina y tu jardín</h2><p>Pequeños hábitos que ayudan a mantener el agua limpia y el jardín sano entre cada mantención.</p></div>
     <ul class="consejos">${d.consejos.map((c) => `<li class="consejo consejo--${c.id} ${c.de === "Piscina" ? "de-agua" : "de-hoja"}"><div class="consejo__dibujo" aria-hidden="true">${CONSEJOS[c.id]}</div><div><h3>${c.nombre}</h3><p>${c.texto}</p></div></li>`).join("")}</ul>
   </div>
+  ${ola("ola--abajo")}
 </section>
 
 <section class="seccion s-preguntas" id="preguntas" aria-labelledby="t-preguntas" data-vista="preguntas">
   <div class="fondo">${ola()}</div>
   <div class="ancho s-preguntas__reja">
     <div class="s-preguntas__cabeza"><h2 class="titulo" id="t-preguntas">¿Tienes dudas?</h2><p>Aquí respondemos las más comunes. Si no encuentras la tuya, escríbenos y te ayudamos.</p><p><a class="boton boton--wa" href="${wa("Hola Cristal Group, tengo una consulta.")}" ${fuera}>${ico("whatsapp")}Hacer una consulta</a></p></div>
+    <div class="hueco" aria-hidden="true"></div>
     <div class="preguntas">${d.preguntas.map(([p, r], i) => `<details name="dudas"${i ? "" : " open"}><summary>${p}<i></i></summary><div><p>${enlaces(r)}</p></div></details>`).join("")}</div>
   </div>
 </section>
@@ -201,6 +208,7 @@ ${s.map((x, i) => `<li class="servicio${i ? "" : " activo"}" data-de="${x.vista}
   <div class="fondo">${ola()}</div>
   <div class="disfruta" data-vista="disfruta">
     <h2 class="titular titular--cierre" id="t-disfruta"><span class="titular__linea">Tú disfruta.</span> <span class="titular__linea titular__linea--der">Nosotros nos encargamos.</span></h2>
+    <div class="hueco" aria-hidden="true"></div>
     <div class="disfruta__pie"><a class="disfruta__foto" href="${img.grande("atardecer")}" data-grande="Atardecer junto a una piscina recién pintada">${img.foto("atardecer", "(min-width: 900px) 24vw, 60vw", "Piscina recién pintada de color turquesa al atardecer")}</a><p>Evaluación y diagnóstico gratis para tu piscina o jardín en Villa Alemana, Quillota y Concón.</p><button class="boton boton--claro luces" type="button" aria-pressed="true">${ico("sol")}<span>Apaga las luces</span></button></div>
   </div>
   <div class="ancho cotiza" id="cotiza" data-vista="cotiza">
@@ -209,6 +217,7 @@ ${s.map((x, i) => `<li class="servicio${i ? "" : " activo"}" data-de="${x.vista}
       <p>Cuéntanos qué necesitas y te respondemos con tu cotización por WhatsApp. La evaluación y el diagnóstico son gratis.</p>
       <ul class="contactos"><li><a href="${wa()}" ${fuera}>${ico("whatsapp")}<span>WhatsApp<b>${d.telefono}</b></span></a></li><li><a href="${tel}">${ico("fono")}<span>Llámanos<b>${d.telefono}</b></span></a></li><li><a href="${ig}" ${fuera}>${ico("instagram")}<span>Instagram<b>@${d.instagram}</b></span></a></li></ul>
     </div>
+    <div class="hueco" aria-hidden="true"></div>
     <form class="ficha" id="ficha" novalidate>
       <h3>Solicita tu cotización</h3>
       <p class="ficha__guia">Completa estos datos y se abrirá WhatsApp con tu mensaje listo para enviar.</p>

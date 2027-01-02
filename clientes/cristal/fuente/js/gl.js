@@ -5,6 +5,9 @@ export const entre = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 export const suave = (a, b, x) => { const t = entre((x - a) / (b - a)); return t * t * (3 - 2 * t); };
 export const G = Math.PI / 180;
 
+// El patio se desvanece donde empieza un texto: bordes izquierdo, derecho y de arriba (en puntos de la pantalla) y qué tan suave.
+const VELO = `uniform vec4 uVelo;vec4 velar(vec4 c){vec3 p=vec3(gl_FragCoord.x-uVelo.x,uVelo.y-gl_FragCoord.x,uVelo.z-gl_FragCoord.y),q=clamp(p/uVelo.w*.5+.5,0.,1.);q*=q*(3.-2.*q);return c*q.x*q.y*q.z;}\n`;
+
 // ---------- matrices (por columnas) ----------
 export const M = {
   nada: () => new Float32Array([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]),
@@ -70,7 +73,7 @@ export function motor(gl) {
 
   function programa(vs, fs, define = "") {
     const cabeza = `#version 300 es\n${define}precision highp float;precision highp int;\n`, p = gl.createProgram(), partes = [];
-    for (const [tipo, texto] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, fs]]) {
+    for (const [tipo, texto] of [[gl.VERTEX_SHADER, vs], [gl.FRAGMENT_SHADER, VELO + fs]]) {
       const s = gl.createShader(tipo);
       gl.shaderSource(s, cabeza + texto);
       gl.compileShader(s);

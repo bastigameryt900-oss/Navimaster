@@ -16,6 +16,7 @@ export const BASE = {
   largo: 0, corte: 1, riego: 0, flores: 1, poda: 1, hojas: 0,
   techo: 0, llave: 0, abre: 0, arena: 0, juguetes: 1,
   sx: 0.2, sy: -1.2, sz: 7.4, malla: 0, robot: 0, rodillo: 0, medidor: 0, cortadora: 0, tijera: 0, signo1: 0, signo2: 0, signo3: 0, signo4: 0,
+  vi: -1.8, vd: 1.8, vt: 3, // hasta dónde se ve: a la izquierda, a la derecha y arriba
   mx: 0.4836, my: 0.7149, salto: 0, tr: 0.545, tg: 0.894, tb: 0.984, sr: 0.01, sg: 0.13, sb: 0.3, sa: 0.34,
 };
 
@@ -239,7 +240,7 @@ export async function crearMundo(lienzo, { info, carga, calidad = 2, tope = 2 })
     const piezas = [0, 1, 2, 3, 4, 5].flatMap(creceP).concat([0, 0, 0, 1]);
     const ref = cam.dist, comunes = {
       uOjo: cam.ojo, uSol: sol, uTarde: tarde, uLuces: e.luces, uT: t, uNivel: e.nivel, uAlza: e.alza, uLogo: e.logo, uPieza: piezas, uVP: cam.vp, uRef: ref, uPoza: [e.pintura, e.mugre, e.alga, e.brillo],
-      uBulto: [...bulto(t), 0.72, entre(e.juguetes) * (e.alza > 0.9 ? 1 : 0)], uPantalla: [W, H], uHayOnda: ondas ? 1 : 0, uHayEspejo: 0, uTapa: 0, uMapa: [...MAPA, e.mapa], uCorre: corre(e), uTinta: [e.sr, e.sg, e.sb, e.sa],
+      uBulto: [...bulto(t), 0.72, entre(e.juguetes) * (e.alza > 0.9 ? 1 : 0)], uPantalla: [W, H], uHayOnda: ondas ? 1 : 0, uHayEspejo: 0, uTapa: 0, uMapa: [...MAPA, e.mapa], uCorre: corre(e), uTinta: [e.sr, e.sg, e.sb, e.sa], uVelo: [(e.vi * 0.5 + 0.5) * W, (e.vd * 0.5 + 0.5) * W, (e.vt * 0.5 + 0.5) * H, W * 0.055],
     };
     if (e.nivel > -2.2 && e.alza > 0.5) dibujarOndas(dt);
 
@@ -252,7 +253,7 @@ export async function crearMundo(lienzo, { info, carga, calidad = 2, tope = 2 })
     const refleja = espejo && conAgua && e.logo < 0.5 && e.nivel > -1.5 && e.alga < 0.9 && Math.abs(e.alto) < 62;
     if (refleja) { // El patio dado vuelta, para el reflejo.
       const z = e.nivel, r = M.nada(); r[10] = -1; r[14] = 2 * z;
-      const c2 = { ...comunes, uVP: M.por(cam.vp, r), uOjo: [cam.ojo[0], cam.ojo[1], 2 * z - cam.ojo[2]] };
+      const c2 = { ...comunes, uVP: M.por(cam.vp, r), uOjo: [cam.ojo[0], cam.ojo[1], 2 * z - cam.ojo[2]], uVelo: [-1e5, 1e5, 1e5, 1] };
       k.sobre(espejo); gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       cosasCon(P.espejo, e, t, c2, (c) => ["patio", "techo", "cubierta", "mesa", "reposera-0", "reposera-1", "letrero", "filtro"].includes(c.id) || (c.suelto && c.id !== "robot"));
       lasHojas(e, c2);
