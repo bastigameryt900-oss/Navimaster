@@ -41,7 +41,7 @@ mkdirSync(carpeta, { recursive: true });
 const arma = () => {
   const sonido = join(AQUI, "sonido.wav");
   python(join(RAIZ, "scripts/video/musica-casos.py"), AQUI, sonido);
-  montar(carpeta, sonido, SALIDA, { calidad: 19, ancho: 1080 });
+  montar(carpeta, sonido, SALIDA, { calidad: 19, ancho: 1080, audio: "192k" });
 };
 if (pide("--arma")) {
   arma();

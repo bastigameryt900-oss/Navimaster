@@ -30,6 +30,8 @@
 .placa__brillo { inset: 0; pointer-events: none; background: linear-gradient(112deg, transparent 38%, rgb(255 255 255 / .26) 38.4%, rgb(255 255 255 / .17) 46%, transparent 46.4%, transparent 49%, rgb(255 255 255 / .16) 49.4%, rgb(255 255 255 / .12) 51.6%, transparent 52%) 50% 0 / 320% 100%, linear-gradient(rgb(255 255 255 / .12), transparent 46%, rgb(0 0 0 / .07)); background-repeat: no-repeat; }
 .tornillo { position: absolute; width: 46px; height: 46px; margin: -23px 0 0 -23px; background: url(/3d/tornillo.webp) 50% / 100% 100%; filter: drop-shadow(1.5px 2.5px 1.5px rgb(0 0 0 / .5)); }
 .leyenda { font-family: Anybody; }
+/* Entre palabra y palabra, aire de sobra: también cuando una salta al decirla. */
+.titulo { word-spacing: 0.085em; }
 
 .gabinete { position: absolute; top: 0; width: 1300px; height: 1920px; transform-style: preserve-3d; }
 .gabinete > canvas, .gabinete > img { position: absolute; left: 0; top: 0; width: 1300px; height: 1920px; }

@@ -52,12 +52,30 @@ def bombeo(n, pulso, desde):
     return np.where(np.arange(n + COLA) >= desde, 1 - 0.45 * np.exp(-fase * 9) * np.clip(fase / 0.004, 0, 1), 1.0)
 
 
-def mezclar(salida, voz, musica, efectos, fin, n, aire=-20.5, cede=0.62, fuerza=-14.8, apaga=0.35, techo=0.89):
+def limitar(x, techo, antes=0.005, suelta=0.07):
+    """Baja el volumen un instante antes de cada golpe que se pasa y lo devuelve de a poco: suena más limpio que recortarlo."""
+    hace_falta = np.minimum(1, techo / np.maximum(np.abs(x).max(0), 1e-9))
+    largo, cae = int(antes * SR), np.exp(-1 / (suelta * SR / 16))
+    # En pasos de 16 muestras: el mínimo de cada tramo, mirando `antes` segundos hacia adelante.
+    pasos = np.minimum.reduceat(hace_falta, np.arange(0, len(hace_falta), 16))
+    mira = largo // 16 + 1
+    pronto = np.min([np.append(pasos[k:], np.ones(k)) for k in range(mira + 1)], 0)
+    g, gana = 1.0, []
+    for v in pronto:
+        g = v if v < g else 1 - (1 - g) * cae
+        g = min(g, v)
+        gana.append(g)
+    suave = np.convolve(np.pad(gana, (mira, 0), constant_values=1), np.ones(mira) / mira)[mira : mira + len(gana)]
+    return x * np.minimum(np.interp(np.arange(x.shape[1]), np.arange(len(gana)) * 16 + 8, suave), 1)
+
+
+def mezclar(salida, voz, musica, efectos, fin, n, aire=-20.5, cede=0.62, fuerza=-14.8, apaga=0.35, techo=0.89, limita=None):
     """
     Junta todo y lo guarda. La música se aparta `cede` cuando habla la voz, y entra entera en el remate (la muestra `fin`).
     `aire` es la sonoridad de la música sola, y `fuerza`, la de la mezcla: con sonoridad(), que marca un poco de más.
     `apaga` son los segundos en que se va el sonido al final; si el video se repite solo, casi nada.
     `techo` es el máximo: más bajo si hay golpes fuertes, que al comprimirse se pasan un poco.
+    `limita` es otro máximo, previo y más limpio: ver limitar().
     """
     total = n + COLA
     # La sala: una cola corta de ruido que se oscurece.
@@ -95,6 +113,8 @@ def mezclar(salida, voz, musica, efectos, fin, n, aire=-20.5, cede=0.62, fuerza=
     mezcla[:, -int(apaga * SR) :] *= np.linspace(1, 0, int(apaga * SR)) ** 0.7
     print(f"voz {sonoridad(voces):.1f}  música {sonoridad(musica):.1f}  todo {sonoridad(mezcla):.1f} LUFS, {n / SR:.1f} s")
     mezcla *= 10 ** ((fuerza - sonoridad(mezcla)) / 20)
+    if limita:
+        mezcla = limitar(mezcla, limita)
     # Techo blando: los golpes no pasan de ahí (0.89 es -1 dB).
     fuera = np.abs(mezcla) > 0.6
     mezcla[fuera] = np.sign(mezcla[fuera]) * (0.6 + (techo - 0.6) * np.tanh((np.abs(mezcla[fuera]) - 0.6) / (techo - 0.6)))

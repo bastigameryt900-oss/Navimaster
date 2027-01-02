@@ -138,9 +138,10 @@ triangulo = parciales(0.9, ((4180, 1), (6120, 0.6), (8450, 0.4)), 6)
 
 # ---------- Cada servicio, su canción ----------
 M, m_, D7, M6 = (0, 4, 7), (0, 3, 7), (0, 4, 7, 10), (0, 4, 7, 9)
+# `tono`: la tónica, de modo que los vientos canten entre la y si bemol, donde brillan sin chillar.
 # `vuelta`: cuatro acordes, la raíz en semitonos desde el tono y qué notas lleva. `frase`: (corchea, semitonos desde el tono, corcheas que dura).
 CANCION = {
-    "web": dict(tono=62, vuelta=((0, M6), (9, m_), (2, m_), (7, D7)), canta=lambda m: 0.2 * vibrafono(m), agrega="cencerro",
+    "web": dict(tono=58, vuelta=((0, M6), (9, m_), (2, m_), (7, D7)), canta=lambda m: 0.2 * vibrafono(m), agrega="cencerro",
                 frase=((0, 12, 0.8), (1, 16, 0.8), (2, 19, 1.5), (4, 21, 0.8), (5, 19, 0.8), (6, 16, 1.5), (8, 14, 0.8), (9, 17, 0.8), (10, 21, 1.5), (12, 19, 0.8), (13, 23, 0.8), (14, 24, 1.8))),
     "apps": dict(tono=67, vuelta=((0, M6), (5, M), (7, D7), (5, M6)), canta=lambda m: 0.3 * tecla(nota(m)), agrega="triangulo",
                  frase=((0, 12, 0.6), (1, 12, 0.8), (3, 11, 0.8), (4, 9, 1.5), (6, 12, 1.5), (8, 11, 0.6), (9, 11, 0.8), (11, 9, 0.8), (12, 7, 1.2), (14, 9, 0.8), (15, 11, 0.8))),
@@ -148,9 +149,9 @@ CANCION = {
                  frase=((0, 12, 0.8), (1, 10, 0.8), (2, 7, 1.6), (4, 14, 0.8), (5, 12, 0.8), (6, 10, 1.6), (8, 12, 0.8), (9, 10, 0.8), (10, 8, 1.6), (12, 11, 0.8), (13, 8, 0.8), (14, 7, 1.8))),
     "reels": dict(tono=65, vuelta=((0, M), (5, M6), (0, M6), (7, D7)), canta=lambda m: 0.26 * toque(nota(m), 0.24), agrega="palmas",
                   frase=((0, 12, 0.5), (1, 12, 0.5), (2, 12, 0.5), (3, 14, 1.4), (5, 14, 0.6), (6, 12, 1.4), (8, 12, 0.5), (9, 12, 0.5), (10, 12, 0.5), (11, 11, 1.4), (13, 7, 0.6), (14, 9, 0.6), (15, 11, 0.8))),
-    "video": dict(tono=70, vuelta=((0, M), (9, m_), (5, M6), (7, D7)), canta=lambda m: 0.13 * organo(m, 0.2, 1.3), agrega="desfile",
+    "video": dict(tono=63, vuelta=((0, M), (9, m_), (5, M6), (7, D7)), canta=lambda m: 0.13 * organo(m, 0.2, 1.3), agrega="desfile",
                   frase=((0, 7, 2.6), (3, 9, 0.8), (4, 12, 1.6), (6, 16, 1.6), (8, 14, 2.6), (11, 12, 0.8), (12, 11, 0.8), (13, 12, 0.8), (14, 14, 1.8))),
-    "medida": dict(tono=63, vuelta=((0, M6), (4, D7), (9, m_), (7, D7)), canta=lambda m: 0.1 * silbido(m + 12), agrega="yunque",
+    "medida": dict(tono=56, vuelta=((0, M6), (4, D7), (9, m_), (7, D7)), canta=lambda m: 0.1 * silbido(m + 12), agrega="yunque",
                    frase=((0, 19, 0.8), (1, 16, 0.8), (2, 12, 0.8), (3, 16, 0.8), (4, 20, 1.5), (6, 23, 1.5), (8, 24, 1.5), (10, 21, 1.5), (12, 19, 0.8), (13, 17, 0.8), (14, 14, 0.8), (15, 17, 0.8))),
 }[CASO]
 TONO, VUELTA, FRASE, CANTA, AGREGA = (CANCION[k] for k in ("tono", "vuelta", "frase", "canta", "agrega"))
@@ -180,7 +181,7 @@ def debajo(m, acorde_, veces=1):
 def tutti(n, m, corcheas, acorde_, nivel=0.2):
     """La sección de vientos: dos trompetas, saxo y trombón, cada cual con su pizca de atraso."""
     d = round(corcheas * 0.2 * 0.92, 3)
-    for mm, cual, cuanto, lado, tarde in ((m, "trompeta", 1, -0.35, 0), (m + 0.06, "trompeta", 0.62, 0.45, 0.009), (debajo(m, acorde_), "saxo", 0.72, 0.3, 0.006), (debajo(m, acorde_, 2) - (0 if m > 74 else 0), "trombon", 0.7, -0.15, 0.012)):
+    for mm, cual, cuanto, lado, tarde in ((m, "trompeta", 1, -0.35, 0), (m + 0.06, "trompeta", 0.62, 0.45, 0.009), (debajo(m, acorde_), "saxo", 0.72, 0.3, 0.006), (debajo(m, acorde_, 2), "trombon", 0.7, -0.15, 0.012)):
         poner(vientos, viento(mm, d, cual), n * CUADRO + tarde * SR, nivel * cuanto, lado)
 
 
@@ -253,7 +254,6 @@ def toca_frase(n, c, modo):
         if not c * 4 <= s < c * 4 + 4:
             continue
         aqui, m = n + (s - c * 4) * CORCHEA, TONO + grado
-        m -= 12 if m > 86 else 0
         if modo == "todos":
             tutti(aqui, m, dura, VUELTA[c], 0.2)
             poner(canto, CANTA(m), aqui * CUADRO, 0.7, 0.2)
@@ -345,8 +345,8 @@ for c in range(4):
     else:  # Corte: dos golpes y el final.
         for s, acorde_, grado in ((0, VUELTA[3], 1), (1, VUELTA[3], 2), (2, VUELTA[0], 0)):
             aqui, v = n + s * CORCHEA, voces(acorde_)
-            alta = TONO + 12 if s == 2 else debajo(TONO + 12 + 2 + grado * 2, acorde_, 1)
-            alta -= 12 if alta > 84 else 0
+            alta = TONO + (24 if TONO < 62 else 12)  # Arriba, pero sin chillar.
+            alta = alta if s == 2 else debajo(alta + 2 + grado * 2, acorde_)
             tutti(aqui, alta, 0.6 if s < 2 else 2.4, acorde_, 0.2 if s < 2 else 0.24)
             for i, m in enumerate(v):
                 poner(acomp, guitarra(m + 12, 0.12 if s < 2 else 0.5, 0.6), aqui * CUADRO + i * 0.004 * SR, 0.34, -0.5)
@@ -571,13 +571,14 @@ def ecualizar(p, puntos):
     return np.fft.irfft(np.fft.rfft(p) * 10 ** (np.interp(np.log2(f), np.log2(list(puntos)), list(puntos.values())) / 20), p.shape[1])
 
 
-# La guitarra y el órgano le dejan al habla la zona donde se entiende.
-acomp = ecualizar(acomp, {60: -14, 170: -9, 300: -6, 520: -3.5, 1000: -1.5, 2000: 1, 4000: 3, 9000: 2})
+# La guitarra y el órgano son delgados mientras hay voz; cuando toca sola la banda, recuperan el cuerpo.
+solos = np.clip((np.arange(acomp.shape[1]) / CUADRO - REMATE + 4) / 6, 0, 1)
+acomp = ecualizar(acomp, {60: -14, 170: -9, 300: -6, 520: -3.5, 1000: -1.5, 2000: 1, 4000: 3, 9000: 2}) * (1 - solos) + ecualizar(acomp, {60: -12, 130: -4, 220: 0, 4000: 1, 9000: 2}) * solos
 vientos = ecualizar(vientos, {80: -9, 200: -3, 400: 0, 3000: 0, 9000: -2})
 acomp, canto, vientos, bajo = 2.1 * acomp, 0.9 * canto, 1.5 * vientos, 0.7 * bajo
 musica = acomp + canto + vientos + bajo + golpes
 # Dicha la última palabra, la banda toma el lugar de la voz.
-musica *= 1 + 0.9 * np.clip((np.arange(musica.shape[1]) / CUADRO - REMATE + 4) / 6, 0, 1)
+musica *= 1 + 0.9 * solos
 
 
 def abre_paso(p, cuanto):
@@ -596,4 +597,4 @@ if len(sys.argv) > 3:  # Cada pista por separado, para revisarlas.
 
     for nombre, p in (("acomp", acomp), ("canto", canto), ("vientos", vientos), ("bajo", bajo), ("golpes", golpes), ("efectos", efectos)):
         sf.write(Path(sys.argv[3]) / f"{nombre}.wav", p[:, :N].T.astype(np.float32), SR)
-mezclar(sys.argv[2], voz, musica, efectos, REMATE * CUADRO, N, aire=-18.6, cede=0.6, fuerza=-13.5, apaga=0.3, techo=0.66)
+mezclar(sys.argv[2], voz, musica, efectos, REMATE * CUADRO, N, aire=-18.6, cede=0.6, fuerza=-13.1, apaga=0.3, techo=0.84, limita=0.76)
